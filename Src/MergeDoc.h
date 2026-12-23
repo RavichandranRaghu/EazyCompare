@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -164,6 +164,8 @@ public:
 	CMergeEditView* GetActiveMergeGroupView(int nBuffer);
 	void UpdateHeaderPath(int pane);
 	void UpdateHeaderActivity(int pane, bool bActivate);
+	int GetLastActivePane() const { return m_nLastActivePane; }
+	void SetLastActivePane(int pane);
 	void RefreshOptions();
 	void UpdateResources();
 	bool OpenDocs(int nFiles, const FileLocation fileloc[],
@@ -473,6 +475,7 @@ private:
 
 // Implementation data
 protected:
+	int m_nLastActivePane = 0; /**< Pane used last, drawn without the inactive tint */
 	int m_nCurDiff; /**< Selected diff, 0-based index, -1 if no diff selected */
 	CurrentWordDiff m_CurWordDiff;
 	CMergeEditView * m_pView[3][3]; /**< Pointer to left/middle/right view */

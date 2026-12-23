@@ -1,4 +1,4 @@
-//{{NO_DEPENDENCIES}}
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ //{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
 // Used by Merge.rc
 //
@@ -658,6 +658,8 @@
 #define IDC_SEL_WORDDIFF_DELETED_COLOR  1525
 #define IDC_SEL_WORDDIFF_TEXT_COLOR     1526
 #define IDC_DIFFERENCE_USE_TEXT_COLOR   1527
+#define IDC_INACTIVE_TINT_COLOR         1700
+#define IDC_INACTIVE_TINT_PERCENT       1701
 #define IDC_SEL_DIFFERENCE_USE_TEXT_COLOR 1528
 #define IDC_TRIVIAL_DIFF_USE_TEXT_COLOR 1529
 #define IDC_MOVEDBLOCK_USE_TEXT_COLOR   1530
@@ -2437,7 +2439,7 @@
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        290
 #define _APS_NEXT_COMMAND_VALUE         38931
-#define _APS_NEXT_CONTROL_VALUE         1700
+#define _APS_NEXT_CONTROL_VALUE         1702
 #define _APS_NEXT_SYMED_VALUE           134
 #endif
 #endif

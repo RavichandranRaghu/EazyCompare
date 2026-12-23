@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * @file  FileFiltersDlg.cpp
  *
@@ -482,7 +482,7 @@ static String GetUserPath()
 {
 	String userPath = GetOptionsMgr()->GetString(OPT_FILTER_USERPATH);
 	if (userPath.empty())
-		userPath = paths::ConcatPath(GetOptionsMgr()->GetInt(OPT_USERDATA_LOCATION) == 0 ? env::GetAppDataPath() : env::GetMyDocuments(), _T("WinMerge\\Filters"));
+		userPath = paths::ConcatPath(GetOptionsMgr()->GetInt(OPT_USERDATA_LOCATION) == 0 ? env::GetAppDataPath() : env::GetMyDocuments(), _T("EazyCompare\\Filters"));
 	paths::normalize(userPath);
 	return userPath;
 }

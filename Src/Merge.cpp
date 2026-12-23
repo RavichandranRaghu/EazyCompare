@@ -20,6 +20,7 @@
 #include "OptionsMgr.h"
 #include "OptionsInit.h"
 #include "RegOptionsMgr.h"
+#include "SettingsImport.h"
 #include "IniOptionsMgr.h"
 #include "OpenDoc.h"
 #include "OpenFrm.h"
@@ -150,7 +151,11 @@ static COptionsMgr *CreateOptionManager(const MergeCmdLineInfo& cmdInfo)
 	iniFilePath = paths::ConcatPath(env::GetProgPath(), _T("winmerge.ini"));
 	if (paths::DoesPathExist(iniFilePath) == paths::IS_EXISTING_FILE)
 		return new CIniOptionsMgr(iniFilePath);
-	return new CRegOptionsMgr(_T("Thingamahoochie\\WinMerge\\"));
+#ifndef TEST_WINMERGE
+	if (!cmdInfo.m_bNoPrefs)
+		SettingsImport::ImportWinMergeSettingsOnce();
+#endif
+	return new CRegOptionsMgr(_T("EazyCompare\\"));
 }
 
 HANDLE CMergeApp::CreateMutexHandle() const
@@ -348,9 +353,8 @@ BOOL CMergeApp::InitInstance()
 	// commandline (from other application, shellextension etc).
 	bool bCommandLineInvoke = cmdInfo.m_Files.GetSize() > 0;
 
-	// WinMerge registry settings are stored under HKEY_CURRENT_USER/Software/Thingamahoochie
-	// This is the name of the company of the original author (Dean Grimm)
-	SetRegistryKey(_T("Thingamahoochie"));
+	// Eazy Compare settings are stored under HKEY_CURRENT_USER/Software/EazyCompare
+	SetRegistryKey(_T("EazyCompare"));
 
 	int nSingleInstance = cmdInfo.m_nSingleInstance.has_value() ?
 		*cmdInfo.m_nSingleInstance : GetOptionsMgr()->GetInt(OPT_SINGLE_INSTANCE);

@@ -1,4 +1,4 @@
-#pragma once
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #pragma once
 
 #include "cecolor.h"
 
@@ -34,6 +34,8 @@ struct COLORSETTINGS
 	CEColor	clrSelWordDiff;		/**< Selected word difference color */
 	CEColor	clrSelWordDiffDeleted;	/**< Selected word difference deleted color */
 	CEColor	clrSelWordDiffText;	/**< Selected word difference text color */
+	CEColor	clrInactiveTint;	/**< Color mixed into the panes that are not active */
+	int	nInactiveTintPercent;	/**< Strength of the inactive pane tint, 0 = off */
 };
 
 class COptionsMgr;

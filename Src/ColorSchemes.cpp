@@ -1,4 +1,4 @@
-#include "pch.h"
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "pch.h"
 #include "ColorSchemes.h"
 #include "UnicodeString.h"
 #include "DirItem.h"
@@ -14,8 +14,8 @@ std::vector<String> GetColorSchemesFolders()
 {
 	std::vector<String> folders;
 	folders.push_back(paths::ConcatPath(env::GetProgPath(), _T("ColorSchemes")));
-	folders.push_back(paths::ConcatPath(env::GetAppDataPath(), _T("WinMerge\\ColorSchemes")));
-	folders.push_back(paths::ConcatPath(env::GetMyDocuments(), _T("WinMerge\\ColorSchemes")));
+	folders.push_back(paths::ConcatPath(env::GetAppDataPath(), _T("EazyCompare\\ColorSchemes")));
+	folders.push_back(paths::ConcatPath(env::GetMyDocuments(), _T("EazyCompare\\ColorSchemes")));
 	return folders;
 }
 

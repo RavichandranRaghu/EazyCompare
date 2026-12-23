@@ -1,0 +1,18 @@
+# Attribution
+
+Eazy Compare is based on [WinMerge](https://winmerge.org/) 2.16.60.2 and is distributed under the GNU General Public License. WinMerge's original copyright notices are kept in the source files.
+
+This file lists the assets added or replaced for Eazy Compare. Assets not listed here come from WinMerge 2.16.60.2.
+
+**Rules for new assets**
+
+- Every icon, colour theme and picture is original work, or comes from its original source under a licence that is compatible with the GPL.
+- Nothing is extracted, traced, sampled or recoloured from another product.
+- Each new asset gets a row here in the same change that adds it.
+
+| Path | What it is | Author | Source | Licence |
+|---|---|---|---|---|
+| `Src/res/Merge.ico`, `Src/res/LogoImages/*.png` | Application icon | Eazy Compare contributors | Original work | GPL-2.0-or-later |
+| `Src/res/splash.png` | About box picture | Eazy Compare contributors | Original work | GPL-2.0-or-later |
+| `ColorSchemes/Eazy Light.ini` | Default colour theme | Eazy Compare contributors | Original colour choices, in WinMerge's theme file format | GPL-2.0-or-later |
+| `Artwork/icons/*.svg` | Toolbar icon source drawings | Eazy Compare contributors | Original work | GPL-2.0-or-later |

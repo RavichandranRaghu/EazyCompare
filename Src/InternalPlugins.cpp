@@ -1,4 +1,4 @@
-#include "pch.h"
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "pch.h"
 #include "Plugins.h"
 #define POCO_NO_UNWINDOWS 1
 #include <Poco/FileStream.h>
@@ -748,9 +748,9 @@ String GetPluginXMLPath(LocationType locationType)
 	switch (locationType)
 	{
 	case LocationType::AppDataPath:
-		return paths::ConcatPath(env::GetAppDataPath(), _T("WinMerge\\MergePlugins\\Plugins.xml"));
+		return paths::ConcatPath(env::GetAppDataPath(), _T("EazyCompare\\MergePlugins\\Plugins.xml"));
 	case LocationType::DocumentsPath:
-		return paths::ConcatPath(env::GetMyDocuments(), _T("WinMerge\\MergePlugins\\Plugins.xml"));
+		return paths::ConcatPath(env::GetMyDocuments(), _T("EazyCompare\\MergePlugins\\Plugins.xml"));
 	default:
 		return paths::ConcatPath(env::GetProgPath(), _T("MergePlugins\\Plugins.xml"));
 	}

@@ -2957,6 +2957,14 @@ void CMergeDoc::UpdateHeaderPath(int pane)
 /**
  * @brief Paint differently the headerbar of the active view
  */
+void CMergeDoc::SetLastActivePane(int pane)
+{
+	if (m_nLastActivePane == pane)
+		return;
+	m_nLastActivePane = pane;
+	ForEachView([](auto& pView) { pView->Invalidate(FALSE); });
+}
+
 void CMergeDoc::UpdateHeaderActivity(int pane, bool bActivate)
 {
 	CMergeEditFrame *pf = GetParentFrame();

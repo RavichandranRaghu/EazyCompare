@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropColorSchemes.cpp
  *
  * @brief Implementation of PropColorSchemes propertysheet
@@ -191,7 +191,7 @@ void PropColorSchemes::OnDeleteCurrentScheme()
 	}
 	ReloadColorSchemes();
 	if (WinMergeDarkMode::GetEffectiveColorMode(m_nColorMode) == 0)
-		m_sColorScheme = _T("Default");
+		m_sColorScheme = _T("Eazy Light");
 	else
 		m_sColorSchemeDark = _T("VS Dark");
 	UpdateData(FALSE);

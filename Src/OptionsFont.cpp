@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  OptionsFont.cpp
  *
  * @brief Implementation for Options::Font class.
@@ -34,6 +34,23 @@ void InitializeLogFont(LOGFONT &logfont, int lfHeight, int lfCharSet, int lfPitc
 	lstrcpyn(logfont.lfFaceName, lfFaceName.c_str(), (sizeof(logfont.lfFaceName)/sizeof(logfont.lfFaceName[0])) );
 }
 
+static bool IsEastAsianCharset(int charset)
+{
+	return charset == SHIFTJIS_CHARSET || charset == HANGUL_CHARSET || charset == JOHAB_CHARSET ||
+		charset == GB2312_CHARSET || charset == CHINESEBIG5_CHARSET;
+}
+
+static bool IsFontInstalled(HDC hDC, const wchar_t* faceName)
+{
+	LOGFONTW lf = { 0 };
+	lf.lfCharSet = DEFAULT_CHARSET;
+	wcscpy_s(lf.lfFaceName, faceName);
+	bool found = false;
+	EnumFontFamiliesExW(hDC, &lf, [](const LOGFONTW*, const TEXTMETRICW*, DWORD, LPARAM lParam) -> int
+		{ *reinterpret_cast<bool*>(lParam) = true; return 0; }, reinterpret_cast<LPARAM>(&found), 0);
+	return found;
+}
+
 /**
  * @brief Initialize the in-memory Options::Font structure (and possibly the related Registry entries)
  * for both File-Contents and Directory-Tree windows.
@@ -46,10 +63,10 @@ void Init(COptionsMgr *pOptionsMgr)
 	// *****
 	// File-Contents windows use fixed-width fonts.  Here we discover the 
 	// correct default fontname from the system code page, if possible.  The 
-	// default size is 12 points.  If a fontname cannot be found (why?),   
+	// default size is 10 points.  If a fontname cannot be found (why?),   
 	// "Courier New" will be used for the fontname.
 	LOGFONT fontFile = {0};
-	const int pointsFile = 12;
+	const int pointsFile = 10;
 
 	CodePageInfo cpi = {0};
 	IExconverter *pexconv = Exconverter::getInstance();
@@ -59,6 +76,9 @@ void Init(COptionsMgr *pOptionsMgr)
 		cpi.bGDICharset = ANSI_CHARSET;
 		cpi.fixedWidthFont = _T("Courier New");
 	}
+	// Consolas is used where the code page does not need an East Asian font
+	if (!IsEastAsianCharset(cpi.bGDICharset) && IsFontInstalled(hDC, L"Consolas"))
+		cpi.fixedWidthFont = _T("Consolas");
 	InitializeLogFont(fontFile, -::MulDiv(pointsFile, logPixelsY, 72), cpi.bGDICharset, FF_MODERN | FIXED_PITCH, cpi.fixedWidthFont);
 
 	

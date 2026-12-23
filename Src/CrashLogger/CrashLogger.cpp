@@ -257,7 +257,7 @@ namespace
 
 	String GetAppDataCrashInfoDir()
 	{
-		return paths::ConcatPath(env::GetAppDataPath(), _T("WinMerge\\CrashInfo"));
+		return paths::ConcatPath(env::GetAppDataPath(), _T("EazyCompare\\CrashInfo"));
 	}
 
 	String GetTimestampedPath(const String& dir, const tchar_t* prefix, const SYSTEMTIME& st)

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  FileFilterHelper.cpp
  *
@@ -766,8 +766,8 @@ void FileFilterHelper::LoadAllFileFilters()
 	// Program application directory
 	m_sGlobalFilterPath = paths::ConcatPath(env::GetProgPath(), _T("Filters"));
 	addUnique(m_sGlobalFilterPath);
-	addUnique(paths::ConcatPath(env::GetAppDataPath(), _T("WinMerge\\Filters")));
-	addUnique(paths::ConcatPath(env::GetMyDocuments(), _T("WinMerge\\Filters")));
+	addUnique(paths::ConcatPath(env::GetAppDataPath(), _T("EazyCompare\\Filters")));
+	addUnique(paths::ConcatPath(env::GetMyDocuments(), _T("EazyCompare\\Filters")));
 	if (!m_sUserSelFilterPath.empty())
 		addUnique(m_sUserSelFilterPath);
 

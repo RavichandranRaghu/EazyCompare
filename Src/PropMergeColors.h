@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropMergeColors.h
  *
  * @brief Declaration file for PropMergeColors propertyheet
@@ -52,6 +52,7 @@ private:
 	CColorButton	m_cSelWordDiff;
 	CColorButton	m_cSelWordDiffDeleted;
 	CColorButton	m_cSelWordDiffText;
+	CColorButton	m_cInactiveTint;
 	unsigned	m_clrTrivialDeleted;
 	unsigned	m_clrTrivial;
 	unsigned	m_clrSelDiffText;
@@ -79,6 +80,8 @@ private:
 	unsigned	m_clrSelWordDiff;
 	unsigned	m_clrSelWordDiffDeleted;
 	unsigned	m_clrSelWordDiffText;
+	unsigned	m_clrInactiveTint;
+	int	m_nInactiveTintPercent;
 	//}}AFX_DATA
 
 	// Overrides

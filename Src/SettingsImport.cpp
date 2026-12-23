@@ -1,0 +1,100 @@
+/**
+ * @file  SettingsImport.cpp
+ *
+ * @brief One-time import of WinMerge settings into Eazy Compare.
+ *
+ * Part of Eazy Compare, which is based on WinMerge (https://winmerge.org/).
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+#include "pch.h"
+#include "SettingsImport.h"
+#include <Windows.h>
+#include "Constants.h"
+#include "Environment.h"
+#include "UnicodeString.h"
+#include "paths.h"
+#include <filesystem>
+#include <vector>
+
+namespace
+{
+
+bool KeyExists(const tchar_t* path)
+{
+	HKEY hKey = nullptr;
+	if (RegOpenKeyEx(HKEY_CURRENT_USER, path, 0, KEY_READ, &hKey) != ERROR_SUCCESS)
+		return false;
+	RegCloseKey(hKey);
+	return true;
+}
+
+/** @brief Remove color values so that the Eazy Compare theme applies. */
+void DeleteColorValues(HKEY hKeyRoot)
+{
+	HKEY hKey = nullptr;
+	if (RegOpenKeyEx(hKeyRoot, _T("Settings"), 0, KEY_READ | KEY_WRITE, &hKey) != ERROR_SUCCESS)
+		return;
+	std::vector<String> names;
+	tchar_t name[256];
+	for (DWORD i = 0; ; ++i)
+	{
+		DWORD len = static_cast<DWORD>(std::size(name));
+		const LONG ret = RegEnumValue(hKey, i, name, &len, nullptr, nullptr, nullptr, nullptr);
+		if (ret == ERROR_MORE_DATA)
+			continue;
+		if (ret != ERROR_SUCCESS)
+			break;
+		if (strutils::makelower(name).find(_T("color")) != String::npos)
+			names.push_back(name);
+	}
+	for (const auto& valueName : names)
+		RegDeleteValue(hKey, valueName.c_str());
+	RegCloseKey(hKey);
+}
+
+void CopyUserFolder(const String& parent)
+{
+	std::error_code ec;
+	const std::filesystem::path from = paths::ConcatPath(parent, WinMergeOriginalUserDataFolder);
+	const std::filesystem::path to = paths::ConcatPath(parent, WinMergeUserDataFolder);
+	if (parent.empty() || !std::filesystem::is_directory(from, ec) || std::filesystem::exists(to, ec))
+		return;
+	std::filesystem::copy(from, to, std::filesystem::copy_options::recursive |
+		std::filesystem::copy_options::skip_existing, ec);
+}
+
+}
+
+namespace SettingsImport
+{
+
+bool ImportWinMergeSettingsOnce()
+{
+	if (KeyExists(RegDir))
+		return false;
+
+	CopyUserFolder(env::GetAppDataPath());
+	CopyUserFolder(env::GetMyDocuments());
+
+	HKEY hKeyFrom = nullptr;
+	if (RegOpenKeyEx(HKEY_CURRENT_USER, WinMergeRegDir, 0, KEY_READ, &hKeyFrom) != ERROR_SUCCESS)
+		return false;
+	HKEY hKeyTo = nullptr;
+	LONG ret = RegCreateKeyEx(HKEY_CURRENT_USER, RegDir, 0, nullptr,
+		REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, nullptr, &hKeyTo, nullptr);
+	if (ret == ERROR_SUCCESS)
+	{
+		ret = RegCopyTree(hKeyFrom, nullptr, hKeyTo);
+		for (const tchar_t* subkey : { _T("DefaultSyntaxColors"), _T("Custom Colors"), _T("Font"), _T("FontDirCompare"), _T("UnitTesting") })
+			RegDeleteTree(hKeyTo, subkey);
+		DeleteColorValues(hKeyTo);
+		// These point to the WinMerge program file
+		RegDeleteValue(hKeyTo, _T("Executable"));
+		RegDeleteValue(hKeyTo, _T("PriExecutable"));
+		RegCloseKey(hKeyTo);
+	}
+	RegCloseKey(hKeyFrom);
+	return ret == ERROR_SUCCESS;
+}
+
+}

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  OptionsDef.h
  *
  * @brief Constants for option-names
@@ -194,6 +194,8 @@ inline const String OPT_CLR_SELECTED_WORDDIFF_DELETED {_T("Settings/SelectedWord
 // The selected word difference text color
 inline const String OPT_CLR_SELECTED_WORDDIFF_TEXT {_T("Settings/SelectedWordDifferenceTextColor"s)};
 // Whether to use default (theme) text colors
+inline const String OPT_CLR_INACTIVE_TINT {_T("Settings/InactivePaneTintColor"s)};
+inline const String OPT_INACTIVE_TINT_PERCENT {_T("Settings/InactivePaneTintPercent"s)};
 inline const String OPT_CLR_DEFAULT_TEXT_COLORING {_T("Settings/DefaultTextColoring"s)};
 
 // DirCompare Color options

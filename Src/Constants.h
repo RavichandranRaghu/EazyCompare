@@ -36,13 +36,17 @@ inline const tchar_t RelNotes[] = _T("\\Docs\\ReleaseNotes%s.html");
 inline const tchar_t LicenseFile[] = _T("Copying");
 
 /** @brief WinMerge folder in My Folders-folder. */
-inline const tchar_t WinMergeUserDataFolder[] = _T("WinMerge");
+inline const tchar_t WinMergeUserDataFolder[] = _T("EazyCompare");
+
+/** @brief Registry dir and user folder of WinMerge, read once to import settings. */
+inline const tchar_t WinMergeRegDir[] = _T("Software\\Thingamahoochie\\WinMerge");
+inline const tchar_t WinMergeOriginalUserDataFolder[] = _T("WinMerge");
 
 /** @brief Temp folder name prefix for WinMerge temp folders. */
 inline const tchar_t TempFolderPrefix[] = _T("WinMerge_TEMP_");
 
 /** @brief registry dir to WinMerge */
-inline const tchar_t RegDir[] = _T("Software\\Thingamahoochie\\WinMerge");
+inline const tchar_t RegDir[] = _T("Software\\EazyCompare");
 
 /** @brief Location for file compare specific help to open. */
 inline const tchar_t OptionsHelpLocation[] = _T("::/htmlhelp/Configuration.html");

@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  ReplaceListHelper.cpp
  * @brief Implementation of replace-list UI helper functions
  */
@@ -20,7 +20,7 @@ namespace ReplaceListHelper
 String GetReplaceListFolder(int locationType, bool isRegex)
 {
 	String folder = locationType == 0 ? env::GetAppDataPath() : env::GetMyDocuments();
-	return paths::ConcatPath(folder, isRegex ? _T("WinMerge\\RegexReplaceLists") : _T("WinMerge\\ReplaceLists"));
+	return paths::ConcatPath(folder, isRegex ? _T("EazyCompare\\RegexReplaceLists") : _T("EazyCompare\\ReplaceLists"));
 }
 
 std::vector<String> GetReplaceLists(bool isRegex)
