@@ -113,9 +113,15 @@ enum Icon
 	Count
 };
 
+/** @brief Use the lighter icons that can be seen on a dark window. */
+inline bool g_bDark = false;
+
 /** @brief Strip that is drawn for the size, or the next larger one. */
 inline int GetStripResource(int size)
 {
+	if (g_bDark)
+		return size <= 16 ? IDR_EAZY_DARK16_PNG : size <= 20 ? IDR_EAZY_DARK20_PNG :
+			size <= 24 ? IDR_EAZY_DARK24_PNG : size <= 32 ? IDR_EAZY_DARK32_PNG : IDR_EAZY_DARK48_PNG;
 	return size <= 16 ? IDR_EAZY_ICONS16_PNG : size <= 20 ? IDR_EAZY_ICONS20_PNG :
 		size <= 24 ? IDR_EAZY_ICONS24_PNG : size <= 32 ? IDR_EAZY_ICONS32_PNG : IDR_EAZY_ICONS48_PNG;
 }

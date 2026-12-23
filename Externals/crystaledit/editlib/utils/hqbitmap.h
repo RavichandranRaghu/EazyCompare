@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSL-1.0
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: BSL-1.0
 // Copyright (c) 2020 Takashi Sawanaka
 //
 // Use, modification and distribution are subject to the 
@@ -9,4 +9,4 @@
 #include <atlimage.h>
 class CImageList;
 
-bool LoadPngResourceToImageList(HINSTANCE hInstance, int nIDResource, int nIconCount, int nNewWidth, int nNewHeight, CImageList& imageList, CImageList* pGrayscaleImageList);
+bool LoadPngResourceToImageList(HINSTANCE hInstance, int nIDResource, int nIconCount, int nNewWidth, int nNewHeight, CImageList& imageList, CImageList* pGrayscaleImageList, bool bDarkWindow = false);

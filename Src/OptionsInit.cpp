@@ -68,6 +68,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_REBAR_STATE, _T(""));
 	pOptions->InitOption(OPT_TOOLBAR_SIZE, 0, 0, 3);
 	pOptions->InitOption(OPT_TOOLBAR_LABELS, true);
+	pOptions->InitOption(OPT_SHOW_DIFF_LIST, false);
 	pOptions->InitOption(OPT_PINNED_SESSIONS, _T(""));
 	pOptions->InitOption(OPT_SHOW_HOME, true);
 	pOptions->InitOption(OPT_REOPEN_TABS, false);
@@ -278,7 +279,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_COLOR_MODE, 0, 0, 2);
 	pOptions->InitOption(OPT_COLOR_MODE_EFFECTIVE, 0, 0, 1);
 	pOptions->InitOption(OPT_COLOR_SCHEME, _T("Eazy Light"));
-	pOptions->InitOption(OPT_COLOR_SCHEME_DARK, _T("VS Dark"));
+	pOptions->InitOption(OPT_COLOR_SCHEME_DARK, _T("Eazy Dark"));
 
 	pOptions->InitOption(OPT_SYSCOLOR_HOOK_ENABLED, false);
 	pOptions->InitOption(OPT_SYSCOLOR_HOOK_COLORS, _T(""));

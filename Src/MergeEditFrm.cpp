@@ -47,6 +47,9 @@ BEGIN_MESSAGE_MAP(CMergeEditFrame, CMergeFrameCommon)
 	// [View] menu
 	ON_COMMAND(ID_EAZY_LINE_DETAILS, OnLineDetails)
 	ON_COMMAND(ID_EAZY_FIND, OnFindText)
+	ON_COMMAND(ID_EAZY_DIFF_LIST, OnDiffList)
+	ON_COMMAND(ID_EAZY_REVIEW_REPORT, OnReviewReport)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_DIFF_LIST, OnUpdateDiffList)
 	ON_COMMAND(ID_EAZY_REPLACE, OnReplaceText)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_LINE_DETAILS, OnUpdateLineDetails)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_DETAIL_BAR, OnUpdateControlBarMenu)
@@ -295,6 +298,14 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		DockControlBar(&m_wndResultBar, AFX_IDW_DOCKBAR_BOTTOM, &rc);
 	}
 
+	if (!m_wndDiffListBar.Create(this, m_pMergeDoc, AFX_IDW_CONTROLBAR_FIRST + 25))
+	{
+		TRACE0("Failed to create difference list\n");
+		return -1;
+	}
+	if (GetOptionsMgr()->GetBool(OPT_SHOW_DIFF_LIST))
+		ShowControlBar(&m_wndDiffListBar, TRUE, FALSE);
+
 	// Line details are below the status bar of the sides
 	m_wndLineDetailsBar.SetMergeDoc(m_pMergeDoc);
 	if (!m_wndLineDetailsBar.Create(this, AFX_IDW_CONTROLBAR_FIRST + 27))
@@ -335,6 +346,30 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	}
 
 	return 0;
+}
+
+/** @brief Show or hide the list of differences. */
+void CMergeEditFrame::OnDiffList()
+{
+	const bool bShow = !m_wndDiffListBar.IsVisible();
+	GetOptionsMgr()->SaveOption(OPT_SHOW_DIFF_LIST, bShow);
+	ShowControlBar(&m_wndDiffListBar, bShow, FALSE);
+	m_wndDiffListBar.UpdateList();
+}
+
+/** @brief Save the differences with their marks and notes. */
+void CMergeEditFrame::OnReviewReport()
+{
+	if (!m_wndDiffListBar.IsVisible())
+		OnDiffList();
+	m_wndDiffListBar.UpdateList();
+	m_wndDiffListBar.SaveReport();
+}
+
+void CMergeEditFrame::OnUpdateDiffList(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+	pCmdUI->SetCheck(m_wndDiffListBar.IsVisible());
 }
 
 void CMergeEditFrame::OnFindText()
@@ -575,6 +610,7 @@ void CMergeEditFrame::OnIdleUpdateCmdUI()
 	m_wndFilePathBar.UpdateInfoRow();
 	m_wndLineDetailsBar.UpdateLine();
 	m_wndSearchBar.UpdateMatches();
+	m_wndDiffListBar.UpdateList();
 	// Follow the merge result bar however it was shown or hidden (View menu,
 	// its close button, docking state), so that closing it always gives the
 	// compared files back their normal editable state

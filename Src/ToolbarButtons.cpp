@@ -22,6 +22,10 @@ struct ButtonInfo
 constexpr ButtonInfo g_buttons[] =
 {
 	{ ID_EAZY_HOME, EazyIcons::Home },
+	{ ID_OPTIONS_SHOWDIFFERENT, EazyIcons::Diffs },
+	{ ID_OPTIONS_SHOWIDENTICAL, EazyIcons::Same },
+	{ ID_OPTIONS_SHOWUNIQUELEFT, EazyIcons::StateLeft },
+	{ ID_OPTIONS_SHOWUNIQUERIGHT, EazyIcons::StateRight },
 	{ ID_EAZY_SESSIONS, EazyIcons::Sessions },
 	{ ID_EAZY_SHOW_ALL, EazyIcons::ShowAll },
 	{ ID_EAZY_SHOW_DIFFS, EazyIcons::Diffs },
@@ -100,6 +104,7 @@ std::vector<UINT> GetToolbarButtons(FRAMETYPE frameType, int nFiles, bool hasDir
 		Append(buttons, { ID_RESCAN });
 		break;
 	case FRAME_FOLDER:
+		Append(buttons, { ID_OPTIONS_SHOWDIFFERENT, ID_OPTIONS_SHOWIDENTICAL, ID_OPTIONS_SHOWUNIQUELEFT, ID_OPTIONS_SHOWUNIQUERIGHT });
 		Append(buttons, { ID_EAZY_RULES });
 		Append(buttons, { ID_L2R, ID_R2L });
 		Append(buttons, { ID_NEXTDIFF, ID_PREVDIFF });
@@ -133,6 +138,10 @@ String GetToolbarLabel(UINT nID)
 {
 	switch (nID)
 	{
+	case ID_OPTIONS_SHOWDIFFERENT: return _("Diffs");
+	case ID_OPTIONS_SHOWIDENTICAL: return _("Same");
+	case ID_OPTIONS_SHOWUNIQUELEFT: return _("Left Only");
+	case ID_OPTIONS_SHOWUNIQUERIGHT: return _("Right Only");
 	case ID_EAZY_HOME: return _("Home");
 	case ID_EAZY_SESSIONS: return _("Sessions");
 	case ID_EAZY_SHOW_ALL: return _("All");

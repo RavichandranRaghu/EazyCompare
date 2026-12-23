@@ -468,6 +468,7 @@ BEGIN
     BEGIN
         MENUITEM "Open &Tab...", ID_FILE_OPEN
         MENUITEM "Open C&lipboard", ID_FILE_OPENCLIPBOARD
+        MENUITEM "Compare Re&gistry...", ID_EAZY_COMPARE_REGISTRY
         MENUITEM "Open Conflic&t File...", ID_FILE_OPENCONFLICT
         MENUITEM SEPARATOR
         POPUP "Recent F&iles or Folders"
@@ -497,6 +498,14 @@ BEGIN
             MENUITEM "&Big", ID_TOOLBAR_BIG
             MENUITEM "&Huge", ID_TOOLBAR_HUGE
         END
+        POPUP "T&heme"
+        BEGIN
+            MENUITEM "&Light", ID_EAZY_THEME_LIGHT
+            MENUITEM "&Dark", ID_EAZY_THEME_DARK
+            MENUITEM "&Colour-Safe (Orange and Blue)", ID_EAZY_THEME_COLORSAFE
+            MENUITEM SEPARATOR
+            MENUITEM "&Same as Windows", ID_EAZY_THEME_SYSTEM
+        END
         MENUITEM "Men&u Bar", ID_VIEW_MENU_BAR
         MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
         MENUITEM SEPARATOR
@@ -514,6 +523,12 @@ BEGIN
         MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
         MENUITEM "Compare R&ules...", ID_EAZY_RULES
         MENUITEM "&Text Formats...", ID_EAZY_FORMATS
+        MENUITEM "Find a Co&mmand...", ID_EAZY_COMMAND_SEARCH
+        POPUP "Tea&m Settings"
+        BEGIN
+            MENUITEM "&Save Team Settings...", ID_EAZY_TEAM_EXPORT
+            MENUITEM "&Load Team Settings...", ID_EAZY_TEAM_IMPORT
+        END
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
@@ -604,6 +619,7 @@ BEGIN
         MENUITEM "R&efresh Selected", ID_RESCAN
         MENUITEM SEPARATOR
         MENUITEM "Compare Re&port...", ID_TOOLS_GENERATEREPORT
+        MENUITEM "Release Summar&y...", ID_EAZY_RELEASE_SUMMARY
         MENUITEM "Com&pare Statistics...", ID_VIEW_DIR_STATISTICS
         MENUITEM SEPARATOR
         MENUITEM "E&xit\tCtrl+Q", ID_APP_EXIT
@@ -612,6 +628,7 @@ BEGIN
     BEGIN
         MENUITEM "Open &Tab...", ID_FILE_OPEN
         MENUITEM "Open C&lipboard", ID_FILE_OPENCLIPBOARD
+        MENUITEM "Compare Re&gistry...", ID_EAZY_COMPARE_REGISTRY
         MENUITEM "Open Conflic&t File...", ID_FILE_OPENCONFLICT
         MENUITEM SEPARATOR
         POPUP "&Read-Only"
@@ -701,6 +718,14 @@ BEGIN
             MENUITEM "&Big", ID_TOOLBAR_BIG
             MENUITEM "&Huge", ID_TOOLBAR_HUGE
         END
+        POPUP "T&heme"
+        BEGIN
+            MENUITEM "&Light", ID_EAZY_THEME_LIGHT
+            MENUITEM "&Dark", ID_EAZY_THEME_DARK
+            MENUITEM "&Colour-Safe (Orange and Blue)", ID_EAZY_THEME_COLORSAFE
+            MENUITEM SEPARATOR
+            MENUITEM "&Same as Windows", ID_EAZY_THEME_SYSTEM
+        END
         MENUITEM "Men&u Bar", ID_VIEW_MENU_BAR
         MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
         MENUITEM SEPARATOR
@@ -718,6 +743,12 @@ BEGIN
         MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
         MENUITEM "Compare R&ules...", ID_EAZY_RULES
         MENUITEM "&Text Formats...", ID_EAZY_FORMATS
+        MENUITEM "Find a Co&mmand...", ID_EAZY_COMMAND_SEARCH
+        POPUP "Tea&m Settings"
+        BEGIN
+            MENUITEM "&Save Team Settings...", ID_EAZY_TEAM_EXPORT
+            MENUITEM "&Load Team Settings...", ID_EAZY_TEAM_IMPORT
+        END
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
@@ -823,7 +854,28 @@ BEGIN
             MENUITEM "A&rchive",                    ID_MERGE_COMPARE_FOLDER
             MENUITEM "< Empty >",                   ID_NO_UNPACKER
         END
+        POPUP "Compare Conte&nt As"
+        BEGIN
+            MENUITEM "&Properties (Versions, Music, Videos, Photos)", ID_EAZY_VIEW_PROPERTIES
+            MENUITEM "Sorted &Keys (INI, Properties, JSON, XML)", ID_EAZY_VIEW_SORTED
+            MENUITEM "&Java without Comments and Formatting", ID_EAZY_VIEW_JAVA
+            MENUITEM "&Log without Times and Numbers", ID_EAZY_VIEW_LOG
+            MENUITEM "Hidden Pass&words and Tokens", ID_EAZY_VIEW_SECRETS
+            MENUITEM SEPARATOR
+            MENUITEM "Tidy &XML", ID_EAZY_VIEW_TIDYXML
+            MENUITEM "Tidy J&SON", ID_EAZY_VIEW_TIDYJSON
+            MENUITEM "Tidy &YAML", ID_EAZY_VIEW_TIDYYAML
+            MENUITEM "Tidy &HTML", ID_EAZY_VIEW_TIDYHTML
+            MENUITEM SEPARATOR
+            MENUITEM "Java &Class as Source", ID_EAZY_VIEW_CLASS
+            MENUITEM "&Text of Documents (PDF, Office)", ID_EAZY_VIEW_DOCUMENT
+        END
         MENUITEM "Start Merge Sess&ion", ID_MERGE_START_SESSION
+        POPUP "Compare with &Git"
+        BEGIN
+            MENUITEM "&Last Commit", ID_EAZY_GIT_LAST
+            MENUITEM "Another &Version...", ID_EAZY_GIT_REVISION
+        END
         MENUITEM "Compare P&arent Folders", ID_EAZY_COMPARE_PARENTS
         MENUITEM SEPARATOR
         MENUITEM "E&xit\tCtrl+Q", ID_APP_EXIT
@@ -832,6 +884,7 @@ BEGIN
     BEGIN
         MENUITEM "&Open File...", ID_EAZY_OPEN_FILE
         MENUITEM "Open C&lipboard", ID_FILE_OPENCLIPBOARD
+        MENUITEM "Compare Re&gistry...", ID_EAZY_COMPARE_REGISTRY
         MENUITEM "Open Conflic&t File...", ID_FILE_OPENCONFLICT
         POPUP "Open &With"
         BEGIN
@@ -1070,6 +1123,8 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "O&verview", ID_VIEW_LOCATION_BAR
         MENUITEM "Line De&tails", ID_EAZY_LINE_DETAILS
+        MENUITEM "Difference L&ist", ID_EAZY_DIFF_LIST
+        MENUITEM "Save Re&view Report...", ID_EAZY_REVIEW_REPORT
         MENUITEM "Diff &Pane", ID_VIEW_DETAIL_BAR
         MENUITEM "Merge Result Pane", ID_VIEW_MERGE_RESULT_BAR
         MENUITEM "Output Pane", ID_VIEW_OUTPUT_BAR
@@ -1088,6 +1143,14 @@ BEGIN
             MENUITEM "&Medium", ID_TOOLBAR_MEDIUM
             MENUITEM "&Big", ID_TOOLBAR_BIG
             MENUITEM "&Huge", ID_TOOLBAR_HUGE
+        END
+        POPUP "T&heme"
+        BEGIN
+            MENUITEM "&Light", ID_EAZY_THEME_LIGHT
+            MENUITEM "&Dark", ID_EAZY_THEME_DARK
+            MENUITEM "&Colour-Safe (Orange and Blue)", ID_EAZY_THEME_COLORSAFE
+            MENUITEM SEPARATOR
+            MENUITEM "&Same as Windows", ID_EAZY_THEME_SYSTEM
         END
         MENUITEM "Men&u Bar", ID_VIEW_MENU_BAR
         MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
@@ -1110,6 +1173,12 @@ BEGIN
         MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
         MENUITEM "Compare R&ules...", ID_EAZY_RULES
         MENUITEM "&Text Formats...", ID_EAZY_FORMATS
+        MENUITEM "Find a Co&mmand...", ID_EAZY_COMMAND_SEARCH
+        POPUP "Tea&m Settings"
+        BEGIN
+            MENUITEM "&Save Team Settings...", ID_EAZY_TEAM_EXPORT
+            MENUITEM "&Load Team Settings...", ID_EAZY_TEAM_IMPORT
+        END
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
@@ -2346,6 +2415,7 @@ END
 
 IDR_MAINFRAME ACCELERATORS
 BEGIN
+    "P", ID_EAZY_COMMAND_SEARCH, VIRTKEY, SHIFT, CONTROL, NOINVERT
     "O", ID_EAZY_OPEN_FILE, VIRTKEY, CONTROL, NOINVERT
     "T", ID_EAZY_NEW_TAB, VIRTKEY, CONTROL, NOINVERT
     "O", ID_EAZY_HOME, VIRTKEY, SHIFT, CONTROL, NOINVERT
@@ -2696,6 +2766,17 @@ BEGIN
     DEFPUSHBUTTON   "OK",IDOK,262,240,54,14
     PUSHBUTTON      "Cancel",IDCANCEL,320,240,54,14
     PUSHBUTTON      "A&pply",IDC_FORMAT_APPLY,378,240,54,14
+END
+
+IDD_EAZY_COMMANDS DIALOGEX 0, 0, 320, 190
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Find a Command"
+FONT 8, FONTNAME, 0, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_COMMAND_TEXT,7,7,306,13,ES_AUTOHSCROLL
+    LISTBOX         IDC_COMMAND_LIST,7,24,306,142,LBS_NOINTEGRALHEIGHT | LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    DEFPUSHBUTTON   "Run",IDOK,203,171,52,14
+    PUSHBUTTON      "Cancel",IDCANCEL,261,171,52,14
 END
 
 IDD_EAZY_RULES DIALOGEX 0, 0, 530, 176
@@ -5781,6 +5862,10 @@ BEGIN
     ID_EAZY_ALIGN           "Line up a line of one side with a line of the other side\nAlign with"
     ID_EAZY_LINE_DETAILS    "Show the current line of both sides at the bottom\nLine details"
     ID_EAZY_ISOLATE         "Compare the selected lines or the current section by themselves\nIsolate"
+    ID_OPTIONS_SHOWIDENTICAL "\nShow items that are the same"
+    ID_OPTIONS_SHOWDIFFERENT "\nShow items that are different"
+    ID_OPTIONS_SHOWUNIQUELEFT "\nShow items that are only on the left"
+    ID_OPTIONS_SHOWUNIQUERIGHT "\nShow items that are only on the right"
     ID_EAZY_HOME            "\nHome: new comparisons, saved sessions and recent files"
     ID_EAZY_SESSIONS        "\nNew, saved and recent sessions"
     ID_EAZY_SHOW_ALL        "\nShow all lines"

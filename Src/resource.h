@@ -1799,6 +1799,38 @@
 #define IDC_FORMAT_IMPORT               1749
 #define IDC_FORMAT_EXPORT               1750
 #define IDC_FORMAT_CONVERTERS           1751
+#define ID_EAZY_VIEW_PROPERTIES         39150
+#define ID_EAZY_VIEW_SORTED             39151
+#define ID_EAZY_VIEW_JAVA               39152
+#define ID_EAZY_VIEW_LOG                39153
+#define ID_EAZY_VIEW_TIDYXML            39154
+#define ID_EAZY_VIEW_TIDYJSON           39155
+#define ID_EAZY_VIEW_TIDYYAML           39156
+#define ID_EAZY_VIEW_TIDYHTML           39157
+#define ID_EAZY_VIEW_CLASS              39158
+#define ID_EAZY_VIEW_DOCUMENT           39159
+#define ID_EAZY_COMPARE_REGISTRY        39160
+#define ID_EAZY_THEME_LIGHT             39161
+#define ID_EAZY_THEME_DARK              39162
+#define ID_EAZY_THEME_SYSTEM            39163
+#define ID_EAZY_THEME_COLORSAFE         39164
+#define ID_EAZY_COMMAND_SEARCH          39165
+#define ID_EAZY_DIFF_LIST               39166
+#define ID_EAZY_RELEASE_SUMMARY         39167
+#define ID_EAZY_GIT_LAST                39168
+#define ID_EAZY_GIT_REVISION            39169
+#define ID_EAZY_TEAM_EXPORT             39170
+#define ID_EAZY_TEAM_IMPORT             39171
+#define ID_EAZY_VIEW_SECRETS            39172
+#define ID_EAZY_REVIEW_REPORT           39173
+#define IDR_EAZY_DARK16_PNG             295
+#define IDR_EAZY_DARK20_PNG             296
+#define IDR_EAZY_DARK24_PNG             297
+#define IDR_EAZY_DARK32_PNG             298
+#define IDR_EAZY_DARK48_PNG             299
+#define IDD_EAZY_COMMANDS               301
+#define IDC_COMMAND_TEXT                1755
+#define IDC_COMMAND_LIST                1756
 #define ID_EAZY_TOOLBAR_LABELS          38949
 #define IDS_SPLASH_GPLTEXT              38977
 #define IDS_MESSAGEBOX_OK               39001
@@ -2539,7 +2571,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        295
+#define _APS_NEXT_RESOURCE_VALUE        313
 #define _APS_NEXT_COMMAND_VALUE         39200
 #define _APS_NEXT_CONTROL_VALUE         1760
 #define _APS_NEXT_SYMED_VALUE           134

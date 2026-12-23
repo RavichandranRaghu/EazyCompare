@@ -20,6 +20,7 @@
 #include "LocationBar.h"
 #include "LineDetailsBar.h"
 #include "SearchBar.h"
+#include "DiffListBar.h"
 #include "LineFilterBar.h"
 #include "MergeFrameCommon.h"
 
@@ -65,6 +66,7 @@ protected:
 	CMergeStatusBar m_wndStatusBar;
 	CLineDetailsBar m_wndLineDetailsBar;
 	CSearchBar m_wndSearchBar;
+	CDiffListBar m_wndDiffListBar;
 	CLocationBar m_wndLocationBar;
 	std::unique_ptr<CLineFilterBar> m_pFilterBar;
 	class CPreviewNumPageButton : public CButton
@@ -112,6 +114,9 @@ private:
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnIdleUpdateCmdUI();
 	afx_msg void OnLineDetails();
+	afx_msg void OnDiffList();
+	afx_msg void OnReviewReport();
+	afx_msg void OnUpdateDiffList(CCmdUI* pCmdUI);
 	afx_msg void OnFindText();
 	afx_msg void OnReplaceText();
 	afx_msg void OnUpdateLineDetails(CCmdUI* pCmdUI);

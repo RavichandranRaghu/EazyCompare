@@ -76,9 +76,7 @@ BOOL CEditorFilePathBar::Create(CWnd* pParentWnd)
 		m_font.CreateFontIndirect(&ncm.lfMessageFont);
 	}
 	m_dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
-	const int iconSize = Scale(16);
-	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(iconSize), EazyIcons::Count,
-		iconSize, iconSize, m_icons, &m_iconsDisabled);
+	LoadIcons();
 
 	// subclass the two custom edit boxes
 	for (int pane = 0; pane < static_cast<int>(std::size(m_Edit)); pane++)
@@ -89,6 +87,16 @@ BOOL CEditorFilePathBar::Create(CWnd* pParentWnd)
 	}
 	return TRUE;
 };
+
+void CEditorFilePathBar::LoadIcons()
+{
+	const int iconSize = Scale(16);
+	m_bDarkIcons = EazyIcons::g_bDark;
+	m_icons.DeleteImageList();
+	m_iconsDisabled.DeleteImageList();
+	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(iconSize), EazyIcons::Count,
+		iconSize, iconSize, m_icons, &m_iconsDisabled, m_bDarkIcons);
+}
 
 CSize CEditorFilePathBar::CalcFixedLayout(BOOL bStretch, BOOL bHorz)
 {
@@ -196,6 +204,8 @@ BOOL CEditorFilePathBar::OnEraseBkgnd(CDC* pDC)
 
 void CEditorFilePathBar::DoPaint(CDC* pDC)
 {
+	if (m_bDarkIcons != EazyIcons::g_bDark)
+		LoadIcons();
 	CRect rcBar;
 	GetClientRect(&rcBar);
 	CDC dcMem;

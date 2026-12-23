@@ -513,6 +513,9 @@ BOOL CMergeApp::InitInstance()
 	if (!ParseArgsAndDoOpen(cmdInfo, pMainFrame) && bCommandLineInvoke)
 		bContinue = false;
 
+	if (!m_bNonInteractive && !bCommandLineInvoke)
+		pMainFrame->OfferRecovery();
+
 	if (hMutex != nullptr)
 		ReleaseMutex(hMutex);
 

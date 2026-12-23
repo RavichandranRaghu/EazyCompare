@@ -125,7 +125,10 @@ CHomeFrame* CHomeFrame::Show(CMDIFrameWnd* pMainFrame, HMENU hMenu)
 void CHomeFrame::RefreshAll()
 {
 	for (auto* pFrame : GetHomeFrames(AfxGetMainWnd()))
+	{
+		pFrame->UpdateColors();
 		pFrame->ReadLists();
+	}
 }
 
 bool CHomeFrame::CreateControls()
@@ -138,10 +141,6 @@ bool CHomeFrame::CreateControls()
 	lf.lfHeight = -MulDiv(12, m_dpi, 72);
 	lf.lfWeight = FW_SEMIBOLD;
 	m_fontTitle.CreateFontIndirect(&lf);
-	m_brush.CreateSolidBrush(GetSysColor(COLOR_WINDOW));
-	const int size = Scale(32), smallSize = Scale(16);
-	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(size), EazyIcons::Count, size, size, m_icons, nullptr);
-	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(smallSize), EazyIcons::Count, smallSize, smallSize, m_smallIcons, nullptr);
 
 	const CRect rc(0, 0, 10, 10);
 	for (int i = 0; i < static_cast<int>(std::size(m_tiles)); ++i)
@@ -158,14 +157,35 @@ bool CHomeFrame::CreateControls()
 		return false;
 	m_list.SetFont(&m_font);
 	m_list.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER | LVS_EX_LABELTIP | LVS_EX_INFOTIP);
-	SetWindowTheme(m_list.m_hWnd, L"Explorer", nullptr);
-	m_list.SetImageList(&m_smallIcons, LVSIL_SMALL);
 	m_list.InsertColumn(0, _("Name").c_str(), LVCFMT_LEFT, Scale(240));
 	m_list.InsertColumn(1, _("Compared files or folders").c_str(), LVCFMT_LEFT, Scale(560));
 	m_list.InsertColumn(2, _("Changed").c_str(), LVCFMT_LEFT, Scale(140));
-	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
+	UpdateColors();
 	ReadLists();
 	return true;
+}
+
+void CHomeFrame::UpdateColors()
+{
+	const int size = Scale(32), smallSize = Scale(16);
+	m_brush.DeleteObject();
+	m_brush.CreateSolidBrush(GetSysColor(COLOR_WINDOW));
+	m_icons.DeleteImageList();
+	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(size), EazyIcons::Count, size, size, m_icons, nullptr);
+	CImageList smallIcons;
+	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(smallSize), EazyIcons::Count, smallSize, smallSize, smallIcons, nullptr);
+	m_list.SetImageList(&smallIcons, LVSIL_SMALL);
+	m_smallIcons.DeleteImageList();
+	m_smallIcons.Attach(smallIcons.Detach());
+	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
+	SetWindowTheme(m_list.m_hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr);
+	m_list.SetBkColor(GetSysColor(COLOR_WINDOW));
+	m_list.SetTextBkColor(GetSysColor(COLOR_WINDOW));
+	m_list.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
+	LVGROUPMETRICS metrics{ sizeof metrics, LVGMF_TEXTCOLOR };
+	metrics.crHeader = GetSysColor(COLOR_WINDOWTEXT);
+	m_list.SetGroupMetrics(&metrics);
+	Invalidate();
 }
 
 void CHomeFrame::ReadLists()
