@@ -2670,6 +2670,7 @@ void CMergeDoc::SetTextType(int textType)
 {
 	ForEachView([textType, this](auto& pView) {
 		pView->SetTextType(LangServices::LanguageId(textType));
+		pView->ApplyFormatSettings();
 		pView->SetDisableBSAtSOL(false);
 		m_bChangedSchemeManually = true;
 	});
@@ -2686,6 +2687,7 @@ void CMergeDoc::SetTextType(const String& ext)
 	strutils::replace(ext2, _T("."), _T(""));
 	ForEachView([&ext2, this](auto& pView) {
 		pView->SetTextType(ext2.c_str());
+		pView->ApplyFormatSettings();
 		pView->SetDisableBSAtSOL(false);
 		m_bChangedSchemeManually = true;
 	});
@@ -3041,6 +3043,18 @@ bool CMergeDoc::ChangeFile(int nBuffer, const String& path, const String& descri
  * @param [in] index The document to re-load.
  * @return Open result code.
  */
+void CMergeDoc::LoadDiffOptions(DIFFOPTIONS& options) const
+{
+	Options::DiffOptions::Load(GetOptionsMgr(), options);
+	if (m_ownRules)
+	{
+		// The Minor button always works for all comparisons
+		const bool bHideMinor = options.bCompletelyBlankOutIgnoredChanges;
+		options = *m_ownRules;
+		options.bCompletelyBlankOutIgnoredChanges = bHideMinor;
+	}
+}
+
 void CMergeDoc::RefreshOptions()
 {
 	DIFFOPTIONS options = {0};
@@ -3048,7 +3062,7 @@ void CMergeDoc::RefreshOptions()
 	m_bAutomaticRescan = GetOptionsMgr()->GetBool(OPT_AUTOMATIC_RESCAN);
 
 	m_diffWrapper.SetDetectMovedBlocks(GetOptionsMgr()->GetBool(OPT_CMP_MOVED_BLOCKS));
-	Options::DiffOptions::Load(GetOptionsMgr(), options);
+	LoadDiffOptions(options);
 
 	m_diffWrapper.SetOptions(&options);
 

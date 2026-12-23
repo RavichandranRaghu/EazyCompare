@@ -191,6 +191,7 @@ BEGIN
         END
         MENUITEM SEPARATOR
         MENUITEM "&Align With...", ID_EAZY_ALIGN
+        MENUITEM "Is&olate", ID_EAZY_ISOLATE
         MENUITEM "Repla&cement...", ID_ADD_TO_SUBSTITUTION_FILTERS
         POPUP "Add to &Filters"
         BEGIN
@@ -439,8 +440,22 @@ BEGIN
         END
         MENUITEM "New Ta&b", ID_EAZY_NEW_TAB
         MENUITEM "New &Window", ID_EAZY_NEW_WINDOW
-        MENUITEM "&Open Session...", ID_FILE_OPENPROJECT
-        MENUITEM "&Save Session...", ID_FILE_SAVEPROJECT
+        MENUITEM "&Open Session...", ID_EAZY_HOME
+        MENUITEM "&Save Session...", ID_EAZY_SAVE_SESSION
+        MENUITEM "&Locked", ID_EAZY_LOCK_SESSION
+        POPUP "Wor&kspaces"
+        BEGIN
+            MENUITEM "&Save Workspace...", ID_EAZY_SAVE_WORKSPACE
+            MENUITEM "&Open Workspace...", ID_EAZY_HOME
+            MENUITEM SEPARATOR
+            MENUITEM "&Reopen Tabs at Startup", ID_EAZY_REOPEN_TABS
+            MENUITEM "Show &Home at Startup", ID_EAZY_HOME_AT_START
+        END
+        POPUP "Pro&ject Files"
+        BEGIN
+            MENUITEM "&Open Project File...", ID_FILE_OPENPROJECT
+            MENUITEM "&Save as Project File...", ID_FILE_SAVEPROJECT
+        END
         MENUITEM "&Clear Session", ID_EAZY_CLEAR_SESSION
         MENUITEM "Cl&ose", ID_FILE_CLOSE
         MENUITEM "Clo&se All", ID_WINDOW_CLOSEALL
@@ -498,6 +513,7 @@ BEGIN
     BEGIN
         MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
         MENUITEM "Compare R&ules...", ID_EAZY_RULES
+        MENUITEM "&Text Formats...", ID_EAZY_FORMATS
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
@@ -558,8 +574,22 @@ BEGIN
         END
         MENUITEM "New Ta&b", ID_EAZY_NEW_TAB
         MENUITEM "New &Window", ID_EAZY_NEW_WINDOW
-        MENUITEM "&Open Session...", ID_FILE_OPENPROJECT
-        MENUITEM "&Save Session...", ID_FILE_SAVEPROJECT
+        MENUITEM "&Open Session...", ID_EAZY_HOME
+        MENUITEM "&Save Session...", ID_EAZY_SAVE_SESSION
+        MENUITEM "&Locked", ID_EAZY_LOCK_SESSION
+        POPUP "Wor&kspaces"
+        BEGIN
+            MENUITEM "&Save Workspace...", ID_EAZY_SAVE_WORKSPACE
+            MENUITEM "&Open Workspace...", ID_EAZY_HOME
+            MENUITEM SEPARATOR
+            MENUITEM "&Reopen Tabs at Startup", ID_EAZY_REOPEN_TABS
+            MENUITEM "Show &Home at Startup", ID_EAZY_HOME_AT_START
+        END
+        POPUP "Pro&ject Files"
+        BEGIN
+            MENUITEM "&Open Project File...", ID_FILE_OPENPROJECT
+            MENUITEM "&Save as Project File...", ID_FILE_SAVEPROJECT
+        END
         MENUITEM "&Clear Session", ID_EAZY_CLEAR_SESSION
         MENUITEM "Cl&ose", ID_FILE_CLOSE
         MENUITEM "Clo&se All", ID_WINDOW_CLOSEALL
@@ -687,6 +717,7 @@ BEGIN
     BEGIN
         MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
         MENUITEM "Compare R&ules...", ID_EAZY_RULES
+        MENUITEM "&Text Formats...", ID_EAZY_FORMATS
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
@@ -750,8 +781,22 @@ BEGIN
         END
         MENUITEM "New Ta&b", ID_EAZY_NEW_TAB
         MENUITEM "New &Window", ID_EAZY_NEW_WINDOW
-        MENUITEM "&Open Session...", ID_FILE_OPENPROJECT
-        MENUITEM "&Save Session...", ID_FILE_SAVEPROJECT
+        MENUITEM "&Open Session...", ID_EAZY_HOME
+        MENUITEM "&Save Session...", ID_EAZY_SAVE_SESSION
+        MENUITEM "&Locked", ID_EAZY_LOCK_SESSION
+        POPUP "Wor&kspaces"
+        BEGIN
+            MENUITEM "&Save Workspace...", ID_EAZY_SAVE_WORKSPACE
+            MENUITEM "&Open Workspace...", ID_EAZY_HOME
+            MENUITEM SEPARATOR
+            MENUITEM "&Reopen Tabs at Startup", ID_EAZY_REOPEN_TABS
+            MENUITEM "Show &Home at Startup", ID_EAZY_HOME_AT_START
+        END
+        POPUP "Pro&ject Files"
+        BEGIN
+            MENUITEM "&Open Project File...", ID_FILE_OPENPROJECT
+            MENUITEM "&Save as Project File...", ID_FILE_SAVEPROJECT
+        END
         MENUITEM "&Clear Session", ID_EAZY_CLEAR_SESSION
         MENUITEM "Cl&ose", ID_FILE_CLOSE
         MENUITEM "Clo&se All", ID_WINDOW_CLOSEALL
@@ -839,6 +884,7 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "&Align With...", ID_EAZY_ALIGN
         MENUITEM "Clear Ali&gnment", ID_CLEAR_SYNCPOINTS
+        MENUITEM "Is&olate", ID_EAZY_ISOLATE
         MENUITEM "Repla&cement...", ID_ADD_TO_SUBSTITUTION_FILTERS
         MENUITEM "Cop&y to Right", ID_EAZY_COPY_SIDE
         MENUITEM "Copy &Line to Right", ID_EAZY_COPY_LINE
@@ -1063,6 +1109,7 @@ BEGIN
     BEGIN
         MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
         MENUITEM "Compare R&ules...", ID_EAZY_RULES
+        MENUITEM "&Text Formats...", ID_EAZY_FORMATS
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
@@ -2301,8 +2348,8 @@ IDR_MAINFRAME ACCELERATORS
 BEGIN
     "O", ID_EAZY_OPEN_FILE, VIRTKEY, CONTROL, NOINVERT
     "T", ID_EAZY_NEW_TAB, VIRTKEY, CONTROL, NOINVERT
-    "O", ID_FILE_OPENPROJECT, VIRTKEY, SHIFT, CONTROL, NOINVERT
-    "S", ID_FILE_SAVEPROJECT, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "O", ID_EAZY_HOME, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "S", ID_EAZY_SAVE_SESSION, VIRTKEY, SHIFT, CONTROL, NOINVERT
     "C", ID_EAZY_CLEAR_SESSION, VIRTKEY, SHIFT, CONTROL, NOINVERT
     "I", ID_EAZY_COMPARE_INFO, VIRTKEY, CONTROL, NOINVERT
     "V", ID_FILE_OPENCLIPBOARD, VIRTKEY, SHIFT, CONTROL, NOINVERT
@@ -2618,6 +2665,66 @@ BEGIN
     PUSHBUTTON      "New",IDC_LFILTER_ADDBTN,6,156,50,14
     PUSHBUTTON      "Edit",IDC_LFILTER_EDITBTN,61,156,50,14
     PUSHBUTTON      "Remove",IDC_LFILTER_REMOVEBTN,115,156,50,14
+END
+
+IDD_EAZY_FORMATS DIALOGEX 0, 0, 440, 262
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Text Formats"
+FONT 8, FONTNAME, 0, 0, 0x1
+BEGIN
+    LTEXT           "&Formats:",IDC_STATIC,8,8,110,10
+    LISTBOX         IDC_FORMAT_LIST,8,20,110,212,LBS_SORT | LBS_NOINTEGRALHEIGHT | LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT           "File &types, for example java;jsp:",IDC_STATIC,128,8,300,10
+    EDITTEXT        IDC_FORMAT_MASKS,128,20,304,13,ES_AUTOHSCROLL
+    LTEXT           "T&ab width:",IDC_STATIC,128,42,60,10
+    EDITTEXT        IDC_FORMAT_TABSIZE,192,40,30,13,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Empty: use the general option",IDC_STATIC,228,42,200,10
+    LTEXT           "Ta&b key:",IDC_STATIC,128,60,60,10
+    COMBOBOX        IDC_FORMAT_TABTYPE,192,58,160,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    GROUPBOX        "Extra Words With Their Own Color (Separated by Spaces)",IDC_STATIC,128,78,304,128
+    LTEXT           "&Keywords:",IDC_STATIC,136,92,288,10
+    EDITTEXT        IDC_FORMAT_KEYWORDS,136,102,288,22,ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "&Names:",IDC_STATIC,136,128,288,10
+    EDITTEXT        IDC_FORMAT_NAMES,136,138,288,22,ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "&Directives:",IDC_STATIC,136,164,288,10
+    EDITTEXT        IDC_FORMAT_DIRECTIVES,136,174,288,22,ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "Upper and lower case must match. Colors are in Options > Colors > Syntax.",IDC_STATIC,128,210,230,18
+    PUSHBUTTON      "&Converters...",IDC_FORMAT_CONVERTERS,362,212,70,14
+    PUSHBUTTON      "D&efaults",IDC_FORMAT_DEFAULTS,8,240,54,14
+    PUSHBUTTON      "&Import...",IDC_FORMAT_IMPORT,66,240,54,14
+    PUSHBUTTON      "E&xport...",IDC_FORMAT_EXPORT,124,240,54,14
+    DEFPUSHBUTTON   "OK",IDOK,262,240,54,14
+    PUSHBUTTON      "Cancel",IDCANCEL,320,240,54,14
+    PUSHBUTTON      "A&pply",IDC_FORMAT_APPLY,378,240,54,14
+END
+
+IDD_EAZY_RULES DIALOGEX 0, 0, 530, 176
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Importance"
+FONT 8, FONTNAME, 0, 0, 0x1
+BEGIN
+    LTEXT           "Checked differences are important. The others are minor or not shown as differences.",IDC_STATIC,8,6,516,10
+    GROUPBOX        "These Differences Are Important",IDC_STATIC,6,20,256,134
+    LTEXT           "&Spaces:",IDC_STATIC,14,34,60,10
+    COMBOBOX        IDC_RULE_WHITESPACE,76,32,178,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Upper and lower &case",IDC_RULE_CASE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,50,236,10
+    CONTROL         "Co&mments",IDC_RULE_COMMENTS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,63,236,10
+    CONTROL         "&Numbers",IDC_RULE_NUMBERS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,76,236,10
+    CONTROL         "&Blank lines",IDC_RULE_BLANKLINES,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,89,236,10
+    CONTROL         "Line &endings (Windows, Unix, Mac)",IDC_RULE_EOL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,102,236,10
+    CONTROL         "Missing line ending at the end of the &file",IDC_RULE_LASTEOL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,115,236,10
+    CONTROL         "Line brea&ks (otherwise read as spaces)",IDC_RULE_LINEBREAKS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,128,236,10
+    CONTROL         "Co&de page",IDC_RULE_CODEPAGE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,141,236,10
+    GROUPBOX        "Matching Lines",IDC_STATIC,268,20,256,84
+    LTEXT           "Me&thod:",IDC_STATIC,276,34,60,10
+    COMBOBOX        IDC_RULE_ALGORITHM,338,32,178,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Find mo&ved blocks",IDC_RULE_MOVED,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,276,52,236,10
+    CONTROL         "Put &similar lines next to each other",IDC_RULE_SIMILAR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,276,66,236,10
+    CONTROL         "Use the &indentation to find the sections",IDC_RULE_INDENT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,276,80,236,10
+    GROUPBOX        "Where to Use These Rules",IDC_STATIC,268,108,256,46
+    COMBOBOX        IDC_RULE_SCOPE,276,122,240,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Text rules and replacements always work for all comparisons.",IDC_STATIC,276,140,240,10
+    PUSHBUTTON      "De&faults",IDC_RULE_DEFAULTS,474,158,50,14
 END
 
 IDD_FILTERS_SUBSTITUTIONFILTERS DIALOGEX 0, 0, 530, 176
@@ -5673,6 +5780,8 @@ STRINGTABLE
 BEGIN
     ID_EAZY_ALIGN           "Line up a line of one side with a line of the other side\nAlign with"
     ID_EAZY_LINE_DETAILS    "Show the current line of both sides at the bottom\nLine details"
+    ID_EAZY_ISOLATE         "Compare the selected lines or the current section by themselves\nIsolate"
+    ID_EAZY_HOME            "\nHome: new comparisons, saved sessions and recent files"
     ID_EAZY_SESSIONS        "\nNew, saved and recent sessions"
     ID_EAZY_SHOW_ALL        "\nShow all lines"
     ID_EAZY_SHOW_DIFFS      "\nShow only lines with differences"

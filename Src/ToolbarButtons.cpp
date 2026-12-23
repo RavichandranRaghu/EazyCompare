@@ -1,4 +1,4 @@
-/* Rewritten for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /* Rewritten for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */
 /**
  * @file ToolbarButtons.cpp
  * @brief Implementation file for toolbar button management.
@@ -21,7 +21,7 @@ struct ButtonInfo
 
 constexpr ButtonInfo g_buttons[] =
 {
-	{ ID_FILE_OPEN, EazyIcons::Home },
+	{ ID_EAZY_HOME, EazyIcons::Home },
 	{ ID_EAZY_SESSIONS, EazyIcons::Sessions },
 	{ ID_EAZY_SHOW_ALL, EazyIcons::ShowAll },
 	{ ID_EAZY_SHOW_DIFFS, EazyIcons::Diffs },
@@ -63,7 +63,7 @@ namespace ToolbarButtons
 std::vector<UINT> GetToolbarButtons(FRAMETYPE frameType, int nFiles, bool hasDirDoc, bool hasMergeResultPane)
 {
 	std::vector<UINT> buttons;
-	Append(buttons, { ID_FILE_OPEN, ID_EAZY_SESSIONS });
+	Append(buttons, { ID_EAZY_HOME, ID_EAZY_SESSIONS });
 	switch (frameType)
 	{
 	case FRAME_FILE:
@@ -133,7 +133,7 @@ String GetToolbarLabel(UINT nID)
 {
 	switch (nID)
 	{
-	case ID_FILE_OPEN: return _("Home");
+	case ID_EAZY_HOME: return _("Home");
 	case ID_EAZY_SESSIONS: return _("Sessions");
 	case ID_EAZY_SHOW_ALL: return _("All");
 	case ID_EAZY_SHOW_DIFFS: return _("Diffs");

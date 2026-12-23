@@ -14,6 +14,7 @@
 #include "MergeEditView.h"
 #include "EazyIcons.h"
 #include "ShortcutKeys.h"
+#include "TextFormats.h"
 #include "Clipboard.h"
 #include "utils/hqbitmap.h"
 #include <vector>
@@ -125,6 +126,8 @@ BEGIN_MESSAGE_MAP(CMergeEditView, CGhostTextView)
 	ON_UPDATE_COMMAND_UI(ID_EDIT_COPY_LINENUMBERS, OnUpdateEditCopyLinenumbers)
 	ON_COMMAND(ID_EDIT_TOGGLE_BOOKMARK, OnEditToggleBookmark)
 	ON_COMMAND_RANGE(ID_EAZY_ALIGN, ID_EAZY_ALIGN, OnEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_ISOLATE, ID_EAZY_ISOLATE, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_ISOLATE, OnUpdateEazyCommand)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_ALIGN, OnUpdateEazyCommand)
 	ON_COMMAND_RANGE(ID_EAZY_INDENT_MORE, ID_EAZY_INDENT_MORE, OnEazyCommand)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_INDENT_MORE, OnUpdateEazyCommand)
@@ -701,6 +704,72 @@ std::vector<LangServices::TEXTBLOCK> CMergeEditView::GetMarkerTextBlocks(int nLi
 	return CCrystalTextView::GetMarkerTextBlocks(nLineIndex);
 }
 
+/** @brief Color the extra words of the text format. */
+void CMergeEditView::AdjustSyntaxBlocks(int nLineIndex, std::vector<LangServices::TEXTBLOCK>& blocks)
+{
+	if (m_CurSourceDef == nullptr || nLineIndex < 0)
+		return;
+	const auto& words = TextFormats::GetWordColors(*m_CurSourceDef);
+	if (words.empty() || blocks.empty())
+		return;
+	const int nLength = GetLineLength(nLineIndex);
+	const tchar_t* pszChars = GetLineChars(nLineIndex);
+	std::vector<LangServices::TEXTBLOCK> result;
+	for (size_t i = 0; i < blocks.size(); ++i)
+	{
+		const LangServices::TEXTBLOCK block = blocks[i];
+		const int nBlockEnd = i + 1 < blocks.size() ? blocks[i + 1].m_nCharPos : nLength;
+		result.push_back(block);
+		const int nColor = block.m_nColorIndex & ~COLORINDEX_MASK;
+		// Comments, strings and numbers keep their color
+		if (nColor != COLORINDEX_NORMALTEXT && nColor != COLORINDEX_FUNCNAME && nColor != COLORINDEX_USER1 && nColor != COLORINDEX_USER2)
+			continue;
+		auto isWord = [](tchar_t ch) { return _istalnum(ch) || ch == '_' || ch == '$' || ch == '@' || ch == '#'; };
+		for (int nPos = (std::max)(static_cast<int>(block.m_nCharPos), 0); nPos < nBlockEnd; )
+		{
+			if (!isWord(pszChars[nPos]))
+			{
+				++nPos;
+				continue;
+			}
+			int nEnd = nPos;
+			while (nEnd < nBlockEnd && isWord(pszChars[nEnd]))
+				++nEnd;
+			const bool bWhole = (nPos == 0 || !isWord(pszChars[nPos - 1])) && (nEnd >= nLength || !isWord(pszChars[nEnd]));
+			const auto it = bWhole ? words.find(String(pszChars + nPos, nEnd - nPos)) : words.end();
+			if (it != words.end())
+			{
+				LangServices::TEXTBLOCK word = block;
+				word.m_nCharPos = nPos;
+				word.m_nColorIndex = it->second;
+				if (result.back().m_nCharPos == nPos)
+					result.back() = word;
+				else
+					result.push_back(word);
+				if (nEnd < nBlockEnd)
+				{
+					LangServices::TEXTBLOCK rest = block;
+					rest.m_nCharPos = nEnd;
+					result.push_back(rest);
+				}
+			}
+			nPos = nEnd;
+		}
+	}
+	blocks = std::move(result);
+}
+
+void CMergeEditView::ApplyFormatSettings()
+{
+	if (m_CurSourceDef == nullptr)
+		return;
+	const auto settings = TextFormats::Load(*m_CurSourceDef);
+	const int nTabSize = settings.nTabSize > 0 ? settings.nTabSize : GetOptionsMgr()->GetInt(OPT_TAB_SIZE);
+	if (!GetDocument()->m_ptBuf[m_nThisPane]->GetTableEditing())
+		SetTabSize(nTabSize);
+	SetInsertTabs((settings.nTabType >= 0 ? settings.nTabType : GetOptionsMgr()->GetInt(OPT_TAB_TYPE)) == 0);
+}
+
 std::vector<LangServices::TEXTBLOCK> CMergeEditView::GetAdditionalTextBlocks (int nLineIndex)
 {
 	static const std::vector<LangServices::TEXTBLOCK> emptyBlocks;
@@ -1101,6 +1170,43 @@ void CMergeEditView::OnEazyCommand(UINT nID)
 	case ID_EAZY_ALIGN:
 		pDoc->AlignLine(m_nThisPane, GetCursorPos().y);
 		break;
+	case ID_EAZY_ISOLATE:
+	{
+		// The selected lines, or the difference section at the cursor
+		auto [ptStart, ptEnd] = GetSelection();
+		int nFirst = ptStart.y, nLast = ptEnd.y > ptStart.y && ptEnd.x == 0 ? ptEnd.y - 1 : ptEnd.y;
+		DIFFRANGE cd;
+		if (ptStart == ptEnd)
+		{
+			const int nDiff = LineToDiff(GetCursorPos().y);
+			if (nDiff == -1 || !pDoc->m_diffList.GetDiff(nDiff, cd))
+				break;
+			nFirst = cd.dbegin;
+			nLast = cd.dend;
+		}
+		String texts[3], descriptions[3];
+		for (int pane = 0; pane < pDoc->m_nBuffers; ++pane)
+		{
+			CDiffTextBuffer* pBuf = pDoc->m_ptBuf[pane].get();
+			int nFirstReal = -1, nLastReal = -1;
+			for (int nLine = nFirst; nLine <= nLast && nLine < pBuf->GetLineCount(); ++nLine)
+			{
+				if ((pBuf->GetLineFlags(nLine) & LF_GHOST) != 0)
+					continue;
+				if (nFirstReal == -1)
+					nFirstReal = pBuf->ComputeRealLine(nLine);
+				nLastReal = pBuf->ComputeRealLine(nLine);
+				if (pBuf->GetFullLineLength(nLine) > 0)
+					texts[pane].append(pBuf->GetLineChars(nLine), pBuf->GetFullLineLength(nLine));
+			}
+			const String name = pDoc->m_filePaths[pane].empty() ? pDoc->GetDescription(pane) : paths::FindFileName(pDoc->m_filePaths[pane]);
+			descriptions[pane] = nFirstReal == -1 ? name :
+				nFirstReal == nLastReal ? strutils::format_string2(_("%1, line %2"), name, strutils::to_str(nFirstReal + 1)) : strutils::format_string3(_("%1, lines %2-%3"), name,
+				strutils::to_str(nFirstReal + 1), strutils::to_str(nLastReal + 1));
+		}
+		GetMainFrame()->ShowTextMergeDoc(nullptr, pDoc->m_nBuffers, texts, descriptions, paths::FindExtension(pDoc->m_filePaths[m_nThisPane]));
+		break;
+	}
 	case ID_EAZY_INDENT_MORE:
 	case ID_EAZY_INDENT_LESS:
 		Indent(nID == ID_EAZY_INDENT_MORE);
@@ -1126,6 +1232,15 @@ void CMergeEditView::OnEazyCommand(UINT nID)
 		String texts[3], descriptions[3] = { _("Selection"), _("Clipboard") };
 		texts[0] = String(selected, selected.GetLength());
 		ClipboardUtils::Get(texts[1]);
+		// Line endings of the clipboard do not matter here
+		for (int i = 0; i < 2; ++i)
+		{
+			strutils::replace(texts[i], _T("\r\n"), _T("\n"));
+			strutils::replace(texts[i], _T("\r"), _T("\n"));
+			if (!texts[i].empty() && texts[i].back() != '\n')
+				texts[i] += '\n';
+			strutils::replace(texts[i], _T("\n"), _T("\r\n"));
+		}
 		GetMainFrame()->ShowTextMergeDoc(nullptr, 2, texts, descriptions, paths::FindExtension(pDoc->m_filePaths[m_nThisPane]));
 		break;
 	}
@@ -1186,6 +1301,9 @@ void CMergeEditView::OnUpdateEazyCommand(CCmdUI* pCmdUI)
 	case ID_EAZY_SPACES_TO_TABS:
 	case ID_EAZY_TRIM_SPACES:
 		pCmdUI->Enable(QueryEditable());
+		break;
+	case ID_EAZY_ISOLATE:
+		pCmdUI->Enable(IsSelection() || LineToDiff(GetCursorPos().y) != -1);
 		break;
 	case ID_EAZY_SELECT_SECTION:
 		pCmdUI->Enable(LineToDiff(GetCursorPos().y) != -1);
@@ -3876,6 +3994,7 @@ void CMergeEditView::RefreshOptions()
 		SetDisableBSAtSOL(false);
 	}
 
+	ApplyFormatSettings();
 	SetWordWrapping(GetOptionsMgr()->GetBool(
 		GetDocument()->m_ptBuf[0]->GetTableEditing() ?  OPT_WORDWRAP_TABLE : OPT_WORDWRAP));
 	SetViewLineNumbers(GetOptionsMgr()->GetBool(OPT_VIEW_LINENUMBERS));
@@ -4565,6 +4684,7 @@ void CMergeEditView::DocumentsLoaded()
 	// Set tab type (tabs/spaces)
 	bool bInsertTabs = (GetOptionsMgr()->GetInt(OPT_TAB_TYPE) == 0);
 	SetInsertTabs(bInsertTabs);
+	ApplyFormatSettings();
 
 	// Sometimes WinMerge doesn't update scrollbars correctly (they remain
 	// disabled) after docs are open in screen. So lets make sure they are

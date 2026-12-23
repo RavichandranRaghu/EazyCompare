@@ -168,6 +168,11 @@ public:
 	void SetLastActivePane(int pane);
 	void SetShownLines(int nDiffContext, bool bInvert);
 	void AlignLine(int pane, int nLine);
+	/** @brief Rules of this comparison, or the default rules. */
+	void LoadDiffOptions(DIFFOPTIONS& options) const;
+	bool HasOwnRules() const { return m_ownRules.has_value(); }
+	void SetOwnRules(const DIFFOPTIONS& options) { m_ownRules = options; }
+	void ClearOwnRules() { m_ownRules.reset(); }
 	struct HeaderFileInfo GetHeaderFileInfo(int pane) const;
 	void RefreshOptions();
 	void UpdateResources();
@@ -478,6 +483,7 @@ private:
 
 // Implementation data
 protected:
+	std::optional<DIFFOPTIONS> m_ownRules; /**< Rules used only for this comparison */
 	int m_nAlignPane = -1; /**< Side of the line that waits to be aligned */
 	int m_nAlignLine = -1; /**< Real line number on that side */
 	double m_dLoadSeconds = -1.0; /**< Time used to open and compare the files */

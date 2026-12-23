@@ -223,7 +223,12 @@ public:
 	void UpdateToolbar();
 	void UpdateTitleBarAndTabBar();
 	void UpdateResources();
-	void ApplyDiffOptions();
+	void ApplyDiffOptions(bool bUseForAll = false);
+	void OpenHome();
+	/** @brief Show the filters, or the compare rules with the text filters. */
+	void ShowFilters(bool bRules);
+	/** @brief Save the open comparisons in a project file. */
+	bool SaveTabs(const String& path, bool bOnlyActive);
 	void SelectFilter();
 	void StartFlashing();
 	bool AskCloseConfirmation();
@@ -483,6 +488,17 @@ protected:
 	afx_msg void OnCopyLine();
 	afx_msg void OnUpdateCopyLine(CCmdUI* pCmdUI);
 	afx_msg void OnNewTab();
+	afx_msg void OnHome();
+	afx_msg void OnTextFormats();
+	afx_msg void OnSaveSession();
+	afx_msg void OnUpdateSaveSession(CCmdUI* pCmdUI);
+	afx_msg void OnSaveWorkspace();
+	afx_msg void OnReopenTabs(UINT nID);
+	afx_msg void OnUpdateReopenTabs(CCmdUI* pCmdUI);
+	afx_msg void OnLockSession();
+	afx_msg void OnUpdateLockSession(CCmdUI* pCmdUI);
+	afx_msg void OnSessionMenu(UINT nID);
+	afx_msg void OnUpdateSessionMenu(CCmdUI* pCmdUI);
 	afx_msg void OnNewWindow();
 	afx_msg void OnClearSession();
 	afx_msg void OnCompareParents();
@@ -568,6 +584,7 @@ private:
 	HICON m_hIconPlugin;
 	std::vector<UINT> m_toolbarButtons;
 	CFont m_fontToolbar;
+	std::vector<String> m_sessionMenu;
 	HICON m_hIconDiff = nullptr;
 	HICON m_hIconSame = nullptr;
 	UINT GetCopySideCommand();

@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MergeDocResultPane.cpp
  *
  * @brief Implementation of the kdiff3-style merge result pane
@@ -153,7 +153,7 @@ bool CMergeDoc::StartMergeSession(int nBasePane, bool bAutoMerge, bool bWithMess
 		return false;
 
 	DIFFOPTIONS options = {};
-	Options::DiffOptions::Load(GetOptionsMgr(), options);
+	LoadDiffOptions(options);
 	m_mergeSessionDiffOptions = options;
 
 	m_bResultBuilt = false;

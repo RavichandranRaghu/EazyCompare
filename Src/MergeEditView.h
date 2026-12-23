@@ -147,6 +147,9 @@ public:
 	virtual void UpdateSiblingScrollPos (bool bHorz) override;
 	virtual std::vector<LangServices::TEXTBLOCK> GetMarkerTextBlocks(int nLineIndex) const override;
 	virtual std::vector<LangServices::TEXTBLOCK> GetAdditionalTextBlocks (int nLineIndex) override;
+	virtual void AdjustSyntaxBlocks (int nLineIndex, std::vector<LangServices::TEXTBLOCK>& blocks) override;
+	/** @brief Use the tab settings of the current text format. */
+	void ApplyFormatSettings();
 	virtual CEColor GetColor(int nColorIndex) const override;
 	virtual void OnDraw(CDC* pDC) override;
 	virtual void GetLineColors (int nLineIndex, CEColor & crBkgnd,
