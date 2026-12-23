@@ -240,6 +240,10 @@ public:
 	CMenuBar* GetMenuBar() { return &m_wndMenuBar; }
 	CToolBar* GetToolbar() { return &m_wndToolBar; }
 	void ShowToolbarMenu(UINT nID, const CRect& rcButton);
+	/** @brief Use the shortcut set chosen in the options. */
+	void ApplyShortcutSet();
+	/** @brief Add the icons to the items of a right-click menu. */
+	void SetMenuIcons(BCMenu* pMenu, bool bFolders = false);
 	void SetDiffStatusIcon(int nDifferences);
 	static void WaitAndDoMessageLoop(bool& completed, int ms);
 	void OutputLog(Logger::LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg, bool show);
@@ -475,6 +479,20 @@ protected:
 	afx_msg void OnUpdateAlwaysEnabled(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateFormat(CCmdUI* pCmdUI);
 	afx_msg void OnCopySide();
+	afx_msg void OnUpdateToolbarLabels(CCmdUI* pCmdUI);
+	afx_msg void OnCopyLine();
+	afx_msg void OnUpdateCopyLine(CCmdUI* pCmdUI);
+	afx_msg void OnNewTab();
+	afx_msg void OnNewWindow();
+	afx_msg void OnClearSession();
+	afx_msg void OnCompareParents();
+	afx_msg void OnUpdateCompareParents(CCmdUI* pCmdUI);
+	afx_msg void OnOpenSideFile();
+	afx_msg void OnSaveSideAs();
+	afx_msg void OnUpdateHasCompare(CCmdUI* pCmdUI);
+	afx_msg void OnShortcutSet(UINT nID);
+	afx_msg void OnUpdateShortcutSet(CCmdUI* pCmdUI);
+	afx_msg void OnShortcutList();
 	afx_msg void OnUpdateCopySide(CCmdUI* pCmdUI);
 	afx_msg void OnMenubarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDiffWhitespace(UINT nID);
@@ -553,4 +571,6 @@ private:
 	HICON m_hIconDiff = nullptr;
 	HICON m_hIconSame = nullptr;
 	UINT GetCopySideCommand();
+	int GetSideInUse();
+	bool CanRunInFrame(UINT nID);
 };

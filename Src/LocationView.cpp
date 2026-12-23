@@ -18,6 +18,7 @@
 #include "OptionsMgr.h"
 #include "MergeEditView.h"
 #include "MergeDoc.h"
+#include "MergeEditFrm.h"
 #include "BCMenu.h"
 #include "OptionsDef.h"
 #include "Bitmap.h"
@@ -466,6 +467,20 @@ void CLocationView::OnDraw(CDC* pDC)
 					m_movedLines.AddTail(line);
 				}
 			}
+		}
+	}
+
+	// Search results
+	if (auto* pFrame = dynamic_cast<CMergeEditFrame*>(pDoc->GetParentFrame()))
+	{
+		int nLastY[3] = { -1, -1, -1 };
+		for (const auto& match : pFrame->GetSearchBar().GetMatches())
+		{
+			const int y = static_cast<int>(pDoc->GetView(nGroup, 0)->GetSubLineIndex(match.line) * m_lineInPix + Y_OFFSET);
+			if (y == nLastY[match.pane])
+				continue;
+			nLastY[match.pane] = y;
+			dc.FillSolidRect(m_bar[match.pane].left, y, m_bar[match.pane].Width(), 2, RGB(242, 163, 58));
 		}
 	}
 

@@ -120,6 +120,7 @@ BEGIN_MESSAGE_MAP(CMergeDoc, CDocument)
 	ON_COMMAND(ID_SWAPPANES_SWAP23, (OnViewSwapPanes<1, 2>))
 	ON_COMMAND(ID_SWAPPANES_SWAP13, (OnViewSwapPanes<0, 2>))
 	ON_UPDATE_COMMAND_UI_RANGE(ID_SWAPPANES_SWAP23, ID_SWAPPANES_SWAP13, OnUpdateSwapContext)
+	ON_COMMAND(ID_EAZY_COMPARE_INFO, OnCompareInfo)
 	ON_COMMAND(ID_REFRESH, OnRefresh)
 	ON_UPDATE_COMMAND_UI(ID_REFRESH, OnUpdateRefresh)
 	// [Plugins] menu
@@ -1648,6 +1649,77 @@ void CMergeDoc::OnUpdateStatusNum(CCmdUI* pCmdUI)
 	GetMainFrame()->SetDiffStatusIcon(counts.significant);
 }
 
+/**
+ * @brief Line up a line of one side with a line of another side.
+ * The first call remembers a line, the second call on another side aligns both.
+ */
+void CMergeDoc::AlignLine(int pane, int nLine)
+{
+	if (m_nAlignPane == -1 || m_nAlignPane == pane)
+	{
+		m_nAlignPane = pane;
+		m_nAlignLine = m_ptBuf[pane]->ComputeRealLine(nLine);
+		GetMainFrame()->SetMessageText(strutils::format_string1(
+			_("Line %1: now choose Align With on the other side."),
+			strutils::to_str(m_nAlignLine + 1)).c_str());
+		return;
+	}
+	const int nGroup = GetActiveMergeView()->m_nThisGroup;
+	m_pView[nGroup][m_nAlignPane]->GoToChar(m_ptBuf[m_nAlignPane]->ComputeApparentLine(m_nAlignLine), 0);
+	m_pView[nGroup][pane]->GoToChar(nLine, 0);
+	if (nGroup != 0)
+	{
+		m_pView[0][m_nAlignPane]->GoToChar(m_ptBuf[m_nAlignPane]->ComputeApparentLine(m_nAlignLine), 0);
+		m_pView[0][pane]->GoToChar(nLine, 0);
+	}
+	m_nAlignPane = -1;
+	AddSyncPoint();
+	GetMainFrame()->SetMessageText(_("The lines are aligned.").c_str());
+}
+
+/** @brief Show the main facts about the comparison. */
+void CMergeDoc::OnCompareInfo()
+{
+	const DiffList::DiffCounts counts = m_diffList.GetDiffCounts(GetCurrentDiff());
+	String text = strutils::format(_T("%s: %d\n%s: %d\n"),
+		_("Difference sections").c_str(), counts.significant, _("Minor differences").c_str(), counts.ignored);
+	int nSame = 0, nChanged = 0, nOnly[3]{};
+	const int nLines = m_ptBuf[0]->GetLineCount();
+	for (int nLine = 0; nLine < nLines; ++nLine)
+	{
+		int nMissing = 0, nLastPresent = 0;
+		bool bDiff = false;
+		for (int pane = 0; pane < m_nBuffers; ++pane)
+		{
+			const lineflags_t dwFlags = nLine < m_ptBuf[pane]->GetLineCount() ? m_ptBuf[pane]->GetLineFlags(nLine) : LF_GHOST;
+			if (dwFlags & LF_GHOST)
+				++nMissing;
+			else
+				nLastPresent = pane;
+			bDiff = bDiff || (dwFlags & LF_DIFF) != 0;
+		}
+		if (nMissing == m_nBuffers - 1)
+			++nOnly[nLastPresent];
+		else if (bDiff || nMissing > 0)
+			++nChanged;
+		else
+			++nSame;
+	}
+	text += strutils::format(_T("%s: %d\n%s: %d\n"), _("Lines that are the same").c_str(), nSame, _("Changed lines").c_str(), nChanged);
+	const String names[3] = { _("Left"), m_nBuffers > 2 ? _("Middle") : _("Right"), _("Right") };
+	for (int pane = 0; pane < m_nBuffers; ++pane)
+		text += strutils::format(_T("%s: %d\n"), strutils::format_string1(_("Lines only on the %1 side"), strutils::makelower(names[pane])).c_str(), nOnly[pane]);
+	for (int pane = 0; pane < m_nBuffers; ++pane)
+	{
+		const HeaderFileInfo info = GetHeaderFileInfo(pane);
+		text += strutils::format(_T("\n%s: %s\n%s: %d, %s, %s, %s\n"), names[pane].c_str(),
+			m_filePaths[pane].empty() ? m_strDesc[pane].c_str() : m_filePaths[pane].c_str(),
+			_("Lines").c_str(), m_ptBuf[pane]->ComputeRealLine(m_ptBuf[pane]->GetLineCount() - 1) + 1,
+			info.format.c_str(), info.encoding.c_str(), info.eol.c_str());
+	}
+	::MessageBox(GetMainFrame()->GetSafeHwnd(), text.c_str(), _("Compare Info").c_str(), MB_OK | MB_ICONINFORMATION);
+}
+
 /** @brief Tell whether the current line is different, minor or the same. */
 void CMergeDoc::OnUpdateStatusLine(CCmdUI* pCmdUI)
 {
@@ -1657,6 +1729,8 @@ void CMergeDoc::OnUpdateStatusLine(CCmdUI* pCmdUI)
 	String text = _("Same");
 	if (nDiff != -1 && m_diffList.GetDiff(nDiff, di))
 		text = di.op == OP_TRIVIAL ? _("Minor Difference") : _("Important Difference");
+	if (m_nAlignPane != -1)
+		text = _("Align: choose the other line");
 	pCmdUI->SetText(text.c_str());
 }
 
@@ -3053,6 +3127,8 @@ HeaderFileInfo CMergeDoc::GetHeaderFileInfo(int pane) const
 	{
 		info.format = I18n::LoadString(ID_COLORSCHEME_FIRST + static_cast<int>(pDef->type));
 		strutils::replace(info.format, _T("&"), _T(""));
+		if (static_cast<int>(pDef->type) == 0)
+			info.format = _("Plain text");
 	}
 	const char* pszEncoding = GetEncodingNameFromCodePage(m_ptBuf[pane]->getCodepage());
 	info.encoding = pszEncoding ? ucr::toTString(pszEncoding) : _T("");

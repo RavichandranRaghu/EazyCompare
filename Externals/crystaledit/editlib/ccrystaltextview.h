@@ -887,6 +887,7 @@ protected :
     afx_msg int OnCreate (LPCREATESTRUCT lpCreateStruct);
     afx_msg void OnEditFind ();
     afx_msg void OnEditRepeat ();
+    void FindAgain (bool bUp);
     afx_msg void OnUpdateEditRepeat (CCmdUI * pCmdUI);
     afx_msg void OnEditMark ();
     afx_msg void OnEditDeleteBack();

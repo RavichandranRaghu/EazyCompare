@@ -167,6 +167,7 @@ public:
 	int GetLastActivePane() const { return m_nLastActivePane; }
 	void SetLastActivePane(int pane);
 	void SetShownLines(int nDiffContext, bool bInvert);
+	void AlignLine(int pane, int nLine);
 	struct HeaderFileInfo GetHeaderFileInfo(int pane) const;
 	void RefreshOptions();
 	void UpdateResources();
@@ -477,6 +478,8 @@ private:
 
 // Implementation data
 protected:
+	int m_nAlignPane = -1; /**< Side of the line that waits to be aligned */
+	int m_nAlignLine = -1; /**< Real line number on that side */
 	double m_dLoadSeconds = -1.0; /**< Time used to open and compare the files */
 	int m_nLastActivePane = 0; /**< Pane used last, drawn without the inactive tint */
 	int m_nCurDiff; /**< Selected diff, 0-based index, -1 if no diff selected */
@@ -551,6 +554,7 @@ protected:
 	afx_msg void OnUpdateDiffContext(CCmdUI* pCmdUI);
 	afx_msg void OnShowLines(UINT nID);
 	afx_msg void OnUpdateStatusLine(CCmdUI* pCmdUI);
+	afx_msg void OnCompareInfo();
 	afx_msg void OnUpdateStatusInsert(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateStatusTime(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateShowLines(CCmdUI* pCmdUI);

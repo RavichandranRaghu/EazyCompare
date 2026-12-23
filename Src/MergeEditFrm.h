@@ -19,6 +19,7 @@
 #include "MergeResultBar.h"
 #include "LocationBar.h"
 #include "LineDetailsBar.h"
+#include "SearchBar.h"
 #include "LineFilterBar.h"
 #include "MergeFrameCommon.h"
 
@@ -37,6 +38,7 @@ public:
 // Operations
 public:
 	void UpdateResources();
+	CSearchBar& GetSearchBar() { return m_wndSearchBar; }
 	void RefreshLineDetails() { m_wndLineDetailsBar.RefreshOptions(); }
 	IHeaderBar * GetHeaderInterface() override;
 	CMergeDoc * GetMergeDoc() { return m_pMergeDoc; }
@@ -62,6 +64,7 @@ protected:
 	bool m_bResultBarVisible; /**< Last seen visibility of the merge result bar */
 	CMergeStatusBar m_wndStatusBar;
 	CLineDetailsBar m_wndLineDetailsBar;
+	CSearchBar m_wndSearchBar;
 	CLocationBar m_wndLocationBar;
 	std::unique_ptr<CLineFilterBar> m_pFilterBar;
 	class CPreviewNumPageButton : public CButton
@@ -109,6 +112,8 @@ private:
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnIdleUpdateCmdUI();
 	afx_msg void OnLineDetails();
+	afx_msg void OnFindText();
+	afx_msg void OnReplaceText();
 	afx_msg void OnUpdateLineDetails(CCmdUI* pCmdUI);
 	afx_msg void OnViewDisplayFilterBar();
 	afx_msg void OnUpdateDisplayViewFilterBar(CCmdUI* pCmdUI);

@@ -63,6 +63,8 @@ public:
 	/** @brief Show the info row and set the source of its details. */
 	virtual void EnableInfoRow(const std::function<HeaderFileInfo(int pane)> getInfo, const std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> onClick) = 0;
 	virtual void UpdateInfoRow() = 0;
+	/** @brief Let the user choose another file or folder for a side. */
+	virtual void SelectPath(int pane) = 0;
 };
 
 
@@ -106,6 +108,7 @@ public :
 	void EditActivePanePath() override;
 	void EnableInfoRow(const std::function<HeaderFileInfo(int pane)> getInfo, const std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> onClick) override;
 	void UpdateInfoRow() override;
+	void SelectPath(int pane) override { m_Edit[pane].PostMessage(WM_COMMAND, ID_EDITOR_SELECT_FILE); }
 	virtual INT_PTR OnToolHitTest(CPoint point, TOOLINFO* pTI) const override;
 	void SetDefaultHistoryCallbacks() override
 	{

@@ -949,6 +949,8 @@
     <ClCompile Include="BasicFlatStatusBar.cpp" />
     <ClCompile Include="ClipboardHistory.cpp" />
     <ClCompile Include="LineDetailsBar.cpp" />
+    <ClCompile Include="ShortcutKeys.cpp" />
+    <ClCompile Include="SearchBar.cpp" />
     <ClCompile Include="SettingsImport.cpp">
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
@@ -1589,6 +1591,8 @@
     <ClInclude Include="SettingsImport.h" />
     <ClInclude Include="EazyIcons.h" />
     <ClInclude Include="LineDetailsBar.h" />
+    <ClInclude Include="ShortcutKeys.h" />
+    <ClInclude Include="SearchBar.h" />
     <ClInclude Include="ColorSchemes.h" />
     <ClInclude Include="Common\AccentColor.h" />
     <ClInclude Include="Common\SysColorHook.h" />

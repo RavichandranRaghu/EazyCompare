@@ -38,6 +38,7 @@ inline const String OPT_SHOW_TABBAR {_T("Settings/ShowTabbar"s)};
 inline const String OPT_SHOW_OUTPUTBAR {_T("Settings/ShowOutputbar"s)};
 inline const String OPT_REBAR_STATE {_T("Settings/ReBarState"s)};
 inline const String OPT_SHOW_LINE_DETAILS {_T("Settings/ShowLineDetails"s)};
+inline const String OPT_CLASSIC_SHORTCUTS {_T("Settings/ClassicShortcuts"s)};
 inline const String OPT_TOOLBAR_LABELS {_T("Settings/ToolbarLabels"s)};
 inline const String OPT_TOOLBAR_SIZE {_T("Settings/ToolbarSize"s)};
 inline const String OPT_RESIZE_PANES {_T("Settings/AutoResizePanes"s)};

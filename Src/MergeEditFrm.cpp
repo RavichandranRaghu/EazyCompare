@@ -46,6 +46,8 @@ BEGIN_MESSAGE_MAP(CMergeEditFrame, CMergeFrameCommon)
 	ON_MESSAGE(MSG_STORE_PANESIZES, OnStorePaneSizes)
 	// [View] menu
 	ON_COMMAND(ID_EAZY_LINE_DETAILS, OnLineDetails)
+	ON_COMMAND(ID_EAZY_FIND, OnFindText)
+	ON_COMMAND(ID_EAZY_REPLACE, OnReplaceText)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_LINE_DETAILS, OnUpdateLineDetails)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_DETAIL_BAR, OnUpdateControlBarMenu)
 	ON_COMMAND_EX(ID_VIEW_DETAIL_BAR, OnBarCheck)
@@ -258,6 +260,12 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		return -1;      // fail to create
 	}
 
+	if (!m_wndSearchBar.Create(this, m_pMergeDoc, AFX_IDW_CONTROLBAR_FIRST + 26))
+	{
+		TRACE0("Failed to create search bar\n");
+		return -1;
+	}
+
 	// Set filename bars inactive so colors get initialized
 	m_wndFilePathBar.SetActive(0, false);
 	m_wndFilePathBar.SetActive(1, false);
@@ -327,6 +335,16 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	}
 
 	return 0;
+}
+
+void CMergeEditFrame::OnFindText()
+{
+	m_wndSearchBar.Activate(false);
+}
+
+void CMergeEditFrame::OnReplaceText()
+{
+	m_wndSearchBar.Activate(true);
 }
 
 /** @brief Show or hide the line details. */
@@ -556,6 +574,7 @@ void CMergeEditFrame::OnIdleUpdateCmdUI()
 	UpdateHeaderSizes();
 	m_wndFilePathBar.UpdateInfoRow();
 	m_wndLineDetailsBar.UpdateLine();
+	m_wndSearchBar.UpdateMatches();
 	// Follow the merge result bar however it was shown or hidden (View menu,
 	// its close button, docking state), so that closing it always gives the
 	// compared files back their normal editable state
