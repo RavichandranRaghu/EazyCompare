@@ -38,6 +38,6 @@ $iscc = @("$env:LOCALAPPDATA\Programs", ${env:ProgramFiles(x86)}, $env:ProgramFi
 if (-not $iscc) { Write-Warning 'Inno Setup 6 was not found, so no installer was made.'; exit 0 }
 & $iscc /Qp "/DAppVersion=$version" "/DPackageDir=$package" "/DOutputDir=$output" "$PSScriptRoot\EazyCompare.iss"
 if ($LASTEXITCODE -ne 0) { throw 'The installer could not be made.' }
-$sums = Get-ChildItem $output -File -Include *.zip, *.exe -Recurse -Depth 0 | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name }
+$sums = Get-ChildItem $output -File | Where-Object { $_.Extension -in ".zip", ".exe" } | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name }
 Set-Content "$output\SHA256.txt" $sums -Encoding Ascii
 Write-Host "Made the installer in $output"
