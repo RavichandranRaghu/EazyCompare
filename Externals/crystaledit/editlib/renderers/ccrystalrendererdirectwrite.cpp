@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  ccrystalrendererdirectdraw.cpp
  *
  * @brief Implementation of the CCrystalRendererDirectWrite class
@@ -495,11 +495,10 @@ void  CCrystalRendererDirectWrite::DrawGridLine(int x1, int y1, int x2, int y2, 
 void CCrystalRendererDirectWrite::DrawLineCursor(int left, int right, int y, int height)
 {
 	m_pTempBrush->SetColor(m_pLineBrush->GetColor());
-	m_pTempBrush->SetOpacity(0.1f);
-	m_renderTarget.DrawLine(
-		{ static_cast<float>(left), static_cast<float>(y) },
-		{ static_cast<float>(right), static_cast<float>(y) },
-		m_pTempBrush.get(), static_cast<float>(1));
+	m_pTempBrush->SetOpacity(0.25f);
+	m_renderTarget.FillRectangle(
+		{ static_cast<float>(left), static_cast<float>(y), static_cast<float>(right), static_cast<float>(y + height) },
+		m_pTempBrush.get());
 	m_pTempBrush->SetOpacity(1.0f);
 }
 

@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge: An interactive diff/merge utility
 //    Copyright (C) 1997 Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -23,6 +23,7 @@
 #include "Bitmap.h"
 #include "memdc.h"
 #include "SyntaxColors.h"
+#include "MergeLineFlags.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -41,7 +42,7 @@ static const int DIFFMARKER_BOTTOM = 3;
 /** @brief Width of difference marker. */
 static const int DIFFMARKER_WIDTH = 6;
 /** @brief Minimum height of the visible area indicator */
-static const int INDICATOR_MIN_HEIGHT = 2;
+static const int INDICATOR_MIN_HEIGHT = 12;
 
 /** 
  * @brief Bars in location pane
@@ -156,26 +157,9 @@ BOOL CLocationView::OnEraseBkgnd(CDC* pDC)
 	return FALSE;
 }
 
-static bool IsColorDark(COLORREF clrBackground)
-{
-	return !(GetRValue(clrBackground) >= 0x80 || GetGValue(clrBackground) >= 0x80 || GetBValue(clrBackground) >= 0x80);
-
-}
-
 COLORREF CLocationView::GetBackgroundColor()
 {
-	COLORREF clrBackground = GetDocument()->GetView(0, 0)->GetColor(COLORINDEX_WHITESPACE);
-	if (!IsColorDark(clrBackground))
-	{
-		return RGB(
-			(std::max)(GetRValue(clrBackground) - 24, 0),
-			(std::max)(GetGValue(clrBackground) - 24, 0),
-			(std::max)(GetBValue(clrBackground) - 12, 0));
-	}
-	return RGB(
-		(std::min)(GetRValue(clrBackground) + 20, 255),
-		(std::min)(GetGValue(clrBackground) + 20, 255),
-		(std::min)(GetBValue(clrBackground) + 32, 255));
+	return GetSysColor(COLOR_3DFACE);
 }
 
 /**
@@ -206,14 +190,17 @@ void CLocationView::CalculateBars()
 	CMergeDoc *pDoc = GetDocument();
 	CRect rc;
 	GetClientRect(rc);
-	const int w = rc.Width() / (pDoc->m_nBuffers * 2);
-	const int margin = (rc.Width() - w * pDoc->m_nBuffers) / (pDoc->m_nBuffers + 1);
+	// One narrow page, divided between the sides
+	const int dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
+	const int left = MulDiv(10, dpi, 96);
+	const int width = (std::max)(static_cast<int>(rc.Width()) - left - MulDiv(8, dpi, 96), MulDiv(12, dpi, 96));
 	int pane;
 	for (pane = 0; pane < pDoc->m_nBuffers; pane++)
 	{
-		m_bar[pane].left = pane * (w + margin) + margin;
-		m_bar[pane].right = m_bar[pane].left + w;
-	}	const double hTotal = rc.Height() - (2 * Y_OFFSET); // Height of draw area
+		m_bar[pane].left = left + width * pane / pDoc->m_nBuffers;
+		m_bar[pane].right = left + width * (pane + 1) / pDoc->m_nBuffers;
+	}
+	const double hTotal = rc.Height() - (2 * Y_OFFSET); // Height of draw area
 	int nbLines = 0;
 	pDoc->ForEachActiveGroupView([&](auto& pView) {
 		nbLines = max(nbLines, pView->GetSubLineCount());
@@ -368,20 +355,11 @@ void CLocationView::OnDraw(CDC* pDC)
 	CMyMemDC dc(pDC, &rc);
 
 	CEColor cr[3] = {CLR_NONE, CLR_NONE, CLR_NONE};
-	CEColor crt = CLR_NONE; // Text color
-	bool bwh = false;
 
 	m_movedLines.RemoveAll();
 
 	CalculateBars();
 	DrawBackground(&dc);
-
-	COLORREF clrFace    = GetBackgroundColor();
-	COLORREF clrShadow  = GetSysColor(COLOR_BTNSHADOW);
-	COLORREF clrShadow2 = CEColor::GetIntermediateColor(clrFace, clrShadow, 0.9f);
-	COLORREF clrShadow3 = CEColor::GetIntermediateColor(clrFace, clrShadow2, 0.5f);
-	COLORREF clrShadow4 = CEColor::GetIntermediateColor(clrFace, clrShadow3, 0.5f);
-	COLORREF clrShadow5 = CEColor::GetIntermediateColor(clrFace, clrShadow4, 0.5f);
 
 	// Draw bar outlines
 	CPen* oldObj = (CPen*)dc.SelectStockObject(NULL_PEN);
@@ -396,15 +374,12 @@ void CLocationView::OnDraw(CDC* pDC)
 		if (pOldBrush != nullptr)
 			dc.SelectObject(pOldBrush);
 
-		CRect rect = m_bar[pane];
-		rect.InflateRect(1, 1);
-		dc.Draw3dRect(rect, clrShadow5, clrShadow4);
-		rect.InflateRect(-1, -1);
-		dc.Draw3dRect(rect, clrShadow3, clrShadow2);
 	}
 	dc.SelectObject(oldBrush);
-	dc.SelectObject(oldBrush);
 	dc.SelectObject(oldObj);
+	CRect rcPage(m_bar[0].left - 1, m_bar[0].top - 1, m_bar[pDoc->m_nBuffers - 1].right + 1, m_bar[0].bottom + 1);
+	const COLORREF clrFrame = GetSysColor(COLOR_3DSHADOW);
+	dc.Draw3dRect(&rcPage, clrFrame, clrFrame);
 
 	// Iterate the differences list and draw differences as colored blocks.
 
@@ -433,19 +408,9 @@ void CLocationView::OnDraw(CDC* pDC)
 			{
 				if (pDoc->IsEditedAfterRescan(pane))
 					continue;
-				// Draw 3way-diff state
-				if (pDoc->m_nBuffers == 3 && pane < 2)
-				{
-					CRect r(m_bar[pane].right - 1, (*iter).top_coord, m_bar[pane + 1].left + 1, (*iter).bottom_coord);
-					if ((pane == 0 && (*iter).op == OP_3RDONLY) || (pane == 1 && (*iter).op == OP_1STONLY))
-						DrawRect(&dc, r, RGB(255, 255, 127), false);
-					else if ((*iter).op == OP_2NDONLY)
-						DrawRect(&dc, r, RGB(127, 255, 255), false);
-					else if ((*iter).op == OP_DIFF)
-						DrawRect(&dc, r, RGB(255, 0, 0), false);
-				}
 				// Draw block
-				pDoc->GetView(0, pane)->GetLineColors2((*iter).top_line, 0, cr[pane], crt, bwh);
+				const lineflags_t dwFlags = pDoc->m_ptBuf[pane]->GetLineFlags((*iter).top_line);
+				cr[pane] = (dwFlags & LF_GHOST) ? CLR_NONE : (dwFlags & LF_MOVED) ? RGB(138, 95, 192) : RGB(224, 64, 64);
 				CRect r(m_bar[pane].left, (*iter).top_coord, m_bar[pane].right, (*iter).bottom_coord);
 				DrawRect(&dc, r, cr[pane], bInsideDiff);
 			}
@@ -531,18 +496,12 @@ void CLocationView::DrawRect(CDC* pDC, const CRect& r, COLORREF cr, bool bSelect
 	if (cr != CLR_NONE && cr != GetSysColor(COLOR_WINDOW))
 	{
 		CRect drawRect(r);
-		drawRect.DeflateRect(1, 0);
 
 		// With long files and small difference areas rect may become 0-height.
 		// Make sure all diffs are drawn at least one pixel height.
-		if (drawRect.Height() < 1)
-			++drawRect.bottom;
+		if (drawRect.Height() < 2)
+			drawRect.bottom = drawRect.top + 2;
 		pDC->FillSolidRect(drawRect, cr);
-		CRect drawRect2(drawRect.left, drawRect.top, drawRect.right, drawRect.top + 1);
-		pDC->FillSolidRect(drawRect2, CEColor::GetDarkenColor(cr, 0.96f));
-		CRect drawRect3(drawRect.left, drawRect.bottom - 1, drawRect.right, drawRect.bottom);
-		pDC->FillSolidRect(drawRect3, CEColor::GetDarkenColor(cr, 0.91f));
-
 		if (bSelected)
 		{
 			DrawDiffMarker(pDC, r.top);
@@ -928,10 +887,9 @@ void CLocationView::DrawVisibleAreaRect(CDC *pClientDC, int nTopLine, int nBotto
 	m_visibleTop = nTopCoord;
 	m_visibleBottom = nBottomCoord;
 
-	CRect rcVisibleArea(2, m_visibleTop, rc.right - 2, m_visibleBottom);
-	std::unique_ptr<CBitmap> pBitmap(CopyRectToBitmap(pClientDC, rcVisibleArea));
-	std::unique_ptr<CBitmap> pDarkenedBitmap(GetDarkenedBitmap(pClientDC, pBitmap.get(), pointToPixel(3), IsColorDark(GetBackgroundColor())));
-	DrawBitmap(pClientDC, rcVisibleArea.left, rcVisibleArea.top, pDarkenedBitmap.get());
+	CRect rcVisibleArea(m_bar[0].left - pointToPixel(3), m_visibleTop, m_bar[pDoc->m_nBuffers - 1].right + pointToPixel(3), m_visibleBottom);
+	const COLORREF clrFrame = CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.5f);
+	pClientDC->Draw3dRect(&rcVisibleArea, clrFrame, clrFrame);
 }
 
 /**
@@ -1083,28 +1041,18 @@ void CLocationView::OnSize(UINT nType, int cx, int cy)
  */
 void CLocationView::DrawDiffMarker(CDC* pDC, int yCoord)
 {
-	int nBuffers = GetDocument()->m_nBuffers;
-
 	CPoint points[3];
-	points[0].x = m_bar[0].left - DIFFMARKER_WIDTH - 1;
-	points[0].y = yCoord - DIFFMARKER_TOP;
-	points[1].x = m_bar[0].left - 1;
-	points[1].y = yCoord;
-	points[2].x = m_bar[0].left - DIFFMARKER_WIDTH - 1;
-	points[2].y = yCoord + DIFFMARKER_BOTTOM;
+	points[0] = CPoint(0, yCoord - DIFFMARKER_TOP);
+	points[1] = CPoint(DIFFMARKER_WIDTH, yCoord);
+	points[2] = CPoint(0, yCoord + DIFFMARKER_BOTTOM);
 
-	COLORREF clrBlue = GetSysColor(COLOR_ACTIVECAPTION);
+	COLORREF clrBlue = GetSysColor(COLOR_HIGHLIGHT);
 	CPen penDarkBlue(PS_SOLID, 0, CEColor::GetDarkenColor(clrBlue, 0.9f));
 	CPen* oldObj = (CPen*)pDC->SelectObject(&penDarkBlue);
 	CBrush brushBlue(clrBlue);
 	CBrush* pOldBrush = pDC->SelectObject(&brushBlue);
 
 	pDC->SetPolyFillMode(WINDING);
-	pDC->Polygon(points, 3);
-
-	points[0].x = m_bar[nBuffers - 1].right + 1 + DIFFMARKER_WIDTH;
-	points[1].x = m_bar[nBuffers - 1].right + 1;
-	points[2].x = m_bar[nBuffers - 1].right + 1 + DIFFMARKER_WIDTH;
 	pDC->Polygon(points, 3);
 
 	pDC->SelectObject(pOldBrush);

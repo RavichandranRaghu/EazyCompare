@@ -166,6 +166,8 @@ public:
 	void UpdateHeaderActivity(int pane, bool bActivate);
 	int GetLastActivePane() const { return m_nLastActivePane; }
 	void SetLastActivePane(int pane);
+	void SetShownLines(int nDiffContext, bool bInvert);
+	struct HeaderFileInfo GetHeaderFileInfo(int pane) const;
 	void RefreshOptions();
 	void UpdateResources();
 	bool OpenDocs(int nFiles, const FileLocation fileloc[],
@@ -475,6 +477,7 @@ private:
 
 // Implementation data
 protected:
+	double m_dLoadSeconds = -1.0; /**< Time used to open and compare the files */
 	int m_nLastActivePane = 0; /**< Pane used last, drawn without the inactive tint */
 	int m_nCurDiff; /**< Selected diff, 0-based index, -1 if no diff selected */
 	CurrentWordDiff m_CurWordDiff;
@@ -546,6 +549,11 @@ protected:
 	afx_msg void OnUpdateStatusRO(CCmdUI* pCmdUI);
 	afx_msg void OnDiffContext(UINT nID);
 	afx_msg void OnUpdateDiffContext(CCmdUI* pCmdUI);
+	afx_msg void OnShowLines(UINT nID);
+	afx_msg void OnUpdateStatusLine(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateStatusInsert(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateStatusTime(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateShowLines(CCmdUI* pCmdUI);
 	afx_msg void OnOpenWithUnpacker();
 	afx_msg void OnApplyPrediffer();
 	afx_msg void OnUpdateApplyPrediffer(CCmdUI* pCmdUI);

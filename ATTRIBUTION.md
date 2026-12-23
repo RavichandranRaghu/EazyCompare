@@ -16,3 +16,6 @@ This file lists the assets added or replaced for Eazy Compare. Assets not listed
 | `Src/res/splash.png` | About box picture | Eazy Compare contributors | Original work | GPL-2.0-or-later |
 | `ColorSchemes/Eazy Light.ini` | Default colour theme | Eazy Compare contributors | Original colour choices, in WinMerge's theme file format | GPL-2.0-or-later |
 | `Artwork/icons/*.svg` | Toolbar icon source drawings | Eazy Compare contributors | Original work | GPL-2.0-or-later |
+| `Artwork/icons.js` | Script with all icon drawings | Eazy Compare contributors | Original work | GPL-2.0-or-later |
+| `Src/res/EazyIcons16.png`, `EazyIcons20.png`, `EazyIcons24.png`, `EazyIcons32.png`, `EazyIcons48.png` | Toolbar and pane icons | Eazy Compare contributors | Rendered from `Artwork/icons.js` | GPL-2.0-or-later |
+| `Src/res/*.bmp` for menu commands, for example `copy.bmp`, `save.bmp`, `l2r.bmp` | Menu icons (90 files) | Eazy Compare contributors | Rendered from `Artwork/icons.js` | GPL-2.0-or-later |

@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
 #include "MyReBar.h"
 
 BEGIN_MESSAGE_MAP(CMyReBar, CReBar)
@@ -22,6 +22,19 @@ BOOL CMyReBar::OnEraseBkgnd(CDC* pDC)
 	GetClientRect(&rect);
 	pDC->FillSolidRect(&rect, GetSysColor(
 		IsHighContrastEnabled() ? COLOR_BTNFACE : COLOR_3DHIGHLIGHT));
+	// The toolbar has the same light gray as the area below it
+	CReBarCtrl& rebar = GetReBarCtrl();
+	for (unsigned i = 0; i < rebar.GetBandCount(); ++i)
+	{
+		REBARBANDINFO rbi{ sizeof(REBARBANDINFO), RBBIM_CHILD };
+		CRect rcBand;
+		if (rebar.GetBandInfo(i, &rbi) && ::GetDlgCtrlID(rbi.hwndChild) == AFX_IDW_TOOLBAR && rebar.GetRect(i, &rcBand))
+		{
+			rcBand.left = rect.left;
+			rcBand.right = rect.right;
+			pDC->FillSolidRect(&rcBand, GetSysColor(COLOR_BTNFACE));
+		}
+	}
 	return TRUE;
 }
 

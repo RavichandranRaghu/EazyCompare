@@ -93,7 +93,13 @@ private:
 	unsigned fTimerWaitingForIdle;
 	COLORSETTINGS m_cachedColors;
 	bool m_bTintColors = false; /**< Painting a pane that is not active */
-	CEColor TintColor(CEColor color) const; /**< Cached color settings */
+	CEColor TintColor(CEColor color) const;
+	virtual int GetMarginIconLeft() const override;
+	void DrawMissingLines(CDC& dc, const CRect& rcClient);
+	void DrawGutterMarks(CDC& dc, const CRect& rcClient);
+	template <typename Function> void ForEachShownLine(const CRect& rcClient, Function func);
+	bool OnGutterClick(CPoint point);
+	String GetTextKindAtCursor(); /**< Cached color settings */
 
 	bool m_bCurrentLineIsDiff; /**< `true` if cursor is in diff line */
 	int m_nClickedColumn;
@@ -150,6 +156,8 @@ public:
 	void GotoLine(UINT nLine, bool bRealLine, int pane, bool bMoveAnchor = true, int nChar = -1);
 	int GetTopLine() const { return m_nTopLine; }
 	using CCrystalTextView::GetScreenLines;
+	using CCrystalTextView::GetTabSize;
+	void GoToChar(int nLine, int nChar);
 	int GetTopSubLine() const { return m_nTopSubLine; }
 	using CCrystalTextView::GetSubLines;
 	using CCrystalTextView::GetSubLineCount;
@@ -264,6 +272,7 @@ protected:
 	afx_msg void OnPrevdiffRO();
 	afx_msg void OnUpdatePrevdiffRO(CCmdUI* pCmdUI);
 	afx_msg void OnLButtonDblClk(UINT nFlags, CPoint point);
+	afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
 	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
 	afx_msg void OnRButtonUp(UINT nFlags, CPoint point);
 	afx_msg void OnAllLeft();

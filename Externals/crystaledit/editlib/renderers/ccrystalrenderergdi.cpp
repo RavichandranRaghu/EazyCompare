@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  ccrystalrenderergdi.cpp
  *
  * @brief Implementation of the CCrystalRendererGDI class
@@ -215,7 +215,7 @@ void CCrystalRendererGDI::DrawGridLine(int x1, int y1, int x2, int y2, int sourc
 
 void CCrystalRendererGDI::DrawLineCursor(int left, int right, int y, int height)
 {
-	DrawGridLine(left, y, right, y, 32);
+	DrawGridLine(left, y, right, y, 64);
 }
 
 void CCrystalRendererGDI::DrawText(int x, int y, const CRect &rc, const tchar_t* text, size_t len, const int nWidths[])

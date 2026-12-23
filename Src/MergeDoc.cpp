@@ -114,6 +114,8 @@ BEGIN_MESSAGE_MAP(CMergeDoc, CDocument)
 	// [View] menu
 	ON_COMMAND_RANGE(ID_VIEW_DIFFCONTEXT_ALL, ID_VIEW_DIFFCONTEXT_INVERT, OnDiffContext)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_VIEW_DIFFCONTEXT_ALL, ID_VIEW_DIFFCONTEXT_INVERT, OnUpdateDiffContext)
+	ON_COMMAND_RANGE(ID_EAZY_SHOW_ALL, ID_EAZY_SHOW_CONTEXT, OnShowLines)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_SHOW_ALL, ID_EAZY_SHOW_CONTEXT, OnUpdateShowLines)
 	ON_COMMAND(ID_SWAPPANES_SWAP12, (OnViewSwapPanes<0, 1>))
 	ON_COMMAND(ID_SWAPPANES_SWAP23, (OnViewSwapPanes<1, 2>))
 	ON_COMMAND(ID_SWAPPANES_SWAP13, (OnViewSwapPanes<0, 2>))
@@ -141,6 +143,9 @@ BEGIN_MESSAGE_MAP(CMergeDoc, CDocument)
 	ON_UPDATE_COMMAND_UI(ID_STATUS_PANE1FILE_RO, OnUpdateStatusRO)
 	ON_UPDATE_COMMAND_UI(ID_STATUS_PANE2FILE_RO, OnUpdateStatusRO)
 	ON_UPDATE_COMMAND_UI(ID_STATUS_DIFFNUM, OnUpdateStatusNum)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_STATUS_LINE, OnUpdateStatusLine)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_STATUS_INSERT, OnUpdateStatusInsert)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_STATUS_TIME, OnUpdateStatusTime)
 	// Display filter bar
 	ON_COMMAND_RANGE(ID_FILTERMENU_FIRST, ID_FILTERMENU_LAST, OnFilterMenuCommand)
 	ON_COMMAND(ID_VIEW_DISPLAY_FILTER_BAR, OnViewDisplayFilterBar)
@@ -1640,6 +1645,31 @@ void CMergeDoc::OnUpdateStatusNum(CCmdUI* pCmdUI)
 	const DiffList::DiffCounts counts = m_diffList.GetDiffCounts(GetCurrentDiff());
 	const String s = MergeTextFormatter::GetDiffStatusString(counts.currentSignificantIndex, counts.significant, counts.ignored);
 	pCmdUI->SetText(s.c_str());
+	GetMainFrame()->SetDiffStatusIcon(counts.significant);
+}
+
+/** @brief Tell whether the current line is different, minor or the same. */
+void CMergeDoc::OnUpdateStatusLine(CCmdUI* pCmdUI)
+{
+	const int nLine = GetActiveMergeView()->GetCursorPos().y;
+	const int nDiff = m_diffList.LineToDiff(nLine);
+	DIFFRANGE di;
+	String text = _("Same");
+	if (nDiff != -1 && m_diffList.GetDiff(nDiff, di))
+		text = di.op == OP_TRIVIAL ? _("Minor Difference") : _("Important Difference");
+	pCmdUI->SetText(text.c_str());
+}
+
+void CMergeDoc::OnUpdateStatusInsert(CCmdUI* pCmdUI)
+{
+	CMergeEditView* pView = GetActiveMergeView();
+	pCmdUI->SetText((m_ptBuf[pView->m_nThisPane]->GetReadOnly() ? _("Read-Only") : pView->GetOverwriteMode() ? _("Overwrite") : _("Insert")).c_str());
+}
+
+void CMergeDoc::OnUpdateStatusTime(CCmdUI* pCmdUI)
+{
+	pCmdUI->SetText(m_dLoadSeconds < 0 ? _T("") :
+		strutils::format_string1(_("Load time: %1 seconds"), strutils::format(_T("%.2f"), m_dLoadSeconds)).c_str());
 }
 
 /**
@@ -1671,10 +1701,59 @@ void CMergeDoc::OnDiffContext(UINT nID)
 		m_bInvertDiffContext = !m_bInvertDiffContext;
 		break;
 	}
+	SetShownLines(m_nDiffContext, m_bInvertDiffContext);
+}
+
+/**
+ * @brief Set which lines are shown and update the views.
+ * @param [in] nDiffContext Lines around each difference, negative to show all lines.
+ * @param [in] bInvert Show the lines that are the same instead.
+ */
+void CMergeDoc::SetShownLines(int nDiffContext, bool bInvert)
+{
+	m_nDiffContext = nDiffContext;
+	m_bInvertDiffContext = bInvert;
 	GetOptionsMgr()->SaveOption(OPT_DIFF_CONTEXT, m_nDiffContext);
 	GetOptionsMgr()->SaveOption(OPT_INVERT_DIFF_CONTEXT, m_bInvertDiffContext);
 	FlushAndRescan(true);
 	ForEachView([](auto& pView) { if (pView->m_bDetailView) pView->EnsureVisible(pView->GetCursorPos()); });
+}
+
+/**
+ * @brief Toolbar buttons All, Diffs, Same and Context.
+ */
+void CMergeDoc::OnShowLines(UINT nID)
+{
+	const bool bContextOn = m_nDiffContext > 0 && !m_bInvertDiffContext;
+	switch (nID)
+	{
+	case ID_EAZY_SHOW_ALL:
+		SetShownLines(m_nDiffContext < 0 ? m_nDiffContext : -m_nDiffContext - 1, false);
+		break;
+	case ID_EAZY_SHOW_DIFFS:
+		SetShownLines(bContextOn ? m_nDiffContext : 0, false);
+		break;
+	case ID_EAZY_SHOW_SAME:
+		SetShownLines(0, true);
+		break;
+	case ID_EAZY_SHOW_CONTEXT:
+		SetShownLines(bContextOn ? 0 : 3, false);
+		break;
+	}
+}
+
+void CMergeDoc::OnUpdateShowLines(CCmdUI* pCmdUI)
+{
+	bool bCheck = false;
+	switch (pCmdUI->m_nID)
+	{
+	case ID_EAZY_SHOW_ALL:     bCheck = m_nDiffContext < 0; break;
+	case ID_EAZY_SHOW_DIFFS:   bCheck = m_nDiffContext >= 0 && !m_bInvertDiffContext; break;
+	case ID_EAZY_SHOW_SAME:    bCheck = m_nDiffContext >= 0 && m_bInvertDiffContext; break;
+	case ID_EAZY_SHOW_CONTEXT: bCheck = m_nDiffContext > 0 && !m_bInvertDiffContext; break;
+	}
+	pCmdUI->Enable(TRUE);
+	pCmdUI->SetCheck(bCheck);
 }
 
 /**
@@ -2554,6 +2633,7 @@ void CMergeDoc::SetTextType(const String& ext)
 bool CMergeDoc::OpenDocs(int nFiles, const FileLocation ifileloc[],
 		const bool bRO[], const String strDesc[])
 {
+	const ULONGLONG nStartTick = GetTickCount64();
 	PrediffingInfo prediffer;
 	m_diffWrapper.GetPrediffer(&prediffer);
 	MergeLogger::LogComparisonStart(nFiles, ifileloc, strDesc, &m_infoUnpacker, &prediffer);
@@ -2803,6 +2883,7 @@ bool CMergeDoc::OpenDocs(int nFiles, const FileLocation ifileloc[],
 
 	GetMainFrame()->WatchDocuments(this);
 
+	m_dLoadSeconds = (GetTickCount64() - nStartTick) / 1000.0;
 	return true;
 }
 
@@ -2904,6 +2985,8 @@ void CMergeDoc::RefreshOptions()
 	});
 	if (m_pMergeResultView != nullptr)
 		m_pMergeResultView->RefreshOptions();
+	if (CMergeEditFrame* pFrame = GetParentFrame())
+		pFrame->RefreshLineDetails();
 	UpdateAllViews(nullptr);
 
 	if (m_bResultBuilt && !(*m_mergeSessionDiffOptions == options))
@@ -2957,6 +3040,35 @@ void CMergeDoc::UpdateHeaderPath(int pane)
 /**
  * @brief Paint differently the headerbar of the active view
  */
+/**
+ * @brief Format, encoding and line ending shown under the path of a side.
+ */
+HeaderFileInfo CMergeDoc::GetHeaderFileInfo(int pane) const
+{
+	HeaderFileInfo info;
+	const CMergeEditView* pView = m_pView[0][pane];
+	if (pView == nullptr || m_ptBuf[pane] == nullptr || !m_ptBuf[pane]->IsInitialized())
+		return info;
+	if (const auto* pDef = pView->m_CurSourceDef)
+	{
+		info.format = I18n::LoadString(ID_COLORSCHEME_FIRST + static_cast<int>(pDef->type));
+		strutils::replace(info.format, _T("&"), _T(""));
+	}
+	const char* pszEncoding = GetEncodingNameFromCodePage(m_ptBuf[pane]->getCodepage());
+	info.encoding = pszEncoding ? ucr::toTString(pszEncoding) : _T("");
+	if (m_ptBuf[pane]->getHasBom())
+		info.encoding += _T(" BOM");
+	switch (m_ptBuf[pane]->GetCRLFMode())
+	{
+	case CRLFSTYLE::DOS:   info.eol = _("Windows (CRLF)"); break;
+	case CRLFSTYLE::UNIX:  info.eol = _("Unix (LF)"); break;
+	case CRLFSTYLE::MAC:   info.eol = _("Mac (CR)"); break;
+	case CRLFSTYLE::MIXED: info.eol = _("Mixed"); break;
+	default: break;
+	}
+	return info;
+}
+
 void CMergeDoc::SetLastActivePane(int pane)
 {
 	if (m_nLastActivePane == pane)

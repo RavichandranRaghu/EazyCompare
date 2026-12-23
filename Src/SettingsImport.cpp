@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  SettingsImport.cpp
  *
  * @brief One-time import of WinMerge settings into Eazy Compare.
@@ -44,7 +44,8 @@ void DeleteColorValues(HKEY hKeyRoot)
 			continue;
 		if (ret != ERROR_SUCCESS)
 			break;
-		if (strutils::makelower(name).find(_T("color")) != String::npos)
+		// Colors, and the margin that now holds the copy arrows
+		if (strutils::makelower(name).find(_T("color")) != String::npos || strutils::compare_nocase(name, _T("ViewFileMargin")) == 0)
 			names.push_back(name);
 	}
 	for (const auto& valueName : names)
@@ -85,7 +86,8 @@ bool ImportWinMergeSettingsOnce()
 	if (ret == ERROR_SUCCESS)
 	{
 		ret = RegCopyTree(hKeyFrom, nullptr, hKeyTo);
-		for (const tchar_t* subkey : { _T("DefaultSyntaxColors"), _T("Custom Colors"), _T("Font"), _T("FontDirCompare"), _T("UnitTesting") })
+		for (const tchar_t* subkey : { _T("DefaultSyntaxColors"), _T("Custom Colors"), _T("Font"), _T("FontDirCompare"), _T("UnitTesting"),
+			_T("Settings-Summary"), _T("Settings-SCBar-32819"), _T("Settings-SCBar-32820") })
 			RegDeleteTree(hKeyTo, subkey);
 		DeleteColorValues(hKeyTo);
 		// These point to the WinMerge program file

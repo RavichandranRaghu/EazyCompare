@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -45,6 +45,8 @@ BEGIN_MESSAGE_MAP(CMergeEditFrame, CMergeFrameCommon)
 	ON_MESSAGE_VOID(WM_IDLEUPDATECMDUI, OnIdleUpdateCmdUI)
 	ON_MESSAGE(MSG_STORE_PANESIZES, OnStorePaneSizes)
 	// [View] menu
+	ON_COMMAND(ID_EAZY_LINE_DETAILS, OnLineDetails)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_LINE_DETAILS, OnUpdateLineDetails)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_DETAIL_BAR, OnUpdateControlBarMenu)
 	ON_COMMAND_EX(ID_VIEW_DETAIL_BAR, OnBarCheck)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_LOCATION_BAR, OnUpdateControlBarMenu)
@@ -104,6 +106,7 @@ BOOL CMergeEditFrame::OnCreateClient( LPCREATESTRUCT /*lpcs*/,
 		TRACE0("Failed to create LocationBar\n");
 		return FALSE;
 	}
+	m_wndLocationBar.SetStrip();
 
 	CLocationView *pLocationView = new CLocationView;
 	DWORD dwStyle = AFX_WS_DEFAULT_VIEW & ~WS_BORDER;
@@ -174,6 +177,30 @@ BOOL CMergeEditFrame::OnCreateClient( LPCREATESTRUCT /*lpcs*/,
 		PostMessage(WM_COMMAND, id);
 	});
 	m_wndFilePathBar.SetDefaultHistoryCallbacks();
+	m_wndFilePathBar.EnableInfoRow([this](int pane) { return m_pMergeDoc->GetHeaderFileInfo(pane); },
+		[this](int pane, HeaderInfoItem item, CPoint pt) {
+			CMergeEditView* pView = m_pMergeDoc->GetView(m_pMergeDoc->GetActiveMergeView()->m_nThisGroup, pane);
+			pView->SetFocus();
+			if (item == HeaderInfoItem::Format)
+			{
+				GetMainFrame()->ShowToolbarMenu(ID_EAZY_FORMAT, CRect(pt, CSize(0, 0)));
+			}
+			else if (m_pMergeDoc->GetMergeResultBuildState())
+			{
+				return;
+			}
+			else if (item == HeaderInfoItem::Encoding)
+			{
+				m_pMergeDoc->DoFileEncodingDialog(pane);
+			}
+			else
+			{
+				CMenu menu;
+				VERIFY(menu.LoadMenu(IDR_POPUP_MERGEEDITFRAME_STATUSBAR_EOL));
+				I18n::TranslateMenu(menu.m_hMenu);
+				menu.GetSubMenu(0)->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, pt.x, pt.y, pView);
+			}
+		});
 	m_wndStatusBar.SetPaneCount(m_pMergeDoc->m_nBuffers);
 
 	// Set frame window handles so we can post stage changes back
@@ -260,6 +287,16 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		DockControlBar(&m_wndResultBar, AFX_IDW_DOCKBAR_BOTTOM, &rc);
 	}
 
+	// Line details are below the status bar of the sides
+	m_wndLineDetailsBar.SetMergeDoc(m_pMergeDoc);
+	if (!m_wndLineDetailsBar.Create(this, AFX_IDW_CONTROLBAR_FIRST + 27))
+	{
+		TRACE0("Failed to create line details\n");
+		return -1;
+	}
+	if (!GetOptionsMgr()->GetBool(OPT_SHOW_LINE_DETAILS))
+		ShowControlBar(&m_wndLineDetailsBar, FALSE, FALSE);
+
 	// Merge frame also has a status bar at bottom, 
 	// m_wndDetailBar is below, so we create this bar after m_wndDetailBar
 	if (!m_wndStatusBar.Create(this))
@@ -276,6 +313,9 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	// for the dimensions of the diff and location pane, use the CSizingControlBar loader
 	m_wndLocationBar.LoadState(_T("Settings"));
 	m_wndDetailBar.LoadState(_T("Settings"));
+	// The line details replace the diff pane until the user turns it on
+	if (pDockState.m_arrBarInfo.GetSize() == 0)
+		ShowControlBar(&m_wndDetailBar, FALSE, FALSE);
 	if (m_wndResultBar.m_hWnd != nullptr)
 	{
 		m_wndResultBar.LoadState(_T("Settings"));
@@ -287,6 +327,21 @@ int CMergeEditFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	}
 
 	return 0;
+}
+
+/** @brief Show or hide the line details. */
+void CMergeEditFrame::OnLineDetails()
+{
+	const bool bShow = !m_wndLineDetailsBar.IsVisible();
+	GetOptionsMgr()->SaveOption(OPT_SHOW_LINE_DETAILS, bShow);
+	ShowControlBar(&m_wndLineDetailsBar, bShow, FALSE);
+	m_wndLineDetailsBar.UpdateLine();
+}
+
+void CMergeEditFrame::OnUpdateLineDetails(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+	pCmdUI->SetCheck(m_wndLineDetailsBar.IsVisible());
 }
 
 BOOL CMergeEditFrame::OnBarCheck(UINT nID)
@@ -499,6 +554,8 @@ void CMergeEditFrame::SaveOptions()
 void CMergeEditFrame::OnIdleUpdateCmdUI()
 {
 	UpdateHeaderSizes();
+	m_wndFilePathBar.UpdateInfoRow();
+	m_wndLineDetailsBar.UpdateLine();
 	// Follow the merge result bar however it was shown or hidden (View menu,
 	// its close button, docking state), so that closing it always gives the
 	// compared files back their normal editable state

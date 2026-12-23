@@ -117,6 +117,11 @@
 #define IDR_LOGO                        307
 #define IDR_MARGIN_ICONS_PNG            310
 #define IDR_TOOLBAR_ENABLED32_PNG       312
+#define IDR_EAZY_ICONS16_PNG            303
+#define IDR_EAZY_ICONS20_PNG            304
+#define IDR_EAZY_ICONS24_PNG            305
+#define IDR_EAZY_ICONS32_PNG            308
+#define IDR_EAZY_ICONS48_PNG            309
 #define IDB_EDIT_COPY                   316
 #define IDB_EDIT_CUT                    317
 #define IDB_EDIT_PASTE                  318
@@ -1698,6 +1703,20 @@
 #define ID_RENAME_MOVE_KEY_MENU_REGEX_REPLACE_LISTS_FOLDER 38903
 #define ID_RENAME_MOVE_KEY_MENU_STRING_REPLACE_LISTS_FIRST 38910
 #define ID_RENAME_MOVE_KEY_MENU_REGEX_REPLACE_LISTS_FIRST 38930
+#define ID_EAZY_SESSIONS                38940
+#define ID_EAZY_SHOW_ALL                38941
+#define ID_EAZY_SHOW_DIFFS              38942
+#define ID_EAZY_SHOW_SAME               38943
+#define ID_EAZY_SHOW_CONTEXT            38944
+#define ID_EAZY_SHOW_MINOR              38945
+#define ID_EAZY_RULES                   38946
+#define ID_EAZY_FORMAT                  38947
+#define ID_EAZY_COPY_SIDE               38948
+#define ID_EAZY_LINE_DETAILS            38950
+#define ID_EAZY_STATUS_LINE             38951
+#define ID_EAZY_STATUS_INSERT           38952
+#define ID_EAZY_STATUS_TIME             38953
+#define ID_EAZY_TOOLBAR_LABELS          38949
 #define IDS_SPLASH_GPLTEXT              38977
 #define IDS_MESSAGEBOX_OK               39001
 #define IDS_MESSAGEBOX_CANCEL           39002
@@ -2438,7 +2457,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        290
-#define _APS_NEXT_COMMAND_VALUE         38931
+#define _APS_NEXT_COMMAND_VALUE         38960
 #define _APS_NEXT_CONTROL_VALUE         1702
 #define _APS_NEXT_SYMED_VALUE           134
 #endif
