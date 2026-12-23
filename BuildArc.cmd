@@ -1,3 +1,4 @@
+rem Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 pushd "%~dp0"
 
 setlocal
@@ -88,7 +89,7 @@ for %%i in (Src\COPYING Docs\Users\Contributors.txt Docs\Users\ReadMe.txt) do (
 
 rem Excecutables
 echo Copy Excecutables...
-copy Build\%PLATFORM%\Release\WinMergeU.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\" > NUL
+copy Build\%PLATFORM%\Release\EazyCompare.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\" > NUL
 if "%1" == "x64" (
   copy Plugins\WinMerge32BitPluginProxy\Release\WinMerge32BitPluginProxy.exe "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\" > NUL
 )
@@ -229,7 +230,7 @@ echo ------------------------------------------------------------
 echo Pack archive...
 echo ------------------------------------------------------------
 7z.exe a -tzip "%DISTDIR%\winmerge-%SAFEAPPVER%-%PLATFORMH%exe.zip" "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\"
-set PDBFILE="Build\%PLATFORM%\Release\WinMergeU.pdb"
+set PDBFILE="Build\%PLATFORM%\Release\EazyCompare.pdb"
 7z.exe a -t7z  "%DISTDIR%\winmerge-%SAFEAPPVER%-%PLATFORMH%pdb.7z" %PDBFILE:\\=\%
 
 goto :eof

@@ -1,4 +1,4 @@
-/* HTML-format output routines for GNU DIFF.
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /* HTML-format output routines for GNU DIFF.
    Copyright (C) 1988, 89, 91, 92, 93 Free Software Foundation, Inc.
 
 This file is part of GNU DIFF.
@@ -37,7 +37,7 @@ print_html_header (void)
     "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n"
    "<html>\n"
    "<head>\n"
-   "<title>WinMerge File Compare Report</title>\n"
+   "<title>Eazy Compare File Compare Report</title>\n"
    "</head>\n"
    "<style type=\"text/css\">\n"
    "<!--\n"

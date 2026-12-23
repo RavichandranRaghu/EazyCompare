@@ -1,6 +1,6 @@
 setlocal enabledelayedexpansion
 if not defined exepath (
-  set exepath=%~dp0\..\Build\x64\Release\WinMergeU.exe
+  set exepath=%~dp0\..\Build\x64\Release\EazyCompare.exe
 )
 set cdate=%date:~0,10%
 set cdate=%cdate:/=-%

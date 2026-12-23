@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file Constants.h
  *
  * @brief WinMerge constants, URLs, paths etc.
@@ -9,7 +9,7 @@
 #include "utils/ctchar.h"
 
 /** @brief URL for hyperlink in About-dialog. */
-inline const tchar_t WinMergeURL[] = _T("https://winmerge.org/");
+inline const tchar_t WinMergeURL[] = _T("https://github.com/RavichandranRaghu/winmerge");
 
 /**
  * @brief URL to help index in internet.

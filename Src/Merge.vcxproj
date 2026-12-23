@@ -283,7 +283,7 @@
     <EmbedManifest Condition="'$(Configuration)|$(Platform)'=='Test|x64'">true</EmbedManifest>
     <EmbedManifest Condition="'$(Configuration)|$(Platform)'=='Test|ARM64'">true</EmbedManifest>
     <EmbedManifest Condition="'$(Configuration)|$(Platform)'=='Test|ARM'">true</EmbedManifest>
-    <TargetName>Win$(ProjectName)U</TargetName>
+    <TargetName>EazyCompare</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <Midl>
@@ -1981,7 +1981,7 @@
     <Manifest Include="res\WinMerge.exe.manifest" />
   </ItemGroup>
   <ItemGroup>
-    <Xml Include="res\WinMergeU.VisualElementsManifest.xml" />
+    <Xml Include="res\EazyCompare.VisualElementsManifest.xml" />
   </ItemGroup>
   <ItemGroup>
     <Midl Include="MergeAppLib.idl">
@@ -1991,7 +1991,7 @@
   </ItemGroup>
   <Target Name="CopyVisualElements" AfterTargets="Build">
     <ItemGroup>
-      <VisualElementsManifest Include="res\WinMergeU.VisualElementsManifest.xml" />
+      <VisualElementsManifest Include="res\EazyCompare.VisualElementsManifest.xml" />
       <LogoImages Include="res\LogoImages\*.png" />
     </ItemGroup>
     <Message Text="Copy visual elements to $(OutDir)" />

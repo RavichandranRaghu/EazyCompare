@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -206,10 +206,10 @@ const tchar_t* CMergeApp::GetWindowClassName() const
 {
 	if (!m_sWindowClassName.empty())
 		return m_sWindowClassName.c_str();
-	static const tchar_t szClassName[] = _T("WinMergeWindowClassW");
+	static const tchar_t szClassName[] = _T("EazyCompareWindowClassW");
 	if (!m_sGroupName.empty())
 	{
-		// Create class name with group: "WinMergeWindowClassW-groupname"
+		// Create class name with group: "EazyCompareWindowClassW-groupname"
 		m_sWindowClassName = String(szClassName) + _T("-") + m_sGroupName;
 	}
 	else
@@ -276,7 +276,7 @@ BOOL CMergeApp::InitInstance()
 		pfnSetDllDirectoryA("");
 #endif
 
-	JumpList::SetCurrentProcessExplicitAppUserModelID(L"Thingamahoochie.WinMerge");
+	JumpList::SetCurrentProcessExplicitAppUserModelID(L"EazyCompare.EazyCompare");
 
 	InitCommonControls();    // initialize common control library
 	CWinApp::InitInstance(); // call parent class method
@@ -553,7 +553,7 @@ void CMergeApp::OutputConsole(const String& message)
 	if (AttachConsole(ATTACH_PARENT_PROCESS))
 	{
 		DWORD dwWritten;
-		String line = _T("WinMerge: ") + message + _T("\n");
+		String line = _T("Eazy Compare: ") + message + _T("\n");
 		WriteConsole(GetStdHandle(STD_OUTPUT_HANDLE), line.c_str(), static_cast<DWORD>(line.length()), &dwWritten, nullptr);
 		FreeConsole();
 	}

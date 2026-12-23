@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -1251,7 +1251,7 @@ String COpenView::AskProjectFileName(bool bOpen)
 	String strProjectPath = GetOptionsMgr()->GetString(OPT_PROJECTS_PATH);
 
 	if (!::SelectFile(GetSafeHwnd(), strProjectFileName, bOpen, strProjectPath.c_str(),
-			_T(""), _("WinMerge Project Files (*.WinMerge)|*.WinMerge||"), _T(".WinMerge")))
+			_T(""), _("Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"), _T(".WinMerge")))
 		return _T("");
 
 	if (strProjectFileName.empty())
@@ -2046,7 +2046,7 @@ void COpenView::OnClickRecentCompares(NMHDR *pNMHDR, LRESULT *pResult)
 	if (nItem >= 0 && nItem < static_cast<int>(m_recentCompares.size()))
 	{
 		// Recent entries store the command-line arguments without the executable name.
-		const String commandLine = _T("WinMergeU.exe ") + m_recentCompares[nItem].params;
+		const String commandLine = _T("EazyCompare.exe ") + m_recentCompares[nItem].params;
 		MergeCmdLineInfo cmdInfo(commandLine.c_str());
 		if (cmdInfo.m_Files.GetSize() >= 2 && cmdInfo.m_Files.GetSize() <= 3)
 		{

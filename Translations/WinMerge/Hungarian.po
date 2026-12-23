@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -963,8 +964,8 @@ msgstr "&Súgó"
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
 #, c-format
-msgid "&WinMerge Help\tF1"
-msgstr "&WinMerge Súgó\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Ea&zy Compare Súgó\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -993,8 +994,8 @@ msgstr "GNU Általános Nyilvános Licenc"
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
 #, c-format
-msgid "&About WinMerge..."
-msgstr "&A Winmerge névjegye..."
+msgid "&About Eazy Compare..."
+msgstr "&A Eazy Compare névjegye..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2418,8 +2419,8 @@ msgstr "${DST_URL_SUFFIX} - Cél URL utótag"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - Winmerge gyökérkönyvtár"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Eazy Compare gyökérkönyvtár"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3543,13 +3544,13 @@ msgstr "Kombinálás: &VAGY"
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
 #, c-format
-msgid "About WinMerge"
-msgstr "A WinMerge névjegye"
+msgid "About Eazy Compare"
+msgstr "A Eazy Compare névjegye"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "Látogass el a WinMerge honlapjára!"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "Látogass el a Eazy Compare honlapjára!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4927,8 +4928,8 @@ msgstr "Rendszer kódlap"
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
 #, c-format
-msgid "According to WinMerge User Interface"
-msgstr "A Winmerge felhasználói felületéhez igazodva"
+msgid "According to Eazy Compare User Interface"
+msgstr "A Eazy Compare felhasználói felületéhez igazodva"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5981,8 +5982,8 @@ msgstr ""
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 #, c-format
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "A WinMerge TELJESEN GARANCIA NÉLKÜLI. Ez egy ingyenes szoftver, amelyet bizonyos feltételek mellett terjeszthetsz; a részletekért tekintsd meg a Súgó menü GNU Általános Nyilvános Licenszét."
+msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
+msgstr "A Eazy Compare TELJESEN GARANCIA NÉLKÜLI. Ez egy ingyenes szoftver, amelyet bizonyos feltételek mellett terjeszthetsz; a részletekért tekintsd meg a Súgó menü GNU Általános Nyilvános Licenszét."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4638
@@ -6180,8 +6181,8 @@ msgstr "Minden fájl (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "WinMerge Projekt fájlok (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Eazy Compare Projekt fájlok (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6815,13 +6816,13 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
 "Egy másik alkalmazás megváltoztatta a(z)\n"
 "%1 fájlt,\n"
-"mióta a WinMerge betöltötte.\n"
+"mióta a Eazy Compare betöltötte.\n"
 "\n"
 "Felülírjuk a megváltoztatott fájlt?"
 
@@ -9418,8 +9419,8 @@ msgid "This system does not support clipboard history."
 msgstr "Ez a rendszer nem támogatja a vágólap előzményeket"
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "A WinMerge 32 bites verziója nem támogatja a vágólap összehasonlítást"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "A Eazy Compare 32 bites verziója nem támogatja a vágólap összehasonlítást"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -9802,8 +9803,8 @@ msgstr "pl %1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "A WinMerge egy korábbi összeomlást észlelt. Kérjük, jelentse ezt, ha lehetséges."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
+msgstr "A Eazy Compare egy korábbi összeomlást észlelt. Kérjük, jelentse ezt, ha lehetséges."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5977

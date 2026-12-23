@@ -27,7 +27,7 @@ goto :eof
 msbuild WinMerge.sln /t:Rebuild /p:Configuration=Release /p:Platform="%1" || goto :eof
 
 if exist "%SIGNBAT_PATH%" (
-  call "%SIGNBAT_PATH%" Build\%1\Release\WinMergeU.exe
+  call "%SIGNBAT_PATH%" Build\%1\Release\EazyCompare.exe
 )
 
 mkdir Build\%1\Release\%APPVER% 2> NUL

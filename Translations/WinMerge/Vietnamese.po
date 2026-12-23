@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -891,8 +892,8 @@ msgstr "Trợ &giúp"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-msgid "&WinMerge Help\tF1"
-msgstr "Trợ giúp về &WinMerge\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Trợ giúp về Ea&zy Compare\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -916,8 +917,8 @@ msgstr "Giấy phép Công cộng &GNU"
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-msgid "&About WinMerge..."
-msgstr "&Về WinMerge..."
+msgid "&About Eazy Compare..."
+msgstr "&Về Eazy Compare..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2187,8 +2188,8 @@ msgstr "${DST_URL_SUFFIX} - Hậu tố URL đích"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - Thư mục nhà của WinMerge"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Thư mục nhà của Eazy Compare"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3305,13 +3306,13 @@ msgstr ""
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-msgid "About WinMerge"
-msgstr "Về WinMerge"
+msgid "About Eazy Compare"
+msgstr "Về Eazy Compare"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "Hãy truy cập trang chủ WinMerge!"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "Hãy truy cập trang chủ Eazy Compare!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4544,8 +4545,8 @@ msgstr "Trang mã hệ thống"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-msgid "According to WinMerge User Interface"
-msgstr "Theo giao diện người dùng WinMerge"
+msgid "According to Eazy Compare User Interface"
+msgstr "Theo giao diện người dùng Eazy Compare"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5499,11 +5500,11 @@ msgstr ""
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 msgid ""
-"WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
+"Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
 "redistributed under the conditions of the GNU General Public License - see "
 "the Help menu for details."
 msgstr ""
-"WinMerge HOÀN TOÀN KHÔNG CÓ BẢO HÀNH. Đây là phần mềm tự do và có thể được "
+"Eazy Compare HOÀN TOÀN KHÔNG CÓ BẢO HÀNH. Đây là phần mềm tự do và có thể được "
 "phân phối lại theo các điều kiện của Giấy phép Công cộng GNU - xem bảng chọn "
 "Trợ giúp để biết chi tiết."
 
@@ -5684,8 +5685,8 @@ msgstr "Tất cả các tệp (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "Tệp dự án WinMerge (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Tệp dự án Eazy Compare (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6313,13 +6314,13 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
 "Một ứng dụng khác đã cập nhật\n"
 "%1\n"
-"kể từ khi WinMerge nạp tệp này.\n"
+"kể từ khi Eazy Compare nạp tệp này.\n"
 "\n"
 "Có ghi đè không?"
 
@@ -8833,8 +8834,8 @@ msgid "This system does not support clipboard history."
 msgstr "Hệ thống này không hỗ trợ lịch sử bảng tạm."
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "WinMerge phiên bản 32-bit không hỗ trợ So sánh bảng tạm"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "Eazy Compare phiên bản 32-bit không hỗ trợ So sánh bảng tạm"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -9269,7 +9270,7 @@ msgstr ""
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
 msgstr ""
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE

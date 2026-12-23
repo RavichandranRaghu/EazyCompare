@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -898,7 +899,7 @@ msgstr "உதவி"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-msgid "&WinMerge Help\tF1"
+msgid "Ea&zy Compare Help\tF1"
 msgstr "சாளரஒன்றிணை உதவி\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
@@ -923,7 +924,7 @@ msgstr "குனு பொது பொதுமக்கள் உரிமம
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-msgid "&About WinMerge..."
+msgid "&About Eazy Compare..."
 msgstr "சாளரஒன்றிணை பற்றி..."
 
 #. IDR_MERGEDOCTYPE
@@ -2195,7 +2196,7 @@ msgstr "${DST_URL_SUFFIX} - இலக்கு முகவரி பின்�
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
 msgstr "${WINMERGE_HOME} - சாளரஒன்றிணை வீடு கோப்புறை"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
@@ -3313,12 +3314,12 @@ msgstr ""
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-msgid "About WinMerge"
+msgid "About Eazy Compare"
 msgstr "சாளரஒன்றிணை பற்றி"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
+msgid "Visit the Eazy Compare Homepage!"
 msgstr "சாளரஒன்றிணை முகப்புப் பக்கத்தைப் பார்!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
@@ -4558,7 +4559,7 @@ msgstr "கணினி குறியீட்டு பக்கம்"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-msgid "According to WinMerge User Interface"
+msgid "According to Eazy Compare User Interface"
 msgstr "சாளரஒன்றிணை பயனர் இடைமுகத்தின் படி"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
@@ -5515,7 +5516,7 @@ msgstr ""
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 msgid ""
-"WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
+"Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
 "redistributed under the conditions of the GNU General Public License - see "
 "the Help menu for details."
 msgstr ""
@@ -5702,7 +5703,7 @@ msgstr "அனைத்து கோப்புகளும் (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
 msgstr "சாளரஒன்றிணை திட்ட கோப்புகள் (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
@@ -6344,7 +6345,7 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
@@ -8858,7 +8859,7 @@ msgid "This system does not support clipboard history."
 msgstr "இந்த அமைப்பு இடைநிலைப்பலகை வரலாற்றை ஆதரிக்காது."
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
 msgstr "சாளரொன்றிணையின் 32-இரும பதிப்பு இடைநிலைப்பலகை ஒப்பீட்டை ஆதரிக்கவில்லை"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
@@ -9296,7 +9297,7 @@ msgstr ""
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
 msgstr ""
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE

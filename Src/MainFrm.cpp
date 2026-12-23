@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -2857,7 +2857,7 @@ void CMainFrame::OnFileOpenProject()
 	// get the default projects path
 	String strProjectPath = GetOptionsMgr()->GetString(OPT_PROJECTS_PATH);
 	if (!SelectFile(GetSafeHwnd(), sFilepath, true, strProjectPath.c_str(), _T(""),
-			_("WinMerge Project Files (*.WinMerge)|*.WinMerge||")))
+			_("Eazy Compare Project Files (*.WinMerge)|*.WinMerge||")))
 		return;
 	
 	strProjectPath = paths::GetParentPath(sFilepath);
@@ -3928,7 +3928,7 @@ void CMainFrame::OnMRUs(UINT nID)
 void CMainFrame::OpenRecentCompare(const String& params)
 {
 	// The first token is the program name, which MergeCmdLineInfo skips
-	MergeCmdLineInfo cmdInfo((_T("WinMergeU.exe ") + params).c_str());
+	MergeCmdLineInfo cmdInfo((_T("EazyCompare.exe ") + params).c_str());
 	theApp.ParseArgsAndDoOpen(cmdInfo, this);
 }
 

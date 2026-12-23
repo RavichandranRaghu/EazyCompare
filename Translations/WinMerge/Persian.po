@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -962,7 +963,7 @@ msgstr "&H راهنما "
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
 #, c-format
-msgid "&WinMerge Help\tF1"
+msgid "Ea&zy Compare Help\tF1"
 msgstr "&W راهنماي وينمرج \tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
@@ -992,7 +993,7 @@ msgstr "&G  مجوز عمومي کلي جي ان يو "
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
 #, c-format
-msgid "&About WinMerge..."
+msgid "&About Eazy Compare..."
 msgstr "&A درباره وينمرج ... "
 
 #. IDR_MERGEDOCTYPE
@@ -2417,7 +2418,7 @@ msgstr ""
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
 msgstr ""
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
@@ -3542,12 +3543,12 @@ msgstr ""
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
 #, c-format
-msgid "About WinMerge"
+msgid "About Eazy Compare"
 msgstr " درباره وينمرج "
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
+msgid "Visit the Eazy Compare Homepage!"
 msgstr " بازديد صفحه خانگي وينمرج ! "
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
@@ -4932,7 +4933,7 @@ msgstr " صفحه کد سيستم "
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
 #, c-format
-msgid "According to WinMerge User Interface"
+msgid "According to Eazy Compare User Interface"
 msgstr " مطابق با رابط کاربر وينمرج "
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
@@ -5960,7 +5961,7 @@ msgstr ""
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 #, c-format
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
+msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
 msgstr ""
 " وينمرج بکلي بدون هيچ ضمانتي عرضه مي شود. اين يک نرم افزار رايگان است و شما "
 "تحت برخي شرايط صاحب اختيار در نشر آن هستيد. براي جزئيات مجوز عمومي کلي   جي "
@@ -6166,7 +6167,7 @@ msgstr " همه پرونده ها  (*.*)|*.*||"
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
 #, c-format
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
 msgstr " پرونده هاي پروژه وينمرج  (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
@@ -6814,7 +6815,7 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
@@ -9365,7 +9366,7 @@ msgid "This system does not support clipboard history."
 msgstr ""
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
 msgstr ""
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
@@ -9749,7 +9750,7 @@ msgstr ""
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
 msgstr ""
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE

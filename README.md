@@ -1,3 +1,18 @@
+# Eazy Compare
+
+![Eazy Compare](Src/res/LogoImages/WinMergeLogo.png)
+
+**Eazy Compare** is a free, open-source file and folder comparison and merging tool for Windows.
+It is a modified version of [WinMerge](https://winmerge.org/) 2.16.60.2 and is not affiliated with or endorsed by the WinMerge project.
+
+- **Changes from WinMerge:** new name, icon and About artwork, and program file `EazyCompare.exe` (from 2026-12-23). See the commit history for every changed file.
+- **Compatibility:** project files keep the `.WinMerge` extension, and settings are stored in the same place as WinMerge.
+- **Licence:** [GNU GPL v2](LICENSE.md), the same as WinMerge. All original copyrights remain with their authors.
+
+The original WinMerge README follows.
+
+---
+
 # WinMerge
 
 [![logo](Docs/Logos/WinMerge_logo_24bit.png)](https://github.com/WinMerge/winmerge)

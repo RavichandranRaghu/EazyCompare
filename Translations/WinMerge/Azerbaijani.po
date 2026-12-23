@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -887,8 +888,8 @@ msgstr "&Kömək"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-msgid "&WinMerge Help\tF1"
-msgstr "&WinMerge köməyi\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Ea&zy Compare köməyi\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -912,8 +913,8 @@ msgstr "&GNU Ümumi İctimai Lisenziyası"
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-msgid "&About WinMerge..."
-msgstr "WinMerge &haqqında..."
+msgid "&About Eazy Compare..."
+msgstr "Eazy Compare &haqqında..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2183,8 +2184,8 @@ msgstr "${DST_URL_SUFFIX} - Təyinat URL-inin sonluğu"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - WinMerge əsas qovluğu"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Eazy Compare əsas qovluğu"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3301,13 +3302,13 @@ msgstr "Birləşdirmə: VƏ &YA"
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-msgid "About WinMerge"
-msgstr "WinMerge haqqında"
+msgid "About Eazy Compare"
+msgstr "Eazy Compare haqqında"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "WinMerge ana səhifəsinə keçin!"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "Eazy Compare ana səhifəsinə keçin!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4532,8 +4533,8 @@ msgstr "Sistemin kod səhifəsi"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-msgid "According to WinMerge User Interface"
-msgstr "WinMerge istifadəçi interfeysinə uyğun"
+msgid "According to Eazy Compare User Interface"
+msgstr "Eazy Compare istifadəçi interfeysinə uyğun"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5430,8 +5431,8 @@ msgstr "\nQovluq müqayisəsi\n\n\n\nWinMerge.FolderCompare\nWinMerge qovluq mü
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "WinMerge heç bir zəmanət olmadan təqdim edilir. Bu, azad proqram təminatıdır və GNU Ümumi İctimai Lisenziyasının şərtləri ilə yenidən yayıla bilər. Ətraflı məlumat üçün Kömək menyusuna baxın."
+msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
+msgstr "Eazy Compare heç bir zəmanət olmadan təqdim edilir. Bu, azad proqram təminatıdır və GNU Ümumi İctimai Lisenziyasının şərtləri ilə yenidən yayıla bilər. Ətraflı məlumat üçün Kömək menyusuna baxın."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4638
@@ -5606,8 +5607,8 @@ msgstr "Bütün fayllar (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "WinMerge layihə faylları (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Eazy Compare layihə faylları (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6129,8 +6130,8 @@ msgstr "'%2' qoşması sağ fayldakı dəyişiklikləri '%1' daxilində qablaşd
 #. IDS_FILECHANGED_ONDISK
 #: Merge.rc:4936
 #, c-format
-msgid "Another application updated\n%1\nsince WinMerge loaded it.\n\nOverwrite?"
-msgstr "Başqa tətbiq\n%1\nfaylını WinMerge yüklədikdən sonra yeniləyib.\n\nÜzərinə yazılsın?"
+msgid "Another application updated\n%1\nsince Eazy Compare loaded it.\n\nOverwrite?"
+msgstr "Başqa tətbiq\n%1\nfaylını Eazy Compare yüklədikdən sonra yeniləyib.\n\nÜzərinə yazılsın?"
 
 #. IDS_SAVEREADONLY_MULTI
 #: Merge.rc:4937
@@ -8431,8 +8432,8 @@ msgid "This system does not support clipboard history."
 msgstr "Bu sistem mübadilə buferinin tarixçəsini dəstəkləmir."
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "32 bitlik WinMerge mübadilə buferinin müqayisəsini dəstəkləmir"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "32 bitlik Eazy Compare mübadilə buferinin müqayisəsini dəstəkləmir"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -8815,8 +8816,8 @@ msgstr "məs., %1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "WinMerge əvvəlki qəza ilə bağlanmanı aşkar etdi. Mümkünsə, bu barədə məlumat verin."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
+msgstr "Eazy Compare əvvəlki qəza ilə bağlanmanı aşkar etdi. Mümkünsə, bu barədə məlumat verin."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5977

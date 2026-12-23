@@ -2205,7 +2205,7 @@
     </Manifest>
   </ItemGroup>
   <ItemGroup>
-    <Xml Include="res\WinMergeU.VisualElementsManifest.xml">
+    <Xml Include="res\EazyCompare.VisualElementsManifest.xml">
       <Filter>Resource Files</Filter>
     </Xml>
   </ItemGroup>

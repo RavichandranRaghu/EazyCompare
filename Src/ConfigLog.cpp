@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ConfigLog.cpp
  *
@@ -340,7 +340,7 @@ bool CConfigLog::DoFile(String &sError)
 	m_pfile->WriteBom();
 
 // Begin log
-	FileWriteString(_T("WinMerge Configuration Log\r\n"));
+	FileWriteString(_T("Eazy Compare Configuration Log\r\n"));
 	FileWriteString(_T("--------------------------\r\n"));
 	FileWriteString(_T("\r\nLog Saved to:         "));
 	FileWriteString(maskUserNameInPath(m_sFileName));
@@ -360,7 +360,7 @@ bool CConfigLog::DoFile(String &sError)
 
 // WinMerge stuff
 
-	FileWriteString(_T("\r\n\r\nWinMerge Info:"));
+	FileWriteString(_T("\r\n\r\nEazy Compare Info:"));
 	String sEXEFullFileName = paths::GetLongPath(version.GetFullFileName(), false);
 	FileWriteString(_T("\r\n Code File:           "));
 	FileWriteString(maskUserNameInPath(sEXEFullFileName));
@@ -463,7 +463,7 @@ bool CConfigLog::DoFile(String &sError)
 	FileWriteString(_T("\r\n\r\n"));
 
 // WinMerge settings
-	FileWriteString(_T("\r\nWinMerge configuration:\r\n"));
+	FileWriteString(_T("\r\nEazy Compare configuration:\r\n"));
 	WriteWinMergeConfig();
 
 	CloseFile();

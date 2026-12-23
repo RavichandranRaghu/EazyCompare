@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -894,8 +895,8 @@ msgstr "說明(&H)"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-msgid "&WinMerge Help\tF1"
-msgstr "WinMerge 說明(&W)\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Eazy Compare 說明(&W)\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -919,8 +920,8 @@ msgstr "GNU 通用公共授權條款(&G)"
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-msgid "&About WinMerge..."
-msgstr "關於 WinMerge...(&A)"
+msgid "&About Eazy Compare..."
+msgstr "關於 Eazy Compare...(&A)"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2193,8 +2194,8 @@ msgstr "${DST_URL_SUFFIX} - 目的網址尾碼"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - WinMerge 主目錄"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Eazy Compare 主目錄"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3311,13 +3312,13 @@ msgstr "組合方式：OR(&O)"
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-msgid "About WinMerge"
-msgstr "關於 WinMerge"
+msgid "About Eazy Compare"
+msgstr "關於 Eazy Compare"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "拜訪 WinMerge 首頁！"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "拜訪 Eazy Compare 首頁！"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4548,8 +4549,8 @@ msgstr "系統用的字碼頁"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-msgid "According to WinMerge User Interface"
-msgstr "根據 WinMerge 使用者介面"
+msgid "According to Eazy Compare User Interface"
+msgstr "根據 Eazy Compare 使用者介面"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5515,11 +5516,11 @@ msgstr ""
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 msgid ""
-"WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
+"Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be "
 "redistributed under the conditions of the GNU General Public License - see "
 "the Help menu for details."
 msgstr ""
-"WinMerge 不附帶任何保證。這是一款自由軟體，可依照 GNU 通用公共授權條款（GPL）"
+"Eazy Compare 不附帶任何保證。這是一款自由軟體，可依照 GNU 通用公共授權條款（GPL）"
 "的條件進行再散佈。詳情請參閱「說明」選單。"
 
 #. IDS_MESSAGEBOX_ABORT
@@ -5697,8 +5698,8 @@ msgstr "全部檔案（*.*）|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "WinMerge 專案檔案(*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Eazy Compare 專案檔案(*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6347,11 +6348,11 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
-"自 WinMerge 讀取後，\n"
+"自 Eazy Compare 讀取後，\n"
 "%1\n"
 "又被另一程式更新過。\n"
 "\n"
@@ -8938,8 +8939,8 @@ msgid "This system does not support clipboard history."
 msgstr "此系統不支援剪貼簿歷史紀錄。"
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "32 位元 WinMerge 未支援剪貼簿比對"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "32 位元 Eazy Compare 未支援剪貼簿比對"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -9374,8 +9375,8 @@ msgstr "例：%1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "已偵測到 WinMerge 上一次程式當機。若可以的話，請回報此問題。"
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
+msgstr "已偵測到 Eazy Compare 上一次程式當機。若可以的話，請回報此問題。"
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5977

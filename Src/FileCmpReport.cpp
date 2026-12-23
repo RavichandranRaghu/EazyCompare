@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  FileCmpReport.cpp
  *
  * @brief Implementation of CFileCmpReport class for HTML report generation
@@ -86,7 +86,7 @@ LR"(<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>WinMerge File Compare Report</title>
+<title>Eazy Compare File Compare Report</title>
 <style>
 <!--
 body { font-family: "Segoe UI", Arial, sans-serif; margin: 20px; background-color: %s; color: %s; }

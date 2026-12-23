@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -892,8 +893,8 @@ msgstr "Pomoc"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-msgid "&WinMerge Help\tF1"
-msgstr "Pomoc WinMerge\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Pomoc Eazy Compare\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -917,8 +918,8 @@ msgstr "Powszechna Licencja Publiczna GNU"
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-msgid "&About WinMerge..."
-msgstr "O WinMerge..."
+msgid "&About Eazy Compare..."
+msgstr "O Eazy Compare..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2188,8 +2189,8 @@ msgstr "${DST_URL_SUFFIX} - Przyrostek docelowego adresu URL"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - Katalog domowy WinMerge"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Katalog domowy Eazy Compare"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3306,13 +3307,13 @@ msgstr "Połącz: LUB"
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-msgid "About WinMerge"
-msgstr "O programie WinMerge"
+msgid "About Eazy Compare"
+msgstr "O programie Eazy Compare"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "Odwiedź stronę WinMerge!"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "Odwiedź stronę Eazy Compare!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4537,8 +4538,8 @@ msgstr "Strona kodowa systemu"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-msgid "According to WinMerge User Interface"
-msgstr "Według interfejsu użytkownika WinMerge"
+msgid "According to Eazy Compare User Interface"
+msgstr "Według interfejsu użytkownika Eazy Compare"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5435,8 +5436,8 @@ msgstr "\nPorównywanieFolderów\n\n\n\nWinMerge.PorównywanieFolderów\nWinMerg
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "WinMerge jest dostarczany bez ABSOLUTNIE ŻADNEJ GWARANCJI. Jest to darmowe oprogramowanie i może być rozpowszechniane na warunkach Powszechnej Licencji Publicznej GNU - szczegóły znajdziesz w menu Pomoc."
+msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
+msgstr "Eazy Compare jest dostarczany bez ABSOLUTNIE ŻADNEJ GWARANCJI. Jest to darmowe oprogramowanie i może być rozpowszechniane na warunkach Powszechnej Licencji Publicznej GNU - szczegóły znajdziesz w menu Pomoc."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4638
@@ -5611,8 +5612,8 @@ msgstr "Wszystkie pliki (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "Pliki projektu WinMerge (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Pliki projektu Eazy Compare (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6134,8 +6135,8 @@ msgstr "Wtyczka '%2' nie może spakować zmian wprowadzonych w prawym pliku do '
 #. IDS_FILECHANGED_ONDISK
 #: Merge.rc:4936
 #, c-format
-msgid "Another application updated\n%1\nsince WinMerge loaded it.\n\nOverwrite?"
-msgstr "Inna aplikacja dokonała zmian w pliku\n%1\npo tym jak WinMerge go wczytał.\n\nNadpisać?"
+msgid "Another application updated\n%1\nsince Eazy Compare loaded it.\n\nOverwrite?"
+msgstr "Inna aplikacja dokonała zmian w pliku\n%1\npo tym jak Eazy Compare go wczytał.\n\nNadpisać?"
 
 #. IDS_SAVEREADONLY_MULTI
 #: Merge.rc:4937
@@ -8435,8 +8436,8 @@ msgid "This system does not support clipboard history."
 msgstr "Ten system nie obsługuje historii schowka."
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "32-bitowa wersja programu WinMerge nie obsługuje funkcji porównywania schowka"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "32-bitowa wersja programu Eazy Compare nie obsługuje funkcji porównywania schowka"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -8819,8 +8820,8 @@ msgstr "np. %1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "WinMerge wykrył błąd krytyczny podczas ostatniej sesji. Prosimy o zgłoszenie tego faktu, jeśli to możliwe."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
+msgstr "Eazy Compare wykrył błąd krytyczny podczas ostatniej sesji. Prosimy o zgłoszenie tego faktu, jeśli to możliwe."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5977

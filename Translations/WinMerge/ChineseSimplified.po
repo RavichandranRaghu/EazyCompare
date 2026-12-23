@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -896,8 +897,8 @@ msgstr "帮助(&H)"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
-msgid "&WinMerge Help\tF1"
-msgstr "WinMerge 帮助(&W)\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Eazy Compare 帮助(&W)\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -921,8 +922,8 @@ msgstr "GNU 通用公共许可证(&G)"
 
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
-msgid "&About WinMerge..."
-msgstr "关于 WinMerge(&A)..."
+msgid "&About Eazy Compare..."
+msgstr "关于 Eazy Compare(&A)..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2192,8 +2193,8 @@ msgstr "${DST_URL_SUFFIX} - 目标网址后缀"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - WinMerge 主目录"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Eazy Compare 主目录"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3310,13 +3311,13 @@ msgstr "组合：或(&O)"
 
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
-msgid "About WinMerge"
-msgstr "关于 WinMerge"
+msgid "About Eazy Compare"
+msgstr "关于 Eazy Compare"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "访问 WinMerge 首页！"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "访问 Eazy Compare 首页！"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4541,8 +4542,8 @@ msgstr "系统代码页"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
-msgid "According to WinMerge User Interface"
-msgstr "根据 WinMerge 用户界面"
+msgid "According to Eazy Compare User Interface"
+msgstr "根据 Eazy Compare 用户界面"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5507,8 +5508,8 @@ msgstr ""
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "WinMerge 无任何担保。这是一款自由软件，可根据 GNU 通用公共许可证的条件重新分发，详情请查看帮助菜单。"
+msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
+msgstr "Eazy Compare 无任何担保。这是一款自由软件，可根据 GNU 通用公共许可证的条件重新分发，详情请查看帮助菜单。"
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4638
@@ -5686,8 +5687,8 @@ msgstr "所有文件 (*.*)|*.*||"
 
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "WinMerge 工程文件 (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Eazy Compare 工程文件 (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6330,12 +6331,12 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
 "%1\n"
-"在 WinMerge 打开此文件后，\n"
+"在 Eazy Compare 打开此文件后，\n"
 "其他程序又对它进行了修改。\n"
 "\n"
 "要覆盖已被修改的文件吗？"
@@ -8903,8 +8904,8 @@ msgid "This system does not support clipboard history."
 msgstr "当前系统不支持剪贴板历史记录。"
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "32 位的 WinMerge 不支持剪贴板比较"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "32 位的 Eazy Compare 不支持剪贴板比较"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -9339,8 +9340,8 @@ msgstr "例：%1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "WinMerge 检测到之前发生过崩溃。如有可能，请提交此问题报告。"
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
+msgstr "Eazy Compare 检测到之前发生过崩溃。如有可能，请提交此问题报告。"
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5977

@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
 #include "MergeApp.h"
 #include "Merge.h"
 #include "VersionInfo.h"
@@ -151,8 +151,8 @@ AboutInfo::AboutInfo()
 	version += _T(")");
 #endif
 
-	copyright = _("WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details.");
-	copyright += _T("\n");
+	copyright = _("Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details.");
+	copyright += _T("\nBased on WinMerge - https://winmerge.org/\n");
 	copyright += verinfo.GetLegalCopyright();
 	copyright += _(" - All rights reserved.");
 

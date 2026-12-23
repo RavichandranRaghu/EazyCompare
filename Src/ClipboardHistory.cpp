@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  ClipboardHistory.cpp
  *
  * @brief Implementation for Clipboard history functions
@@ -177,7 +177,7 @@ namespace ClipboardHistory
 					time(&item.timestamp);
 				item.description = FormatDescription(item.timestamp);
 
-				String text = i == 0 ? GetClipboardText() : _("32-bit WinMerge does not support Clipboard Compare");
+				String text = i == 0 ? GetClipboardText() : _("32-bit Eazy Compare does not support Clipboard Compare");
 				item.pTextTempFile = CreateTempTextFile(text);
 				item.previewText = text;
 			}

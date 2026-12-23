@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  CrashLogger.cpp
  *
  * @brief Implementation of lightweight crash information logger
@@ -18,7 +18,7 @@
 namespace
 {
 	constexpr const tchar_t* CRASH_INFO_FILENAME = _T("WinMergeCrashInfo.txt");
-	constexpr const tchar_t* CRASH_DUMP_PATTERN = _T("WinMerge*.dmp");
+	constexpr const tchar_t* CRASH_DUMP_PATTERN = _T("EazyCompare*.dmp");
 
 	static volatile bool g_bCrashLoggingEnabled = false;
 
@@ -125,7 +125,7 @@ namespace
 		// Build crash info (stack buffer)
 		char buffer[2048];
 		int len = _snprintf_s(buffer, _TRUNCATE,
-			"WinMerge Crash Information\r\n"
+			"Eazy Compare Crash Information\r\n"
 			"==========================\r\n"
 			"Timestamp:        %04d-%02d-%02d %02d:%02d:%02d\r\n"
 			"Process ID:       %u\r\n"
@@ -408,6 +408,6 @@ namespace CrashLogger
 			OutputCrashInfo(tempPath, content, configLogPath);
 
 		DeleteFile(tempPath.c_str());
-		RootLogger::Error(_("WinMerge detected a previous crash. Please report this if possible."));
+		RootLogger::Error(_("Eazy Compare detected a previous crash. Please report this if possible."));
 	}
 }

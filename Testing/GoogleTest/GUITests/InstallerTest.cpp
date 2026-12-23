@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  InstallerTest.cpp
  *
  * @brief Implementation for Installer testcase.
@@ -79,7 +79,7 @@ TEST_P(InstallerTest, Pages)
 	
 	for (;;)
 	{
-		HWND hwndWinMerge = FindWindow(L"WinMergeWindowClassW", nullptr);
+		HWND hwndWinMerge = FindWindow(L"EazyCompareWindowClassW", nullptr);
 		if (!hwndWinMerge)
 			break;
 		PostMessage(hwndWinMerge, WM_CLOSE, 0, 0);

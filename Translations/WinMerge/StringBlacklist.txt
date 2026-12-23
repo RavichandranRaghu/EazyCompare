@@ -13,6 +13,8 @@ Static
 ComboEx32
 Version 1.0
 WinMerge
+Eazy Compare
+Eazy Compare
 ../Version.h
 ABAP
 ASP

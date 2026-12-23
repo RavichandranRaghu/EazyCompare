@@ -1,4 +1,4 @@
-#include "pch.h"
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "pch.h"
 #include <dwmapi.h>
 
 #pragma comment(lib, "dwmapi.lib")
@@ -209,7 +209,7 @@ HWND execWinMerge(const std::string& args)
 	system(command.c_str());
 	for (int i = 0; i < 50 && !hwndWinMerge; ++i)
 	{
-		hwndWinMerge = FindWindow(L"WinMergeWindowClassW", nullptr);
+		hwndWinMerge = FindWindow(L"EazyCompareWindowClassW", nullptr);
 		Sleep(100);
 	}
 	if (hwndWinMerge)

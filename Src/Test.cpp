@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
 #ifdef TEST_WINMERGE
 #include "Merge.h"
 #include "Environment.h"
@@ -117,7 +117,7 @@ TEST(SyntaxHighlight, Verilog)
 
 TEST(CommandLineTest, Desc)
 {
-	String progpath = paths::ConcatPath(env::GetProgPath(), _T("WinMergeU.exe"));
+	String progpath = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 	String projectRoot = getProjectRoot();
 	MergeCmdLineInfo cmdInfo((progpath + L" /dl TestL /dr TestR " + 
 		paths::ConcatPath(projectRoot, L"Testing/Data/Unicode/UCS-2BE/DiffItem.h") + L" " + 
@@ -134,7 +134,7 @@ TEST(CommandLineTest, Desc)
 
 TEST(CommandLineTest, Desc2)
 {
-	String progpath = paths::ConcatPath(env::GetProgPath(), _T("WinMergeU.exe"));
+	String progpath = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 	String projectRoot = getProjectRoot();
 	MergeCmdLineInfo cmdInfo((progpath + L" /dl TestL /dr TestR " + 
 		paths::ConcatPath(projectRoot, L"Testing/Data/big_file.conflict")).c_str()
@@ -151,7 +151,7 @@ TEST(CommandLineTest, Desc2)
 
 TEST(CommandLineTest, Desc3)
 {
-	String progpath = paths::ConcatPath(env::GetProgPath(), _T("WinMergeU.exe"));
+	String progpath = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 	String projectRoot = getProjectRoot();
 	MergeCmdLineInfo cmdInfo((progpath + L" /dr TestR " + 
 		paths::ConcatPath(projectRoot, L"Testing/Data/big_file.conflict")).c_str()
@@ -168,7 +168,7 @@ TEST(CommandLineTest, Desc3)
 
 TEST(CommandLineTest, Desc4)
 {
-	String progpath = paths::ConcatPath(env::GetProgPath(), _T("WinMergeU.exe"));
+	String progpath = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 	String projectRoot = getProjectRoot();
 	MergeCmdLineInfo cmdInfo((progpath + L" /dl TestL " + 
 		paths::ConcatPath(projectRoot, L"Testing/Data/big_file.conflict")).c_str()
@@ -185,7 +185,7 @@ TEST(CommandLineTest, Desc4)
 
 TEST(CommandLineTest, WindowType)
 {
-	String progpath = paths::ConcatPath(env::GetProgPath(), _T("WinMergeU.exe"));
+	String progpath = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 	String projectRoot = getProjectRoot();
 	String paths =
 		paths::ConcatPath(projectRoot, L"Testing/Data/Unicode/UCS-2BE/DiffItem.h") + L" " +
@@ -243,7 +243,7 @@ TEST(CommandLineTest, WindowType)
 
 TEST(CommandLineTest, New)
 {
-	String progpath = paths::ConcatPath(env::GetProgPath(), _T("WinMergeU.exe"));
+	String progpath = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 	String projectRoot = getProjectRoot();
 
 	MergeCmdLineInfo cmdInfo((progpath + L" /t text /new").c_str());

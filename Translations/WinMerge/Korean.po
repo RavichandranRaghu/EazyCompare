@@ -1,3 +1,4 @@
+# Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/).
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
@@ -970,8 +971,8 @@ msgstr "도움말(&H)"
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
 #, c-format
-msgid "&WinMerge Help\tF1"
-msgstr "WinMerge 도움말(&W)\tF1"
+msgid "Ea&zy Compare Help\tF1"
+msgstr "Eazy Compare 도움말(&W)\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -1000,8 +1001,8 @@ msgstr "GNU 일반 공용 라이선스(&G)"
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
 #, c-format
-msgid "&About WinMerge..."
-msgstr "WinMerge 정보(&A)..."
+msgid "&About Eazy Compare..."
+msgstr "Eazy Compare 정보(&A)..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2425,8 +2426,8 @@ msgstr "${DST_URL_SUFFIX} - 대상 URL 접미사"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
-msgid "${WINMERGE_HOME} - WinMerge Home Directory"
-msgstr "${WINMERGE_HOME} - WinMerge 홈 디렉터리"
+msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
+msgstr "${WINMERGE_HOME} - Eazy Compare 홈 디렉터리"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3550,13 +3551,13 @@ msgstr "결합: OR(&O)"
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
 #, c-format
-msgid "About WinMerge"
-msgstr "WinMerge 정보"
+msgid "About Eazy Compare"
+msgstr "Eazy Compare 정보"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
-msgid "Visit the WinMerge Homepage!"
-msgstr "WinMerge 홈페이지 방문!"
+msgid "Visit the Eazy Compare Homepage!"
+msgstr "Eazy Compare 홈페이지 방문!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4934,8 +4935,8 @@ msgstr "시스템 코드페이지"
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
 #, c-format
-msgid "According to WinMerge User Interface"
-msgstr "WinMerge 사용자 인터페이스를 따름"
+msgid "According to Eazy Compare User Interface"
+msgstr "Eazy Compare 사용자 인터페이스를 따름"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -6000,8 +6001,8 @@ msgstr ""
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 #, c-format
-msgid "WinMerge comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
-msgstr "WinMerge는 절대로 보증 없이 제공됩니다. 이 소프트웨어는 무료이며, 특정 상황에서 재배포는 환영합니다; 자세한 내용은 도움말 메뉴의 GNU 일반 공중 라이선스를 확인하세요."
+msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
+msgstr "Eazy Compare는 절대로 보증 없이 제공됩니다. 이 소프트웨어는 무료이며, 특정 상황에서 재배포는 환영합니다; 자세한 내용은 도움말 메뉴의 GNU 일반 공중 라이선스를 확인하세요."
 
 #. IDS_MESSAGEBOX_ABORT
 #: Merge.rc:4638
@@ -6203,8 +6204,8 @@ msgstr "모든 파일 (*.*)|*.*||"
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
 #, c-format
-msgid "WinMerge Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "WinMerge 프로젝트 파일 (*.WinMerge)|*.WinMerge||"
+msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
+msgstr "Eazy Compare 프로젝트 파일 (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6889,11 +6890,11 @@ msgstr ""
 msgid ""
 "Another application updated\n"
 "%1\n"
-"since WinMerge loaded it.\n"
+"since Eazy Compare loaded it.\n"
 "\n"
 "Overwrite?"
 msgstr ""
-"WinMerge에서 불러와서 사용 중인\n"
+"Eazy Compare에서 불러와서 사용 중인\n"
 "%1\n"
 "파일을 다른 프로그램에서 업데이트했습니다.\n"
 "\n"
@@ -9616,8 +9617,8 @@ msgid "This system does not support clipboard history."
 msgstr "이 시스템은 클립보드 기록을 지원하지 않습니다."
 
 #: Merge.rc:5841
-msgid "32-bit WinMerge does not support Clipboard Compare"
-msgstr "32비트 버전의 WinMerge는 클립보드 비교를 지원하지 않습니다"
+msgid "32-bit Eazy Compare does not support Clipboard Compare"
+msgstr "32비트 버전의 Eazy Compare는 클립보드 비교를 지원하지 않습니다"
 
 #. IDS_WEBVIEW2_RUNTIME_NOT_INSTALLED
 #: Merge.rc:5846
@@ -10052,8 +10053,8 @@ msgstr "예: %1"
 
 #. IDS_DETECTED_PREVIOUS_CRASH
 #: Merge.rc:5972
-msgid "WinMerge detected a previous crash. Please report this if possible."
-msgstr "WinMerge가 이전 충돌을 감지했습니다. 가능하다면 이를 보고해 주세요."
+msgid "Eazy Compare detected a previous crash. Please report this if possible."
+msgstr "Eazy Compare가 이전 충돌을 감지했습니다. 가능하다면 이를 보고해 주세요."
 
 #. IDS_REGEX_REPLACE_LIST_TEMPLATE
 #: Merge.rc:5977
