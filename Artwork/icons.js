@@ -84,5 +84,8 @@ const title = n => n.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 for (const n in I) fs.writeFileSync(path.join(dir, n + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">\n  <title>${title(n)}</title>\n  ${I[n]}\n</svg>\n`);
 // The toolbar uses the first icons, in this order (see ToolbarButtons.cpp)
 const names = Object.keys(I); fs.writeFileSync(path.join(__dirname, 'icon-order.txt'), names.join('\n') + '\n');
+// "node Artwork/icons.js <folder> dark" writes the strips for dark windows with lighter colors
+const darkColors = { '#1B7F8C': '#55C7D4', '#3C4A57': '#C6D0D8', '#C62828': '#FF7B7B', '#2E7D32': '#74CF79', '#D9F0F1': '#1F4A50', '#9A5F0B': '#FFCB7D', '#1F4FA8': '#7FAEFF', '#9AA5AF': '#7C8891', '#FFFFFF': '#2B3136', '#F7C46C': '#C98F35' };
+if (process.argv[3] === 'dark') for (const n in I) I[n] = I[n].replace(/#[0-9A-F]{6}/g, c => darkColors[c] || c);
 if (process.argv[2]) for (const px of [16, 20, 24, 32, 48]) fs.writeFileSync(path.join(process.argv[2], `strip${px}.html`), `<!DOCTYPE html><style>*{margin:0;padding:0}html,body{background:transparent;overflow:hidden}div{display:flex}svg{display:block;flex:none}</style><div>${names.map(n => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="${px}" height="${px}">${I[n]}</svg>`).join('')}</div>`);
 console.log(names.length + ' icons');

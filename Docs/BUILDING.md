@@ -53,3 +53,13 @@ All new icons are drawn in `Artwork/icons.js`. `node Artwork/icons.js` writes th
 | `'X.cmd' is not recognized` during the build | Windows does not search the current folder. Add the source folder to `PATH` for this window. |
 | Hex, picture or web page compare does not open | Run `DownloadDeps.cmd` again. |
 | `7-Zip is not installed` | Install 7-Zip in its normal folder. |
+
+## Installer and portable ZIP
+
+Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), build the x64 Release version, then run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Installer\EazyCompare\MakePackage.ps1
+```
+
+The files are written to `Build\EazyCompare`.

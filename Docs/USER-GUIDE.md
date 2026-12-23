@@ -53,6 +53,64 @@ Choose **Use for this comparison only** to leave other comparisons as they are.
 
 **Ctrl+F** opens the search bar and **Ctrl+H** adds replace. **F3** and **Shift+F3** go to the next and previous match.
 
+## Difference list and review
+
+![Difference list](Images/difference-list.png)
+
+**View > Difference List** lists every difference. Click one to go to it.
+
+- Check **Done** when you have reviewed a difference. Right-click it to add a note.
+- Marks and notes are kept on your computer, also when lines move. They are not written to your files.
+- **View > Save Review Report...** makes a web page with the list, marks and notes.
+
+## Other views of the same files
+
+**Session > Compare Content As** opens the files again in a new tab, changed so that unimportant differences disappear:
+
+| View | Use it for |
+|---|---|
+| Properties | Version, size and details of programs, photos, music and videos |
+| Sorted Keys | Properties, INI, JSON and XML files with a different order |
+| Java without Comments | Java files with different comments or spacing |
+| Log without Times and Numbers | Log files of two runs |
+| Hidden Passwords and Tokens | Showing a comparison to others |
+| Tidy XML, JSON, YAML, HTML | Files written on one long line |
+| Java Class, Documents | `.class` files, PDF and Office files |
+
+**Java Class** and **Documents** need Java and download a free converter from its own website the first time.
+
+**Hidden Passwords and Tokens** finds common names such as `password` and `token`. A changed password is not shown as a difference. Always look through the result before you share it.
+
+## Compare with Git
+
+**Session > Compare with Git** compares the file on the side in use with the last commit, or with a branch, tag or commit you type. Git must be installed.
+
+## Folders
+
+![Folder compare](Images/folder-compare.png)
+
+- **Diffs**, **Same**, **Left Only** and **Right Only** choose which files are listed.
+- **File > Release Summary...** makes a web page with the added, removed and changed files of two versions.
+- **File > Compare Report...** makes a full report. To get a PDF, open it in a browser and print to PDF.
+
+## Themes
+
+![Dark theme](Images/dark-theme.png)
+
+**View > Theme:** Light, Dark, Colour-Safe (orange and blue instead of red and green), or the same as Windows.
+
+## Finding a command
+
+Press **Ctrl+Shift+P** and type a part of the name.
+
+## After a crash
+
+Unsaved text is copied every 20 seconds. If Eazy Compare did not end normally, it offers the copies when you start it without files.
+
+## Team settings
+
+**Tools > Team Settings > Save Team Settings...** writes your compare rules and text formats to a file. Others load it from the same menu. Paths and passwords are not included.
+
 ## Text formats
 
 **Tools > Text Formats...** sets the file types, tab width and extra colored words of each format. **Export...** writes your changes to a file that others can import.
@@ -72,5 +130,6 @@ Choose **Use for this comparison only** to leave other comparisons as they are.
 | F5 | Reload files |
 | Ctrl+F5 | Compare again |
 | Ctrl+I | Compare info |
+| Ctrl+Shift+P | Find a command |
 
 **Help > List of Shortcuts** shows all of them. **Tools > Keyboard Shortcuts > WinMerge Classic** brings back the WinMerge keys.

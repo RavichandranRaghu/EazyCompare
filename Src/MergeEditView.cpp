@@ -985,13 +985,15 @@ void CMergeEditView::DrawGutterMarks(CDC& dc, const CRect& rcClient)
 		return;
 	static CImageList s_icons;
 	static int s_nIconSize = 0;
+	static bool s_bDark = false;
 	const int nIconSize = GetSystemMetrics(SM_CXSMICON);
-	if (s_nIconSize != nIconSize)
+	if (s_nIconSize != nIconSize || s_bDark != EazyIcons::g_bDark)
 	{
 		s_icons.DeleteImageList();
 		LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(nIconSize), EazyIcons::Count,
 			nIconSize, nIconSize, s_icons, nullptr);
 		s_nIconSize = nIconSize;
+		s_bDark = EazyIcons::g_bDark;
 	}
 	const bool bLastPane = m_nThisPane == pDoc->m_nBuffers - 1;
 	const COLORREF clrBracket = CEColor::GetIntermediateColor(GetColor(COLORINDEX_NORMALTEXT), GetColor(COLORINDEX_SELMARGIN), 0.5f);

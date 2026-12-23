@@ -31,8 +31,8 @@ namespace
 class CNameDlg : public CTrDialog
 {
 public:
-	CNameDlg(CWnd* pParent, const String& title, const String& prompt, const String& name)
-		: CTrDialog(IDD_INPUTBOX, pParent), m_title(title), m_prompt(prompt), m_name(name) {}
+	CNameDlg(CWnd* pParent, const String& title, const String& prompt, const String& name, bool bCheck)
+		: CTrDialog(IDD_INPUTBOX, pParent), m_title(title), m_prompt(prompt), m_name(name), m_bCheck(bCheck) {}
 	const String& GetName() const { return m_name; }
 
 protected:
@@ -51,7 +51,7 @@ protected:
 	{
 		GetDlgItemText(IDC_INPUTBOX_EDIT, m_name);
 		m_name = strutils::trim_ws(m_name);
-		const String error = SessionStore::CheckName(m_name);
+		const String error = m_bCheck ? SessionStore::CheckName(m_name) : _T("");
 		if (!error.empty())
 		{
 			AfxMessageBox(error.c_str(), MB_ICONEXCLAMATION);
@@ -62,6 +62,7 @@ protected:
 
 private:
 	String m_title, m_prompt, m_name;
+	bool m_bCheck;
 };
 
 std::vector<String> GetPinned()
@@ -241,9 +242,9 @@ String GetLastTabsPath()
 	return paths::ConcatPath(paths::GetParentPath(GetFolder(Kind::Workspace)), _T("LastTabs.WinMerge"));
 }
 
-bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name)
+bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name, bool bCheck /*= true*/)
 {
-	CNameDlg dlg(pParent, title, prompt, name);
+	CNameDlg dlg(pParent, title, prompt, name, bCheck);
 	if (dlg.DoModal() != IDOK)
 		return false;
 	name = dlg.GetName();

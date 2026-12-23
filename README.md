@@ -17,6 +17,10 @@ It is a modified version of [WinMerge](https://winmerge.org/) 2.16.60.2. It is n
 - **Tables, pictures, binary files, web pages and archives.**
 - **Sessions and workspaces.** Save a comparison with its rules, or all open tabs together.
 - **Search bar** for all sides, with replace and regular expressions.
+- **Difference list** with review marks, notes and a report.
+- **Other views:** sorted keys, Java without comments, logs without times, file properties, hidden passwords.
+- **Compare with Git** and **release summary** of two version folders.
+- **Light, dark and colour-safe themes**, command search and recovery of unsaved text.
 - **Text formats** with their own file types, tab settings and extra colored words.
 
 | Home | Search |
@@ -26,6 +30,14 @@ It is a modified version of [WinMerge](https://winmerge.org/) 2.16.60.2. It is n
 | Folder compare | Compare rules |
 |---|---|
 | ![Folder compare](Docs/Images/folder-compare.png) | ![Compare rules](Docs/Images/compare-rules.png) |
+
+| Dark theme | Difference list |
+|---|---|
+| ![Dark theme](Docs/Images/dark-theme.png) | ![Difference list](Docs/Images/difference-list.png) |
+
+## Install
+
+Ready-made installers will be on the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page. Until then, [build it yourself](Docs/BUILDING.md). It can be installed beside WinMerge.
 
 ## Documents
 

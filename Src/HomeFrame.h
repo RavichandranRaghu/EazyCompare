@@ -48,6 +48,7 @@ private:
 	};
 	int Scale(int n) const { return MulDiv(n, m_dpi, 96); }
 	bool CreateControls();
+	void UpdateColors();
 	void Layout();
 	void ReadLists();
 	void FillList();

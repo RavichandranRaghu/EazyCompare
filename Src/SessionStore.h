@@ -49,5 +49,5 @@ namespace SessionStore
 	/** @brief File that keeps the tabs of the last run. */
 	String GetLastTabsPath();
 	/** @brief Ask the user for a name. @return false if cancelled. */
-	bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name);
+	bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name, bool bCheck = true);
 }

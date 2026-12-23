@@ -954,6 +954,15 @@
     <ClCompile Include="SessionStore.cpp" />
     <ClCompile Include="RulesPage.cpp" />
     <ClCompile Include="TextFormats.cpp" />
+    <ClCompile Include="FileProperties.cpp" />
+    <ClCompile Include="DiffListBar.cpp" />
+    <ClCompile Include="CommandSearchDlg.cpp" />
+    <ClCompile Include="GitFile.cpp" />
+    <ClCompile Include="Recovery.cpp" />
+    <ClCompile Include="DerivedText.cpp">
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
     <ClCompile Include="TextFormatsDlg.cpp" />
     <ClCompile Include="HomeFrame.cpp" />
     <ClCompile Include="SettingsImport.cpp">
@@ -1601,6 +1610,12 @@
     <ClInclude Include="SessionStore.h" />
     <ClInclude Include="RulesPage.h" />
     <ClInclude Include="TextFormats.h" />
+    <ClInclude Include="FileProperties.h" />
+    <ClInclude Include="DiffListBar.h" />
+    <ClInclude Include="CommandSearchDlg.h" />
+    <ClInclude Include="GitFile.h" />
+    <ClInclude Include="Recovery.h" />
+    <ClInclude Include="DerivedText.h" />
     <ClInclude Include="TextFormatsDlg.h" />
     <ClInclude Include="HomeFrame.h" />
     <ClInclude Include="ColorSchemes.h" />

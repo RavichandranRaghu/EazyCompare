@@ -12,3 +12,9 @@ All changes were made from 2026-12-23. The commit history shows every changed fi
 - Home page, saved sessions and workspaces
 - Compare Rules window, rules for one comparison, Align With and Isolate
 - Text Formats window
+- Content views: properties, sorted keys, plain Java, plain log, hidden passwords
+- Difference list with review marks, notes and report; release summary
+- Compare with Git, command search, team settings, recovery of unsaved text
+- Dark and colour-safe themes with their own icons
+- Folder compare toolbar and columns
+- Own installer and portable ZIP

@@ -97,6 +97,12 @@
 #include "ShortcutKeys.h"
 #include "SessionStore.h"
 #include "RulesPage.h"
+#include "DerivedText.h"
+#include "CommandSearchDlg.h"
+#include "GitFile.h"
+#include "Recovery.h"
+#include "TextFormats.h"
+#include "FileProperties.h"
 #include "TextFormatsDlg.h"
 #include "TextDefinition.h"
 #include "HomeFrame.h"
@@ -107,6 +113,8 @@
 #include <Poco/Logger.h>
 #include <Poco/AsyncChannel.h>
 #include <Poco/SimpleFileChannel.h>
+
+static constexpr UINT_PTR IDT_RECOVERY = 7341; // keeps copies of unsaved text
 
 #if !defined(SM_CXPADDEDBORDER)
 #define SM_CXPADDEDBORDER       92
@@ -397,6 +405,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_NOTIFY(TBN_DROPDOWN, AFX_IDW_MENUBAR, OnMenubarButtonDropDown)
 	ON_NOTIFY(TBN_DROPDOWN, AFX_IDW_TOOLBAR, OnToolbarButtonDropDown)
 	ON_NOTIFY(NM_RCLICK, AFX_IDW_TOOLBAR, OnToolbarRightClick)
+	ON_NOTIFY(RBN_CHEVRONPUSHED, AFX_IDW_REBAR, OnToolbarChevron)
 	ON_COMMAND(ID_EAZY_TOOLBAR_LABELS, OnToolbarLabels)
 	ON_COMMAND(ID_EAZY_SHOW_MINOR, OnShowMinor)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_SHOW_MINOR, OnUpdateShowMinor)
@@ -409,6 +418,20 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_LINE, OnUpdateCopyLine)
 	ON_COMMAND(ID_EAZY_NEW_TAB, OnNewTab)
 	ON_COMMAND(ID_EAZY_HOME, OnHome)
+	ON_COMMAND_RANGE(ID_EAZY_VIEW_PROPERTIES, ID_EAZY_VIEW_DOCUMENT, OnContentView)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_VIEW_PROPERTIES, ID_EAZY_VIEW_DOCUMENT, OnUpdateContentView)
+	ON_COMMAND(ID_EAZY_COMPARE_REGISTRY, OnCompareRegistry)
+	ON_COMMAND_RANGE(ID_EAZY_THEME_LIGHT, ID_EAZY_THEME_COLORSAFE, OnTheme)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_THEME_LIGHT, ID_EAZY_THEME_COLORSAFE, OnUpdateTheme)
+	ON_COMMAND(ID_EAZY_COMMAND_SEARCH, OnCommandSearch)
+	ON_COMMAND(ID_EAZY_RELEASE_SUMMARY, OnReleaseSummary)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_RELEASE_SUMMARY, OnUpdateReleaseSummary)
+	ON_COMMAND_RANGE(ID_EAZY_GIT_LAST, ID_EAZY_GIT_REVISION, OnCompareGit)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_GIT_LAST, ID_EAZY_GIT_REVISION, OnUpdateCompareGit)
+	ON_COMMAND(ID_EAZY_TEAM_EXPORT, OnTeamExport)
+	ON_COMMAND(ID_EAZY_TEAM_IMPORT, OnTeamImport)
+	ON_COMMAND_RANGE(ID_EAZY_VIEW_SECRETS, ID_EAZY_VIEW_SECRETS, OnContentView)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_VIEW_SECRETS, OnUpdateContentView)
 	ON_COMMAND(ID_EAZY_FORMATS, OnTextFormats)
 	ON_COMMAND(ID_EAZY_SAVE_SESSION, OnSaveSession)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_SAVE_SESSION, OnUpdateSaveSession)
@@ -635,6 +658,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		ShowOutputPane(true);
 
 	UpdateSystemMenu();
+	SetTimer(IDT_RECOVERY, 20000, nullptr);
 
 	return 0;
 }
@@ -662,6 +686,13 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 
 		OnUpdateFrameTitle(FALSE);
 	}
+	else if (nIDEvent == IDT_RECOVERY)
+	{
+		std::vector<CMergeDoc*> docs;
+		for (auto pMergeDoc : GetAllMergeDocs())
+			docs.push_back(pMergeDoc);
+		Recovery::SaveCopies(docs);
+	}
 	else if (nIDEvent == IDT_FLUSHLOG)
 	{
 		KillTimer(nIDEvent);
@@ -671,6 +702,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 
 void CMainFrame::OnDestroy(void)
 {
+	Recovery::RemoveOwnCopies();
 	SavePosition();
 	if (m_pDropHandler != nullptr)
 		RevokeDragDrop(m_hWnd);
@@ -3299,11 +3331,12 @@ BOOL CMainFrame::CreateToolbar()
 	if (SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof ncm, &ncm, 0) && m_fontToolbar.CreateFontIndirect(&ncm.lfMenuFont))
 		m_wndToolBar.SetFont(&m_fontToolbar);
 
+	EazyIcons::g_bDark = WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE)) == DarkMode::DarkModeType::dark;
 	LoadToolbarImages();
 	UpdateToolbar();
 
 	m_wndReBar.AddBar(&m_wndMenuBar, nullptr, nullptr, RBBS_NOGRIPPER | RBBS_FIXEDBMP);
-	m_wndReBar.AddBar(&m_wndToolBar, nullptr, nullptr, RBBS_NOGRIPPER | RBBS_FIXEDBMP | RBBS_BREAK);
+	m_wndReBar.AddBar(&m_wndToolBar, nullptr, nullptr, RBBS_NOGRIPPER | RBBS_FIXEDBMP | RBBS_BREAK | RBBS_USECHEVRON);
 
 	if (!GetOptionsMgr()->GetBool(OPT_SHOW_TOOLBAR))
 	{
@@ -3342,7 +3375,7 @@ void CMainFrame::LoadToolbarImages()
 	CToolBarCtrl& BarCtrl = m_wndToolBar.GetToolBarCtrl();
 	CImageList imgEnabled, imgDisabled;
 	if (!LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(toolbarNewImgSize), ToolbarButtons::GetToolbarImageCount(),
-		toolbarNewImgSize, toolbarNewImgSize, imgEnabled, &imgDisabled))
+		toolbarNewImgSize, toolbarNewImgSize, imgEnabled, &imgDisabled, EazyIcons::g_bDark))
 	{
 		TRACE(_T("LoadToolbarImages: failed to load toolbar resource %u\n"), EazyIcons::GetStripResource(toolbarNewImgSize));
 		return;
@@ -3451,6 +3484,26 @@ void CMainFrame::UpdateToolbar()
 	barCtrl.SetRedraw(TRUE);
 
 	m_toolbarButtons = std::move(toolbarIcons);
+
+	// Width of all buttons, so that a menu can be offered for those that do not fit
+	if (m_wndReBar.m_hWnd != nullptr && barCtrl.GetButtonCount() > 0)
+	{
+		CRect rcLast;
+		barCtrl.GetItemRect(barCtrl.GetButtonCount() - 1, &rcLast);
+		CReBarCtrl& rebar = m_wndReBar.GetReBarCtrl();
+		for (unsigned i = 0; i < rebar.GetBandCount(); ++i)
+		{
+			REBARBANDINFO rbbi{ sizeof rbbi, RBBIM_CHILD };
+			rebar.GetBandInfo(i, &rbbi);
+			if (rbbi.hwndChild != m_wndToolBar.m_hWnd)
+				continue;
+			rbbi.fMask = RBBIM_IDEALSIZE | RBBIM_CHILDSIZE;
+			rbbi.cxIdeal = rcLast.right;
+			rbbi.cxMinChild = 0;
+			rbbi.cyMinChild = GetToolbarButtonSize().cy;
+			rebar.SetBandInfo(i, &rbbi);
+		}
+	}
 }
 
 /**
@@ -3957,6 +4010,42 @@ void CMainFrame::OnToolbarRightClick(NMHDR*, LRESULT* pResult)
 	*pResult = 1;
 }
 
+/** @brief Menu with the toolbar buttons that do not fit in the window. */
+void CMainFrame::OnToolbarChevron(NMHDR* pNMHDR, LRESULT* pResult)
+{
+	*pResult = 0;
+	const auto* pNM = reinterpret_cast<NMREBARCHEVRON*>(pNMHDR);
+	CToolBarCtrl& barCtrl = m_wndToolBar.GetToolBarCtrl();
+	CRect rcBar;
+	m_wndToolBar.GetClientRect(&rcBar);
+	CRect rcMenu(pNM->rc);
+	m_wndReBar.ClientToScreen(&rcMenu);
+	CMenu menu;
+	menu.CreatePopupMenu();
+	for (int i = 0; i < barCtrl.GetButtonCount(); ++i)
+	{
+		TBBUTTON button{};
+		CRect rcButton;
+		barCtrl.GetButton(i, &button);
+		barCtrl.GetItemRect(i, &rcButton);
+		if (rcButton.right <= rcBar.right)
+			continue;
+		if ((button.fsStyle & TBSTYLE_SEP) != 0)
+		{
+			if (menu.GetMenuItemCount() > 0)
+				menu.AppendMenu(MF_SEPARATOR);
+			continue;
+		}
+		menu.AppendMenu(MF_STRING | ((button.fsState & TBSTATE_ENABLED) != 0 ? 0 : MF_GRAYED) | ((button.fsState & TBSTATE_CHECKED) != 0 ? MF_CHECKED : 0),
+			button.idCommand, ToolbarButtons::GetToolbarLabel(button.idCommand).c_str());
+	}
+	const UINT nID = menu.TrackPopupMenu(TPM_RIGHTALIGN | TPM_RIGHTBUTTON | TPM_NONOTIFY | TPM_RETURNCMD, rcMenu.right, rcMenu.bottom, this);
+	if (nID == ID_EAZY_SESSIONS || nID == ID_EAZY_FORMAT)
+		ShowToolbarMenu(nID, CRect(rcMenu.left, rcMenu.bottom, rcMenu.right, rcMenu.bottom));
+	else if (nID != 0)
+		PostMessage(WM_COMMAND, nID);
+}
+
 void CMainFrame::OnToolbarLabels()
 {
 	GetOptionsMgr()->SaveOption(OPT_TOOLBAR_LABELS, !GetOptionsMgr()->GetBool(OPT_TOOLBAR_LABELS));
@@ -4118,6 +4207,341 @@ void CMainFrame::OnTextFormats()
 			pMergeDoc->RefreshOptions();
 	}, this);
 	dlg.DoModal();
+}
+
+/** @brief Whole text of one side of a text comparison. */
+static String GetSideText(CMergeDoc* pDoc, int pane)
+{
+	String text;
+	CDiffTextBuffer* pBuf = pDoc->m_ptBuf[pane].get();
+	for (int nLine = 0; nLine < pBuf->GetLineCount(); ++nLine)
+	{
+		if ((pBuf->GetLineFlags(nLine) & LF_GHOST) == 0 && pBuf->GetFullLineLength(nLine) > 0)
+			text.append(pBuf->GetLineChars(nLine), pBuf->GetFullLineLength(nLine));
+	}
+	return text;
+}
+
+/** @brief Compare the open files in another form in a new tab. */
+void CMainFrame::OnContentView(UINT nID)
+{
+	IMergeDoc* pMergeDoc = GetActiveIMergeDoc();
+	if (pMergeDoc == nullptr)
+		return;
+	const int nFiles = pMergeDoc->GetFileCount();
+	const tchar_t* plugin = nullptr;
+	switch (nID)
+	{
+	case ID_EAZY_VIEW_TIDYXML:  plugin = _T("PrettifyXML"); break;
+	case ID_EAZY_VIEW_TIDYJSON: plugin = _T("PrettifyJSON"); break;
+	case ID_EAZY_VIEW_TIDYYAML: plugin = _T("PrettifyYAML"); break;
+	case ID_EAZY_VIEW_TIDYHTML: plugin = _T("PrettifyHTML"); break;
+	case ID_EAZY_VIEW_CLASS:    plugin = _T("DecompileJVM"); break;
+	case ID_EAZY_VIEW_DOCUMENT: plugin = _T("ApacheTika"); break;
+	}
+	if (plugin != nullptr)
+	{
+		PathContext files;
+		fileopenflags_t dwFlags[3]{};
+		String descriptions[3];
+		for (int i = 0; i < nFiles; ++i)
+		{
+			files.SetPath(i, pMergeDoc->GetPath(i), false);
+			dwFlags[i] = FFILEOPEN_NOMRU;
+			descriptions[i] = pMergeDoc->GetDescription(i);
+		}
+		PackingInfo infoUnpacker(plugin);
+		DoFileOrFolderOpen(&files, dwFlags, descriptions, _T(""), nullptr, &infoUnpacker, nullptr, -static_cast<int>(ID_MERGE_COMPARE_TEXT));
+		return;
+	}
+	auto* pTextDoc = dynamic_cast<CMergeDoc*>(pMergeDoc);
+	String texts[3], descriptions[3], ext = _T(".txt");
+	for (int i = 0; i < nFiles; ++i)
+	{
+		const String path = pMergeDoc->GetPath(i);
+		String kind;
+		switch (nID)
+		{
+		case ID_EAZY_VIEW_PROPERTIES:
+			texts[i] = FileProperties::GetText(path);
+			kind = _("properties");
+			break;
+		case ID_EAZY_VIEW_SORTED:
+			ext = paths::FindExtension(path);
+			kind = _("sorted keys");
+			if (!DerivedText::SortKeys(GetSideText(pTextDoc, i), ext, texts[i]))
+			{
+				AfxMessageBox(strutils::format_string1(_("The keys of this file cannot be read: %1\nCheck the file with Compare Content As > Tidy."), path).c_str(), MB_ICONEXCLAMATION);
+				return;
+			}
+			break;
+		case ID_EAZY_VIEW_JAVA:
+			ext = _T(".java");
+			kind = _("plain Java");
+			texts[i] = DerivedText::PlainJava(GetSideText(pTextDoc, i));
+			break;
+		case ID_EAZY_VIEW_SECRETS:
+			ext = paths::FindExtension(path);
+			kind = _("secrets hidden");
+			texts[i] = DerivedText::HideSecrets(GetSideText(pTextDoc, i));
+			break;
+		case ID_EAZY_VIEW_LOG:
+			ext = paths::FindExtension(path);
+			kind = _("plain log");
+			texts[i] = DerivedText::PlainLog(GetSideText(pTextDoc, i));
+			break;
+		}
+		const String name = path.empty() ? pMergeDoc->GetDescription(i) : paths::FindFileName(path);
+		descriptions[i] = name + _T(" (") + kind + _T(")");
+	}
+	ShowTextMergeDoc(nullptr, nFiles, texts, descriptions, ext);
+	// This text was made by the program, so changes to it would be lost
+	if (auto* pNewDoc = dynamic_cast<CMergeDoc*>(GetActiveIMergeDoc()); pNewDoc != nullptr && pNewDoc != pTextDoc)
+		for (int i = 0; i < pNewDoc->m_nBuffers; ++i)
+			pNewDoc->m_ptBuf[i]->SetReadOnly(true);
+}
+
+void CMainFrame::OnUpdateContentView(CCmdUI* pCmdUI)
+{
+	IMergeDoc* pMergeDoc = GetActiveIMergeDoc();
+	const bool bNeedsText = pCmdUI->m_nID == ID_EAZY_VIEW_SORTED || pCmdUI->m_nID == ID_EAZY_VIEW_JAVA || pCmdUI->m_nID == ID_EAZY_VIEW_LOG || pCmdUI->m_nID == ID_EAZY_VIEW_SECRETS;
+	bool bEnable = pMergeDoc != nullptr && (!bNeedsText || dynamic_cast<CMergeDoc*>(pMergeDoc) != nullptr);
+	if (bEnable && !bNeedsText)
+		for (int i = 0; i < pMergeDoc->GetFileCount(); ++i)
+			bEnable = bEnable && !pMergeDoc->GetPath(i).empty();
+	pCmdUI->Enable(bEnable);
+}
+
+/** @brief Compare two registry keys as text. The registry is only read. */
+void CMainFrame::OnCompareRegistry()
+{
+	PathContext keys;
+	String key = _T("HKEY_CURRENT_USER\\Software");
+	for (int i = 0; i < 2; ++i)
+	{
+		if (!SessionStore::AskName(this, _("Compare Registry"), i == 0 ? _("First registry key. The registry is only read.") : _("Second registry key:"), key, false))
+			return;
+		keys.SetPath(i, _T("reg:") + key, false);
+	}
+	fileopenflags_t dwFlags[3] = { FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_READONLY | FFILEOPEN_NOMRU };
+	DoFileOrFolderOpen(&keys, dwFlags);
+}
+
+void CMainFrame::OnTheme(UINT nID)
+{
+	if (nID == ID_EAZY_THEME_LIGHT || nID == ID_EAZY_THEME_COLORSAFE)
+	{
+		GetOptionsMgr()->SaveOption(OPT_COLOR_MODE, 0);
+		GetOptionsMgr()->SaveOption(OPT_COLOR_SCHEME, nID == ID_EAZY_THEME_LIGHT ? String(_T("Eazy Light")) : String(_T("Eazy Colour-Safe")));
+	}
+	else
+	{
+		GetOptionsMgr()->SaveOption(OPT_COLOR_MODE, nID == ID_EAZY_THEME_DARK ? 1 : 2);
+	}
+	ReloadTheme();
+}
+
+void CMainFrame::OnUpdateTheme(CCmdUI* pCmdUI)
+{
+	const int nMode = GetOptionsMgr()->GetInt(OPT_COLOR_MODE);
+	const String scheme = GetOptionsMgr()->GetString(OPT_COLOR_SCHEME);
+	bool bCheck = false;
+	switch (pCmdUI->m_nID)
+	{
+	case ID_EAZY_THEME_LIGHT:     bCheck = nMode == 0 && scheme == _T("Eazy Light"); break;
+	case ID_EAZY_THEME_COLORSAFE: bCheck = nMode == 0 && scheme == _T("Eazy Colour-Safe"); break;
+	case ID_EAZY_THEME_DARK:      bCheck = nMode == 1; break;
+	case ID_EAZY_THEME_SYSTEM:    bCheck = nMode == 2; break;
+	}
+	pCmdUI->Enable(pCmdUI->m_nID == ID_EAZY_THEME_LIGHT || pCmdUI->m_nID == ID_EAZY_THEME_COLORSAFE || DarkMode::isExperimentalSupported());
+	pCmdUI->SetRadio(bCheck);
+}
+
+void CMainFrame::OnCommandSearch()
+{
+	CCommandSearchDlg dlg(m_wndMenuBar.GetMenuHandle(), this);
+	if (dlg.DoModal() == IDOK)
+		PostMessage(WM_COMMAND, dlg.GetCommand());
+}
+
+static String EscapeForHtml(String text)
+{
+	strutils::replace(text, _T("&"), _T("&amp;"));
+	strutils::replace(text, _T("<"), _T("&lt;"));
+	strutils::replace(text, _T(">"), _T("&gt;"));
+	return text;
+}
+
+/** @brief Write the added, removed and changed files of two versions as a web page. */
+void CMainFrame::OnReleaseSummary()
+{
+	auto* pDirDoc = dynamic_cast<CDirDoc*>(GetActiveFrame()->GetActiveDocument());
+	if (pDirDoc == nullptr || !pDirDoc->HasDiffs())
+		return;
+	const CDiffContext& ctxt = pDirDoc->GetDiffContext();
+	const int nLast = ctxt.GetCompareDirs() - 1;
+	std::vector<String> added, removed, changed;
+	int nSame = 0;
+	for (DIFFITEM* pos = ctxt.GetFirstDiffPosition(); pos != nullptr; )
+	{
+		const DIFFITEM& di = ctxt.GetNextDiffPosition(pos);
+		const bool bFirst = di.diffcode.exists(0), bLast = di.diffcode.exists(nLast);
+		if (di.diffcode.isDirectory() || di.diffcode.isResultFiltered() || (!bFirst && !bLast))
+			continue;
+		const int nSide = bLast ? nLast : 0;
+		const String name = paths::ConcatPath(di.diffFileInfo[nSide].path.get(), di.diffFileInfo[nSide].filename.get());
+		if (!bFirst)
+			added.push_back(name);
+		else if (!bLast)
+			removed.push_back(name);
+		else if (di.diffcode.isResultDiff())
+			changed.push_back(name);
+		else
+			++nSame;
+	}
+	String path = _T("Release Summary.html");
+	if (!SelectFile(m_hWnd, path, false, path.c_str(), _("Save Release Summary"), _("Web Pages (*.html)|*.html||"), _T(".html")))
+		return;
+	UniStdioFile file;
+	if (!file.OpenCreateUtf8(path))
+	{
+		AfxMessageBox(_("The file cannot be written.").c_str(), MB_ICONEXCLAMATION);
+		return;
+	}
+	String html = _T("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>") + EscapeForHtml(_("Release Summary")) +
+		_T("</title><style>body{font:10pt 'Segoe UI',sans-serif;margin:24px}td{padding:3px 24px 3px 0}li{font:9pt Consolas,monospace;margin:2px 0}h2{font-size:12pt;margin-top:24px}</style></head><body><h1>") +
+		EscapeForHtml(_("Release Summary")) + _T("</h1><table><tr><td>") + EscapeForHtml(_("Old version")) + _T("</td><td>") + EscapeForHtml(ctxt.GetPath(0)) + _T("</td></tr><tr><td>") +
+		EscapeForHtml(_("New version")) + _T("</td><td>") + EscapeForHtml(ctxt.GetPath(nLast)) + _T("</td></tr></table><table>");
+	const std::pair<String, const std::vector<String>*> groups[] = { { _("Added files"), &added }, { _("Removed files"), &removed }, { _("Changed files"), &changed } };
+	for (const auto& [title, files] : groups)
+		html += _T("<tr><td>") + EscapeForHtml(title) + _T("</td><td>") + strutils::to_str(files->size()) + _T("</td></tr>");
+	html += _T("<tr><td>") + EscapeForHtml(_("Files that are the same")) + _T("</td><td>") + strutils::to_str(nSame) + _T("</td></tr></table>\n");
+	for (const auto& [title, files] : groups)
+	{
+		if (files->empty())
+			continue;
+		html += _T("<h2>") + EscapeForHtml(title) + _T("</h2><ul>\n");
+		for (const auto& name : *files)
+			html += _T("<li>") + EscapeForHtml(name) + _T("</li>\n");
+		html += _T("</ul>\n");
+	}
+	file.WriteString(html + _T("</body></html>\n"));
+	file.Close();
+	ShellExecute(m_hWnd, _T("open"), path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+}
+
+void CMainFrame::OnUpdateReleaseSummary(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable(GetFrameType(GetActiveFrame()) == FRAME_FOLDER);
+}
+
+/** @brief Compare the file in use with an older version from Git. */
+void CMainFrame::OnCompareGit(UINT nID)
+{
+	IMergeDoc* pMergeDoc = GetActiveIMergeDoc();
+	if (pMergeDoc == nullptr)
+		return;
+	const String path = pMergeDoc->GetPath((std::max)(GetSideInUse(), 0));
+	String revision = _T("HEAD");
+	if (nID == ID_EAZY_GIT_REVISION && !SessionStore::AskName(this, _("Compare with Git"), _("Branch, tag or commit, for example main or HEAD~1:"), revision, false))
+		return;
+	auto tempFile = std::make_shared<TempFile>();
+	const String target = tempFile->Create(_T("git_"), paths::FindExtension(path));
+	m_tempFiles.push_back(tempFile);
+	const String error = GitFile::Export(path, revision, target);
+	if (!error.empty())
+	{
+		AfxMessageBox(error.c_str(), MB_ICONEXCLAMATION);
+		return;
+	}
+	PathContext files;
+	files.SetPath(0, target, false);
+	files.SetPath(1, path, false);
+	const fileopenflags_t dwFlags[3] = { FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_NOMRU };
+	const String descriptions[3] = { paths::FindFileName(path) + _T(" (") + revision + _T(")") };
+	DoFileOrFolderOpen(&files, dwFlags, descriptions);
+}
+
+void CMainFrame::OnUpdateCompareGit(CCmdUI* pCmdUI)
+{
+	IMergeDoc* pMergeDoc = GetActiveIMergeDoc();
+	const String path = pMergeDoc != nullptr ? pMergeDoc->GetPath((std::max)(GetSideInUse(), 0)) : String();
+	pCmdUI->Enable(!path.empty() && !paths::IsURLorCLSID(path));
+}
+
+static const String* const TeamOptions[] = { &OPT_CMP_IGNORE_WHITESPACE, &OPT_CMP_IGNORE_BLANKLINES, &OPT_CMP_FILTER_COMMENTLINES, &OPT_CMP_IGNORE_CASE,
+	&OPT_CMP_IGNORE_NUMBERS, &OPT_CMP_IGNORE_EOL, &OPT_CMP_IGNORE_MISSING_TRAILING_EOL, &OPT_CMP_IGNORE_LINE_BREAKS, &OPT_CMP_IGNORE_CODEPAGE,
+	&OPT_CMP_DIFF_ALGORITHM, &OPT_CMP_INDENT_HEURISTIC, &OPT_CMP_MOVED_BLOCKS, &OPT_CMP_ALIGN_SIMILAR_LINES, &OPT_TAB_SIZE, &OPT_TAB_TYPE };
+
+/** @brief Save rules and text formats for other people. Paths and names are not included. */
+void CMainFrame::OnTeamExport()
+{
+	String path = _T("EazyTeam.ini");
+	if (!SelectFile(m_hWnd, path, false, path.c_str(), _("Save Team Settings"), _("Team Settings (*.ini)|*.ini||"), _T(".ini")))
+		return;
+	bool bOk = TextFormats::Export(path) >= 0;
+	for (const String* option : TeamOptions)
+	{
+		const varprop::VariantValue value = GetOptionsMgr()->Get(*option);
+		const int nValue = value.GetType() == varprop::VT_BOOL ? (value.GetBool() ? 1 : 0) : value.GetInt();
+		bOk = bOk && WritePrivateProfileString(_T("Rules"), paths::FindFileName(*option).c_str(), strutils::to_str(nValue).c_str(), path.c_str());
+	}
+	AfxMessageBox(bOk ? _("The team settings were saved.").c_str() : _("The file cannot be written.").c_str(), bOk ? MB_ICONINFORMATION : MB_ICONEXCLAMATION);
+}
+
+void CMainFrame::OnTeamImport()
+{
+	String path;
+	if (!SelectFile(m_hWnd, path, true, nullptr, _("Load Team Settings"), _("Team Settings (*.ini)|*.ini||"), _T(".ini")))
+		return;
+	if (AfxMessageBox(_("Your compare rules and the text formats in this file will be replaced. Continue?").c_str(), MB_ICONQUESTION | MB_YESNO) != IDYES)
+		return;
+	for (const String* option : TeamOptions)
+	{
+		tchar_t buffer[32]{};
+		GetPrivateProfileString(_T("Rules"), paths::FindFileName(*option).c_str(), _T(""), buffer, static_cast<DWORD>(std::size(buffer)), path.c_str());
+		if (buffer[0] == 0)
+			continue;
+		if (GetOptionsMgr()->Get(*option).GetType() == varprop::VT_BOOL)
+			GetOptionsMgr()->SaveOption(*option, _ttoi(buffer) != 0);
+		else
+			GetOptionsMgr()->SaveOption(*option, std::clamp(_ttoi(buffer), 0, 64));
+	}
+	TextFormats::Import(path);
+	ApplyDiffOptions(true);
+}
+
+void CMainFrame::OfferRecovery()
+{
+	const auto entries = Recovery::FindLost();
+	if (entries.empty())
+		return;
+	String names;
+	for (size_t i = 0; i < entries.size() && i < 10; ++i)
+		names += _T("\n") + (entries[i].original.empty() ? _("Untitled") : entries[i].original);
+	const int nAnswer = AfxMessageBox((_("Eazy Compare did not end normally. Unsaved text was kept for:") + names + _T("\n\n") +
+		_("Yes: compare it with the files now; it is kept until you choose No.\nNo: delete it.\nCancel: ask again next time.")).c_str(), MB_ICONQUESTION | MB_YESNOCANCEL);
+	if (nAnswer == IDCANCEL)
+		return;
+	if (nAnswer == IDYES)
+	{
+		for (const auto& entry : entries)
+		{
+			// Work on a copy, so that the kept text stays until the next normal start
+			auto tempFile = std::make_shared<TempFile>();
+			const String copy = tempFile->Create(_T("lost_"), paths::FindExtension(entry.original));
+			m_tempFiles.push_back(tempFile);
+			CopyFile(entry.copy.c_str(), copy.c_str(), FALSE);
+			PathContext files;
+			files.SetPath(0, copy, false);
+			files.SetPath(1, entry.original, false);
+			const fileopenflags_t dwFlags[3] = { FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_NOMRU };
+			const String descriptions[3] = { _("Recovered text") };
+			DoFileOrFolderOpen(&files, dwFlags, descriptions);
+		}
+		return;
+	}
+	Recovery::Remove(entries);
 }
 
 void CMainFrame::OnHome()
@@ -5241,6 +5665,53 @@ void CMainFrame::OnSysCommand(UINT nID, LPARAM lParam)
 	__super::OnSysCommand(nID, lParam);
 }
 
+void CMainFrame::ReloadTheme()
+{
+	const DarkMode::DarkModeType dmTypeNew =
+		WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+	EazyIcons::g_bDark = dmTypeNew == DarkMode::DarkModeType::dark;
+	const String path = ColorSchemes::GetColorSchemePath(dmTypeNew == DarkMode::DarkModeType::dark ?
+		GetOptionsMgr()->GetString(OPT_COLOR_SCHEME_DARK) : GetOptionsMgr()->GetString(OPT_COLOR_SCHEME));
+	SysColorHook::Unhook(AfxGetInstanceHandle());
+	GetOptionsMgr()->ImportOptions(path);
+	GetOptionsMgr()->SaveOption(OPT_COLOR_MODE_EFFECTIVE, dmTypeNew == DarkMode::DarkModeType::dark ? 1 : 0);
+
+	Options::SyntaxColors::Load(GetOptionsMgr(), theApp.GetMainSyntaxColors());
+
+	DarkMode::setDarkModeConfigEx(static_cast<UINT>(dmTypeNew));
+	DarkMode::setDefaultColors(true);
+	DarkMode::setDarkTitleBarEx(m_hWnd, true);
+	CMergeApp::ReloadCustomSysColors();
+
+	// Update all dirdoc settings
+	for (auto pMergeDoc : GetAllMergeDocs())
+		pMergeDoc->RefreshOptions();
+	for (auto pDirDoc : GetAllDirDocs())
+		pDirDoc->RefreshOptions();
+	for (auto pHexMergeDoc : GetAllHexMergeDocs())
+		pHexMergeDoc->RefreshOptions();
+	for (auto pImgMergeFrame : GetAllImgMergeFrames())
+		pImgMergeFrame->RefreshOptions();
+	for (auto pWebPageDiffFrame : GetAllWebPageDiffFrames())
+		pWebPageDiffFrame->RefreshOptions();
+	for (auto pOpenDoc : GetAllOpenDocs())
+		pOpenDoc->RefreshOptions();
+
+	AfxGetMainWnd()->SendMessage(WM_SYSCOLORCHANGE);
+	RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ERASE | RDW_ALLCHILDREN);
+	LoadToolbarImages();
+	// Scroll bars of windows that are already open
+	EnumChildWindows(m_hWnd, [](HWND hWnd, LPARAM) -> BOOL {
+		tchar_t name[32]{};
+		::GetClassName(hWnd, name, 32);
+		if (_tcsicmp(name, _T("ScrollBar")) == 0 || (::GetWindowLong(hWnd, GWL_STYLE) & (WS_HSCROLL | WS_VSCROLL)) != 0)
+			SetWindowTheme(hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr);
+		return TRUE;
+	}, 0);
+	CHomeFrame::RefreshAll();
+	RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
+}
+
 /**
  * @brief Called when the system settings change.
  */
@@ -5254,35 +5725,7 @@ void CMainFrame::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 			WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
 		if (dmTypeNew != dmTypeOld)
 		{
-			const String path = ColorSchemes::GetColorSchemePath(dmTypeNew == DarkMode::DarkModeType::dark ?
-				GetOptionsMgr()->GetString(OPT_COLOR_SCHEME_DARK) : GetOptionsMgr()->GetString(OPT_COLOR_SCHEME));
-			SysColorHook::Unhook(AfxGetInstanceHandle());
-			GetOptionsMgr()->ImportOptions(path);
-			GetOptionsMgr()->SaveOption(OPT_COLOR_MODE_EFFECTIVE, dmTypeNew == DarkMode::DarkModeType::dark ? 1 : 0);
-
-			Options::SyntaxColors::Load(GetOptionsMgr(), theApp.GetMainSyntaxColors());
-
-			DarkMode::setDarkModeConfigEx(static_cast<UINT>(dmTypeNew));
-			DarkMode::setDefaultColors(true);
-			DarkMode::setDarkTitleBarEx(m_hWnd, true);
-			CMergeApp::ReloadCustomSysColors();
-
-			// Update all dirdoc settings
-			for (auto pMergeDoc : GetAllMergeDocs())
-				pMergeDoc->RefreshOptions();
-			for (auto pDirDoc : GetAllDirDocs())
-				pDirDoc->RefreshOptions();
-			for (auto pHexMergeDoc : GetAllHexMergeDocs())
-				pHexMergeDoc->RefreshOptions();
-			for (auto pImgMergeFrame : GetAllImgMergeFrames())
-				pImgMergeFrame->RefreshOptions();
-			for (auto pWebPageDiffFrame : GetAllWebPageDiffFrames())
-				pWebPageDiffFrame->RefreshOptions();
-			for (auto pOpenDoc : GetAllOpenDocs())
-				pOpenDoc->RefreshOptions();
-
-			AfxGetMainWnd()->SendMessage(WM_SYSCOLORCHANGE);
-			RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ERASE | RDW_ALLCHILDREN);
+			ReloadTheme();
 		}
 	}
 	__super::OnSettingChange(uFlags, lpszSection);

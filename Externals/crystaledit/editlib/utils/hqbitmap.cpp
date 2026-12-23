@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: BSL-1.0
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: BSL-1.0
 // Copyright (c) 2020 Takashi Sawanaka
 //
 // Use, modification and distribution are subject to the 
@@ -39,7 +39,7 @@ static HBITMAP CreateHBITMAPFromPARGB(const BYTE* pPixels, int width, int height
 	return hBitmap;
 }
 
-bool LoadPngResourceToImageList(HINSTANCE hInstance, int nIDResource, int nIconCount, int nNewWidth, int nNewHeight, CImageList& imageList, CImageList* pGrayscaleImageList)
+bool LoadPngResourceToImageList(HINSTANCE hInstance, int nIDResource, int nIconCount, int nNewWidth, int nNewHeight, CImageList& imageList, CImageList* pGrayscaleImageList, bool bDarkWindow /*= false*/)
 {
 	if (nIconCount <= 0 || nNewWidth <= 0 || nNewHeight <= 0)
 		return false;
@@ -101,7 +101,8 @@ bool LoadPngResourceToImageList(HINSTANCE hInstance, int nIDResource, int nIconC
 			if (grow)
 			{
 				BYTE* gp = grow + x * 4;
-				const BYTE gray = static_cast<BYTE>(
+				// On a dark window the disabled icons are darker instead of lighter
+				const BYTE gray = bDarkWindow ? static_cast<BYTE>((pb * 29 + pg * 150 + pr * 77) / 640) : static_cast<BYTE>(
 					(static_cast<int>(0.114 * 256) * (((255 - pb) >> 1) + pb)
 						+ static_cast<int>(0.587 * 256) * (((255 - pg) >> 1) + pg)
 						+ static_cast<int>(0.299 * 256) * (((255 - pr) >> 1) + pr)) >> 8);

@@ -42,8 +42,6 @@ BOOL CLineDetailsBar::Create(CWnd* pParentWnd, UINT nID)
 	const CString className = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(nullptr, IDC_ARROW));
 	if (!CWnd::Create(className, _T(""), WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_HSCROLL, CRect(0, 0, 0, 0), pParentWnd, nID))
 		return FALSE;
-	const int size = GetSystemMetrics(SM_CXSMICON);
-	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(size), EazyIcons::Count, size, size, m_icons, nullptr);
 	RefreshOptions();
 	return TRUE;
 }
@@ -57,6 +55,9 @@ void CLineDetailsBar::RefreshOptions()
 	if (lf.lfHeight == 0)
 		lf = theApp.m_lfDiff;
 	m_lf = lf;
+	const int size = GetSystemMetrics(SM_CXSMICON);
+	m_icons.DeleteImageList();
+	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(size), EazyIcons::Count, size, size, m_icons, nullptr);
 	m_font.DeleteObject();
 	m_font.CreateFontIndirect(&lf);
 	CClientDC dc(this);

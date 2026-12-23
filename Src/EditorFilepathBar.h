@@ -170,6 +170,8 @@ private:
 	int m_dpi = 96;
 	std::pair<int, int> m_hot{ -1, HitNone };
 	bool m_bInfoRow = false;
+	bool m_bDarkIcons = false;
+	void LoadIcons();
 	CImageList m_icons, m_iconsDisabled;
 	std::function<HeaderFileInfo(int pane)> m_getInfoCallbackfunc;
 	std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> m_infoClickCallbackfunc;

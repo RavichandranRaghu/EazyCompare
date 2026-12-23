@@ -225,6 +225,10 @@ public:
 	void UpdateResources();
 	void ApplyDiffOptions(bool bUseForAll = false);
 	void OpenHome();
+	/** @brief Load the colors of the chosen theme and draw everything again. */
+	void ReloadTheme();
+	/** @brief Offer unsaved text of a program that did not end normally. */
+	void OfferRecovery();
 	/** @brief Show the filters, or the compare rules with the text filters. */
 	void ShowFilters(bool bRules);
 	/** @brief Save the open comparisons in a project file. */
@@ -478,6 +482,7 @@ protected:
 	afx_msg void OnToolbarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnToolbarRightClick(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnToolbarLabels();
+	afx_msg void OnToolbarChevron(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnShowMinor();
 	afx_msg void OnUpdateShowMinor(CCmdUI* pCmdUI);
 	afx_msg void OnRules();
@@ -489,6 +494,18 @@ protected:
 	afx_msg void OnUpdateCopyLine(CCmdUI* pCmdUI);
 	afx_msg void OnNewTab();
 	afx_msg void OnHome();
+	afx_msg void OnContentView(UINT nID);
+	afx_msg void OnUpdateContentView(CCmdUI* pCmdUI);
+	afx_msg void OnCompareRegistry();
+	afx_msg void OnTheme(UINT nID);
+	afx_msg void OnUpdateTheme(CCmdUI* pCmdUI);
+	afx_msg void OnCommandSearch();
+	afx_msg void OnReleaseSummary();
+	afx_msg void OnUpdateReleaseSummary(CCmdUI* pCmdUI);
+	afx_msg void OnCompareGit(UINT nID);
+	afx_msg void OnUpdateCompareGit(CCmdUI* pCmdUI);
+	afx_msg void OnTeamExport();
+	afx_msg void OnTeamImport();
 	afx_msg void OnTextFormats();
 	afx_msg void OnSaveSession();
 	afx_msg void OnUpdateSaveSession(CCmdUI* pCmdUI);
