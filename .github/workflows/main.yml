@@ -6,13 +6,15 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     if: "!contains(github.event.head_commit.message, 'skip ci')"
-    
-    runs-on: windows-latest
+    runs-on: windows-2022
 
-    steps:  
+    steps:
     - name: Configure Git for long paths
       run: git config --global core.longpaths true
 
@@ -26,19 +28,29 @@ jobs:
         path: Build/WinMergeDownloadDeps
         key: WinMergeDownloadDeps
 
+    - name: Add MSBuild to PATH
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Get helper programs
+      run: .\DownloadDeps.cmd
+
     - name: Build
       run: |
-        .\DownloadDeps.cmd
-        .\BuildAll.cmd x64 -ci
+        $env:PATH = "$PWD;$env:PATH"
+        msbuild WinMerge.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
 
-    - name: Upload zip
+    - name: Test
+      working-directory: Testing/GoogleTest/UnitTests
+      run: .\UnitTests.exe --gtest_brief=1
+
+    - name: Make installer and portable ZIP
+      run: .\Installer\EazyCompare\MakePackage.ps1
+
+    - name: Upload packages
       uses: actions/upload-artifact@v4
       with:
-        name: WinMerge-x64.zip
-        path: Build/Releases/*.zip
-
-    - name: Upload installer
-      uses: actions/upload-artifact@v4
-      with:
-        name: WinMerge-x64-Setup-x64.exe
-        path: Build/Releases/*.exe
+        name: EazyCompare-x64
+        path: |
+          Build/EazyCompare/*.zip
+          Build/EazyCompare/*.exe
+          Build/EazyCompare/SHA256.txt
