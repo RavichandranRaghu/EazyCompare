@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  SyntaxColors.cpp
  *
  * @brief Implementation for SyntaxColors class.
@@ -105,31 +105,34 @@ void SyntaxColors::SetDefaults()
 
 			// Hardcoded defaults
 		case COLORINDEX_PREPROCESSOR:
-			color = { 0, 128, 192 };
+			color = { 106, 63, 160 };
 			break;
 		case COLORINDEX_COMMENT:
 		//      return { 128, 128, 128 };
-			color = { 0, 128, 0 };
+			color = { 125, 107, 60 };
+			break;
+		case COLORINDEX_STRING:
+			color = { 46, 125, 50 };
 			break;
 		case COLORINDEX_NUMBER:
 		//      return { 0x80, 0x00, 0x00 };
-			color = { 0xff, 0x00, 0x00 };
+			color = { 11, 110, 117 };
 			break;
 		case COLORINDEX_OPERATOR:
 		//      return { 0x00, 0x00, 0x00 };
-			color = { 96, 96, 96 };
+			color = { 0, 0, 0 };
 			break;
 		case COLORINDEX_KEYWORD:
-			color = { 0, 0, 255 };
+			color = { 0, 0, 0 };
 			break;
 		case COLORINDEX_FUNCNAME:
-			color = { 128, 0, 128 };
+			color = { 0, 0, 0 };
 			break;
 		case COLORINDEX_USER1:
-			color = { 0, 0, 128 };
+			color = { 0, 0, 0 };
 			break;
 		case COLORINDEX_USER2:
-			color = { 0, 128, 192 };
+			color = { 106, 63, 160 };
 			break;
 		case COLORINDEX_SELBKGND:
 			color = { 0, 0, 0 };

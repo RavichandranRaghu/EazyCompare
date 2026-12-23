@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropMergeColors.cpp
  *
  * @brief Implementation of PropMergeColors propertysheet
@@ -49,6 +49,8 @@ PropMergeColors::PropMergeColors(COptionsMgr *optionsMgr)
  , m_clrSelWordDiff()
  , m_clrSelWordDiffDeleted()
  , m_clrSelWordDiffText()
+ , m_clrInactiveTint()
+ , m_nInactiveTintPercent(0)
 {
 	BindOption(OPT_CLR_DIFF, m_clrDiff, IDC_DIFFERENCE_COLOR, DDX_ColorButton);
 	BindOption(OPT_CLR_DIFF_DELETED, m_clrDiffDeleted, IDC_DIFFERENCE_DELETED_COLOR, DDX_ColorButton);
@@ -85,6 +87,9 @@ PropMergeColors::PropMergeColors(COptionsMgr *optionsMgr)
 	BindOption(OPT_CLR_SELECTED_WORDDIFF, m_clrSelWordDiff, IDC_SEL_WORDDIFF_COLOR, DDX_ColorButton);
 	BindOption(OPT_CLR_SELECTED_WORDDIFF_DELETED, m_clrSelWordDiffDeleted, IDC_SEL_WORDDIFF_DELETED_COLOR, DDX_ColorButton);
 	BindOption(OPT_CLR_SELECTED_WORDDIFF_TEXT, m_clrSelWordDiffText, IDC_SEL_WORDDIFF_TEXT_COLOR, DDX_ColorButton);
+
+	BindOption(OPT_CLR_INACTIVE_TINT, m_clrInactiveTint, IDC_INACTIVE_TINT_COLOR, DDX_ColorButton);
+	BindOption(OPT_INACTIVE_TINT_PERCENT, m_nInactiveTintPercent, IDC_INACTIVE_TINT_PERCENT, DDX_Text);
 }
 
 void PropMergeColors::DoDataExchange(CDataExchange* pDX)
@@ -118,8 +123,10 @@ void PropMergeColors::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SEL_WORDDIFF_COLOR, m_cSelWordDiff);
 	DDX_Control(pDX, IDC_SEL_WORDDIFF_DELETED_COLOR, m_cSelWordDiffDeleted);
 	DDX_Control(pDX, IDC_SEL_WORDDIFF_TEXT_COLOR, m_cSelWordDiffText);
+	DDX_Control(pDX, IDC_INACTIVE_TINT_COLOR, m_cInactiveTint);
 	//}}AFX_DATA_MAP
 	DoDataExchangeBindOptions(pDX);
+	DDV_MinMaxInt(pDX, m_nInactiveTintPercent, 0, 40);
 	UpdateTextColorButtonsState();
 }
 
@@ -127,6 +134,7 @@ void PropMergeColors::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(PropMergeColors, OptionsPanel)
 	//{{AFX_MSG_MAP(PropMergeColors)
 	ON_CONTROL_RANGE(BN_CLICKED, IDC_DIFFERENCE_COLOR, IDC_SEL_WORDDIFF_TEXT_COLOR, BrowseColor)
+	ON_CONTROL_RANGE(BN_CLICKED, IDC_INACTIVE_TINT_COLOR, IDC_INACTIVE_TINT_COLOR, BrowseColor)
 	ON_BN_CLICKED(IDC_DIFFERENCE_USE_TEXT_COLOR, (OnUseTextColor<IDC_DIFFERENCE_USE_TEXT_COLOR, IDC_DIFFERENCE_TEXT_COLOR>))
 	ON_BN_CLICKED(IDC_SEL_DIFFERENCE_USE_TEXT_COLOR, (OnUseTextColor<IDC_SEL_DIFFERENCE_USE_TEXT_COLOR, IDC_SEL_DIFFERENCE_TEXT_COLOR>))
 	ON_BN_CLICKED(IDC_TRIVIAL_DIFF_USE_TEXT_COLOR, (OnUseTextColor<IDC_TRIVIAL_DIFF_USE_TEXT_COLOR, IDC_TRIVIAL_DIFF_TEXT_COLOR>))

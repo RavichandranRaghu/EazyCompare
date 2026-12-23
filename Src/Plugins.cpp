@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -754,8 +754,8 @@ static vector<String>& LoadTheScriptletList()
 
 		for (const auto path : {
 				paths::ConcatPath(env::GetProgPath(), _T("MergePlugins")),
-				paths::ConcatPath(env::GetAppDataPath(), _T("WinMerge\\MergePlugins")),
-				paths::ConcatPath(env::GetMyDocuments(), _T("WinMerge\\MergePlugins")) })
+				paths::ConcatPath(env::GetAppDataPath(), _T("EazyCompare\\MergePlugins")),
+				paths::ConcatPath(env::GetMyDocuments(), _T("EazyCompare\\MergePlugins")) })
 		{
 			if (enabledWSH)
 			{

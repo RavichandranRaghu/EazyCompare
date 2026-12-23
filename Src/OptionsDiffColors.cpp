@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  OptionsDiffColors.cpp
  *
  * @brief Implementation for OptionsDiffColors class.
@@ -12,33 +12,35 @@ namespace Options { namespace DiffColors {
 
 void Init(COptionsMgr *pOptionsMgr)
 {
-	pOptionsMgr->InitOption(OPT_CLR_DIFF, (int)CEColor(239,203,5));
-	pOptionsMgr->InitOption(OPT_CLR_DIFF_DELETED, (int)CEColor(192, 192, 192));
+	pOptionsMgr->InitOption(OPT_CLR_DIFF, (int)CEColor(255,226,224));
+	pOptionsMgr->InitOption(OPT_CLR_DIFF_DELETED, (int)CEColor(244,244,244));
 	pOptionsMgr->InitOption(OPT_CLR_DIFF_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_DIFF, (int)CEColor(239,119,116));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_DIFF_DELETED, (int)CEColor(240, 192, 192));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_DIFF, (int)CEColor(255,226,224));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_DIFF_DELETED, (int)CEColor(244,244,244));
 	pOptionsMgr->InitOption(OPT_CLR_SELECTED_DIFF_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_TRIVIAL_DIFF, (int)CEColor(251,242,191));
-	pOptionsMgr->InitOption(OPT_CLR_TRIVIAL_DIFF_DELETED, (int)CEColor(233,233,233));
-	pOptionsMgr->InitOption(OPT_CLR_TRIVIAL_DIFF_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_MOVEDBLOCK, (int)CEColor(228,155,82));
-	pOptionsMgr->InitOption(OPT_CLR_MOVEDBLOCK_DELETED, (int)CEColor(192, 192, 192));
+	pOptionsMgr->InitOption(OPT_CLR_TRIVIAL_DIFF, (int)CEColor(232,240,255));
+	pOptionsMgr->InitOption(OPT_CLR_TRIVIAL_DIFF_DELETED, (int)CEColor(244,244,244));
+	pOptionsMgr->InitOption(OPT_CLR_TRIVIAL_DIFF_TEXT, (int)CEColor(31,79,168));
+	pOptionsMgr->InitOption(OPT_CLR_MOVEDBLOCK, (int)CEColor(239,230,250));
+	pOptionsMgr->InitOption(OPT_CLR_MOVEDBLOCK_DELETED, (int)CEColor(244,244,244));
 	pOptionsMgr->InitOption(OPT_CLR_MOVEDBLOCK_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_MOVEDBLOCK, (int)CEColor(248,112,78));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_MOVEDBLOCK_DELETED, (int)CEColor(252, 181, 163));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_MOVEDBLOCK, (int)CEColor(228,214,245));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_MOVEDBLOCK_DELETED, (int)CEColor(244,244,244));
 	pOptionsMgr->InitOption(OPT_CLR_SELECTED_MOVEDBLOCK_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_SNP, (int)CEColor(251,250,223));
-	pOptionsMgr->InitOption(OPT_CLR_SNP_DELETED, (int)CEColor(233, 233, 233));
+	pOptionsMgr->InitOption(OPT_CLR_SNP, (int)CEColor(255,246,220));
+	pOptionsMgr->InitOption(OPT_CLR_SNP_DELETED, (int)CEColor(244,244,244));
 	pOptionsMgr->InitOption(OPT_CLR_SNP_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_SNP, (int)CEColor(239,183,180));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_SNP_DELETED, (int)CEColor(240, 224, 224));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_SNP, (int)CEColor(255,237,190));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_SNP_DELETED, (int)CEColor(244,244,244));
 	pOptionsMgr->InitOption(OPT_CLR_SELECTED_SNP_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_WORDDIFF, (int)CEColor(241,226,173));
-	pOptionsMgr->InitOption(OPT_CLR_WORDDIFF_DELETED, (int)CEColor(255,170,130));
-	pOptionsMgr->InitOption(OPT_CLR_WORDDIFF_TEXT, (int)CEColor(0,0,0));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF, (int)CEColor(255,160,160));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF_DELETED, (int)CEColor(200,129,108));
-	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF_TEXT, (int)CEColor(0,0,0));
+	pOptionsMgr->InitOption(OPT_CLR_WORDDIFF, (int)CEColor(255,226,224));
+	pOptionsMgr->InitOption(OPT_CLR_WORDDIFF_DELETED, (int)CEColor(255,226,224));
+	pOptionsMgr->InitOption(OPT_CLR_WORDDIFF_TEXT, (int)CEColor(208,0,0));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF, (int)CEColor(255,226,224));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF_DELETED, (int)CEColor(255,226,224));
+	pOptionsMgr->InitOption(OPT_CLR_SELECTED_WORDDIFF_TEXT, (int)CEColor(208,0,0));
+	pOptionsMgr->InitOption(OPT_CLR_INACTIVE_TINT, (int)CEColor(242,242,242));
+	pOptionsMgr->InitOption(OPT_INACTIVE_TINT_PERCENT, 20, 0, 40);
 	pOptionsMgr->InitOption(OPT_CLR_DEFAULT_TEXT_COLORING, true);
 }
 
@@ -71,6 +73,8 @@ void Load(const COptionsMgr *pOptionsMgr, COLORSETTINGS& colors)
 	colors.clrSelWordDiff = pOptionsMgr->GetInt(OPT_CLR_SELECTED_WORDDIFF);
 	colors.clrSelWordDiffDeleted = pOptionsMgr->GetInt(OPT_CLR_SELECTED_WORDDIFF_DELETED);
 	colors.clrSelWordDiffText = pOptionsMgr->GetInt(OPT_CLR_SELECTED_WORDDIFF_TEXT);
+	colors.clrInactiveTint = pOptionsMgr->GetInt(OPT_CLR_INACTIVE_TINT);
+	colors.nInactiveTintPercent = pOptionsMgr->GetInt(OPT_INACTIVE_TINT_PERCENT);
 }
 
 void Save(COptionsMgr *pOptionsMgr, const COLORSETTINGS& colors)
@@ -102,6 +106,8 @@ void Save(COptionsMgr *pOptionsMgr, const COLORSETTINGS& colors)
 	pOptionsMgr->SaveOption(OPT_CLR_SELECTED_WORDDIFF, (int)colors.clrSelWordDiff);
 	pOptionsMgr->SaveOption(OPT_CLR_SELECTED_WORDDIFF_DELETED, (int)colors.clrSelWordDiffDeleted);
 	pOptionsMgr->SaveOption(OPT_CLR_SELECTED_WORDDIFF_TEXT, (int)colors.clrSelWordDiffText);
+	pOptionsMgr->SaveOption(OPT_CLR_INACTIVE_TINT, (int)colors.clrInactiveTint);
+	pOptionsMgr->SaveOption(OPT_INACTIVE_TINT_PERCENT, colors.nInactiveTintPercent);
 }
 
 }}

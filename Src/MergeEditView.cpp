@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -658,6 +658,8 @@ void CMergeEditView::OnActivateView(BOOL bActivate, CView* pActivateView, CView*
 
 	CMergeDoc* pDoc = GetDocument();
 	pDoc->UpdateHeaderActivity(m_nThisPane, !!bActivate);
+	if (bActivate)
+		pDoc->SetLastActivePane(m_nThisPane);
 }
 
 std::vector<LangServices::TEXTBLOCK> CMergeEditView::GetMarkerTextBlocks(int nLineIndex) const
@@ -703,7 +705,21 @@ std::vector<LangServices::TEXTBLOCK> CMergeEditView::GetAdditionalTextBlocks (in
 			unemptyLineCount++;
 	}
 	if (unemptyLineCount < 2)
-		return emptyBlocks;
+	{
+		// Lines that exist on one side only. When the theme marks differences
+		// by text color alone, color the whole line.
+		const bool bCurrent = IsLineInCurrentDiff(nLineIndex);
+		const bool bTextOnly = bCurrent ?
+			(m_cachedColors.clrSelWordDiffDeleted == m_cachedColors.clrSelDiff && m_cachedColors.clrSelWordDiffText != CLR_NONE) :
+			(m_cachedColors.clrWordDiffDeleted == m_cachedColors.clrDiff && m_cachedColors.clrWordDiffText != CLR_NONE);
+		if (!bTextOnly || (dwLineFlags & LF_GHOST) != 0)
+			return emptyBlocks;
+		std::vector<LangServices::TEXTBLOCK> lineBlock(1);
+		lineBlock[0].m_nCharPos = 0;
+		lineBlock[0].m_nColorIndex = COLORINDEX_APPLYFORCE | (bCurrent ? COLORINDEX_HIGHLIGHTTEXT1 : COLORINDEX_HIGHLIGHTTEXT2);
+		lineBlock[0].m_nBgColorIndex = COLORINDEX_NONE;
+		return lineBlock;
+	}
 
 	vector<WordDiff> worddiffs = pDoc->GetWordDiffArray(nLineIndex);
 	size_t nWordDiffs = worddiffs.size();
@@ -763,25 +779,48 @@ std::vector<LangServices::TEXTBLOCK> CMergeEditView::GetAdditionalTextBlocks (in
 	return blocks;
 }
 
+/**
+ * @brief Mix the inactive pane color into a color while painting an inactive pane.
+ */
+CEColor CMergeEditView::TintColor(CEColor color) const
+{
+	if (!m_bTintColors || color == CLR_NONE)
+		return color;
+	return CEColor::GetIntermediateColor(m_cachedColors.clrInactiveTint, color,
+		m_cachedColors.nInactiveTintPercent / 100.0f);
+}
+
+/**
+ * @brief Draw the view. The pane that is not active is slightly tinted.
+ * Printing and reports always use the original colors.
+ */
+void CMergeEditView::OnDraw(CDC* pDC)
+{
+	m_bTintColors = !pDC->IsPrinting() && m_cachedColors.nInactiveTintPercent > 0 &&
+		GetDocument()->GetLastActivePane() != m_nThisPane;
+	CGhostTextView::OnDraw(pDC);
+	m_bTintColors = false;
+}
+
 CEColor CMergeEditView::GetColor(int nColorIndex) const
 {
 	switch (nColorIndex & ~COLORINDEX_MASK)
 	{
 	case COLORINDEX_HIGHLIGHTBKGND1:
-		return m_cachedColors.clrSelWordDiff;
+		return TintColor(m_cachedColors.clrSelWordDiff);
 	case COLORINDEX_HIGHLIGHTTEXT1:
-		return m_cachedColors.clrSelWordDiffText;
+		return TintColor(m_cachedColors.clrSelWordDiffText);
 	case COLORINDEX_HIGHLIGHTBKGND2:
-		return m_cachedColors.clrWordDiff;
+		return TintColor(m_cachedColors.clrWordDiff);
 	case COLORINDEX_HIGHLIGHTTEXT2:
-		return m_cachedColors.clrWordDiffText;
+		return TintColor(m_cachedColors.clrWordDiffText);
 	case COLORINDEX_HIGHLIGHTBKGND3:
-		return m_cachedColors.clrWordDiffDeleted;
+		return TintColor(m_cachedColors.clrWordDiffDeleted);
 	case COLORINDEX_HIGHLIGHTBKGND4:
-		return m_cachedColors.clrSelWordDiffDeleted;
+		return TintColor(m_cachedColors.clrSelWordDiffDeleted);
 
 	default:
-		return CCrystalTextView::GetColor(nColorIndex);
+		return TintColor(CCrystalTextView::GetColor(nColorIndex));
 	}
 }
 
@@ -795,7 +834,13 @@ void CMergeEditView::GetLineColors(int nLineIndex, CEColor & crBkgnd,
                                 CEColor & crText, bool & bDrawWhitespace)
 {
 	DWORD ignoreFlags = 0;
+	// Get plain colors first so that the tint is applied once
+	const bool bTintColors = m_bTintColors;
+	m_bTintColors = false;
 	GetLineColors2(nLineIndex, ignoreFlags, crBkgnd, crText, bDrawWhitespace);
+	m_bTintColors = bTintColors;
+	crBkgnd = TintColor(crBkgnd);
+	crText = TintColor(crText);
 }
 
 /**
