@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -12,21 +12,20 @@
 
 #include "stdafx.h"
 #include "EditorFilepathBar.h"
-#include "RoundedRectWithShadow.h"
 #include "ClipboardHistoryMenu.h"
 #include "cecolor.h"
 #include "DarkModeLib.h"
 #include "TempFile.h"
 #include "paths.h"
 #include "I18n.h"
+#include "EazyIcons.h"
+#include "locality.h"
+#include "utils/hqbitmap.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif
 
-constexpr int RR_RADIUS = 3;
-constexpr int RR_PADDING = 3;
-constexpr int RR_SHADOWWIDTH = 3;
 constexpr unsigned MAX_HISTORY_ITEMS = 15;
 
 BEGIN_MESSAGE_MAP(CEditorFilePathBar, CDialogBar)
@@ -37,6 +36,10 @@ BEGIN_MESSAGE_MAP(CEditorFilePathBar, CDialogBar)
 	ON_CONTROL_RANGE (EN_USER_FILE_SELECTED, IDC_STATIC_TITLE_PANE0, IDC_STATIC_TITLE_PANE2, OnSelectEdit)
 	ON_NOTIFY_RANGE (EN_USER_CUSTOMIZE_CONTEXT_MENU, IDC_STATIC_TITLE_PANE0, IDC_STATIC_TITLE_PANE2, OnCustomizeContextMenu)
 	ON_NOTIFY_RANGE (EN_USER_MENU_ITEM_SELECTED, IDC_STATIC_TITLE_PANE0, IDC_STATIC_TITLE_PANE2, OnMenuItemSelected)
+	ON_WM_LBUTTONDOWN()
+	ON_WM_MOUSEMOVE()
+	ON_WM_MOUSELEAVE()
+	ON_WM_ERASEBKGND()
 END_MESSAGE_MAP()
 
 
@@ -70,31 +73,26 @@ BOOL CEditorFilePathBar::Create(CWnd* pParentWnd)
 	NONCLIENTMETRICS ncm = { sizeof NONCLIENTMETRICS };
 	if (SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof NONCLIENTMETRICS, &ncm, 0))
 	{
-		ncm.lfStatusFont.lfWeight = FW_BOLD;
-		m_font.CreateFontIndirect(&ncm.lfStatusFont);
+		m_font.CreateFontIndirect(&ncm.lfMessageFont);
 	}
+	m_dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
+	const int iconSize = Scale(16);
+	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(iconSize), EazyIcons::Count,
+		iconSize, iconSize, m_icons, &m_iconsDisabled);
 
 	// subclass the two custom edit boxes
 	for (int pane = 0; pane < static_cast<int>(std::size(m_Edit)); pane++)
 	{
 		m_Edit[pane].SubClassEdit(IDC_STATIC_TITLE_PANE0 + pane, this);
 		m_Edit[pane].SetFont(&m_font);
-		m_Edit[pane].SetMargins(0, std::abs(ncm.lfStatusFont.lfHeight));
+		m_Edit[pane].SetMargins(Scale(3), Scale(3));
 	}
 	return TRUE;
 };
 
 CSize CEditorFilePathBar::CalcFixedLayout(BOOL bStretch, BOOL bHorz)
 {
-	TEXTMETRIC tm;
-	CClientDC dc(this);
-	CFont *pOldFont = dc.SelectObject(&m_font);
-	dc.GetTextMetrics(&tm);
-	dc.SelectObject(pOldFont);
-	const int lpx = dc.GetDeviceCaps(LOGPIXELSX);
-	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
-	int cy = pointToPixel(3 + RR_SHADOWWIDTH + RR_PADDING);
-	return CSize(SHRT_MAX, 1 + tm.tmHeight + cy);
+	return CSize(SHRT_MAX, GetPathRowHeight() + (m_bInfoRow ? Scale(22) : 0));
 }
 
 /** 
@@ -126,61 +124,374 @@ void CEditorFilePathBar::Resize(int widths[])
 	if (m_hWnd == nullptr)
 		return;
 
-	// resize left filename
-	CRect rc;
 	int x = 0;
-	GetClientRect(&rc);
-	bool resized = false;
+	CRect rcClient;
+	GetClientRect(&rcClient);
 	for (int pane = 0; pane < m_nPanes; pane++)
 	{
-		CRect rcOld;
-		m_Edit[pane].GetClientRect(&rcOld);
-		rc.left = x;
-		rc.right = x + widths[pane] + (pane == 0 ? 5 : 7);
-		x = rc.right;
-		if (rcOld.Width() != rc.Width())
-		{
-			CClientDC dc(this);
-			const int lpx = dc.GetDeviceCaps(LOGPIXELSX);
-			auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
-			const int sw = pointToPixel(RR_SHADOWWIDTH);
-			CRect rc2 = rc;
-			rc2.DeflateRect(sw + sw, sw);
-			m_Edit[pane].MoveWindow(&rc2);
-			m_Edit[pane].RefreshDisplayText();
-			resized = true;
-		}
+		const int right = x + widths[pane] + (pane == 0 ? 5 : 7);
+		LayoutPane(pane, CRect(x, 0, pane == m_nPanes - 1 ? (std::max)(right, x) : right, rcClient.Height()));
+		x = right;
 	}
-	if (resized)
-		InvalidateRect(nullptr, false);
+	InvalidateRect(nullptr, false);
+}
+
+/**
+ * @brief Place the path box, buttons and info row of one side.
+ */
+void CEditorFilePathBar::LayoutPane(int pane, const CRect& rc)
+{
+	PaneLayout& layout = m_layout[pane];
+	for (auto& rcHit : layout.rcHit)
+		rcHit.SetRectEmpty();
+	const bool bCanSelect = m_Edit[pane].IsFileSelectionEnabled() || m_Edit[pane].IsFolderSelectionEnabled();
+	const int top = Scale(1), bottom = GetPathRowHeight() - Scale(1);
+	const int button = Scale(20), arrow = Scale(12);
+	int right = rc.right - Scale(4);
+	layout.right = right;
+	if (m_saveFileCallbackfunc)
+	{
+		layout.rcHit[HitSave].SetRect(right - button, top, right, bottom);
+		right -= button + Scale(2);
+	}
+	if (bCanSelect)
+	{
+		layout.rcHit[HitMore].SetRect(right - arrow, top, right, bottom);
+		right -= arrow;
+		layout.rcHit[HitOpen].SetRect(right - button, top, right, bottom);
+		right -= button + Scale(3);
+	}
+	layout.rcPath.SetRect(rc.left + Scale(1), top, (std::max)(right, static_cast<int>(rc.left) + Scale(24)), bottom);
+	CRect rcEdit = layout.rcPath;
+	rcEdit.DeflateRect(1, 1);
+	if (bCanSelect)
+	{
+		layout.rcHit[HitHistory].SetRect(rcEdit.right - Scale(18), rcEdit.top, rcEdit.right, rcEdit.bottom);
+		rcEdit.right -= Scale(18);
+	}
+	CRect rcOld;
+	m_Edit[pane].GetWindowRect(&rcOld);
+	ScreenToClient(&rcOld);
+	// Center the text in the box
+	TEXTMETRIC tm;
+	CClientDC dc(this);
+	CFont* pOldFont = dc.SelectObject(&m_font);
+	dc.GetTextMetrics(&tm);
+	dc.SelectObject(pOldFont);
+	const int border = GetSystemMetrics(SM_CYEDGE);
+	const int height = (std::min)(static_cast<int>(tm.tmHeight) + 2 * border, rcEdit.Height());
+	rcEdit.top += (rcEdit.Height() - height) / 2;
+	rcEdit.bottom = rcEdit.top + height;
+	if (rcOld != rcEdit)
+	{
+		m_Edit[pane].MoveWindow(&rcEdit);
+		m_Edit[pane].RefreshDisplayText();
+	}
+}
+
+BOOL CEditorFilePathBar::OnEraseBkgnd(CDC* pDC)
+{
+	return TRUE; // everything is drawn in DoPaint
 }
 
 void CEditorFilePathBar::DoPaint(CDC* pDC)
 {
-	const int lpx = pDC->GetDeviceCaps(LOGPIXELSX);
-	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
-	const int r = pointToPixel(RR_RADIUS);
-	const int sw = pointToPixel(RR_SHADOWWIDTH);
 	CRect rcBar;
-	GetWindowRect(&rcBar);
-	const COLORREF clrBarBackcolor = GetSysColor(COLOR_3DFACE);
+	GetClientRect(&rcBar);
+	CDC dcMem;
+	CBitmap bitmap;
+	dcMem.CreateCompatibleDC(pDC);
+	bitmap.CreateCompatibleBitmap(pDC, rcBar.Width(), rcBar.Height());
+	CBitmap* pOldBitmap = dcMem.SelectObject(&bitmap);
+	CFont* pOldFont = dcMem.SelectObject(&m_font);
+	dcMem.FillSolidRect(&rcBar, GetSysColor(COLOR_3DFACE));
+	dcMem.SetBkMode(TRANSPARENT);
+	for (int pane = 0; pane < m_nPanes; pane++)
+		DrawPane(dcMem, pane);
+	dcMem.SelectObject(pOldFont);
+	const int nSaved = pDC->SaveDC();
 	for (int pane = 0; pane < m_nPanes; pane++)
 	{
-		CRect rc;
-		m_Edit[pane].GetWindowRect(&rc);
-		const COLORREF clrBackcolor = m_Edit[pane].GetBackColor();
-		const COLORREF clrShadow =
-			CEColor::GetIntermediateColor(clrBarBackcolor, GetSysColor(COLOR_3DSHADOW), m_Edit[pane].GetActive() ? 0.5f : 0.8f);
-		rc.OffsetRect(-rcBar.left, -rcBar.top);
-		DrawRoundedRectWithShadow(pDC->m_hDC, rc.left - sw, rc.top, rc.right - rc.left + 2 * sw, rc.bottom - rc.top, r, sw,
-			clrBackcolor, clrShadow, clrBarBackcolor);
-		if (pane == m_nPanes - 1)
+		CRect rcEdit;
+		m_Edit[pane].GetWindowRect(&rcEdit);
+		ScreenToClient(&rcEdit);
+		pDC->ExcludeClipRect(&rcEdit);
+	}
+	pDC->BitBlt(0, 0, rcBar.Width(), rcBar.Height(), &dcMem, 0, 0, SRCCOPY);
+	pDC->RestoreDC(nSaved);
+	dcMem.SelectObject(pOldBitmap);
+}
+
+/** @brief Draw a small down arrow in the middle of a rectangle. */
+static void DrawDownArrow(CDC& dc, const CRect& rc, int size, COLORREF clr)
+{
+	const CPoint c = rc.CenterPoint();
+	for (int i = 0; i < size; ++i)
+		dc.FillSolidRect(c.x - (size - 1 - i), c.y - size / 2 + i, 2 * (size - 1 - i) + 1, 1, clr);
+}
+
+void CEditorFilePathBar::DrawPane(CDC& dc, int pane)
+{
+	PaneLayout& layout = m_layout[pane];
+	if (layout.rcPath.IsRectEmpty())
+		return;
+	const COLORREF clrText = GetSysColor(COLOR_BTNTEXT);
+	const COLORREF clrFace = GetSysColor(COLOR_3DFACE);
+	const COLORREF clrHot = CEColor::GetIntermediateColor(GetSysColor(COLOR_HIGHLIGHT), clrFace, 0.2f);
+
+	dc.FillSolidRect(&layout.rcPath, GetSysColor(COLOR_3DSHADOW));
+	CRect rcInner = layout.rcPath;
+	rcInner.DeflateRect(1, 1);
+	dc.FillSolidRect(&rcInner, m_Edit[pane].GetBackColor());
+
+	for (int hit = 0; hit < HitCount; ++hit)
+	{
+		if (!layout.rcHit[hit].IsRectEmpty() && m_hot == std::make_pair(pane, hit) && IsHitEnabled(pane, hit))
+			dc.FillSolidRect(&layout.rcHit[hit], clrHot);
+	}
+
+	const int iconSize = Scale(16);
+	auto drawIcon = [&](int hit, int icon) {
+		const CRect& rc = layout.rcHit[hit];
+		if (rc.IsRectEmpty())
+			return;
+		CImageList& list = IsHitEnabled(pane, hit) ? m_icons : m_iconsDisabled;
+		if (list.GetSafeHandle())
+			list.Draw(&dc, icon, CPoint(rc.left + (rc.Width() - iconSize) / 2, rc.top + (rc.Height() - iconSize) / 2), ILD_TRANSPARENT);
+	};
+	drawIcon(HitOpen, EazyIcons::Open);
+	drawIcon(HitSave, EazyIcons::Save);
+	for (int hit : { HitHistory, HitMore })
+	{
+		if (!layout.rcHit[hit].IsRectEmpty())
+			DrawDownArrow(dc, layout.rcHit[hit], Scale(4), clrText);
+	}
+
+	for (int hit : { HitFormat, HitEncoding, HitEol })
+		layout.rcHit[hit].SetRectEmpty();
+	if (!m_bInfoRow)
+		return;
+
+	auto differs = [&](String HeaderFileInfo::* member) {
+		for (int i = 0; i < m_nPanes; ++i)
+			if (m_layout[i].info.*member != layout.info.*member && !(m_layout[i].info.*member).empty())
+				return true;
+		return false;
+	};
+	const int top = GetPathRowHeight(), bottom = top + Scale(20);
+	int x = layout.rcPath.left + Scale(6);
+	auto drawText = [&](const String& text, int hit, COLORREF clr) {
+		if (text.empty())
+			return;
+		const int width = dc.GetTextExtent(text.c_str(), static_cast<int>(text.length())).cx;
+		const bool bArrow = hit != HitNone;
+		CRect rc(x - Scale(3), top, x + width + Scale(bArrow ? 15 : 3), bottom);
+		if (rc.right > layout.right)
 		{
-			CRect rc2{ rc.right + sw + sw, 0, rcBar.Width(), rcBar.Height() };
-			pDC->FillSolidRect(&rc2, clrBarBackcolor);
+			// No room for this and the following details
+			x = layout.right;
+			return;
+		}
+		if (hit != HitNone)
+		{
+			layout.rcHit[hit] = rc;
+			if (m_hot == std::make_pair(pane, hit) && IsHitEnabled(pane, hit))
+				dc.FillSolidRect(&rc, clrHot);
+		}
+		CRect rcText(x, top, x + width, bottom);
+		dc.SetTextColor(clr);
+		dc.DrawText(text.c_str(), static_cast<int>(text.length()), &rcText, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+		if (bArrow)
+			DrawDownArrow(dc, CRect(rc.right - Scale(12), top, rc.right, bottom), Scale(4), clrText);
+		x = rc.right + Scale(12);
+	};
+	// Encoding and line ending are marked when the sides differ
+	const COLORREF clrMark = GetRValue(clrText) > 128 ? RGB(255, 120, 120) : RGB(208, 0, 0);
+	drawText(layout.date, HitNone, clrText);
+	drawText(layout.size, HitNone, clrText);
+	drawText(layout.info.format, HitFormat, clrText);
+	drawText(layout.info.encoding, HitEncoding, differs(&HeaderFileInfo::encoding) ? clrMark : clrText);
+	drawText(layout.info.eol, HitEol, differs(&HeaderFileInfo::eol) ? clrMark : clrText);
+}
+
+bool CEditorFilePathBar::IsModified(int pane) const
+{
+	CString text;
+	m_Edit[pane].GetWindowText(text);
+	return !text.IsEmpty() && text[0] == '*';
+}
+
+bool CEditorFilePathBar::IsHitEnabled(int pane, int hit) const
+{
+	return hit != HitSave || IsModified(pane);
+}
+
+std::pair<int, int> CEditorFilePathBar::HitTest(CPoint point) const
+{
+	for (int pane = 0; pane < m_nPanes; pane++)
+		for (int hit = 0; hit < HitCount; ++hit)
+			if (m_layout[pane].rcHit[hit].PtInRect(point))
+				return { pane, hit };
+	return { -1, HitNone };
+}
+
+void CEditorFilePathBar::OnMouseMove(UINT nFlags, CPoint point)
+{
+	const auto hot = HitTest(point);
+	if (hot != m_hot)
+	{
+		m_hot = hot;
+		InvalidateRect(nullptr, false);
+		TRACKMOUSEEVENT tme{ sizeof tme, TME_LEAVE, m_hWnd, 0 };
+		TrackMouseEvent(&tme);
+	}
+	__super::OnMouseMove(nFlags, point);
+}
+
+void CEditorFilePathBar::OnMouseLeave()
+{
+	m_hot = { -1, HitNone };
+	InvalidateRect(nullptr, false);
+	__super::OnMouseLeave();
+}
+
+void CEditorFilePathBar::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	const auto [pane, hit] = HitTest(point);
+	if (pane < 0 || !IsHitEnabled(pane, hit))
+	{
+		__super::OnLButtonDown(nFlags, point);
+		return;
+	}
+	if (m_setFocusCallbackfunc)
+		m_setFocusCallbackfunc(pane);
+	const CRect rc = m_layout[pane].rcHit[hit];
+	CPoint pt(rc.left, rc.bottom);
+	ClientToScreen(&pt);
+	switch (hit)
+	{
+	case HitHistory:
+		ShowHistory(pane);
+		break;
+	case HitOpen:
+		m_Edit[pane].PostMessage(WM_COMMAND, ID_EDITOR_SELECT_FILE);
+		break;
+	case HitMore:
+		m_Edit[pane].SendMessage(WM_CONTEXTMENU, reinterpret_cast<WPARAM>(m_Edit[pane].m_hWnd), MAKELPARAM(pt.x, pt.y));
+		break;
+	case HitSave:
+		if (m_saveFileCallbackfunc)
+			m_saveFileCallbackfunc(pane);
+		break;
+	default:
+		if (m_infoClickCallbackfunc)
+			m_infoClickCallbackfunc(pane, hit == HitFormat ? HeaderInfoItem::Format : hit == HitEncoding ? HeaderInfoItem::Encoding : HeaderInfoItem::Eol, pt);
+		break;
+	}
+	OnMouseLeave();
+}
+
+/** @brief List the recent paths under the path box. */
+void CEditorFilePathBar::ShowHistory(int pane)
+{
+	const bool bFolders = m_Edit[pane].IsFolderSelectionEnabled() && !m_Edit[pane].IsFileSelectionEnabled();
+	const auto recentPaths = GetRecentItems(pane, MAX_HISTORY_ITEMS,
+		bFolders ? MruHelper::RecentItemType::FoldersOnly : MruHelper::RecentItemType::FilesOnly);
+	CMenu menu;
+	menu.CreatePopupMenu();
+	UINT id = 1;
+	for (const auto& path : recentPaths)
+	{
+		String text = path;
+		strutils::replace(text, _T("&"), _T("&&"));
+		menu.AppendMenu(MF_STRING, id++, text.c_str());
+	}
+	if (recentPaths.empty())
+		menu.AppendMenu(MF_STRING | MF_GRAYED, id, _("< Empty >").c_str());
+	CPoint pt(m_layout[pane].rcPath.left, m_layout[pane].rcPath.bottom);
+	ClientToScreen(&pt);
+	const int cmd = menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_NONOTIFY | TPM_RETURNCMD, pt.x, pt.y, this);
+	if (cmd > 0 && cmd <= static_cast<int>(recentPaths.size()))
+		OnRecentItemSelected(pane, recentPaths[cmd - 1]);
+}
+
+void CEditorFilePathBar::EnableInfoRow(const std::function<HeaderFileInfo(int pane)> getInfo, const std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> onClick)
+{
+	m_bInfoRow = true;
+	m_getInfoCallbackfunc = getInfo;
+	m_infoClickCallbackfunc = onClick;
+	if (CFrameWnd* pFrame = GetParentFrame())
+		pFrame->RecalcLayout();
+}
+
+/** @brief Read date and size of a file in the user's own format. */
+bool CEditorFilePathBar::ReadFileDetails(PaneLayout& layout, const String& path)
+{
+	constexpr ULONGLONG interval = 2000;
+	const ULONGLONG now = GetTickCount64();
+	if (path == layout.statPath && now - layout.statTick < interval)
+		return false;
+	layout.statPath = path;
+	layout.statTick = now;
+	String date, size;
+	WIN32_FILE_ATTRIBUTE_DATA data{};
+	FILETIME ftLocal;
+	SYSTEMTIME st, stLocal;
+	if (!path.empty() && !paths::IsURLorCLSID(path) && GetFileAttributesEx(path.c_str(), GetFileExInfoStandard, &data) &&
+		(data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0 && FileTimeToSystemTime(&data.ftLastWriteTime, &st) &&
+		SystemTimeToTzSpecificLocalTime(nullptr, &st, &stLocal) && SystemTimeToFileTime(&stLocal, &ftLocal))
+	{
+		tchar_t szDate[80]{}, szTime[80]{};
+		GetDateFormat(LOCALE_USER_DEFAULT, DATE_SHORTDATE, &stLocal, nullptr, szDate, static_cast<int>(std::size(szDate)));
+		GetTimeFormat(LOCALE_USER_DEFAULT, 0, &stLocal, nullptr, szTime, static_cast<int>(std::size(szTime)));
+		date = String(szDate) + _T(" ") + szTime;
+		const ULONGLONG bytes = (static_cast<ULONGLONG>(data.nFileSizeHigh) << 32) | data.nFileSizeLow;
+		size = strutils::format_string1(_("%1 bytes"), locality::NumToLocaleStr(static_cast<int64_t>(bytes)));
+	}
+	const bool bChanged = date != layout.date || size != layout.size;
+	layout.date = date;
+	layout.size = size;
+	return bChanged;
+}
+
+void CEditorFilePathBar::UpdateInfoRow()
+{
+	if (!m_bInfoRow || m_hWnd == nullptr)
+		return;
+	bool bChanged = false;
+	for (int pane = 0; pane < m_nPanes; ++pane)
+	{
+		PaneLayout& layout = m_layout[pane];
+		bChanged |= ReadFileDetails(layout, m_Edit[pane].GetPath());
+		if (m_getInfoCallbackfunc)
+		{
+			const HeaderFileInfo info = m_getInfoCallbackfunc(pane);
+			if (info.format != layout.info.format || info.encoding != layout.info.encoding || info.eol != layout.info.eol)
+			{
+				layout.info = info;
+				bChanged = true;
+			}
 		}
 	}
-	__super::DoPaint(pDC);
+	if (bChanged)
+		InvalidateRect(nullptr, false);
+}
+
+INT_PTR CEditorFilePathBar::OnToolHitTest(CPoint point, TOOLINFO* pTI) const
+{
+	const auto [pane, hit] = HitTest(point);
+	if (pane < 0)
+		return __super::OnToolHitTest(point, pTI);
+	const INT_PTR id = 1 + pane * HitCount + hit;
+	if (pTI != nullptr)
+	{
+		const String texts[HitCount] = { _("Recent"), _("Open"), _("More commands"), _("Save"), _("File format used for colors"), _("Encoding"), _("Line ending") };
+		pTI->hwnd = m_hWnd;
+		pTI->uId = id;
+		pTI->rect = m_layout[pane].rcHit[hit];
+		pTI->lpszText = _tcsdup(texts[hit].c_str());
+	}
+	return id;
 }
 
 /**

@@ -66,6 +66,8 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_SHOW_OUTPUTBAR, false);
 	pOptions->InitOption(OPT_REBAR_STATE, _T(""));
 	pOptions->InitOption(OPT_TOOLBAR_SIZE, 0, 0, 3);
+	pOptions->InitOption(OPT_TOOLBAR_LABELS, true);
+	pOptions->InitOption(OPT_SHOW_LINE_DETAILS, true);
 	pOptions->InitOption(OPT_RESIZE_PANES, false);
 	pOptions->InitOption(OPT_MDI_BUTTON_VISIBILITY, 0, 0, 2);
 
@@ -80,7 +82,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_SCROLL_TO_FIRST_INLINE_DIFF, false);
 	pOptions->InitOption(OPT_VERIFY_OPEN_PATHS, true);
 	pOptions->InitOption(OPT_AUTO_COMPLETE_SOURCE, (int)1, 0, 2);
-	pOptions->InitOption(OPT_VIEW_FILEMARGIN, false);
+	pOptions->InitOption(OPT_VIEW_FILEMARGIN, true);
 	pOptions->InitOption(OPT_VIEW_TOPMARGIN, false);
 	pOptions->InitOption(OPT_VIEW_TOPMARGIN_TABLE, true);
 	pOptions->InitOption(OPT_VIEW_ZOOM, 1000, 100, 8000);

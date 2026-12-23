@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -148,6 +148,7 @@ BOOL CHexMergeFrame::OnCreateClient( LPCREATESTRUCT /*lpcs*/,
 				MruHelper::addToMru(pane, sFilepath);
 		}
 	});
+	m_wndFilePathBar.EnableInfoRow(nullptr, nullptr);
 	m_wndFilePathBar.SetOnFileSaveCallback([&](int pane) {
 		const int id = (m_pMergeDoc->m_nBuffers < 3 && pane == 1) ? ID_FILE_SAVE_RIGHT : ID_FILE_SAVE_LEFT + pane;
 		PostMessage(WM_COMMAND, id);
@@ -453,6 +454,7 @@ void CHexMergeFrame::OnIdleUpdateCmdUI()
 		if (nColumns > 0)
 			m_wndSplitter.GetScrollBarCtrl(pView[nColumns - 1], SB_VERT)->SetScrollInfo(&si);
 	}
+	m_wndFilePathBar.UpdateInfoRow();
 	CMDIChildWnd::OnIdleUpdateCmdUI();
 }
 

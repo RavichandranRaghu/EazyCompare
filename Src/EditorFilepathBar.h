@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -20,6 +20,17 @@
 #include <vector>
 
 class TempFile;
+
+/** @brief File details shown under the path of one side. */
+struct HeaderFileInfo
+{
+	String format;   /**< File format name, empty if not known */
+	String encoding; /**< Encoding name, empty if not known */
+	String eol;      /**< Line ending name, empty if not known */
+};
+
+/** @brief Parts of the info row that can be clicked. */
+enum class HeaderInfoItem { Format, Encoding, Eol };
 
 /**
  * Interface to update the header data.
@@ -49,6 +60,9 @@ public:
 	virtual void SetOnGetRecentItemsCallback(const std::function<std::vector<String>(int pane, unsigned maxCount, RecentItemType type)> callbackfunc) = 0;
 	virtual void SetOnGetClipboardHistoryCallback(const std::function<std::vector<ClipboardItem>(unsigned maxCount)> callbackfunc) = 0;
 	virtual void SetDefaultHistoryCallbacks() = 0;
+	/** @brief Show the info row and set the source of its details. */
+	virtual void EnableInfoRow(const std::function<HeaderFileInfo(int pane)> getInfo, const std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> onClick) = 0;
+	virtual void UpdateInfoRow() = 0;
 };
 
 
@@ -90,6 +104,9 @@ public :
 	void SetOnGetRecentItemsCallback(const std::function<std::vector<String>(int pane, unsigned maxCount, MruHelper::RecentItemType type)> callbackfunc) override;
 	void SetOnGetClipboardHistoryCallback(const std::function<std::vector<ClipboardHistory::Item>(unsigned maxCount)> callbackfunc) override;
 	void EditActivePanePath() override;
+	void EnableInfoRow(const std::function<HeaderFileInfo(int pane)> getInfo, const std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> onClick) override;
+	void UpdateInfoRow() override;
+	virtual INT_PTR OnToolHitTest(CPoint point, TOOLINFO* pTI) const override;
 	void SetDefaultHistoryCallbacks() override
 	{
 		SetOnGetRecentItemsCallback([](int pane, unsigned maxCount, MruHelper::RecentItemType type) {
@@ -109,6 +126,10 @@ protected:
 	afx_msg void OnSelectEdit(UINT id);
 	afx_msg void OnMenuItemSelected(UINT id, NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnCustomizeContextMenu(UINT id, NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
+	afx_msg void OnMouseMove(UINT nFlags, CPoint point);
+	afx_msg void OnMouseLeave();
+	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP();
 
@@ -119,6 +140,36 @@ private:
 	void OnRecentItemSelected(int pane, const String& path);
 	void OnClipboardItemSelected(int pane, int itemIndex);
 	void SetToolTipsFirstTime(HWND hTip);
+
+	/** @brief Areas of one side that react to the mouse. */
+	enum Hit { HitNone = -1, HitHistory, HitOpen, HitMore, HitSave, HitFormat, HitEncoding, HitEol, HitCount };
+	struct PaneLayout
+	{
+		int right = 0;          /**< Right edge of this side */
+		CRect rcPath;           /**< Border around the path and history arrow */
+		CRect rcHit[HitCount];  /**< Clickable areas, empty when not shown */
+		HeaderFileInfo info;
+		String date, size;
+		String statPath;        /**< Path the date and size belong to */
+		ULONGLONG statTick = 0;
+	};
+	int Scale(int n) const { return MulDiv(n, m_dpi, 96); }
+	int GetPathRowHeight() const { return Scale(24); }
+	bool IsModified(int pane) const;
+	bool IsHitEnabled(int pane, int hit) const;
+	std::pair<int, int> HitTest(CPoint point) const;
+	void LayoutPane(int pane, const CRect& rc);
+	void DrawPane(CDC& dc, int pane);
+	void ShowHistory(int pane);
+	bool ReadFileDetails(PaneLayout& layout, const String& path);
+
+	PaneLayout m_layout[3];
+	int m_dpi = 96;
+	std::pair<int, int> m_hot{ -1, HitNone };
+	bool m_bInfoRow = false;
+	CImageList m_icons, m_iconsDisabled;
+	std::function<HeaderFileInfo(int pane)> m_getInfoCallbackfunc;
+	std::function<void(int pane, HeaderInfoItem item, CPoint ptScreen)> m_infoClickCallbackfunc;
 
 	// this dialog uses custom edit boxes
 	CFilepathEdit m_Edit[3]; /**< Edit controls. */

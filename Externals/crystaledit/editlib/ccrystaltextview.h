@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       ccrystaltextview.h
 //  Version:    1.0.0.0
 //  Created:    29-Dec-1998
@@ -514,6 +514,8 @@ protected:
 #endif
     }
 
+    /** @brief Position of bookmark icons in the margin. */
+    virtual int GetMarginIconLeft () const { return 2; }
     int GetMarginIconSize() const
     {
         return MulDiv(CCrystalRenderer::MARGIN_ICON_SIZE, GetSystemMetrics(SM_CXSMICON), 16);

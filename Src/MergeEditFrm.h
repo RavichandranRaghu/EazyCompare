@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -18,6 +18,7 @@
 #include "DiffViewBar.h"
 #include "MergeResultBar.h"
 #include "LocationBar.h"
+#include "LineDetailsBar.h"
 #include "LineFilterBar.h"
 #include "MergeFrameCommon.h"
 
@@ -36,6 +37,7 @@ public:
 // Operations
 public:
 	void UpdateResources();
+	void RefreshLineDetails() { m_wndLineDetailsBar.RefreshOptions(); }
 	IHeaderBar * GetHeaderInterface() override;
 	CMergeDoc * GetMergeDoc() { return m_pMergeDoc; }
 
@@ -59,6 +61,7 @@ protected:
 	CMergeResultView *m_pMergeResultView;
 	bool m_bResultBarVisible; /**< Last seen visibility of the merge result bar */
 	CMergeStatusBar m_wndStatusBar;
+	CLineDetailsBar m_wndLineDetailsBar;
 	CLocationBar m_wndLocationBar;
 	std::unique_ptr<CLineFilterBar> m_pFilterBar;
 	class CPreviewNumPageButton : public CButton
@@ -105,6 +108,8 @@ private:
 	afx_msg LRESULT OnStorePaneSizes(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnIdleUpdateCmdUI();
+	afx_msg void OnLineDetails();
+	afx_msg void OnUpdateLineDetails(CCmdUI* pCmdUI);
 	afx_msg void OnViewDisplayFilterBar();
 	afx_msg void OnUpdateDisplayViewFilterBar(CCmdUI* pCmdUI);
 	afx_msg void OnDisplayFilterBarClose();

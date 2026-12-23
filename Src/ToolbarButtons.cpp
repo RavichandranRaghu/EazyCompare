@@ -1,311 +1,165 @@
+/* Rewritten for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */
 /**
  * @file ToolbarButtons.cpp
  * @brief Implementation file for toolbar button management.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "StdAfx.h"
 #include "ToolbarButtons.h"
+#include "EazyIcons.h"
 #include "resource.h"
 
-static constexpr UINT g_toolbarImageOrder[] =
+namespace
 {
-	ID_FILE_NEW, ID_FILE_OPEN,
-	ID_FILE_SAVE, ID_EDIT_UNDO, ID_EDIT_REDO,
-	ID_SELECTLINEDIFF,
-	ID_NEXTDIFF, ID_PREVDIFF,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF,
-	ID_L2R, ID_R2L, ID_L2RNEXT, ID_R2LNEXT,
-	ID_ALL_RIGHT, ID_ALL_LEFT,
-	ID_AUTO_MERGE,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE,
-	ID_OPTIONS, ID_REFRESH,
-	ID_MERGE_RESULT_CHOOSE_1ST, ID_MERGE_RESULT_CHOOSE_2ND,
-	ID_MERGE_RESULT_CHOOSE_3RD
+
+struct ButtonInfo
+{
+	UINT id;
+	int icon;
 };
 
-static constexpr int TOOLBAR_IMAGE_COUNT = static_cast<int>(std::size(g_toolbarImageOrder));
-
-static constexpr UINT g_toolbarEmpty[] =
+constexpr ButtonInfo g_buttons[] =
 {
-	ID_FILE_NEW, ID_FILE_OPEN, 0, ID_OPTIONS,
+	{ ID_FILE_OPEN, EazyIcons::Home },
+	{ ID_EAZY_SESSIONS, EazyIcons::Sessions },
+	{ ID_EAZY_SHOW_ALL, EazyIcons::ShowAll },
+	{ ID_EAZY_SHOW_DIFFS, EazyIcons::Diffs },
+	{ ID_EAZY_SHOW_SAME, EazyIcons::Same },
+	{ ID_EAZY_SHOW_CONTEXT, EazyIcons::Context },
+	{ ID_EAZY_SHOW_MINOR, EazyIcons::Minor },
+	{ ID_EAZY_RULES, EazyIcons::Rules },
+	{ ID_EAZY_FORMAT, EazyIcons::Format },
+	{ ID_EAZY_COPY_SIDE, EazyIcons::CopyRight },
+	{ ID_L2R, EazyIcons::CopyRight },
+	{ ID_R2L, EazyIcons::CopyLeft },
+	{ ID_NEXTDIFF, EazyIcons::NextSection },
+	{ ID_PREVDIFF, EazyIcons::PrevSection },
+	{ ID_SWAPPANES_SWAP12, EazyIcons::Swap },
+	{ ID_RESCAN, EazyIcons::Reload },
+	{ ID_REFRESH, EazyIcons::Reload },
+	{ ID_NEXTCONFLICT, EazyIcons::NextConflict },
+	{ ID_PREVCONFLICT, EazyIcons::PrevConflict },
+	{ ID_AUTO_MERGE, EazyIcons::AutoMerge },
+	{ ID_PREVFILE, EazyIcons::PrevFile },
+	{ ID_NEXTFILE, EazyIcons::NextFile },
+	{ ID_MERGE_RESULT_CHOOSE_1ST, EazyIcons::Choose1 },
+	{ ID_MERGE_RESULT_CHOOSE_2ND, EazyIcons::Choose2 },
+	{ ID_MERGE_RESULT_CHOOSE_3RD, EazyIcons::Choose3 },
 };
 
-static constexpr UINT g_toolbarOpenView[] =
+void Append(std::vector<UINT>& buttons, std::initializer_list<UINT> ids)
 {
-	ID_FILE_NEW, ID_FILE_OPEN, 0,
-	ID_FILE_SAVE, 0, ID_EDIT_UNDO, 0, ID_OPTIONS,
-};
+	if (!buttons.empty())
+		buttons.push_back(0);
+	buttons.insert(buttons.end(), ids);
+}
 
-static constexpr UINT g_toolbarFileCmp2[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarFileCmp2WithMergeResultPane[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_MERGE_RESULT_CHOOSE_1ST, ID_MERGE_RESULT_CHOOSE_2ND, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_OPTIONS
-};
-
-static constexpr UINT g_toolbarFileCmp2WithDirDoc[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarFileCmp2WithDirDocAndMergeResultPane[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_MERGE_RESULT_CHOOSE_1ST, ID_MERGE_RESULT_CHOOSE_2ND, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS
-};
-
-static constexpr UINT g_toolbarFileCmp3[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_AUTO_MERGE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarFileCmp3WithDirDoc[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_AUTO_MERGE, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarFileCmp4[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_MERGE_RESULT_CHOOSE_1ST, ID_MERGE_RESULT_CHOOSE_2ND,
-	ID_MERGE_RESULT_CHOOSE_3RD, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_AUTO_MERGE, 0,
-	ID_OPTIONS
-};
-
-static constexpr UINT g_toolbarFileCmp4WithDirDoc[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_SELECTLINEDIFF, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_MERGE_RESULT_CHOOSE_1ST, ID_MERGE_RESULT_CHOOSE_2ND,
-	ID_MERGE_RESULT_CHOOSE_3RD, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_AUTO_MERGE, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS
-};
-
-static constexpr UINT g_toolbarBinaryImageCmp2[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarBinaryImageCmp2WithDirDoc[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarBinaryImageCmp3[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_FIRSTDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_AUTO_MERGE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarBinaryImageCmp3WithDirDoc[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, ID_EDIT_REDO, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_NEXTCONFLICT, ID_PREVCONFLICT, 0,
-	ID_FIRSTDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0, ID_L2RNEXT, ID_R2LNEXT, 0,
-	ID_ALL_RIGHT, ID_ALL_LEFT, 0,
-	ID_AUTO_MERGE, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarWebpageCmp[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_LASTDIFF, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarWebpageCmpWithDirDoc[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_LASTDIFF, 0,
-	ID_FIRSTFILE, ID_PREVFILE, ID_NEXTFILE, ID_LASTFILE, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
-
-static constexpr UINT g_toolbarDirCmp[] =
-{
-	ID_FILE_NEW, ID_FILE_OPEN, ID_FILE_SAVE, 0,
-	ID_EDIT_UNDO, 0,
-	ID_NEXTDIFF, ID_PREVDIFF, 0,
-	ID_FIRSTDIFF, ID_CURDIFF, ID_LASTDIFF, 0,
-	ID_L2R, ID_R2L, 0,
-	ID_OPTIONS, 0, ID_REFRESH
-};
+}
 
 namespace ToolbarButtons
 {
 
 std::vector<UINT> GetToolbarButtons(FRAMETYPE frameType, int nFiles, bool hasDirDoc, bool hasMergeResultPane)
 {
-	const UINT* toolbarIcons = nullptr;
-	size_t toolbarIconCount = 0;
-	if (frameType == FRAME_FOLDER)
+	std::vector<UINT> buttons;
+	Append(buttons, { ID_FILE_OPEN, ID_EAZY_SESSIONS });
+	switch (frameType)
 	{
-		toolbarIcons = g_toolbarDirCmp;
-		toolbarIconCount = _countof(g_toolbarDirCmp);
-	}
-	else if (frameType == FRAME_OTHER)
-	{
-		toolbarIcons = g_toolbarOpenView;
-		toolbarIconCount = _countof(g_toolbarOpenView);
-	}
-	else if (frameType == FRAME_FILE)
-	{
-		if (nFiles < 3)
+	case FRAME_FILE:
+		Append(buttons, { ID_EAZY_SHOW_ALL, ID_EAZY_SHOW_DIFFS, ID_EAZY_SHOW_SAME });
+		Append(buttons, { ID_EAZY_SHOW_CONTEXT, ID_EAZY_SHOW_MINOR });
+		Append(buttons, { ID_EAZY_RULES, ID_EAZY_FORMAT });
+		if (hasMergeResultPane)
 		{
-			if (hasMergeResultPane)
-			{
-				toolbarIcons = hasDirDoc ? g_toolbarFileCmp2WithDirDocAndMergeResultPane :
-					g_toolbarFileCmp2WithMergeResultPane;
-				toolbarIconCount = hasDirDoc ?
-					_countof(g_toolbarFileCmp2WithDirDocAndMergeResultPane) :
-					_countof(g_toolbarFileCmp2WithMergeResultPane);
-			}
-			else
-			{
-				toolbarIcons = hasDirDoc ? g_toolbarFileCmp2WithDirDoc : g_toolbarFileCmp2;
-				toolbarIconCount = hasDirDoc ? _countof(g_toolbarFileCmp2WithDirDoc) :
-					_countof(g_toolbarFileCmp2);
-			}
-		}
-		else if (!hasMergeResultPane)
-		{
-			toolbarIcons = hasDirDoc ? g_toolbarFileCmp3WithDirDoc : g_toolbarFileCmp3;
-			toolbarIconCount = hasDirDoc ? _countof(g_toolbarFileCmp3WithDirDoc) : _countof(g_toolbarFileCmp3);
+			Append(buttons, { ID_MERGE_RESULT_CHOOSE_1ST, ID_MERGE_RESULT_CHOOSE_2ND });
+			if (nFiles > 2)
+				buttons.push_back(ID_MERGE_RESULT_CHOOSE_3RD);
 		}
 		else
 		{
-			toolbarIcons = hasDirDoc ? g_toolbarFileCmp4WithDirDoc : g_toolbarFileCmp4;
-			toolbarIconCount = hasDirDoc ? _countof(g_toolbarFileCmp4WithDirDoc) : _countof(g_toolbarFileCmp4);
+			Append(buttons, { ID_EAZY_COPY_SIDE });
 		}
+		Append(buttons, { ID_NEXTDIFF, ID_PREVDIFF });
+		if (nFiles > 2 || hasMergeResultPane)
+			Append(buttons, { ID_NEXTCONFLICT, ID_PREVCONFLICT });
+		if (nFiles > 2)
+			buttons.push_back(ID_AUTO_MERGE);
+		Append(buttons, { ID_SWAPPANES_SWAP12, ID_RESCAN });
+		break;
+	case FRAME_HEXFILE:
+	case FRAME_IMGFILE:
+		Append(buttons, { ID_EAZY_COPY_SIDE });
+		Append(buttons, { ID_NEXTDIFF, ID_PREVDIFF });
+		if (nFiles > 2)
+			Append(buttons, { ID_NEXTCONFLICT, ID_PREVCONFLICT, ID_AUTO_MERGE });
+		Append(buttons, { ID_RESCAN });
+		break;
+	case FRAME_WEBPAGE:
+		Append(buttons, { ID_NEXTDIFF, ID_PREVDIFF });
+		Append(buttons, { ID_RESCAN });
+		break;
+	case FRAME_FOLDER:
+		Append(buttons, { ID_EAZY_RULES });
+		Append(buttons, { ID_L2R, ID_R2L });
+		Append(buttons, { ID_NEXTDIFF, ID_PREVDIFF });
+		Append(buttons, { ID_SWAPPANES_SWAP12, ID_REFRESH });
+		break;
+	default:
+		Append(buttons, { ID_EAZY_RULES });
+		break;
 	}
-	else if (frameType == FRAME_HEXFILE || frameType == FRAME_IMGFILE)
-	{
-		if (nFiles < 3)
-		{
-			toolbarIcons = hasDirDoc ? g_toolbarBinaryImageCmp2WithDirDoc : g_toolbarBinaryImageCmp2;
-			toolbarIconCount = hasDirDoc ? _countof(g_toolbarBinaryImageCmp2WithDirDoc) : _countof(g_toolbarBinaryImageCmp2);
-		}
-		else
-		{
-			toolbarIcons = hasDirDoc ? g_toolbarBinaryImageCmp3WithDirDoc : g_toolbarBinaryImageCmp3;
-			toolbarIconCount = hasDirDoc ? _countof(g_toolbarBinaryImageCmp3WithDirDoc) : _countof(g_toolbarBinaryImageCmp3);
-		}
-	}
-	else if (frameType == FRAME_WEBPAGE)
-	{
-		toolbarIcons = hasDirDoc ? g_toolbarWebpageCmpWithDirDoc : g_toolbarWebpageCmp;
-		toolbarIconCount = hasDirDoc ? _countof(g_toolbarWebpageCmpWithDirDoc) : _countof(g_toolbarWebpageCmp);
-	}
-	else
-	{
-		toolbarIcons = g_toolbarEmpty;
-		toolbarIconCount = _countof(g_toolbarEmpty);
-	}
-	return std::vector<UINT>(toolbarIcons, toolbarIcons + toolbarIconCount);
+	if (hasDirDoc && frameType != FRAME_FOLDER)
+		Append(buttons, { ID_PREVFILE, ID_NEXTFILE });
+	return buttons;
 }
 
 int GetToolbarImageIndex(UINT nID)
 {
-	int iImage = 0;
-	auto it = std::find(std::begin(g_toolbarImageOrder), std::end(g_toolbarImageOrder), nID);
-	if (it != std::end(g_toolbarImageOrder))
-		iImage = static_cast<int>(std::distance(std::begin(g_toolbarImageOrder), it));
-	return iImage;
+	for (const auto& button : g_buttons)
+	{
+		if (button.id == nID)
+			return button.icon;
+	}
+	return 0;
 }
 
 int GetToolbarImageCount()
 {
-	return TOOLBAR_IMAGE_COUNT;
+	return EazyIcons::Count;
+}
+
+String GetToolbarLabel(UINT nID)
+{
+	switch (nID)
+	{
+	case ID_FILE_OPEN: return _("Home");
+	case ID_EAZY_SESSIONS: return _("Sessions");
+	case ID_EAZY_SHOW_ALL: return _("All");
+	case ID_EAZY_SHOW_DIFFS: return _("Diffs");
+	case ID_EAZY_SHOW_SAME: return _("Same");
+	case ID_EAZY_SHOW_CONTEXT: return _("Context");
+	case ID_EAZY_SHOW_MINOR: return _("Minor");
+	case ID_EAZY_RULES: return _("Rules");
+	case ID_EAZY_FORMAT: return _("Format");
+	case ID_EAZY_COPY_SIDE: return _("Copy");
+	case ID_L2R: return _("Copy Right");
+	case ID_R2L: return _("Copy Left");
+	case ID_NEXTDIFF: return _("Next Section");
+	case ID_PREVDIFF: return _("Prev Section");
+	case ID_SWAPPANES_SWAP12: return _("Swap");
+	case ID_RESCAN: return _("Reload");
+	case ID_REFRESH: return _("Refresh");
+	case ID_NEXTCONFLICT: return _("Next Conflict");
+	case ID_PREVCONFLICT: return _("Prev Conflict");
+	case ID_AUTO_MERGE: return _("Auto Merge");
+	case ID_PREVFILE: return _("Prev File");
+	case ID_NEXTFILE: return _("Next File");
+	case ID_MERGE_RESULT_CHOOSE_1ST: return _("Use Left");
+	case ID_MERGE_RESULT_CHOOSE_2ND: return _("Use 2nd");
+	case ID_MERGE_RESULT_CHOOSE_3RD: return _("Use 3rd");
+	}
+	return _T("");
 }
 
 }

@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -613,6 +613,7 @@ int CImgMergeFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 				MruHelper::addToMru(pane, sFilepath);
 		}
 	});
+	m_wndFilePathBar.EnableInfoRow(nullptr, nullptr);
 	m_wndFilePathBar.SetOnFileSaveCallback([&](int pane) {
 		const int id = (m_pImgMergeWindow->GetPaneCount() < 3 && pane == 1) ? ID_FILE_SAVE_RIGHT : ID_FILE_SAVE_LEFT + pane;
 		PostMessage(WM_COMMAND, id);
@@ -1546,6 +1547,7 @@ void CImgMergeFrame::OnIdleUpdateCmdUI()
 		}
 		UpdateLastCompareResult();
 	}
+	m_wndFilePathBar.UpdateInfoRow();
 	CMergeFrameCommon::OnIdleUpdateCmdUI();
 }
 

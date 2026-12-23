@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MergeTextFormatter.cpp
  * @brief Implementation file for MergeTextFormatter class, which provides utility functions for formatting text related to file comparisons and merge operations.
  */
@@ -25,9 +25,9 @@ String MergeTextFormatter::GetDiffStatusString(int curDiffIndex, int diffCount, 
 				strutils::to_str(diffCount), strutils::to_str(ignoredDiffCount));
 		}
 		if (diffCount == 0)
-			return _("Identical");
-		return diffCount == 1 ? _("1 Difference Found") :
-			  strutils::format_string1(_("%1 Differences Found"), strutils::to_str(diffCount));
+			return _("No differences");
+		return diffCount == 1 ? _("1 difference section") :
+			  strutils::format_string1(_("%1 difference sections"), strutils::to_str(diffCount));
 	}
 
 	if (ignoredDiffCount > 0)

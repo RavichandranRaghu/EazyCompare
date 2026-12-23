@@ -1,4 +1,4 @@
-//////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ //////////////////////////////////////////////////////////////////////
 /** 
  * @file  LocationBar.h
  *
@@ -32,6 +32,9 @@ public:
 
 	void SetFrameHwnd(HWND hwndFrame);
 	void UpdateResources();
+	/** @brief Use the bar as a narrow strip without a caption. */
+	void SetStrip();
+	virtual bool HasGripper() const override { return !m_bStrip && TViewBarBase::HasGripper(); }
 protected:
 // Overrides
 	// ClassWizard generated virtual function overrides
@@ -49,6 +52,7 @@ public:
 	DECLARE_MESSAGE_MAP()
 
 private:
+	bool m_bStrip = false;
 	HWND m_hwndFrame; //*< Frame window handle */
 
 };

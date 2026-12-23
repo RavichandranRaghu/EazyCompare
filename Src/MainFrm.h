@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -239,6 +239,8 @@ public:
 	void UnwatchDocuments(IMergeDoc* pMergeDoc);
 	CMenuBar* GetMenuBar() { return &m_wndMenuBar; }
 	CToolBar* GetToolbar() { return &m_wndToolBar; }
+	void ShowToolbarMenu(UINT nID, const CRect& rcButton);
+	void SetDiffStatusIcon(int nDifferences);
 	static void WaitAndDoMessageLoop(bool& completed, int ms);
 	void OutputLog(Logger::LogLevel level, const std::chrono::system_clock::time_point& tp, const String& msg, bool show);
 	void AddTempFile(const TempFilePtr& pTempFile) { m_tempFiles.push_back(pTempFile); }
@@ -465,6 +467,15 @@ protected:
 	afx_msg void OnUpdatePluginName(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateStatusNum(CCmdUI* pCmdUI);
 	afx_msg void OnToolbarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnToolbarRightClick(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnToolbarLabels();
+	afx_msg void OnShowMinor();
+	afx_msg void OnUpdateShowMinor(CCmdUI* pCmdUI);
+	afx_msg void OnRules();
+	afx_msg void OnUpdateAlwaysEnabled(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateFormat(CCmdUI* pCmdUI);
+	afx_msg void OnCopySide();
+	afx_msg void OnUpdateCopySide(CCmdUI* pCmdUI);
 	afx_msg void OnMenubarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDiffWhitespace(UINT nID);
 	afx_msg void OnUpdateDiffWhitespace(CCmdUI* pCmdUI);
@@ -538,4 +549,8 @@ private:
 	std::unique_ptr<CHAR[]> m_upszLongTextA;
 	HICON m_hIconPlugin;
 	std::vector<UINT> m_toolbarButtons;
+	CFont m_fontToolbar;
+	HICON m_hIconDiff = nullptr;
+	HICON m_hIconSame = nullptr;
+	UINT GetCopySideCommand();
 };

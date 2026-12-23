@@ -865,6 +865,7 @@ BEGIN
         MENUITEM "Men&u Bar",                   ID_VIEW_MENU_BAR
         MENUITEM "Displa&y Filter Bar\tCtrl+Shift+L", ID_VIEW_DISPLAY_FILTER_BAR_MENU
         MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+        MENUITEM "Line De&tails",               ID_EAZY_LINE_DETAILS
         MENUITEM "Diff &Pane",                  ID_VIEW_DETAIL_BAR
         MENUITEM "Lo&cation Pane",              ID_VIEW_LOCATION_BAR
         MENUITEM "Merge Result Pane",           ID_VIEW_MERGE_RESULT_BAR
@@ -2816,9 +2817,9 @@ IDD_EDITOR_HEADERBAR DIALOGEX 0, 0, 373, 12
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
 FONT 8, FONTNAME, 0, 0, 0x1
 BEGIN
-    EDITTEXT        IDC_STATIC_TITLE_PANE0,0,2,160,12,ES_CENTER | ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
-    EDITTEXT        IDC_STATIC_TITLE_PANE1,163,2,160,12,ES_CENTER | ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
-    EDITTEXT        IDC_STATIC_TITLE_PANE2,326,2,0,12,ES_CENTER | ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
+    EDITTEXT        IDC_STATIC_TITLE_PANE0,0,2,160,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
+    EDITTEXT        IDC_STATIC_TITLE_PANE1,163,2,160,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
+    EDITTEXT        IDC_STATIC_TITLE_PANE2,326,2,0,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
 END
 
 IDD_DIRCOLS DIALOGEX 0, 0, 331, 163
@@ -5477,6 +5478,23 @@ BEGIN
     IDS_PLUGINS_TYPE_UNPACKER "Unpacker"
     IDS_PLUGINS_TYPE_PREDIFFER "Prediffer"
     IDS_PLUGINS_TYPE_EDITSCRIPT "Editor script"
+END
+
+// EAZY COMPARE TOOLBAR
+STRINGTABLE
+BEGIN
+    ID_EAZY_LINE_DETAILS    "Show the current line of both sides at the bottom\nLine details"
+    ID_EAZY_SESSIONS        "\nNew, saved and recent sessions"
+    ID_EAZY_SHOW_ALL        "\nShow all lines"
+    ID_EAZY_SHOW_DIFFS      "\nShow only lines with differences"
+    ID_EAZY_SHOW_SAME       "\nShow only lines that are the same"
+    ID_EAZY_SHOW_CONTEXT    "\nShow a few lines around each difference"
+    ID_EAZY_SHOW_MINOR      "\nHighlight minor differences, such as ignored spaces"
+    ID_EAZY_RULES           "\nChoose which differences matter"
+    ID_EAZY_FORMAT          "\nFile format used for colors"
+    ID_EAZY_COPY_SIDE       "\nCopy the current difference to the other side"
+    ID_SWAPPANES_SWAP12     "\nSwap sides"
+    ID_RESCAN               "\nReload files (Ctrl+F5)"
 END
 
 // EDIT MENU

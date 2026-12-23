@@ -93,6 +93,7 @@
 #include "PluginMenu.h"
 #include "TableProps.h"
 #include "ToolbarButtons.h"
+#include "EazyIcons.h"
 #include <Poco/Logger.h>
 #include <Poco/AsyncChannel.h>
 #include <Poco/SimpleFileChannel.h>
@@ -362,6 +363,15 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	// Tool bar drop-down menu
 	ON_NOTIFY(TBN_DROPDOWN, AFX_IDW_MENUBAR, OnMenubarButtonDropDown)
 	ON_NOTIFY(TBN_DROPDOWN, AFX_IDW_TOOLBAR, OnToolbarButtonDropDown)
+	ON_NOTIFY(NM_RCLICK, AFX_IDW_TOOLBAR, OnToolbarRightClick)
+	ON_COMMAND(ID_EAZY_TOOLBAR_LABELS, OnToolbarLabels)
+	ON_COMMAND(ID_EAZY_SHOW_MINOR, OnShowMinor)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_SHOW_MINOR, OnUpdateShowMinor)
+	ON_COMMAND(ID_EAZY_RULES, OnRules)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_SESSIONS, OnUpdateAlwaysEnabled)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_FORMAT, OnUpdateFormat)
+	ON_COMMAND(ID_EAZY_COPY_SIDE, OnCopySide)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_SIDE, OnUpdateCopySide)
 	ON_COMMAND_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnDiffWhitespace)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnUpdateDiffWhitespace)
 	ON_COMMAND(ID_DIFF_OPTIONS_IGNORE_BLANKLINES, OnDiffIgnoreBlankLines)
@@ -392,6 +402,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_NOTIFY(NM_CLICK, AFX_IDW_STATUS_BAR, OnStatusBarClick)
 	ON_UPDATE_COMMAND_UI(ID_STATUS_PLUGIN, OnUpdatePluginName)
 	ON_UPDATE_COMMAND_UI(ID_STATUS_DIFFNUM, OnUpdateStatusNum)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_STATUS_LINE, ID_EAZY_STATUS_TIME, OnUpdateStatusNum)
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
@@ -400,14 +411,18 @@ END_MESSAGE_MAP()
  */
 static UINT StatusbarIndicators[] =
 {
-	ID_SEPARATOR,           // Plugin name
+	ID_SEPARATOR,           // Difference count
+	ID_SEPARATOR,           // Importance of the current line
+	ID_SEPARATOR,           // Insert or overwrite
+	ID_SEPARATOR,           // Load time
 	ID_SEPARATOR,           // status line indicator
+	ID_SEPARATOR,           // Plugin name
 	ID_SEPARATOR,           // Merge mode
-	ID_SEPARATOR,           // Diff number
 	ID_INDICATOR_CAPS,      // Caps Lock
 	ID_INDICATOR_NUM,       // Num Lock
-	ID_INDICATOR_OVR,       // Insert
 };
+
+enum StatusbarPane { SBP_DIFFNUM, SBP_LINE, SBP_INSERT, SBP_TIME, SBP_MESSAGE, SBP_PLUGIN, SBP_MERGINGMODE };
 
 /**
   * @brief Return a const reference to a CMultiDocTemplate's list of documents.
@@ -538,10 +553,13 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	const int lpx = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
 	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
-	m_wndStatusBar.SetPaneInfo(0, 0, SBPS_STRETCH | SBPS_NOBORDERS, 0);
-	m_wndStatusBar.SetPaneInfo(1, ID_STATUS_PLUGIN, SBPS_CLICKABLE, pointToPixel(285));
-	m_wndStatusBar.SetPaneInfo(2, ID_STATUS_MERGINGMODE, SBPS_CLICKABLE, pointToPixel(15)); 
-	m_wndStatusBar.SetPaneInfo(3, ID_STATUS_DIFFNUM, 0, pointToPixel(112));
+	m_wndStatusBar.SetPaneInfo(SBP_DIFFNUM, ID_STATUS_DIFFNUM, 0, pointToPixel(150));
+	m_wndStatusBar.SetPaneInfo(SBP_LINE, ID_EAZY_STATUS_LINE, 0, pointToPixel(120));
+	m_wndStatusBar.SetPaneInfo(SBP_INSERT, ID_EAZY_STATUS_INSERT, 0, pointToPixel(54));
+	m_wndStatusBar.SetPaneInfo(SBP_TIME, ID_EAZY_STATUS_TIME, 0, pointToPixel(135));
+	m_wndStatusBar.SetPaneInfo(SBP_MESSAGE, 0, SBPS_STRETCH | SBPS_NOBORDERS, 0);
+	m_wndStatusBar.SetPaneInfo(SBP_PLUGIN, ID_STATUS_PLUGIN, SBPS_CLICKABLE, pointToPixel(140));
+	m_wndStatusBar.SetPaneInfo(SBP_MERGINGMODE, ID_STATUS_MERGINGMODE, SBPS_CLICKABLE, pointToPixel(15));
 
 	if (!GetOptionsMgr()->GetBool(OPT_SHOW_STATUSBAR))
 		__super::ShowControlBar(&m_wndStatusBar, false, 0);
@@ -1993,7 +2011,7 @@ void CMainFrame::UpdateTitleBarAndTabBar()
  */
 void CMainFrame::UpdateResources()
 {
-	m_wndStatusBar.SetPaneText(0, I18n::LoadString(AFX_IDS_IDLEMESSAGE).c_str());
+	m_wndStatusBar.SetPaneText(SBP_MESSAGE, I18n::LoadString(AFX_IDS_IDLEMESSAGE).c_str());
 
 	for (auto pDoc : GetAllDirDocs())
 		pDoc->UpdateResources();
@@ -3162,12 +3180,15 @@ BOOL CMainFrame::CreateToolbar()
 	m_wndToolBar.SetBarStyle(m_wndToolBar.GetBarStyle() |
 		CBRS_FLYBY | CBRS_SIZE_DYNAMIC);
 	m_wndToolBar.GetToolBarCtrl().SetExtendedStyle(TBSTYLE_EX_DRAWDDARROWS);
+	NONCLIENTMETRICS ncm{ sizeof ncm };
+	if (SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof ncm, &ncm, 0) && m_fontToolbar.CreateFontIndirect(&ncm.lfMenuFont))
+		m_wndToolBar.SetFont(&m_fontToolbar);
 
 	LoadToolbarImages();
 	UpdateToolbar();
 
-	m_wndReBar.AddBar(&m_wndMenuBar);
-	m_wndReBar.AddBar(&m_wndToolBar, nullptr, nullptr, RBBS_GRIPPERALWAYS | RBBS_FIXEDBMP | RBBS_BREAK);
+	m_wndReBar.AddBar(&m_wndMenuBar, nullptr, nullptr, RBBS_NOGRIPPER | RBBS_FIXEDBMP);
+	m_wndReBar.AddBar(&m_wndToolBar, nullptr, nullptr, RBBS_NOGRIPPER | RBBS_FIXEDBMP | RBBS_BREAK);
 
 	if (!GetOptionsMgr()->GetBool(OPT_SHOW_TOOLBAR))
 	{
@@ -3192,6 +3213,8 @@ CSize CMainFrame::GetToolbarButtonSize() const
 	const int imageSize = toolbarUnit *
 		(2 + std::clamp(GetOptionsMgr()->GetInt(OPT_TOOLBAR_SIZE),
 			0, ID_TOOLBAR_HUGE - ID_TOOLBAR_SMALL));
+	if (GetOptionsMgr()->GetBool(OPT_TOOLBAR_LABELS))
+		return CSize(imageSize + 3 * toolbarUnit, imageSize + MulDiv(26, GetSystemMetrics(SM_CXSMICON), 16));
 	return CSize(imageSize + toolbarUnit, imageSize + toolbarUnit);
 }
 
@@ -3203,10 +3226,10 @@ void CMainFrame::LoadToolbarImages()
 		(2 + std::clamp(GetOptionsMgr()->GetInt(OPT_TOOLBAR_SIZE), 0, ID_TOOLBAR_HUGE - ID_TOOLBAR_SMALL));
 	CToolBarCtrl& BarCtrl = m_wndToolBar.GetToolBarCtrl();
 	CImageList imgEnabled, imgDisabled;
-	if (!LoadPngResourceToImageList(AfxGetInstanceHandle(), IDR_TOOLBAR_ENABLED32_PNG, ToolbarButtons::GetToolbarImageCount(),
-		toolbarNewImgSize, toolbarNewImgSize - 1, imgEnabled, &imgDisabled))
+	if (!LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(toolbarNewImgSize), ToolbarButtons::GetToolbarImageCount(),
+		toolbarNewImgSize, toolbarNewImgSize, imgEnabled, &imgDisabled))
 	{
-		TRACE(_T("LoadToolbarImages: failed to load toolbar resource %u\n"), IDR_TOOLBAR_ENABLED32_PNG);
+		TRACE(_T("LoadToolbarImages: failed to load toolbar resource %u\n"), EazyIcons::GetStripResource(toolbarNewImgSize));
 		return;
 	}
 	
@@ -3267,6 +3290,8 @@ void CMainFrame::UpdateToolbar()
 		barCtrl.DeleteButton(--buttonCount);
 
 	// Add buttons with correct image indices
+	const bool bLabels = GetOptionsMgr()->GetBool(OPT_TOOLBAR_LABELS);
+	std::vector<String> labels(toolbarIconCount);
 	std::vector<TBBUTTON> buttons(toolbarIconCount);
 	for (int i = 0; i < toolbarIconCount; i++)
 	{
@@ -3286,19 +3311,27 @@ void CMainFrame::UpdateToolbar()
 			btn.idCommand = cmdID;
 			btn.iBitmap = ToolbarButtons::GetToolbarImageIndex(cmdID);
 			btn.fsState = TBSTATE_ENABLED;
-			btn.fsStyle = TBSTYLE_BUTTON;
+			btn.fsStyle = BTNS_BUTTON | BTNS_AUTOSIZE;
+			labels[i] = bLabels ? ToolbarButtons::GetToolbarLabel(cmdID) : _T("");
+			btn.iString = -1;
 
 			// Check if this button should have dropdown style
-			if (cmdID == ID_OPTIONS || cmdID == ID_FILE_NEW || 
-				cmdID == ID_FILE_OPEN || cmdID == ID_FILE_SAVE)
-			{
-				btn.fsStyle |= TBSTYLE_DROPDOWN;
-			}
+			if (cmdID == ID_EAZY_SESSIONS || cmdID == ID_EAZY_FORMAT)
+				btn.fsStyle |= BTNS_WHOLEDROPDOWN;
+			else if (cmdID == ID_EAZY_RULES)
+				btn.fsStyle |= BTNS_DROPDOWN;
 		}
 	}
 	barCtrl.AddButtons(static_cast<int>(buttons.size()), buttons.data());
-	// Required to keep this in sync with MFC's internal button count (m_nCount)
 	m_wndToolBar.m_nCount = static_cast<int>(toolbarIconCount);
+	for (int i = 0; i < toolbarIconCount; i++)
+	{
+		if (labels[i].empty())
+			continue;
+		m_wndToolBar.SetButtonText(i, labels[i].c_str());
+	}
+	barCtrl.AutoSize();
+	// Required to keep this in sync with MFC's internal button count (m_nCount)
 
 	barCtrl.SetRedraw(TRUE);
 
@@ -3710,32 +3743,190 @@ void CMainFrame::OnToolbarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	LPNMTOOLBAR pToolBar = reinterpret_cast<LPNMTOOLBAR>(pNMHDR);
 	m_wndToolBar.ClientToScreen(&(pToolBar->rcButton));
-	BCMenu menu;
-	int id;
-	switch (pToolBar->iItem)
-	{
-	case ID_FILE_NEW:
-		id = IDR_POPUP_NEW;
-		break;
-	case ID_FILE_OPEN:
-		id = IDR_POPUP_OPEN;
-		break;
-	case ID_FILE_SAVE:
-		id = IDR_POPUP_SAVE;
-		break;
-	default:
-		id = IDR_POPUP_DIFF_OPTIONS;
-		break;
-	}
-	VERIFY(menu.LoadMenu(id));
-	I18n::TranslateMenu(menu.m_hMenu);
-	CMenu* pPopup = menu.GetSubMenu(0);
-	if (pPopup != nullptr)
-	{
-		pPopup->TrackPopupMenu(TPM_RIGHTALIGN | TPM_RIGHTBUTTON, 
-			pToolBar->rcButton.right, pToolBar->rcButton.bottom, this);
-	}
+	ShowToolbarMenu(pToolBar->iItem, CRect(pToolBar->rcButton));
 	*pResult = 0;
+}
+
+/**
+ * @brief Show the menu of a toolbar button.
+ */
+void CMainFrame::ShowToolbarMenu(UINT nID, const CRect& rcButton)
+{
+	const UINT flags = TPM_LEFTALIGN | TPM_RIGHTBUTTON;
+	if (nID == ID_EAZY_SESSIONS)
+	{
+		CMenu menu, menuNew, menuNewText, menuRecent;
+		menu.CreatePopupMenu();
+		VERIFY(menuNew.LoadMenu(IDR_POPUP_NEW));
+		VERIFY(menuRecent.LoadMenu(IDR_POPUP_OPEN));
+		I18n::TranslateMenu(menuNew.m_hMenu);
+		I18n::TranslateMenu(menuRecent.m_hMenu);
+		const HMENU hNew = menuNew.GetSubMenu(0)->GetSafeHmenu();
+		const HMENU hRecent = menuRecent.GetSubMenu(0)->GetSafeHmenu();
+		menuNew.RemoveMenu(0, MF_BYPOSITION);
+		menuRecent.RemoveMenu(0, MF_BYPOSITION);
+		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(hNew), _("&New Session").c_str());
+		menu.AppendMenu(MF_STRING, ID_FILE_OPENPROJECT, _("&Open Session...").c_str());
+		menu.AppendMenu(MF_STRING, ID_FILE_SAVEPROJECT, _("&Save Session...").c_str());
+		menu.AppendMenu(MF_SEPARATOR);
+		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(hRecent), _("&Recent").c_str());
+		menu.TrackPopupMenu(flags, rcButton.left, rcButton.bottom, this);
+	}
+	else if (nID == ID_EAZY_FORMAT)
+	{
+		CMenu menu, menuA_L, menuM_Z;
+		menu.CreatePopupMenu();
+		menuA_L.CreatePopupMenu();
+		menuM_Z.CreatePopupMenu();
+		for (UINT i = ID_COLORSCHEME_FIRST + 1; i <= ID_COLORSCHEME_LAST; ++i)
+		{
+			const String name = I18n::LoadString(i);
+			if (!name.empty())
+				(i < ID_COLORSCHEME_SECOND ? menuA_L : menuM_Z).AppendMenu(MF_STRING, i, name.c_str());
+		}
+		menu.AppendMenu(MF_STRING, ID_COLORSCHEME_FIRST, I18n::LoadString(ID_COLORSCHEME_FIRST).c_str());
+		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(menuA_L.Detach()), _T("A-L"));
+		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(menuM_Z.Detach()), _T("M-Z"));
+		menu.AppendMenu(MF_SEPARATOR);
+		menu.AppendMenu(MF_STRING, ID_FILE_ENCODING, _("File &Encoding...").c_str());
+		menu.TrackPopupMenu(flags, rcButton.left, rcButton.bottom, this);
+	}
+	else
+	{
+		BCMenu menu;
+		VERIFY(menu.LoadMenu(IDR_POPUP_DIFF_OPTIONS));
+		I18n::TranslateMenu(menu.m_hMenu);
+		if (CMenu* pPopup = menu.GetSubMenu(0))
+			pPopup->TrackPopupMenu(flags, rcButton.left, rcButton.bottom, this);
+	}
+}
+
+/**
+ * @brief Right-click on the toolbar: labels and icon size.
+ */
+void CMainFrame::OnToolbarRightClick(NMHDR*, LRESULT* pResult)
+{
+	CMenu menu;
+	menu.CreatePopupMenu();
+	const bool bLabels = GetOptionsMgr()->GetBool(OPT_TOOLBAR_LABELS);
+	menu.AppendMenu(MF_STRING | (bLabels ? MF_CHECKED : 0), ID_EAZY_TOOLBAR_LABELS, _("Show &Labels").c_str());
+	menu.AppendMenu(MF_SEPARATOR);
+	menu.AppendMenu(MF_STRING, ID_TOOLBAR_SMALL, _("&Small").c_str());
+	menu.AppendMenu(MF_STRING, ID_TOOLBAR_MEDIUM, _("&Medium").c_str());
+	menu.AppendMenu(MF_STRING, ID_TOOLBAR_BIG, _("&Big").c_str());
+	menu.AppendMenu(MF_STRING, ID_TOOLBAR_HUGE, _("&Huge").c_str());
+	menu.AppendMenu(MF_SEPARATOR);
+	menu.AppendMenu(MF_STRING, ID_TOOLBAR_NONE, _("Hide &Toolbar").c_str());
+	CPoint pt;
+	GetCursorPos(&pt);
+	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, pt.x, pt.y, this);
+	*pResult = 1;
+}
+
+void CMainFrame::OnToolbarLabels()
+{
+	GetOptionsMgr()->SaveOption(OPT_TOOLBAR_LABELS, !GetOptionsMgr()->GetBool(OPT_TOOLBAR_LABELS));
+	m_toolbarButtons.clear();
+	LoadToolbarImages();
+	UpdateToolbar();
+	UpdateToolbarBandSize();
+}
+
+/** @brief Show or hide the highlighting of ignored differences. */
+void CMainFrame::OnShowMinor()
+{
+	GetOptionsMgr()->SaveOption(OPT_CMP_COMPLETELY_BLANK_OUT_IGNORED_CHANGES,
+		!GetOptionsMgr()->GetBool(OPT_CMP_COMPLETELY_BLANK_OUT_IGNORED_CHANGES));
+	ApplyDiffOptions();
+}
+
+void CMainFrame::OnUpdateShowMinor(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+	pCmdUI->SetCheck(!GetOptionsMgr()->GetBool(OPT_CMP_COMPLETELY_BLANK_OUT_IGNORED_CHANGES));
+}
+
+/** @brief Open the options at the Compare page. */
+void CMainFrame::OnRules()
+{
+	constexpr int nComparePage = 1;
+	theApp.WriteProfileInt(_T("Settings"), _T("OptStartPage"), nComparePage);
+	OnOptions();
+}
+
+void CMainFrame::OnUpdateAlwaysEnabled(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+}
+
+void CMainFrame::OnUpdateFormat(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable(GetFrameType(GetActiveFrame()) == FRAME_FILE);
+}
+
+/**
+ * @brief Icon next to the number of differences.
+ * @param [in] nDifferences Number of differences, negative for no icon.
+ */
+void CMainFrame::SetDiffStatusIcon(int nDifferences)
+{
+	if (m_hIconDiff == nullptr)
+	{
+		CImageList icons;
+		const int size = GetSystemMetrics(SM_CXSMICON);
+		if (LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(size), EazyIcons::Count, size, size, icons, nullptr))
+		{
+			m_hIconDiff = icons.ExtractIcon(EazyIcons::Diffs);
+			m_hIconSame = icons.ExtractIcon(EazyIcons::Same);
+		}
+	}
+	const HICON hIcon = nDifferences < 0 ? nullptr : nDifferences > 0 ? m_hIconDiff : m_hIconSame;
+	if (m_wndStatusBar.GetPaneIcon(SBP_DIFFNUM) != hIcon)
+		m_wndStatusBar.SetPaneIcon(SBP_DIFFNUM, hIcon);
+}
+
+/** @brief Command that copies from the side in use to the other side. */
+UINT CMainFrame::GetCopySideCommand()
+{
+	auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame());
+	auto* pMergeDoc = GetActiveIMergeDoc();
+	if (pFrame == nullptr || pMergeDoc == nullptr)
+		return ID_L2R;
+	int pane = -1;
+	if (auto* pTextDoc = dynamic_cast<CMergeDoc*>(pMergeDoc))
+		pane = pTextDoc->GetLastActivePane();
+	else if (IHeaderBar* pHeaderBar = pFrame->GetHeaderInterface())
+		pane = pHeaderBar->GetActive();
+	return pane == pMergeDoc->GetFileCount() - 1 ? ID_R2L : ID_L2R;
+}
+
+void CMainFrame::OnCopySide()
+{
+	SendMessage(WM_COMMAND, GetCopySideCommand());
+}
+
+void CMainFrame::OnUpdateCopySide(CCmdUI* pCmdUI)
+{
+	// Ask the active window whether it can copy
+	class CProbeCmdUI : public CCmdUI
+	{
+	public:
+		bool m_bCanRun = false;
+		void Enable(BOOL bOn = TRUE) override { m_bEnableChanged = TRUE; m_bCanRun = !!bOn; }
+		void SetCheck(int) override {}
+		void SetRadio(BOOL) override {}
+		void SetText(LPCTSTR) override {}
+	};
+	const UINT nID = GetCopySideCommand();
+	CProbeCmdUI probe;
+	probe.m_nID = nID;
+	if (CFrameWnd* pFrame = GetActiveFrame(); pFrame != nullptr && pFrame != this)
+		pFrame->OnCmdMsg(nID, CN_UPDATE_COMMAND_UI, &probe, nullptr);
+	pCmdUI->Enable(probe.m_bCanRun);
+	CToolBarCtrl& barCtrl = m_wndToolBar.GetToolBarCtrl();
+	const int icon = nID == ID_R2L ? EazyIcons::CopyLeft : EazyIcons::CopyRight;
+	if (static_cast<int>(barCtrl.SendMessage(TB_GETBITMAP, ID_EAZY_COPY_SIDE)) != icon)
+		barCtrl.SendMessage(TB_CHANGEBITMAP, ID_EAZY_COPY_SIDE, icon);
 }
 
 void CMainFrame::OnDiffWhitespace(UINT nID)
@@ -4025,11 +4216,11 @@ void CMainFrame::OnUpdatePluginName(CCmdUI* pCmdUI)
 			pluginNames = pluginNames.substr(0, pluginNames.length() - 1);
 		else
 			pluginNames = strutils::strip_hot_key(_("&Plugins"));
-		if (m_wndStatusBar.GetPaneIcon(1) == nullptr)
+		if (m_wndStatusBar.GetPaneIcon(SBP_PLUGIN) == nullptr)
 		{
 			if (!m_hIconPlugin)
 				m_hIconPlugin = ::LoadIcon(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDI_PLUGINS));
-			m_wndStatusBar.SetPaneIcon(1, m_hIconPlugin);
+			m_wndStatusBar.SetPaneIcon(SBP_PLUGIN, m_hIconPlugin);
 		}
 		buttons.push_back({ strutils::strip_hot_key(_("Unpac&ker")) });
 		switch (pMergeDoc->GetDocumentType())
@@ -4042,10 +4233,10 @@ void CMainFrame::OnUpdatePluginName(CCmdUI* pCmdUI)
 	}
 	else
 	{
-		m_wndStatusBar.SetPaneIcon(1, nullptr);
+		m_wndStatusBar.SetPaneIcon(SBP_PLUGIN, nullptr);
 	}
 	pCmdUI->SetText(pluginNames.c_str());
-	m_wndStatusBar.SetSubPaneButtons(1, buttons);
+	m_wndStatusBar.SetSubPaneButtons(SBP_PLUGIN, buttons);
 }
 
 /**
@@ -4054,6 +4245,8 @@ void CMainFrame::OnUpdatePluginName(CCmdUI* pCmdUI)
 void CMainFrame::OnUpdateStatusNum(CCmdUI* pCmdUI)
 {
 	pCmdUI->SetText(_T(""));
+	if (pCmdUI->m_nID == ID_STATUS_DIFFNUM)
+		SetDiffStatusIcon(-1);
 }
 
 /**
@@ -4066,7 +4259,7 @@ void CMainFrame::OnStatusBarClick(NMHDR* pNMHDR, LRESULT* pResult)
 	int index = static_cast<int>(pNMMouse->dwItemSpec);
 	if (index < 0)
 		return;
-	if (index == 1)
+	if (index == SBP_PLUGIN)
 	{
 		CPoint point = pNMMouse->pt;
 		int subidx = m_wndStatusBar.HitTestSubPaneButton(index, point);
@@ -4090,7 +4283,7 @@ void CMainFrame::OnStatusBarClick(NMHDR* pNMHDR, LRESULT* pResult)
 					PluginMenu::FlattenMenu | PluginMenu::AddSelectMenu, ID_PREDIFFERS_FIRST, pt.x, pt.y, this);
 		}
 	}
-	else if (index == 2)
+	else if (index == SBP_MERGINGMODE)
 	{
 		OnMergingMode();
 	}

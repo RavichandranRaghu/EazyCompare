@@ -12,6 +12,8 @@
 
 #include "StdAfx.h"
 #include "MergeEditView.h"
+#include "EazyIcons.h"
+#include "utils/hqbitmap.h"
 #include <vector>
 #include "BCMenu.h"
 #include "Merge.h"
@@ -90,6 +92,7 @@ BEGIN_MESSAGE_MAP(CMergeEditView, CGhostTextView)
 	ON_WM_CONTEXTMENU()
 	ON_WM_TIMER()
 	ON_WM_LBUTTONDBLCLK()
+	ON_WM_LBUTTONDOWN()
 	ON_WM_LBUTTONUP()
 	ON_WM_RBUTTONUP()
 	ON_WM_VSCROLL ()
@@ -798,8 +801,204 @@ void CMergeEditView::OnDraw(CDC* pDC)
 {
 	m_bTintColors = !pDC->IsPrinting() && m_cachedColors.nInactiveTintPercent > 0 &&
 		GetDocument()->GetLastActivePane() != m_nThisPane;
-	CGhostTextView::OnDraw(pDC);
+	CRect rcClient, rcClip;
+	GetClientRect(&rcClient);
+	pDC->GetClipBox(&rcClip);
+	if (pDC->IsPrinting() || m_bDetailView || !IsTextBufferInitialized() || rcClient.IsRectEmpty() || rcClip.IsRectEmpty())
+	{
+		CGhostTextView::OnDraw(pDC);
+	}
+	else
+	{
+		// Draw everything in memory first so that the arrows do not flicker
+		CDC dcMem;
+		CBitmap bitmap;
+		dcMem.CreateCompatibleDC(pDC);
+		bitmap.CreateCompatibleBitmap(pDC, rcClient.Width(), rcClient.Height());
+		CBitmap* pOldBitmap = dcMem.SelectObject(&bitmap);
+		dcMem.IntersectClipRect(&rcClip);
+		CGhostTextView::OnDraw(&dcMem);
+		DrawMissingLines(dcMem, rcClient);
+		DrawGutterMarks(dcMem, rcClient);
+		pDC->BitBlt(rcClip.left, rcClip.top, rcClip.Width(), rcClip.Height(), &dcMem, rcClip.left, rcClip.top, SRCCOPY);
+		dcMem.SelectObject(pOldBitmap);
+	}
 	m_bTintColors = false;
+}
+
+/** @brief Room for the copy arrow left of the bookmark icons. */
+int CMergeEditView::GetMarginIconLeft() const
+{
+	return m_bDetailView ? 2 : 3 + GetSystemMetrics(SM_CXSMICON);
+}
+
+/**
+ * @brief Call a function with the line number and rectangle of every line on the screen.
+ */
+template <typename Function>
+void CMergeEditView::ForEachShownLine(const CRect& rcClient, Function func)
+{
+	const int nLineHeight = GetLineHeight();
+	const int nLineCount = GetLineCount();
+	int y = GetTopMarginHeight() + (GetSubLineIndex(m_nTopLine) - m_nTopSubLine) * nLineHeight;
+	for (int nLine = m_nTopLine; nLine < nLineCount && y < rcClient.bottom; ++nLine)
+	{
+		const int nHeight = GetSubLines(nLine) * nLineHeight;
+		if (nHeight > 0 && GetLineVisible(nLine))
+			func(nLine, CRect(rcClient.left, y, rcClient.right, y + nHeight));
+		y += nHeight;
+	}
+}
+
+/**
+ * @brief Draw diagonal lines where this side has no text for a line of the other side.
+ */
+void CMergeEditView::DrawMissingLines(CDC& dc, const CRect& rcClient)
+{
+	const int nStep = (std::max)(GetLineHeight() / 2, 6);
+	const int nOffset = m_nTopSubLine * GetLineHeight() - m_nOffsetChar * GetCharWidth();
+	const CEColor clrLine = CEColor::GetIntermediateColor(GetColor(COLORINDEX_NORMALTEXT), GetColor(COLORINDEX_WHITESPACE), 0.22f);
+	CPen pen(PS_SOLID, 1, clrLine);
+	CPen* pOldPen = dc.SelectObject(&pen);
+	const int nLeft = GetMarginWidth();
+	ForEachShownLine(rcClient, [&](int nLine, CRect rc) {
+		const lineflags_t dwFlags = GetLineFlags(nLine);
+		if ((dwFlags & LF_GHOST) == 0)
+			return;
+		rc.left = nLeft;
+		const int nSaved = dc.SaveDC();
+		dc.IntersectClipRect(&rc);
+		// The pattern belongs to the text so that it scrolls with it
+		const int nPhase = ((rc.left + rc.bottom + nOffset) % nStep + nStep) % nStep;
+		for (int x = rc.left - nPhase; x < rc.right + rc.Height(); x += nStep)
+		{
+			dc.MoveTo(x, rc.bottom);
+			dc.LineTo(x + rc.Height(), rc.top);
+		}
+		dc.RestoreDC(nSaved);
+	});
+	dc.SelectObject(pOldPen);
+}
+
+/**
+ * @brief Draw the copy arrow and bracket of each difference in the margin.
+ */
+void CMergeEditView::DrawGutterMarks(CDC& dc, const CRect& rcClient)
+{
+	CMergeDoc* pDoc = GetDocument();
+	if (!GetSelectionMargin() || pDoc->GetMergeResultBuildState())
+		return;
+	static CImageList s_icons;
+	static int s_nIconSize = 0;
+	const int nIconSize = GetSystemMetrics(SM_CXSMICON);
+	if (s_nIconSize != nIconSize)
+	{
+		s_icons.DeleteImageList();
+		LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(nIconSize), EazyIcons::Count,
+			nIconSize, nIconSize, s_icons, nullptr);
+		s_nIconSize = nIconSize;
+	}
+	const bool bLastPane = m_nThisPane == pDoc->m_nBuffers - 1;
+	const COLORREF clrBracket = CEColor::GetIntermediateColor(GetColor(COLORINDEX_NORMALTEXT), GetColor(COLORINDEX_SELMARGIN), 0.5f);
+	const int nCenter = 2 + nIconSize / 2;
+	ForEachShownLine(rcClient, [&](int nLine, const CRect& rc) {
+		const int nDiff = LineToDiff(nLine);
+		DIFFRANGE cd;
+		if (nDiff == -1 || !pDoc->m_diffList.GetDiff(nDiff, cd) || cd.op == OP_TRIVIAL)
+			return;
+		if (nLine == cd.dbegin)
+		{
+			if (s_icons.GetSafeHandle())
+				s_icons.Draw(&dc, bLastPane ? EazyIcons::CopyLeft : EazyIcons::CopyRight,
+					CPoint(2, rc.top + (GetLineHeight() - nIconSize) / 2), ILD_TRANSPARENT);
+			return;
+		}
+		const bool bEnd = nLine == cd.dend;
+		const int nTop = rc.top + (nLine == cd.dbegin + 1 ? 2 : 0);
+		const int nBottom = bEnd ? rc.top + rc.Height() / 2 + 2 : rc.bottom;
+		dc.FillSolidRect(nCenter, nTop, 1, nBottom - nTop, clrBracket);
+		if (bEnd)
+			dc.FillSolidRect(nCenter, nBottom - 1, nIconSize / 3, 1, clrBracket);
+	});
+}
+
+/**
+ * @brief Copy a difference when its arrow is clicked. With Ctrl only the clicked line is copied.
+ * @return true if the click was used.
+ */
+bool CMergeEditView::OnGutterClick(CPoint point)
+{
+	CMergeDoc* pDoc = GetDocument();
+	if (m_bDetailView || !IsTextBufferInitialized() || !GetSelectionMargin() || pDoc->GetMergeResultBuildState() ||
+		point.x >= GetMarginIconLeft() || point.y < GetTopMarginHeight())
+		return false;
+	int nClicked = -1;
+	CRect rcClient;
+	GetClientRect(&rcClient);
+	ForEachShownLine(rcClient, [&](int nLine, const CRect& rc) { if (rc.PtInRect(point)) nClicked = nLine; });
+	DIFFRANGE cd;
+	const int nDiff = nClicked == -1 ? -1 : LineToDiff(nClicked);
+	if (nDiff == -1 || !pDoc->m_diffList.GetDiff(nDiff, cd) || cd.op == OP_TRIVIAL)
+		return false;
+	const bool bLine = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+	if (!bLine && nClicked != cd.dbegin)
+		return false;
+	SetFocus();
+	GoToChar(nClicked, 0);
+	const bool bLastPane = m_nThisPane == pDoc->m_nBuffers - 1;
+	if (bLine)
+	{
+		SendMessage(WM_COMMAND, bLastPane ? ID_LINES_R2L : ID_LINES_L2R);
+	}
+	else
+	{
+		SelectDiff(nDiff, false, false);
+		SendMessage(WM_COMMAND, bLastPane ? ID_R2L : ID_L2R);
+	}
+	return true;
+}
+
+void CMergeEditView::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	if (!OnGutterClick(point))
+		CCrystalEditView::OnLButtonDown(nFlags, point);
+}
+
+/** @brief Kind of text at the cursor, such as a comment. */
+String CMergeEditView::GetTextKindAtCursor()
+{
+	const CEPoint pt = GetCursorPos();
+	if (pt.y < 0 || pt.y >= GetLineCount() || (GetLineFlags(pt.y) & LF_GHOST) != 0)
+		return _T("");
+	int nColorIndex = COLORINDEX_NORMALTEXT;
+	for (const auto& block : CCrystalTextView::GetTextBlocks(pt.y))
+	{
+		const int nIndex = block.m_nColorIndex & ~COLORINDEX_MASK;
+		if (block.m_nCharPos > pt.x)
+			break;
+		nColorIndex = nIndex;
+	}
+	switch (nColorIndex)
+	{
+	case COLORINDEX_KEYWORD:      return _("Keyword");
+	case COLORINDEX_COMMENT:      return _("Comment");
+	case COLORINDEX_STRING:       return _("String");
+	case COLORINDEX_NUMBER:       return _("Number");
+	case COLORINDEX_PREPROCESSOR: return _("Preprocessor");
+	default:                      return _("Default text");
+	}
+}
+
+/** @brief Move the cursor and clear the selection. */
+void CMergeEditView::GoToChar(int nLine, int nChar)
+{
+	if (nLine < 0 || nLine >= GetLineCount())
+		return;
+	const CEPoint pt(std::clamp(nChar, 0, GetLineLength(nLine)), nLine);
+	SetCursorPos(pt);
+	SetAnchor(pt);
+	SetSelection(pt, pt);
+	EnsureVisible(pt);
 }
 
 CEColor CMergeEditView::GetColor(int nColorIndex) const
@@ -2704,6 +2903,7 @@ void CMergeEditView::OnUpdateCaret()
 		m_bCurrentLineIsDiff = true;
 	else
 		m_bCurrentLineIsDiff = false;
+	m_piMergeEditStatus->SetTextKind(GetTextKindAtCursor());
 }
 /**
  * @brief Select linedifference in the current line.
@@ -2953,7 +3153,8 @@ void CMergeEditView::OnContextMenu(CWnd* pWnd, CPoint point)
  */
 void CMergeEditView::OnUpdateStatusEOL(CCmdUI* pCmdUI)
 {
-	GetGroupView(pCmdUI->m_nID - ID_STATUS_PANE0FILE_EOL)->OnUpdateIndicatorCRLF(pCmdUI);
+	// The line ending is shown above the text
+	pCmdUI->SetText(_T(""));
 }
 
 /**
@@ -4628,20 +4829,6 @@ void CMergeEditView::OnStatusBarClick(NMHDR* pNMHDR, LRESULT* pResult)
 	case 0:
 		pDoc->GetView(0, pane)->PostMessage(WM_COMMAND, ID_EDIT_WMGOTO);
 		break;
-	case 1:
-		pDoc->DoFileEncodingDialog(pane);
-		break;
-	case 2:
-	{
-		CPoint point;
-		::GetCursorPos(&point);
-
-		CMenu menu;
-		VERIFY(menu.LoadMenu(IDR_POPUP_MERGEEDITFRAME_STATUSBAR_EOL));
-		I18n::TranslateMenu(menu.m_hMenu);
-		menu.GetSubMenu(0)->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, GetDocument()->GetView(0, pane));
-		break;
-	}
 	case 3:
 		pDoc->m_ptBuf[pane]->SetReadOnly(!GetDocument()->m_ptBuf[pane]->GetReadOnly());
 		break;

@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       ccrystaltextview.cpp
 //  Version:    1.2.0.5
 //  Created:    29-Dec-1998
@@ -2579,7 +2579,7 @@ DrawMargin (const CRect & rect, int nLineIndex, int nLineNumber)
     {
       const int iconsize = GetMarginIconSize();
       m_pCrystalRenderer->DrawMarginIcon(
-        rect.left + 2, rect.top + (GetLineHeight() - iconsize) / 2, nImageIndex, iconsize);
+        rect.left + GetMarginIconLeft(), rect.top + (GetLineHeight() - iconsize) / 2, nImageIndex, iconsize);
     }
 
   // draw wrapped-line-icon
@@ -2724,12 +2724,15 @@ OnDraw (CDC * pdc)
               DrawMargin (rcMargin, nCurrentLine, nCurrentLine + 1);
               DrawSingleLine (rcLine, nCurrentLine);
               if (nCurrentLine+1 < nLineCount && !GetLineVisible (nCurrentLine + 1))
-                m_pCrystalRenderer->DrawBoundaryLine (rcMargin.left, rcLine.right, rcMargin.top + nSubLines * nLineHeight - 1);
+                m_pCrystalRenderer->DrawGridLine (rcMargin.left, rcMargin.top + nSubLines * nLineHeight - 1, rcLine.right, rcMargin.top + nSubLines * nLineHeight - 1, 110);
               if (m_pTextBuffer->GetTableEditing ())
                 m_pCrystalRenderer->DrawGridLine (rcMargin.left, rcMargin.top + nSubLines * nLineHeight - 1, rcLine.right, rcMargin.top + nSubLines * nLineHeight - 1, 24);
               if (nCurrentLine == m_ptCursorPos.y)
-                m_pCrystalRenderer->DrawLineCursor (rcMargin.left, rcLine.right, 
-                  nCursorY + nLineHeight - 1, 1);
+                {
+                  m_pCrystalRenderer->DrawLineCursor (rcMargin.right, rcLine.right, nCursorY, 1);
+                  m_pCrystalRenderer->DrawLineCursor (rcMargin.right, rcLine.right,
+                    nCursorY + nLineHeight - 1, 1);
+                }
               nLastLineBottom = rcMargin.bottom;
             }
         }
@@ -6180,7 +6183,7 @@ GetMarginWidth (CDC *pdc /*= nullptr*/)
   if (m_bSelMargin)
     {
       if (pdc == nullptr || !pdc->IsPrinting ())
-        nMarginWidth += GetMarginIconSize () + 7;  // Width for icon markers and some margin
+        nMarginWidth += GetMarginIconSize () + 5 + GetMarginIconLeft ();  // Width for icon markers and some margin
     }
   else
     {

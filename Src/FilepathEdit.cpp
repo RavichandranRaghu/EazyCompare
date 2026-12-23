@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -28,10 +28,8 @@ BEGIN_MESSAGE_MAP(CFilepathEdit, CEdit)
 	ON_WM_CONTEXTMENU()
 	ON_WM_CTLCOLOR_REFLECT()
 	ON_WM_NCPAINT()
-	ON_WM_PAINT()
-	ON_WM_SETCURSOR()
 	ON_WM_KILLFOCUS()
-	ON_WM_LBUTTONDOWN()
+	ON_WM_LBUTTONDBLCLK()
 	ON_WM_SYSCOLORCHANGE()
 	ON_COMMAND(ID_EDIT_COPY, OnEditCopy)
 	ON_COMMAND(ID_EDIT_PASTE, OnEditPaste)
@@ -297,10 +295,8 @@ void CFilepathEdit::OnContextMenu(CWnd* pWnd, CPoint point)
 
 static COLORREF MakeBackColor(bool bActive, bool bInEditing)
 {
-	if (bActive)
-		return CEColor::GetIntermediateColor(::GetSysColor(bInEditing ? COLOR_WINDOW : COLOR_ACTIVECAPTION), ::GetSysColor(COLOR_3DFACE), 0.5f);
-	else
-		return CEColor::GetIntermediateColor(::GetSysColor(bInEditing ? COLOR_WINDOW : COLOR_INACTIVECAPTION), ::GetSysColor(COLOR_3DFACE), 0.5f);
+	const COLORREF clrWindow = ::GetSysColor(COLOR_WINDOW);
+	return bActive && !bInEditing ? CEColor::GetIntermediateColor(::GetSysColor(COLOR_HIGHLIGHT), clrWindow, 0.22f) : clrWindow;
 }
 
 void CFilepathEdit::OnNcPaint()
@@ -317,52 +313,6 @@ void CFilepathEdit::OnNcPaint()
 	dc.FillSolidRect(CRect(rect.left + margin, rect.bottom - margin, rect.right, rect.bottom), m_crBackGnd);
 }
 
-static float PointToPixel(CDC& dc, float pt)
-{
-	const int lpx = dc.GetDeviceCaps(LOGPIXELSX);
-	return pt * lpx / 72.0f;
-}
-
-void CFilepathEdit::OnPaint()
-{
-	__super::OnPaint();
-	if (!m_bInEditing)
-	{
-		CClientDC dc(this);
-		CRect rc = GetMenuCharRect(&dc);
-
-		// Use memory DC for double buffering to reduce flicker
-		CDC memDC;
-		memDC.CreateCompatibleDC(&dc);
-		CBitmap memBitmap;
-		memBitmap.CreateCompatibleBitmap(&dc, rc.Width(), rc.Height());
-		CBitmap* pOldBitmap = memDC.SelectObject(&memBitmap);
-
-		// Fill background
-		memDC.FillSolidRect(0, 0, rc.Width(), rc.Height(), m_crBackGnd);
-
-		// Draw hamburger menu
-		Gdiplus::Graphics graphics(memDC.GetSafeHdc());
-		graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
-
-		Gdiplus::Pen pen(Gdiplus::Color(255, GetRValue(m_crText), GetGValue(m_crText), GetBValue(m_crText)), PointToPixel(dc, 0.75f));
-		const int lineCount = 3;
-		const float spacing = PointToPixel(dc, 2.25f);
-		const int padding = static_cast<int>(PointToPixel(dc, 0.75f));
-
-		for (int i = 0; i < lineCount; ++i)
-		{
-			float y = (rc.Height() - (lineCount - 1) * spacing) / 2 + i * spacing;
-			graphics.DrawLine(&pen, static_cast<float>(padding), y, static_cast<float>(rc.Width() - padding), y);
-		}
-
-		// Copy to screen
-		dc.BitBlt(rc.left, rc.top, rc.Width(), rc.Height(), &memDC, 0, 0, SRCCOPY);
-
-		memDC.SelectObject(pOldBitmap);
-	}
-}
-
 void CFilepathEdit::OnKillFocus(CWnd* pNewWnd)
 {
 	__super::OnKillFocus(pNewWnd);
@@ -377,43 +327,13 @@ void CFilepathEdit::OnKillFocus(CWnd* pNewWnd)
 	}
 }
 
-CRect CFilepathEdit::GetMenuCharRect(CDC* pDC)
+/** @brief Double-click starts editing the path. */
+void CFilepathEdit::OnLButtonDblClk(UINT nFlags, CPoint point)
 {
-	CRect rc;
-	GetClientRect(rc);
-	int charWidth = static_cast<int>(PointToPixel(*pDC, 6.0f));
-	rc.left = rc.right - charWidth;
-	return rc;
-}
-
-void CFilepathEdit::OnLButtonDown(UINT nFlags, CPoint point)
-{
-	CClientDC dc(this);
-	CRect rc = GetMenuCharRect(&dc);
-	if (PtInRect(&rc, point))
-	{
-		ClientToScreen(&point);
-		OnContextMenu(this, point);
-	}
+	if (!m_bInEditing && (m_bEnabledFileSelection || m_bEnabledFolderSelection))
+		PostMessage(WM_COMMAND, ID_EDITOR_EDIT_PATH);
 	else
-	{
-		__super::OnLButtonDown(nFlags, point);
-	}
-}
-
-BOOL CFilepathEdit::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
-{
-	CPoint pt;
-	GetCursorPos(&pt);
-	ScreenToClient(&pt);
-	CClientDC dc(this);
-	CRect rc = GetMenuCharRect(&dc);
-	if (PtInRect(&rc, pt))
-	{
-		SetCursor(LoadCursor(nullptr, IDC_HAND));
-		return TRUE;
-	}
-	return __super::OnSetCursor(pWnd, nHitTest, message);
+		__super::OnLButtonDblClk(nFlags, point);
 }
 
 void CFilepathEdit::OnEditCopy()
@@ -550,7 +470,7 @@ BOOL CFilepathEdit::PreTranslateMessage(MSG *pMsg)
 		{
 			RecreateEdit(); // to disable AutoComplete
 			m_bInEditing = false;
-			SetTextColor(::GetSysColor(COLOR_CAPTIONTEXT));
+			SetTextColor(::GetSysColor(COLOR_WINDOWTEXT));
 			SetBackColor(MakeBackColor(m_bActive, false));
 			RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
 			SetReadOnly();
@@ -608,8 +528,8 @@ BOOL CFilepathEdit::PreTranslateMessage(MSG *pMsg)
 		if (pMsg->wParam == VK_ESCAPE)
 		{
 			m_bInEditing = false;
-			SetTextColor(GetSysColor(COLOR_CAPTIONTEXT));
-			SetBackColor(GetSysColor(COLOR_INACTIVECAPTION));
+			SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
+			SetBackColor(MakeBackColor(m_bActive, false));
 			RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
 			SetReadOnly();
 			SetWindowText(m_sOriginalText.c_str());
@@ -639,7 +559,7 @@ void CFilepathEdit::SetActive(bool bActive)
 
 	SetTextColor(::GetSysColor(
 	    m_bInEditing ? COLOR_WINDOWTEXT :
-	    bActive      ? COLOR_CAPTIONTEXT : COLOR_INACTIVECAPTIONTEXT));
+	    bActive      ? COLOR_WINDOWTEXT : COLOR_WINDOWTEXT));
 	SetBackColor(MakeBackColor(bActive, m_bInEditing));
 	if (bOldActive != bActive)
 		RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);

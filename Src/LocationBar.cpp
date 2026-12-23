@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  LocationBar.cpp
  *
  * @brief Implementation file for CLocationBar
@@ -69,6 +69,15 @@ int CLocationBar::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	SetSCBStyle(SCBS_EDGELEFT | SCBS_EDGERIGHT | SCBS_SIZECHILD);
 	return 0;
+}
+
+void CLocationBar::SetStrip()
+{
+	m_bStrip = true;
+	SetSCBStyle(SCBS_EDGERIGHT | SCBS_SIZECHILD);
+	const int dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
+	m_szMinVert.cx = MulDiv(40, dpi, 96);
+	m_szVert.cx = MulDiv(46, dpi, 96);
 }
 
 /**

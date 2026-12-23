@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -128,10 +128,10 @@ void CMergeStatusBar::OnPaint()
 	std::vector<CString> textary(m_nPanes);
 	for (int pane = 0; pane < m_nPanes; ++pane)
 		textary[pane] = GetPaneText(PANE_PANE0_ENCODING + pane * nColumnsPerPane);
-	bDiffNew[PANE_PANE0_ENCODING] = !std::equal(textary.begin() + 1, textary.end(), textary.begin());
+	bDiffNew[PANE_PANE0_ENCODING] = false;
 	for (int pane = 0; pane < m_nPanes; ++pane)
 		textary[pane] = GetPaneText(PANE_PANE0_EOL + pane * nColumnsPerPane);
-	bDiffNew[PANE_PANE0_EOL] = !std::equal(textary.begin() + 1, textary.end(), textary.begin());
+	bDiffNew[PANE_PANE0_EOL] = false;
 	for (int i = 0; i < nParts; i++)
 	{
 		CRect rcPart;
@@ -270,13 +270,11 @@ void CMergeStatusBar::MergeStatus::Update()
 		}
 		else if (m_sEolDisplay.empty())
 		{
-			strInfo.Format(_("Ln: %s  Col: %d/%d  Ch: %d/%d").c_str(),
-				m_sLine.c_str(), m_nColumn, m_nColumns, m_nChar, m_nChars, m_nCodepage, m_sCodepageName.c_str());
+			strInfo.Format(_T("%s: %d"), m_sLine.c_str(), m_nColumn);
 		}
 		else
 		{
-			strInfo.Format(_("Ln: %s  Col: %d/%d  Ch: %d/%d  EOL: %s").c_str(),
-				m_sLine.c_str(), m_nColumn, m_nColumns, m_nChar, m_nChars, m_sEolDisplay.c_str(), m_nCodepage, m_sCodepageName.c_str());
+			strInfo.Format(_T("%s: %d    %s"), m_sLine.c_str(), m_nColumn, m_sEolDisplay.c_str());
 		}
 		if (m_nSelectedLines > 0)
 		{
@@ -285,8 +283,8 @@ void CMergeStatusBar::MergeStatus::Update()
 			strInfo += strSelected;
 		}
 
-		if (m_nCodepage > 0)
-			strEncoding.Format(_("%s").c_str(), m_sCodepageName.c_str());
+		// The encoding and line ending are shown above the text
+		strEncoding = m_sTextKind.c_str();
 		m_pWndStatusBar->SetPaneText(m_base, strInfo);
 		m_pWndStatusBar->SetPaneText(m_base + 1, strEncoding);
 	}
@@ -298,6 +296,15 @@ void CMergeStatusBar::MergeStatus::Update()
 void CMergeStatusBar::MergeStatus::UpdateResources()
 {
 	Update();
+}
+
+void CMergeStatusBar::MergeStatus::SetTextKind(const String& sKind)
+{
+	if (m_sTextKind != sKind)
+	{
+		m_sTextKind = sKind;
+		Update();
+	}
 }
 
 /// Visible representation of eol

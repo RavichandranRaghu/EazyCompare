@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -61,10 +61,8 @@ protected:
 	virtual BOOL PreTranslateMessage(MSG *pMsg);
 	afx_msg void OnContextMenu(CWnd*, CPoint point);
 	afx_msg void OnNcPaint();
-	afx_msg void OnPaint();
-	afx_msg BOOL OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message);
 	afx_msg void OnKillFocus(CWnd* pNewWnd);
-	afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
+	afx_msg void OnLButtonDblClk(UINT nFlags, CPoint point);
 	afx_msg void OnEditCopy();
 	afx_msg void OnEditPaste();
 	afx_msg void OnEditCut();
@@ -79,7 +77,6 @@ protected:
 
 private:
 	void CustomCopy(size_t iBegin, size_t iEnd = String::npos);
-	CRect GetMenuCharRect(CDC* pDC);
 	void RecreateEdit();
 
 	String m_sToolTipString; /**< buffer for return data from GetUpdatedTipText */
