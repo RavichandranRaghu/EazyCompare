@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MenuBar.h
  *
  * @brief Declaration file for CMenuBar
@@ -31,6 +31,7 @@ public:
 
 	virtual BOOL Create(CWnd* pParentWnd, DWORD dwStyle = WS_CHILD | WS_VISIBLE | CBRS_ALIGN_TOP, UINT nID = AFX_IDW_MENUBAR);
 	bool AttachMenu(CMenu* pMenu);
+	HMENU GetMenuHandle() const { return m_hMenu; }
 	void OnMenuBarMenuItem(UINT nID);
 	void OnUpdateMenuBarMenuItem(CCmdUI* pCmdUI);
 	BOOL PreTranslateMessage(MSG* pMsg);

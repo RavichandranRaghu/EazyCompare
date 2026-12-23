@@ -13,6 +13,8 @@
 #include "StdAfx.h"
 #include "MergeEditView.h"
 #include "EazyIcons.h"
+#include "ShortcutKeys.h"
+#include "Clipboard.h"
 #include "utils/hqbitmap.h"
 #include <vector>
 #include "BCMenu.h"
@@ -122,6 +124,30 @@ BEGIN_MESSAGE_MAP(CMergeEditView, CGhostTextView)
 	ON_COMMAND(ID_EDIT_COPY_LINENUMBERS, OnEditCopyLineNumbers)
 	ON_UPDATE_COMMAND_UI(ID_EDIT_COPY_LINENUMBERS, OnUpdateEditCopyLinenumbers)
 	ON_COMMAND(ID_EDIT_TOGGLE_BOOKMARK, OnEditToggleBookmark)
+	ON_COMMAND_RANGE(ID_EAZY_ALIGN, ID_EAZY_ALIGN, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_ALIGN, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_INDENT_MORE, ID_EAZY_INDENT_MORE, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_INDENT_MORE, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_INDENT_LESS, ID_EAZY_INDENT_LESS, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_INDENT_LESS, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_SELECT_SECTION, ID_EAZY_SELECT_SECTION, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_SELECT_SECTION, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_COMPARE_CLIPBOARD, ID_EAZY_COMPARE_CLIPBOARD, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_COMPARE_CLIPBOARD, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_TABS_TO_SPACES, ID_EAZY_TABS_TO_SPACES, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_TABS_TO_SPACES, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_SPACES_TO_TABS, ID_EAZY_SPACES_TO_TABS, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_SPACES_TO_TABS, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_TRIM_SPACES, ID_EAZY_TRIM_SPACES, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_TRIM_SPACES, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_FIND_NEXT, ID_EAZY_FIND_NEXT, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_FIND_NEXT, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_FIND_PREV, ID_EAZY_FIND_PREV, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_FIND_PREV, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_NEXT_EDIT, ID_EAZY_NEXT_EDIT, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_NEXT_EDIT, OnUpdateEazyCommand)
+	ON_COMMAND_RANGE(ID_EAZY_PREV_EDIT, ID_EAZY_PREV_EDIT, OnEazyCommand)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_PREV_EDIT, OnUpdateEazyCommand)
 	// [View] menu
 	ON_COMMAND(ID_SELECTLINEDIFF, OnSelectLineDiff<false>)
 	ON_UPDATE_COMMAND_UI(ID_SELECTLINEDIFF, OnUpdateSelectLineDiff)
@@ -962,6 +988,215 @@ void CMergeEditView::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	if (!OnGutterClick(point))
 		CCrystalEditView::OnLButtonDown(nFlags, point);
+}
+
+/**
+ * @brief Change every line of this side with a function, as one undo step.
+ */
+template <typename Function>
+void CMergeEditView::ConvertLines(Function func)
+{
+	if (!QueryEditable() || m_pTextBuffer == nullptr)
+		return;
+	CWaitCursor wait;
+	bool bChanged = false;
+	const CEPoint ptCursor = GetCursorPos();
+	m_pTextBuffer->BeginUndoGroup();
+	for (int nLine = 0; nLine < GetLineCount(); ++nLine)
+	{
+		const int nLength = GetLineLength(nLine);
+		if (nLength == 0 || (GetLineFlags(nLine) & LF_GHOST) != 0)
+			continue;
+		const String text(GetLineChars(nLine), nLength);
+		const String newText = func(text);
+		if (newText == text)
+			continue;
+		int nEndLine, nEndChar;
+		m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nLength, CE_ACTION_REPLACE);
+		if (!newText.empty())
+			m_pTextBuffer->InsertText(this, nLine, 0, newText.c_str(), newText.length(), nEndLine, nEndChar, CE_ACTION_REPLACE);
+		bChanged = true;
+	}
+	m_pTextBuffer->FlushUndoGroup(this);
+	if (bChanged)
+	{
+		GetDocument()->UpdateHeaderPath(m_nThisPane);
+		GetDocument()->FlushAndRescan(true);
+	}
+	GoToChar((std::min)(static_cast<int>(ptCursor.y), GetLineCount() - 1), ptCursor.x);
+}
+
+/** @brief Indent the selected lines, or the line with the cursor. */
+void CMergeEditView::Indent(bool bMore)
+{
+	auto [ptStart, ptEnd] = GetSelection();
+	const CEPoint ptCursor = GetCursorPos();
+	const int nLastLine = ptEnd.y > ptStart.y && ptEnd.x == 0 ? ptEnd.y - 1 : ptEnd.y;
+	if (!QueryEditable() || m_pTextBuffer == nullptr)
+		return;
+	const int nTabSize = (std::max)(GetTabSize(), 1);
+	const String indent = m_pTextBuffer->GetInsertTabs() ? String(_T("\t")) : String(nTabSize, ' ');
+	m_pTextBuffer->BeginUndoGroup();
+	for (int nLine = ptStart.y; nLine <= nLastLine; ++nLine)
+	{
+		const int nLength = GetLineLength(nLine);
+		if ((GetLineFlags(nLine) & LF_GHOST) != 0 || nLength == 0)
+			continue;
+		if (bMore)
+		{
+			int nEndLine, nEndChar;
+			m_pTextBuffer->InsertText(this, nLine, 0, indent.c_str(), indent.length(), nEndLine, nEndChar, CE_ACTION_INDENT);
+			continue;
+		}
+		const tchar_t* pszChars = GetLineChars(nLine);
+		int nRemove = 0;
+		if (pszChars[0] == '\t')
+			nRemove = 1;
+		else
+			while (nRemove < nLength && nRemove < nTabSize && pszChars[nRemove] == ' ')
+				++nRemove;
+		if (nRemove > 0)
+			m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nRemove, CE_ACTION_INDENT);
+	}
+	m_pTextBuffer->FlushUndoGroup(this);
+	if (ptStart.y == nLastLine)
+	{
+		GoToChar(ptCursor.y, ptCursor.x);
+	}
+	else
+	{
+		const CEPoint ptFirst(0, ptStart.y), ptLast(GetLineLength(nLastLine), nLastLine);
+		SetCursorPos(ptLast);
+		SetAnchor(ptFirst);
+		SetSelection(ptFirst, ptLast);
+	}
+}
+
+/** @brief Go to the next or previous group of lines edited since the file was opened. */
+void CMergeEditView::GotoEdit(bool bNext)
+{
+	auto isEdited = [&](int nLine) { return nLine >= 0 && nLine < GetLineCount() && m_pTextBuffer->GetLineRevisionNumber(nLine) > 0; };
+	const int nStep = bNext ? 1 : -1;
+	int nLine = GetCursorPos().y;
+	while (isEdited(nLine)) // leave the current group
+		nLine += nStep;
+	while (nLine >= 0 && nLine < GetLineCount() && !isEdited(nLine))
+		nLine += nStep;
+	if (!isEdited(nLine))
+	{
+		GetMainFrame()->SetMessageText(bNext ? _("There are no more edits below.").c_str() : _("There are no more edits above.").c_str());
+		return;
+	}
+	while (!bNext && isEdited(nLine - 1))
+		--nLine;
+	GoToChar(nLine, 0);
+}
+
+void CMergeEditView::OnEazyCommand(UINT nID)
+{
+	CMergeDoc* pDoc = GetDocument();
+	const int nTabSize = (std::max)(GetTabSize(), 1);
+	switch (nID)
+	{
+	case ID_EAZY_ALIGN:
+		pDoc->AlignLine(m_nThisPane, GetCursorPos().y);
+		break;
+	case ID_EAZY_INDENT_MORE:
+	case ID_EAZY_INDENT_LESS:
+		Indent(nID == ID_EAZY_INDENT_MORE);
+		break;
+	case ID_EAZY_SELECT_SECTION:
+	{
+		DIFFRANGE cd;
+		const int nDiff = LineToDiff(GetCursorPos().y);
+		if (nDiff == -1 || !pDoc->m_diffList.GetDiff(nDiff, cd))
+			break;
+		const CEPoint ptStart(0, cd.dbegin), ptEnd(GetLineLength(cd.dend), cd.dend);
+		SetCursorPos(ptEnd);
+		SetAnchor(ptStart);
+		SetSelection(ptStart, ptEnd);
+		EnsureVisible(ptStart, ptEnd);
+		break;
+	}
+	case ID_EAZY_COMPARE_CLIPBOARD:
+	{
+		auto [ptStart, ptEnd] = GetSelection();
+		CString selected;
+		GetText(ptStart, ptEnd, selected);
+		String texts[3], descriptions[3] = { _("Selection"), _("Clipboard") };
+		texts[0] = String(selected, selected.GetLength());
+		ClipboardUtils::Get(texts[1]);
+		GetMainFrame()->ShowTextMergeDoc(nullptr, 2, texts, descriptions, paths::FindExtension(pDoc->m_filePaths[m_nThisPane]));
+		break;
+	}
+	case ID_EAZY_TABS_TO_SPACES:
+		ConvertLines([nTabSize](const String& text) {
+			String result;
+			for (tchar_t ch : text)
+			{
+				if (ch == '\t')
+					result.append(nTabSize - result.length() % nTabSize, ' ');
+				else
+					result += ch;
+			}
+			return result;
+		});
+		break;
+	case ID_EAZY_SPACES_TO_TABS:
+		ConvertLines([nTabSize](const String& text) {
+			int nColumn = 0;
+			size_t i = 0;
+			for (; i < text.length() && (text[i] == ' ' || text[i] == '\t'); ++i)
+				nColumn = text[i] == '\t' ? (nColumn / nTabSize + 1) * nTabSize : nColumn + 1;
+			return String(nColumn / nTabSize, '\t') + String(nColumn % nTabSize, ' ') + text.substr(i);
+		});
+		break;
+	case ID_EAZY_TRIM_SPACES:
+		ConvertLines([](const String& text) {
+			const size_t nLast = text.find_last_not_of(_T(" \t"));
+			return nLast == String::npos ? String() : text.substr(0, nLast + 1);
+		});
+		break;
+	case ID_EAZY_FIND_NEXT:
+	case ID_EAZY_FIND_PREV:
+	{
+		// The search bar is used while it is open
+		auto* pFrame = dynamic_cast<CMergeEditFrame*>(GetParentFrame());
+		if (pFrame == nullptr || !pFrame->GetSearchBar().GoTo(nID == ID_EAZY_FIND_NEXT))
+			FindAgain(nID == ID_EAZY_FIND_PREV);
+		break;
+	}
+	case ID_EAZY_NEXT_EDIT:
+	case ID_EAZY_PREV_EDIT:
+		GotoEdit(nID == ID_EAZY_NEXT_EDIT);
+		break;
+	}
+}
+
+void CMergeEditView::OnUpdateEazyCommand(CCmdUI* pCmdUI)
+{
+	switch (pCmdUI->m_nID)
+	{
+	case ID_EAZY_ALIGN:
+		pCmdUI->Enable(!GetDocument()->GetMergeResultBuildState());
+		break;
+	case ID_EAZY_INDENT_MORE:
+	case ID_EAZY_INDENT_LESS:
+	case ID_EAZY_TABS_TO_SPACES:
+	case ID_EAZY_SPACES_TO_TABS:
+	case ID_EAZY_TRIM_SPACES:
+		pCmdUI->Enable(QueryEditable());
+		break;
+	case ID_EAZY_SELECT_SECTION:
+		pCmdUI->Enable(LineToDiff(GetCursorPos().y) != -1);
+		break;
+	case ID_EAZY_COMPARE_CLIPBOARD:
+		pCmdUI->Enable(IsSelection() && IsClipboardFormatAvailable(CF_UNICODETEXT));
+		break;
+	default:
+		pCmdUI->Enable();
+		break;
+	}
 }
 
 /** @brief Kind of text at the cursor, such as a comment. */
@@ -3131,7 +3366,7 @@ void CMergeEditView::OnContextMenu(CWnd* pWnd, CPoint point)
 		menu.RemoveMenu(ID_SEL_DIFF_COPY_2ND, MF_BYCOMMAND);
 	}
 
-	VERIFY(menu.LoadToolbar(IDR_MAINFRAME, GetMainFrame()->GetToolbar()));
+	GetMainFrame()->SetMenuIcons(&menu);
 
 	BCMenu *pSub = static_cast<BCMenu *>(menu.GetSubMenu(0));
 	ASSERT(pSub != nullptr);
@@ -3143,6 +3378,7 @@ void CMergeEditView::OnContextMenu(CWnd* pWnd, CPoint point)
 		point.Offset(5, 5);
 	}
 
+	ShortcutKeys::UpdateMenu(pSub->m_hMenu);
 	pSub->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON,
 		point.x, point.y, AfxGetMainWnd());
 

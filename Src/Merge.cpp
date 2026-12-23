@@ -498,6 +498,7 @@ BOOL CMergeApp::InitInstance()
 	// Note : for Windows98 compatibility, use FromHandle and not Attach/Detach
 	CMenu * pNewMenu = CMenu::FromHandle(pMainFrame->m_hMenuDefault);
 	pMainFrame->MDISetMenu(pNewMenu, nullptr);
+	pMainFrame->ApplyShortcutSet();
 
 	// The main window has been initialized, so activate it.
 	pMainFrame->ActivateFrame(cmdInfo.m_nCmdShow);

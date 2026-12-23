@@ -99,7 +99,10 @@ private:
 	void DrawGutterMarks(CDC& dc, const CRect& rcClient);
 	template <typename Function> void ForEachShownLine(const CRect& rcClient, Function func);
 	bool OnGutterClick(CPoint point);
-	String GetTextKindAtCursor(); /**< Cached color settings */
+	String GetTextKindAtCursor();
+	template <typename Function> void ConvertLines(Function func);
+	void Indent(bool bMore);
+	void GotoEdit(bool bNext); /**< Cached color settings */
 
 	bool m_bCurrentLineIsDiff; /**< `true` if cursor is in diff line */
 	int m_nClickedColumn;
@@ -157,6 +160,7 @@ public:
 	int GetTopLine() const { return m_nTopLine; }
 	using CCrystalTextView::GetScreenLines;
 	using CCrystalTextView::GetTabSize;
+	using CCrystalTextView::GetText;
 	void GoToChar(int nLine, int nChar);
 	int GetTopSubLine() const { return m_nTopSubLine; }
 	using CCrystalTextView::GetSubLines;
@@ -273,6 +277,8 @@ protected:
 	afx_msg void OnUpdatePrevdiffRO(CCmdUI* pCmdUI);
 	afx_msg void OnLButtonDblClk(UINT nFlags, CPoint point);
 	afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
+	afx_msg void OnEazyCommand(UINT nID);
+	afx_msg void OnUpdateEazyCommand(CCmdUI* pCmdUI);
 	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
 	afx_msg void OnRButtonUp(UINT nFlags, CPoint point);
 	afx_msg void OnAllLeft();

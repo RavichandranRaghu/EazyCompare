@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -781,7 +781,7 @@ void CDirView::ListContextMenu(CPoint point, int /*i*/)
 	CDirDoc* pDoc = GetDocument();
 	BCMenu menu;
 	VERIFY(menu.LoadMenu(IDR_POPUP_DIRVIEW));
-	VERIFY(menu.LoadToolbar(IDR_MAINFRAME, GetMainFrame()->GetToolbar()));
+	GetMainFrame()->SetMenuIcons(&menu, true);
 	I18n::TranslateMenu(menu.m_hMenu);
 
 	// 1st submenu of IDR_POPUP_DIRVIEW is for item popup
@@ -883,7 +883,7 @@ void CDirView::HeaderContextMenu(CPoint point, int i)
 {
 	BCMenu menu;
 	VERIFY(menu.LoadMenu(IDR_POPUP_DIRVIEW));
-	VERIFY(menu.LoadToolbar(IDR_MAINFRAME, GetMainFrame()->GetToolbar()));
+	GetMainFrame()->SetMenuIcons(&menu, true);
 	I18n::TranslateMenu(menu.m_hMenu);
 	// 2nd submenu of IDR_POPUP_DIRVIEW is for header popup
 	BCMenu* pPopup = static_cast<BCMenu *>(menu.GetSubMenu(1));
@@ -2749,6 +2749,12 @@ void CDirView::OnRefresh()
 
 BOOL CDirView::PreTranslateMessage(MSG* pMsg)
 {
+	// F5 refreshes the folders, Ctrl+F5 only the selected items
+	if (pMsg->message == WM_KEYDOWN && pMsg->wParam == VK_F5 && (GetKeyState(VK_SHIFT) & 0x8000) == 0)
+	{
+		SendMessage(WM_COMMAND, (GetKeyState(VK_CONTROL) & 0x8000) != 0 ? ID_RESCAN : ID_REFRESH);
+		return TRUE;
+	}
 	// Handle special shortcuts here
 	if (pMsg->message == WM_KEYDOWN)
 	{

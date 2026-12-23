@@ -5941,6 +5941,32 @@ OnEditRepeat ()
     OnEditFind(); // No previous find, open Find-dialog
 }
 
+/** @brief Find the last text again in the given direction. */
+void CCrystalTextView::
+FindAgain (bool bUp)
+{
+  if (!m_bLastSearch || m_pszLastFindWhat == nullptr || m_pszLastFindWhat[0] == 0)
+    {
+      OnEditFind ();
+      return;
+    }
+  if (bUp)
+    m_dwLastSearchFlags |= FIND_DIRECTION_UP;
+  else
+    m_dwLastSearchFlags &= ~FIND_DIRECTION_UP;
+  CEPoint ptFoundPos;
+  if (!FindText (m_pszLastFindWhat, GetSearchPos (m_dwLastSearchFlags), m_dwLastSearchFlags,
+        (m_dwLastSearchFlags & FIND_NO_WRAP) == 0, &ptFoundPos))
+    {
+      CString prompt;
+      prompt.Format (LoadResString (IDS_EDIT_TEXT_NOT_FOUND).c_str (), m_pszLastFindWhat);
+      AfxMessageBox (prompt, MB_ICONINFORMATION);
+      return;
+    }
+  HighlightText (ptFoundPos, m_nLastFindWhatLen, bUp);
+  m_bMultipleSearch = true;
+}
+
 void CCrystalTextView::
 OnUpdateEditRepeat (CCmdUI * pCmdUI)
 {

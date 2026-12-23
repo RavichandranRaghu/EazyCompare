@@ -19,3 +19,4 @@ This file lists the assets added or replaced for Eazy Compare. Assets not listed
 | `Artwork/icons.js` | Script with all icon drawings | Eazy Compare contributors | Original work | GPL-2.0-or-later |
 | `Src/res/EazyIcons16.png`, `EazyIcons20.png`, `EazyIcons24.png`, `EazyIcons32.png`, `EazyIcons48.png` | Toolbar and pane icons | Eazy Compare contributors | Rendered from `Artwork/icons.js` | GPL-2.0-or-later |
 | `Src/res/*.bmp` for menu commands, for example `copy.bmp`, `save.bmp`, `l2r.bmp` | Menu icons (90 files) | Eazy Compare contributors | Rendered from `Artwork/icons.js` | GPL-2.0-or-later |
+| `Src/res/eazy_*.bmp` | Icons of the new menu commands | Eazy Compare contributors | Rendered from `Artwork/icons.js` | GPL-2.0-or-later |

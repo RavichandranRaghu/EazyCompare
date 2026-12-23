@@ -154,70 +154,81 @@ BEGIN
     BEGIN
         MENUITEM "Choose %1 for Selected Differences", ID_MERGE_CHOOSE_THIS
         MENUITEM SEPARATOR
-        MENUITEM "Copy to Middle",              ID_COPY_TO_MIDDLE_L
-        MENUITEM "C&opy to Right\tAlt+Right",   ID_COPY_TO_RIGHT_L
-        MENUITEM "Copy from Middle",            ID_COPY_FROM_MIDDLE_L
-        MENUITEM "Copy fro&m Right\tAlt+Shift+Left", ID_COPY_FROM_RIGHT_L
-        MENUITEM "Cop&y to Left\tAlt+Left",     ID_COPY_TO_LEFT_M
-        MENUITEM "C&opy to Right\tAlt+Right",   ID_COPY_TO_RIGHT_M
-        MENUITEM "Copy &from Left\tAlt+Shift+Right", ID_COPY_FROM_LEFT_M
-        MENUITEM "Copy fro&m Right\tAlt+Shift+Left", ID_COPY_FROM_RIGHT_M
-        MENUITEM "Copy to Middle",              ID_COPY_TO_MIDDLE_R
-        MENUITEM "Cop&y to Left\tAlt+Left",     ID_COPY_TO_LEFT_R
-        MENUITEM "Copy from Middle",            ID_COPY_FROM_MIDDLE_R
-        MENUITEM "Copy &from Left\tAlt+Shift+Right", ID_COPY_FROM_LEFT_R
+        MENUITEM "Cop&y to Right", ID_EAZY_COPY_SIDE
+        MENUITEM "Copy &Line to Right", ID_EAZY_COPY_LINE
+        POPUP "&More Copy Commands"
+        BEGIN
+            MENUITEM "Copy to Middle",              ID_COPY_TO_MIDDLE_L
+            MENUITEM "C&opy to Right\tAlt+Right",   ID_COPY_TO_RIGHT_L
+            MENUITEM "Copy from Middle",            ID_COPY_FROM_MIDDLE_L
+            MENUITEM "Copy fro&m Right\tAlt+Shift+Left", ID_COPY_FROM_RIGHT_L
+            MENUITEM "Cop&y to Left\tAlt+Left",     ID_COPY_TO_LEFT_M
+            MENUITEM "C&opy to Right\tAlt+Right",   ID_COPY_TO_RIGHT_M
+            MENUITEM "Copy &from Left\tAlt+Shift+Right", ID_COPY_FROM_LEFT_M
+            MENUITEM "Copy fro&m Right\tAlt+Shift+Left", ID_COPY_FROM_RIGHT_M
+            MENUITEM "Copy to Middle",              ID_COPY_TO_MIDDLE_R
+            MENUITEM "Cop&y to Left\tAlt+Left",     ID_COPY_TO_LEFT_R
+            MENUITEM "Copy from Middle",            ID_COPY_FROM_MIDDLE_R
+            MENUITEM "Copy &from Left\tAlt+Shift+Right", ID_COPY_FROM_LEFT_R
+            MENUITEM SEPARATOR
+            MENUITEM "Copy Selected Lines to Middle", ID_COPY_LINES_TO_MIDDLE_L
+            MENUITEM "Copy Selected Lines to Right", ID_COPY_LINES_TO_RIGHT_L
+            MENUITEM "Copy Selected Lines from Middle", ID_COPY_LINES_FROM_MIDDLE_L
+            MENUITEM "Copy Selected Lines from Right", ID_COPY_LINES_FROM_RIGHT_L
+            MENUITEM "Copy Selected Lines to Left", ID_COPY_LINES_TO_LEFT_M
+            MENUITEM "Copy Selected Lines to Right", ID_COPY_LINES_TO_RIGHT_M
+            MENUITEM "Copy Selected Lines from Left", ID_COPY_LINES_FROM_LEFT_M
+            MENUITEM "Copy Selected Lines from Right", ID_COPY_LINES_FROM_RIGHT_M
+            MENUITEM "Copy Selected Lines to Middle", ID_COPY_LINES_TO_MIDDLE_R
+            MENUITEM "Copy Selected Lines to Left", ID_COPY_LINES_TO_LEFT_R
+            MENUITEM "Copy Selected Lines from Middle", ID_COPY_LINES_FROM_MIDDLE_R
+            MENUITEM "Copy Selected Lines from Left", ID_COPY_LINES_FROM_LEFT_R
+            MENUITEM SEPARATOR
+            MENUITEM "Copy Selected Diff (Left) to Clipboard\tCtrl+&1", ID_SEL_DIFF_COPY_1ST
+            MENUITEM "Copy Selected Diff (Right) to Clipboard\tCtrl+&2", ID_SEL_DIFF_COPY_2ND
+            MENUITEM "Copy Selected Diff (Middle) to Clipboard\tCtrl+&2", ID_SEL_DIFF_COPY_2ND_3WAY
+            MENUITEM "Copy Selected Diff (Right) to Clipboard\tCtrl+&3", ID_SEL_DIFF_COPY_3RD
+        END
         MENUITEM SEPARATOR
-        MENUITEM "Copy Selected Lines to Middle", ID_COPY_LINES_TO_MIDDLE_L
-        MENUITEM "Copy Selected Lines to Right", ID_COPY_LINES_TO_RIGHT_L
-        MENUITEM "Copy Selected Lines from Middle", ID_COPY_LINES_FROM_MIDDLE_L
-        MENUITEM "Copy Selected Lines from Right", ID_COPY_LINES_FROM_RIGHT_L
-        MENUITEM "Copy Selected Lines to Left", ID_COPY_LINES_TO_LEFT_M
-        MENUITEM "Copy Selected Lines to Right", ID_COPY_LINES_TO_RIGHT_M
-        MENUITEM "Copy Selected Lines from Left", ID_COPY_LINES_FROM_LEFT_M
-        MENUITEM "Copy Selected Lines from Right", ID_COPY_LINES_FROM_RIGHT_M
-        MENUITEM "Copy Selected Lines to Middle", ID_COPY_LINES_TO_MIDDLE_R
-        MENUITEM "Copy Selected Lines to Left", ID_COPY_LINES_TO_LEFT_R
-        MENUITEM "Copy Selected Lines from Middle", ID_COPY_LINES_FROM_MIDDLE_R
-        MENUITEM "Copy Selected Lines from Left", ID_COPY_LINES_FROM_LEFT_R
-        MENUITEM SEPARATOR
-        MENUITEM "Copy Selected Diff (Left) to Clipboard\tCtrl+&1", ID_SEL_DIFF_COPY_1ST
-        MENUITEM "Copy Selected Diff (Right) to Clipboard\tCtrl+&2", ID_SEL_DIFF_COPY_2ND
-        MENUITEM "Copy Selected Diff (Middle) to Clipboard\tCtrl+&2", ID_SEL_DIFF_COPY_2ND_3WAY
-        MENUITEM "Copy Selected Diff (Right) to Clipboard\tCtrl+&3", ID_SEL_DIFF_COPY_3RD
-        MENUITEM SEPARATOR
-        MENUITEM "Select Line &Difference\tF4", ID_SELECTLINEDIFF
+        MENUITEM "&Align With...", ID_EAZY_ALIGN
+        MENUITEM "Repla&cement...", ID_ADD_TO_SUBSTITUTION_FILTERS
         POPUP "Add to &Filters"
         BEGIN
             MENUITEM "Add to &Display Filter",      ID_ADD_TO_DISPLAY_FILTERS
             MENUITEM "Add to &Line Filters",        ID_ADD_TO_LINE_FILTERS
-            MENUITEM "Add to Substitution &Filters", ID_ADD_TO_SUBSTITUTION_FILTERS
         END
         MENUITEM SEPARATOR
         MENUITEM "&Undo",                       ID_EDIT_UNDO
         MENUITEM "&Redo",                       ID_EDIT_REDO
         MENUITEM SEPARATOR
         MENUITEM "Cu&t",                        ID_EDIT_CUT
-        MENUITEM "&Copy",                       ID_EDIT_COPY
+        MENUITEM "&Copy", ID_EDIT_COPY
         MENUITEM "&Paste",                      ID_EDIT_PASTE
+        MENUITEM "Dele&te", ID_EDIT_DELETE
+        MENUITEM SEPARATOR
+        MENUITEM "Select &Section", ID_EAZY_SELECT_SECTION
+        MENUITEM "Select Line &Difference\tF4", ID_SELECTLINEDIFF
+        MENUITEM "Compare Selection to Clip&board", ID_EAZY_COMPARE_CLIPBOARD
+        MENUITEM SEPARATOR
+        MENUITEM "&Find", ID_EAZY_FIND
+        MENUITEM "&Go to...\tCtrl+G",           ID_EDIT_WMGOTO
+        MENUITEM "Go to &Definition\tF12",      ID_EDIT_GOTO_DEFINITION
+        MENUITEM "Go to Moved Line Between Left and Middle\tCtrl+Shift+G", ID_GOTO_MOVED_LINE_LM
+        MENUITEM "Go to Moved Line Between Middle and Right\tCtrl+Alt+G", ID_GOTO_MOVED_LINE_MR
+        MENUITEM "&Toggle Bookmark\tCtrl+F2", ID_EDIT_TOGGLE_BOOKMARK
         MENUITEM SEPARATOR
         POPUP "&Scripts"
         BEGIN
             MENUITEM "< Empty >",                   ID_NO_EDIT_SCRIPTS
         END
-        MENUITEM SEPARATOR
-        MENUITEM "&Go to...\tCtrl+G",           ID_EDIT_WMGOTO
-        MENUITEM "Go to &Definition\tF12",      ID_EDIT_GOTO_DEFINITION
-        MENUITEM "Go to Moved Line Between Left and Middle\tCtrl+Shift+G", ID_GOTO_MOVED_LINE_LM
-        MENUITEM "Go to Moved Line Between Middle and Right\tCtrl+Alt+G", ID_GOTO_MOVED_LINE_MR
-        MENUITEM SEPARATOR
-        POPUP "Op&en"
+        POPUP "Open &With"
         BEGIN
             MENUITEM "With &Registered Application", ID_FILE_OPEN_REGISTERED
             MENUITEM "With &External Editor\tCtrl+Alt+E", ID_FILE_OPEN_WITHEDITOR
             MENUITEM "&With...",                    ID_FILE_OPEN_WITH
             MENUITEM "Open &Parent Folder...",      ID_FILE_OPEN_PARENT_FOLDER
         END
-        MENUITEM "S&hell Menu",                 ID_FILE_SHELLMENU
+        MENUITEM "E&xplorer Menu...", ID_FILE_SHELLMENU
     END
 END
 
@@ -405,49 +416,57 @@ END
 
 IDR_MAINFRAME MENU
 BEGIN
+    POPUP "Sessio&n"
+    BEGIN
+        POPUP "&New Session"
+        BEGIN
+            MENUITEM "&Text", ID_FILE_NEW
+            MENUITEM "&Folder", ID_FILE_NEW_FOLDER
+            MENUITEM "T&able", ID_FILE_NEW_TABLE
+            MENUITEM "&Binary", ID_FILE_NEW_HEX
+            MENUITEM "&Image", ID_FILE_NEW_IMAGE
+            MENUITEM "&Webpage", ID_FILE_NEW_WEBPAGE
+            MENUITEM SEPARATOR
+            POPUP "New (&3 panes)"
+            BEGIN
+                MENUITEM "&Text",                       ID_FILE_NEW3
+                MENUITEM "T&able",                      ID_FILE_NEW3_TABLE
+                MENUITEM "&Binary",                     ID_FILE_NEW3_HEX
+                MENUITEM "&Image",                      ID_FILE_NEW3_IMAGE
+                MENUITEM "&Webpage",                    ID_FILE_NEW3_WEBPAGE
+                MENUITEM "&Folder",                     ID_FILE_NEW3_FOLDER
+            END
+        END
+        MENUITEM "New Ta&b", ID_EAZY_NEW_TAB
+        MENUITEM "New &Window", ID_EAZY_NEW_WINDOW
+        MENUITEM "&Open Session...", ID_FILE_OPENPROJECT
+        MENUITEM "&Save Session...", ID_FILE_SAVEPROJECT
+        MENUITEM "&Clear Session", ID_EAZY_CLEAR_SESSION
+        MENUITEM "Cl&ose", ID_FILE_CLOSE
+        MENUITEM "Clo&se All", ID_WINDOW_CLOSEALL
+        MENUITEM SEPARATOR
+        MENUITEM "Recent Projects", ID_FILE_PROJECT_MRU_FIRST
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tCtrl+Q", ID_APP_EXIT
+    END
     POPUP "&File"
     BEGIN
-        POPUP "&New"
-        BEGIN
-            MENUITEM "&Text",                       ID_FILE_NEW
-            MENUITEM "T&able",                      ID_FILE_NEW_TABLE
-            MENUITEM "&Binary",                     ID_FILE_NEW_HEX
-            MENUITEM "&Image",                      ID_FILE_NEW_IMAGE
-            MENUITEM "&Webpage",                    ID_FILE_NEW_WEBPAGE
-            MENUITEM "&Folder",                     ID_FILE_NEW_FOLDER
-        END
-        POPUP "New (&3 panes)"
-        BEGIN
-            MENUITEM "&Text",                       ID_FILE_NEW3
-            MENUITEM "T&able",                      ID_FILE_NEW3_TABLE
-            MENUITEM "&Binary",                     ID_FILE_NEW3_HEX
-            MENUITEM "&Image",                      ID_FILE_NEW3_IMAGE
-            MENUITEM "&Webpage",                    ID_FILE_NEW3_WEBPAGE
-            MENUITEM "&Folder",                     ID_FILE_NEW3_FOLDER
-        END
-        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
-        MENUITEM "Open Conflic&t File...",      ID_FILE_OPENCONFLICT
-        MENUITEM "Open C&lipboard",             ID_FILE_OPENCLIPBOARD
+        MENUITEM "Open &Tab...", ID_FILE_OPEN
+        MENUITEM "Open C&lipboard", ID_FILE_OPENCLIPBOARD
+        MENUITEM "Open Conflic&t File...", ID_FILE_OPENCONFLICT
         MENUITEM SEPARATOR
-        MENUITEM "Open Pro&ject...\tCtrl+J",    ID_FILE_OPENPROJECT
-        MENUITEM "Sa&ve Project...",            ID_FILE_SAVEPROJECT
-        MENUITEM SEPARATOR
-        MENUITEM "Recent Projects",             ID_FILE_PROJECT_MRU_FIRST
         POPUP "Recent F&iles or Folders"
         BEGIN
             MENUITEM "< Empty >",                   ID_NO_MRU
         END
-        MENUITEM SEPARATOR
-        MENUITEM "E&xit\tCtrl+Q",               ID_APP_EXIT
     END
     POPUP "&Edit"
     BEGIN
-        MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
-        MENUITEM SEPARATOR
-        MENUITEM "&Options...\tCtrl+,",         ID_OPTIONS
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
     END
     POPUP "&View"
     BEGIN
+        MENUITEM "&Output Pane", ID_VIEW_OUTPUT_BAR
         POPUP "Ta&b Bar"
         BEGIN
             MENUITEM "&View Tab Bar",               ID_VIEW_TAB_BAR
@@ -455,85 +474,115 @@ BEGIN
         END
         POPUP "&Toolbar"
         BEGIN
-            MENUITEM "&None",                       ID_TOOLBAR_NONE
-            MENUITEM "&Small",                      ID_TOOLBAR_SMALL
-            MENUITEM "&Medium",                     ID_TOOLBAR_MEDIUM
-            MENUITEM "&Big",                        ID_TOOLBAR_BIG
-            MENUITEM "&Huge",                       ID_TOOLBAR_HUGE
+            MENUITEM "Show &Labels", ID_EAZY_TOOLBAR_LABELS
+            MENUITEM SEPARATOR
+            MENUITEM "&None", ID_TOOLBAR_NONE
+            MENUITEM "&Small", ID_TOOLBAR_SMALL
+            MENUITEM "&Medium", ID_TOOLBAR_MEDIUM
+            MENUITEM "&Big", ID_TOOLBAR_BIG
+            MENUITEM "&Huge", ID_TOOLBAR_HUGE
         END
-        MENUITEM "Men&u Bar",                   ID_VIEW_MENU_BAR
-        MENUITEM "&Output Pane",                ID_VIEW_OUTPUT_BAR
-        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+        MENUITEM "Men&u Bar", ID_VIEW_MENU_BAR
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        POPUP "&Window"
+        BEGIN
+            MENUITEM "Change &Pane\tF6", ID_NEXT_PANE
+            MENUITEM SEPARATOR
+            MENUITEM "Tile &Horizontally", ID_WINDOW_TILE_HORZ
+            MENUITEM "Tile &Vertically", ID_WINDOW_TILE_VERT
+            MENUITEM "&Cascade", ID_WINDOW_CASCADE
+        END
     END
     POPUP "&Tools"
     BEGIN
-        MENUITEM "&Filters...",                 ID_TOOLS_FILTERS
-        MENUITEM "&Generate Patch...",          ID_TOOLS_GENERATEPATCH
-    END
-    POPUP "&Plugins"
-    BEGIN
-        MENUITEM "P&lugin Settings...",         ID_PLUGINS_LIST
+        MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
+        MENUITEM "Compare R&ules...", ID_EAZY_RULES
+        POPUP "&Keyboard Shortcuts"
+        BEGIN
+            MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
+            MENUITEM "&WinMerge Classic", ID_EAZY_KEYS_CLASSIC
+        END
         MENUITEM SEPARATOR
-        MENUITEM "Ma&nual Prediffer",           ID_PREDIFFER_MANUAL
-        MENUITEM "A&utomatic Prediffer",        ID_PREDIFFER_AUTO
-        MENUITEM SEPARATOR
-        MENUITEM "&Manual Unpacking",           ID_UNPACK_MANUAL
-        MENUITEM "&Automatic Unpacking",        ID_UNPACK_AUTO
-        MENUITEM SEPARATOR
-        MENUITEM "&Reload Plugins",             ID_RELOAD_PLUGINS
-    END
-    POPUP "&Window"
-    BEGIN
-        MENUITEM "Cl&ose\tCtrl+W",              ID_FILE_CLOSE
-        MENUITEM "Clo&se All",                  ID_WINDOW_CLOSEALL
-        MENUITEM SEPARATOR
-        MENUITEM "Change &Pane\tF6",            ID_NEXT_PANE
-        MENUITEM SEPARATOR
-        MENUITEM "Tile &Horizontally",          ID_WINDOW_TILE_HORZ
-        MENUITEM "Tile &Vertically",            ID_WINDOW_TILE_VERT
-        MENUITEM "&Cascade",                    ID_WINDOW_CASCADE
+        MENUITEM "&Filters...", ID_TOOLS_FILTERS
+        POPUP "&Plugins"
+        BEGIN
+            MENUITEM "P&lugin Settings...",         ID_PLUGINS_LIST
+            MENUITEM SEPARATOR
+            MENUITEM "Ma&nual Prediffer",           ID_PREDIFFER_MANUAL
+            MENUITEM "A&utomatic Prediffer",        ID_PREDIFFER_AUTO
+            MENUITEM SEPARATOR
+            MENUITEM "&Manual Unpacking",           ID_UNPACK_MANUAL
+            MENUITEM "&Automatic Unpacking",        ID_UNPACK_AUTO
+            MENUITEM SEPARATOR
+            MENUITEM "&Reload Plugins",             ID_RELOAD_PLUGINS
+        END
+        MENUITEM "&Generate Patch...", ID_TOOLS_GENERATEPATCH
     END
     POPUP "&Help"
     BEGIN
-        MENUITEM "Ea&zy Compare Help\tF1",          ID_HELP_CONTENTS
+        MENUITEM "Ea&zy Compare Help\tF1", ID_HELP_CONTENTS
+        MENUITEM "List of &Shortcuts", ID_EAZY_SHORTCUT_LIST
         MENUITEM SEPARATOR
-        MENUITEM "R&elease Notes",              ID_HELP_RELEASENOTES
-        MENUITEM "&Translations",               ID_HELP_TRANSLATIONS
-        MENUITEM "C&onfiguration",              ID_HELP_GETCONFIG
+        MENUITEM "R&elease Notes", ID_HELP_RELEASENOTES
+        MENUITEM "&Translations", ID_HELP_TRANSLATIONS
+        MENUITEM "C&onfiguration", ID_HELP_GETCONFIG
         MENUITEM SEPARATOR
         MENUITEM "&GNU General Public License", ID_HELP_GNULICENSE
-        MENUITEM "&About Eazy Compare...",          ID_APP_ABOUT
+        MENUITEM "&About Eazy Compare...", ID_APP_ABOUT
     END
 END
 
 IDR_DIRDOCTYPE MENU
 BEGIN
+    POPUP "Sessio&n"
+    BEGIN
+        POPUP "&New Session"
+        BEGIN
+            MENUITEM "&Text", ID_FILE_NEW
+            MENUITEM "&Folder", ID_FILE_NEW_FOLDER
+            MENUITEM "T&able", ID_FILE_NEW_TABLE
+            MENUITEM "&Binary", ID_FILE_NEW_HEX
+            MENUITEM "&Image", ID_FILE_NEW_IMAGE
+            MENUITEM "&Webpage", ID_FILE_NEW_WEBPAGE
+            MENUITEM SEPARATOR
+            POPUP "New (&3 panes)"
+            BEGIN
+                MENUITEM "&Text",                       ID_FILE_NEW3
+                MENUITEM "T&able",                      ID_FILE_NEW3_TABLE
+                MENUITEM "&Binary",                     ID_FILE_NEW3_HEX
+                MENUITEM "&Image",                      ID_FILE_NEW3_IMAGE
+                MENUITEM "&Webpage",                    ID_FILE_NEW3_WEBPAGE
+                MENUITEM "&Folder",                     ID_FILE_NEW3_FOLDER
+            END
+        END
+        MENUITEM "New Ta&b", ID_EAZY_NEW_TAB
+        MENUITEM "New &Window", ID_EAZY_NEW_WINDOW
+        MENUITEM "&Open Session...", ID_FILE_OPENPROJECT
+        MENUITEM "&Save Session...", ID_FILE_SAVEPROJECT
+        MENUITEM "&Clear Session", ID_EAZY_CLEAR_SESSION
+        MENUITEM "Cl&ose", ID_FILE_CLOSE
+        MENUITEM "Clo&se All", ID_WINDOW_CLOSEALL
+        MENUITEM SEPARATOR
+        MENUITEM "S&wap Sides", ID_SWAPPANES_SWAP12
+        POPUP "Swap (3 s&ides)"
+        BEGIN
+            MENUITEM "Swap &2nd | 3rd", ID_SWAPPANES_SWAP23
+            MENUITEM "Swap 1st | &3rd", ID_SWAPPANES_SWAP13
+        END
+        MENUITEM "&Refresh Folders", ID_REFRESH
+        MENUITEM "R&efresh Selected", ID_RESCAN
+        MENUITEM SEPARATOR
+        MENUITEM "Compare Re&port...", ID_TOOLS_GENERATEREPORT
+        MENUITEM "Com&pare Statistics...", ID_VIEW_DIR_STATISTICS
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tCtrl+Q", ID_APP_EXIT
+    END
     POPUP "&File"
     BEGIN
-        POPUP "&New"
-        BEGIN
-            MENUITEM "&Text",                       ID_FILE_NEW
-            MENUITEM "T&able",                      ID_FILE_NEW_TABLE
-            MENUITEM "&Binary",                     ID_FILE_NEW_HEX
-            MENUITEM "&Image",                      ID_FILE_NEW_IMAGE
-            MENUITEM "&Webpage",                    ID_FILE_NEW_WEBPAGE
-            MENUITEM "&Folder",                     ID_FILE_NEW_FOLDER
-        END
-        POPUP "New (&3 panes)"
-        BEGIN
-            MENUITEM "&Text",                       ID_FILE_NEW3
-            MENUITEM "T&able",                      ID_FILE_NEW3_TABLE
-            MENUITEM "&Binary",                     ID_FILE_NEW3_HEX
-            MENUITEM "&Image",                      ID_FILE_NEW3_IMAGE
-            MENUITEM "&Webpage",                    ID_FILE_NEW3_WEBPAGE
-            MENUITEM "&Folder",                     ID_FILE_NEW3_FOLDER
-        END
-        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
-        MENUITEM "Open Conflic&t File...",      ID_FILE_OPENCONFLICT
-        MENUITEM "Open C&lipboard",             ID_FILE_OPENCLIPBOARD
-        MENUITEM SEPARATOR
-        MENUITEM "Open Pro&ject...\tCtrl+J",    ID_FILE_OPENPROJECT
-        MENUITEM "Sa&ve Project...",            ID_FILE_SAVEPROJECT
+        MENUITEM "Open &Tab...", ID_FILE_OPEN
+        MENUITEM "Open C&lipboard", ID_FILE_OPENCLIPBOARD
+        MENUITEM "Open Conflic&t File...", ID_FILE_OPENCONFLICT
         MENUITEM SEPARATOR
         POPUP "&Read-Only"
         BEGIN
@@ -541,21 +590,30 @@ BEGIN
             MENUITEM "M&iddle Read-Only",           ID_FILE_MIDDLE_READONLY
             MENUITEM "Ri&ght Read-Only",            ID_FILE_RIGHT_READONLY
         END
-        MENUITEM SEPARATOR
-        MENUITEM "&File Encoding...",           ID_FILE_ENCODING
+        MENUITEM "File En&coding...", ID_FILE_ENCODING
         MENUITEM SEPARATOR
         POPUP "Recent F&iles or Folders"
         BEGIN
             MENUITEM "< Empty >",                   ID_NO_MRU
         END
-        MENUITEM SEPARATOR
-        MENUITEM "E&xit\tCtrl+Q",               ID_APP_EXIT
     END
     POPUP "&Edit"
     BEGIN
-        MENUITEM "Select &All\tCtrl+A",         ID_EDIT_SELECT_ALL
+        MENUITEM "Co&mpare\tEnter", ID_MERGE_COMPARE
         MENUITEM SEPARATOR
-        MENUITEM "&Options...\tCtrl+,",         ID_OPTIONS
+        MENUITEM "Copy to &Right\tAlt+Right", ID_L2R
+        MENUITEM "Copy to L&eft\tAlt+Left", ID_R2L
+        MENUITEM "&Delete\tDel", ID_MERGE_DELETE
+        MENUITEM SEPARATOR
+        MENUITEM "Select &All\tCtrl+A", ID_EDIT_SELECT_ALL
+    END
+    POPUP "&Search"
+    BEGIN
+        MENUITEM "Next &Difference", ID_NEXTDIFF
+        MENUITEM "&Previous Difference", ID_PREVDIFF
+        MENUITEM "&First Difference\tAlt+Home", ID_FIRSTDIFF
+        MENUITEM "&Current Difference\tAlt+Enter", ID_CURDIFF
+        MENUITEM "&Last Difference\tAlt+End", ID_LASTDIFF
     END
     POPUP "&View"
     BEGIN
@@ -589,16 +647,15 @@ BEGIN
         MENUITEM "&Collapse All Subfolders",    ID_VIEW_COLLAPSE_ALLSUBDIRS
         MENUITEM "Show &Empty Folders",         ID_VIEW_SHOW_EMPTY_FOLDERS
         MENUITEM SEPARATOR
-        MENUITEM "Select &Font...",             ID_VIEW_SELECTFONT
-        MENUITEM "Use Default Font",            ID_VIEW_USEDEFAULTFONT
-        MENUITEM SEPARATOR
-        POPUP "Sw&ap Panes"
+        POPUP "&Font"
         BEGIN
-            MENUITEM "Swap &1st | 2nd",             ID_SWAPPANES_SWAP12
-            MENUITEM "Swap &2nd | 3rd",             ID_SWAPPANES_SWAP23
-            MENUITEM "Swap 1st | &3rd",             ID_SWAPPANES_SWAP13
+            MENUITEM "Select &Font...", ID_VIEW_SELECTFONT
+            MENUITEM "Use Default Font", ID_VIEW_USEDEFAULTFONT
         END
         MENUITEM SEPARATOR
+        MENUITEM "&Customize Columns...", ID_TOOLS_CUSTOMIZECOLUMNS
+        MENUITEM "Displa&y Filter Bar\tCtrl+Shift+L", ID_VIEW_DISPLAY_FILTER_BAR_MENU
+        MENUITEM "&Output Pane", ID_VIEW_OUTPUT_BAR
         POPUP "Ta&b Bar"
         BEGIN
             MENUITEM "&View Tab Bar",               ID_VIEW_TAB_BAR
@@ -606,151 +663,112 @@ BEGIN
         END
         POPUP "&Toolbar"
         BEGIN
-            MENUITEM "&None",                       ID_TOOLBAR_NONE
-            MENUITEM "&Small",                      ID_TOOLBAR_SMALL
-            MENUITEM "&Medium",                     ID_TOOLBAR_MEDIUM
-            MENUITEM "&Big",                        ID_TOOLBAR_BIG
-            MENUITEM "&Huge",                       ID_TOOLBAR_HUGE
+            MENUITEM "Show &Labels", ID_EAZY_TOOLBAR_LABELS
+            MENUITEM SEPARATOR
+            MENUITEM "&None", ID_TOOLBAR_NONE
+            MENUITEM "&Small", ID_TOOLBAR_SMALL
+            MENUITEM "&Medium", ID_TOOLBAR_MEDIUM
+            MENUITEM "&Big", ID_TOOLBAR_BIG
+            MENUITEM "&Huge", ID_TOOLBAR_HUGE
         END
-        MENUITEM "Men&u Bar",                   ID_VIEW_MENU_BAR
-        MENUITEM "Displa&y Filter Bar\tCtrl+Shift+L", ID_VIEW_DISPLAY_FILTER_BAR_MENU
-        MENUITEM "&Output Pane",                ID_VIEW_OUTPUT_BAR
-        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+        MENUITEM "Men&u Bar", ID_VIEW_MENU_BAR
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
         MENUITEM SEPARATOR
-        MENUITEM "Com&pare Statistics...",      ID_VIEW_DIR_STATISTICS
-        MENUITEM SEPARATOR
-        MENUITEM "Refresh\tF5",                 ID_REFRESH
-        MENUITEM "&Refresh Selected\tCtrl+F5",  ID_RESCAN
-    END
-    POPUP "&Merge"
-    BEGIN
-        MENUITEM "Co&mpare\tEnter",             ID_MERGE_COMPARE
-        MENUITEM SEPARATOR
-        MENUITEM "&Next Difference\tAlt+Down",  ID_NEXTDIFF
-        MENUITEM "&Previous Difference\tAlt+Up", ID_PREVDIFF
-        MENUITEM SEPARATOR
-        MENUITEM "&First Difference\tAlt+Home", ID_FIRSTDIFF
-        MENUITEM "&Current Difference\tAlt+Enter", ID_CURDIFF
-        MENUITEM "&Last Difference\tAlt+End",   ID_LASTDIFF
-        MENUITEM SEPARATOR
-        MENUITEM "Copy to &Right\tAlt+Right",   ID_L2R
-        MENUITEM "Copy to L&eft\tAlt+Left",     ID_R2L
-        MENUITEM SEPARATOR
-        MENUITEM "&Delete\tDel",                ID_MERGE_DELETE
+        POPUP "&Window"
+        BEGIN
+            MENUITEM "Change &Pane\tF6", ID_NEXT_PANE
+            MENUITEM SEPARATOR
+            MENUITEM "Tile &Horizontally", ID_WINDOW_TILE_HORZ
+            MENUITEM "Tile &Vertically", ID_WINDOW_TILE_VERT
+            MENUITEM "&Cascade", ID_WINDOW_CASCADE
+        END
     END
     POPUP "&Tools"
     BEGIN
-        MENUITEM "&Customize Columns...",       ID_TOOLS_CUSTOMIZECOLUMNS
-        MENUITEM "&Filters...",                 ID_TOOLS_FILTERS
-        MENUITEM "&Generate Patch...",          ID_TOOLS_GENERATEPATCH
-        MENUITEM "Generate &Report...",         ID_TOOLS_GENERATEREPORT
-    END
-    POPUP "&Plugins"
-    BEGIN
-        MENUITEM "P&lugin Settings...",         ID_PLUGINS_LIST
+        MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
+        MENUITEM "Compare R&ules...", ID_EAZY_RULES
+        POPUP "&Keyboard Shortcuts"
+        BEGIN
+            MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
+            MENUITEM "&WinMerge Classic", ID_EAZY_KEYS_CLASSIC
+        END
         MENUITEM SEPARATOR
-        MENUITEM "Ma&nual Prediffer",           ID_PREDIFFER_MANUAL
-        MENUITEM "A&utomatic Prediffer",        ID_PREDIFFER_AUTO
+        MENUITEM "&Filters...", ID_TOOLS_FILTERS
+        POPUP "&Plugins"
+        BEGIN
+            MENUITEM "P&lugin Settings...",         ID_PLUGINS_LIST
+            MENUITEM SEPARATOR
+            MENUITEM "Ma&nual Prediffer",           ID_PREDIFFER_MANUAL
+            MENUITEM "A&utomatic Prediffer",        ID_PREDIFFER_AUTO
+            MENUITEM SEPARATOR
+            MENUITEM "&Manual Unpacking",           ID_UNPACK_MANUAL
+            MENUITEM "&Automatic Unpacking",        ID_UNPACK_AUTO
+            MENUITEM SEPARATOR
+            MENUITEM "&Edit with Unpacker...",      ID_OPEN_WITH_UNPACKER
+            MENUITEM SEPARATOR
+            MENUITEM "&Reload Plugins",             ID_RELOAD_PLUGINS
+        END
         MENUITEM SEPARATOR
-        MENUITEM "&Manual Unpacking",           ID_UNPACK_MANUAL
-        MENUITEM "&Automatic Unpacking",        ID_UNPACK_AUTO
-        MENUITEM SEPARATOR
-        MENUITEM "&Edit with Unpacker...",      ID_OPEN_WITH_UNPACKER
-        MENUITEM SEPARATOR
-        MENUITEM "&Reload Plugins",             ID_RELOAD_PLUGINS
-    END
-    POPUP "&Window"
-    BEGIN
-        MENUITEM "Cl&ose\tCtrl+W",              ID_FILE_CLOSE
-        MENUITEM "Clo&se All",                  ID_WINDOW_CLOSEALL
-        MENUITEM SEPARATOR
-        MENUITEM "Change &Pane\tF6",            ID_NEXT_PANE
-        MENUITEM SEPARATOR
-        MENUITEM "Tile &Horizontally",          ID_WINDOW_TILE_HORZ
-        MENUITEM "Tile &Vertically",            ID_WINDOW_TILE_VERT
-        MENUITEM "&Cascade",                    ID_WINDOW_CASCADE
+        MENUITEM "&Generate Patch...", ID_TOOLS_GENERATEPATCH
     END
     POPUP "&Help"
     BEGIN
-        MENUITEM "Ea&zy Compare Help\tF1",          ID_HELP_CONTENTS
+        MENUITEM "Ea&zy Compare Help\tF1", ID_HELP_CONTENTS
+        MENUITEM "List of &Shortcuts", ID_EAZY_SHORTCUT_LIST
         MENUITEM SEPARATOR
-        MENUITEM "R&elease Notes",              ID_HELP_RELEASENOTES
-        MENUITEM "&Translations",               ID_HELP_TRANSLATIONS
-        MENUITEM "C&onfiguration",              ID_HELP_GETCONFIG
+        MENUITEM "R&elease Notes", ID_HELP_RELEASENOTES
+        MENUITEM "&Translations", ID_HELP_TRANSLATIONS
+        MENUITEM "C&onfiguration", ID_HELP_GETCONFIG
         MENUITEM SEPARATOR
         MENUITEM "&GNU General Public License", ID_HELP_GNULICENSE
-        MENUITEM "&About Eazy Compare...",          ID_APP_ABOUT
+        MENUITEM "&About Eazy Compare...", ID_APP_ABOUT
     END
 END
 
 IDR_MERGEDOCTYPE MENU
 BEGIN
-    POPUP "&File"
+    POPUP "Sessio&n"
     BEGIN
-        POPUP "&New"
+        POPUP "&New Session"
         BEGIN
-            MENUITEM "&Text",                       ID_FILE_NEW
-            MENUITEM "T&able",                      ID_FILE_NEW_TABLE
-            MENUITEM "&Binary",                     ID_FILE_NEW_HEX
-            MENUITEM "&Image",                      ID_FILE_NEW_IMAGE
-            MENUITEM "&Webpage",                    ID_FILE_NEW_WEBPAGE
-            MENUITEM "&Folder",                     ID_FILE_NEW_FOLDER
+            MENUITEM "&Text", ID_FILE_NEW
+            MENUITEM "&Folder", ID_FILE_NEW_FOLDER
+            MENUITEM "T&able", ID_FILE_NEW_TABLE
+            MENUITEM "&Binary", ID_FILE_NEW_HEX
+            MENUITEM "&Image", ID_FILE_NEW_IMAGE
+            MENUITEM "&Webpage", ID_FILE_NEW_WEBPAGE
+            MENUITEM SEPARATOR
+            POPUP "New (&3 panes)"
+            BEGIN
+                MENUITEM "&Text",                       ID_FILE_NEW3
+                MENUITEM "T&able",                      ID_FILE_NEW3_TABLE
+                MENUITEM "&Binary",                     ID_FILE_NEW3_HEX
+                MENUITEM "&Image",                      ID_FILE_NEW3_IMAGE
+                MENUITEM "&Webpage",                    ID_FILE_NEW3_WEBPAGE
+                MENUITEM "&Folder",                     ID_FILE_NEW3_FOLDER
+            END
         END
-        POPUP "New (&3 panes)"
+        MENUITEM "New Ta&b", ID_EAZY_NEW_TAB
+        MENUITEM "New &Window", ID_EAZY_NEW_WINDOW
+        MENUITEM "&Open Session...", ID_FILE_OPENPROJECT
+        MENUITEM "&Save Session...", ID_FILE_SAVEPROJECT
+        MENUITEM "&Clear Session", ID_EAZY_CLEAR_SESSION
+        MENUITEM "Cl&ose", ID_FILE_CLOSE
+        MENUITEM "Clo&se All", ID_WINDOW_CLOSEALL
+        MENUITEM SEPARATOR
+        MENUITEM "S&wap Sides", ID_SWAPPANES_SWAP12
+        POPUP "Swap (3 s&ides)"
         BEGIN
-            MENUITEM "&Text",                       ID_FILE_NEW3
-            MENUITEM "T&able",                      ID_FILE_NEW3_TABLE
-            MENUITEM "&Binary",                     ID_FILE_NEW3_HEX
-            MENUITEM "&Image",                      ID_FILE_NEW3_IMAGE
-            MENUITEM "&Webpage",                    ID_FILE_NEW3_WEBPAGE
-            MENUITEM "&Folder",                     ID_FILE_NEW3_FOLDER
+            MENUITEM "Swap &2nd | 3rd", ID_SWAPPANES_SWAP23
+            MENUITEM "Swap 1st | &3rd", ID_SWAPPANES_SWAP13
         END
-        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
-        MENUITEM "Open Conflic&t File...",      ID_FILE_OPENCONFLICT
-        MENUITEM "Open C&lipboard",             ID_FILE_OPENCLIPBOARD
+        MENUITEM "&Reload Files", ID_RESCAN
+        MENUITEM "Reco&mpare Files", ID_REFRESH
         MENUITEM SEPARATOR
-        MENUITEM "Open Pro&ject...\tCtrl+J",    ID_FILE_OPENPROJECT
-        MENUITEM "Sa&ve Project...",            ID_FILE_SAVEPROJECT
+        MENUITEM "Compare Re&port...", ID_TOOLS_GENERATEREPORT
+        MENUITEM "Compare &Info", ID_EAZY_COMPARE_INFO
         MENUITEM SEPARATOR
-        MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
-        POPUP "Sav&e"
-        BEGIN
-            MENUITEM "Save &Left",                  ID_FILE_SAVE_LEFT
-            MENUITEM "Save &Middle",                ID_FILE_SAVE_MIDDLE
-            MENUITEM "Save &Right",                 ID_FILE_SAVE_RIGHT
-            MENUITEM "&Save Merge Result",          ID_FILE_SAVE_MERGE_RESULT
-        END
-        POPUP "Save &As"
-        BEGIN
-            MENUITEM "Save &Left As...",            ID_FILE_SAVEAS_LEFT
-            MENUITEM "Save &Middle As...",          ID_FILE_SAVEAS_MIDDLE
-            MENUITEM "Save &Right As...",           ID_FILE_SAVEAS_RIGHT
-            MENUITEM "Save Merge Result &As...",    ID_FILE_SAVEAS_MERGE_RESULT
-        END
-        MENUITEM SEPARATOR
-        MENUITEM "&Print...\tCtrl+P",           ID_FILE_PRINT
-        MENUITEM "Page Set&up...",              ID_FILE_PAGE_SETUP
-        MENUITEM "Print Previe&w...",           ID_FILE_PRINT_PREVIEW
-        MENUITEM SEPARATOR
-        POPUP "&Read-Only"
-        BEGIN
-            MENUITEM "L&eft Read-Only",             ID_FILE_LEFT_READONLY
-            MENUITEM "M&iddle Read-Only",           ID_FILE_MIDDLE_READONLY
-            MENUITEM "Ri&ght Read-Only",            ID_FILE_RIGHT_READONLY
-        END
-        MENUITEM SEPARATOR
-        POPUP "&Convert Line Endings to"
-        BEGIN
-            MENUITEM "&Windows (CRLF)",             ID_EOL_TO_DOS
-            MENUITEM "&Unix (LF)",                  ID_EOL_TO_UNIX
-            MENUITEM "&Mac (CR)",                   ID_EOL_TO_MAC
-        END
-        MENUITEM SEPARATOR
-        MENUITEM "Mer&ge Mode\tF9",             ID_FILE_MERGINGMODE
-        MENUITEM SEPARATOR
-        MENUITEM "Reloa&d\tCtrl+F5",            ID_RESCAN
-        MENUITEM "&File Encoding...",           ID_FILE_ENCODING
-        POPUP "Reco&mpare As"
+        POPUP "Compare &Files Using"
         BEGIN
             MENUITEM "&Text",                       ID_MERGE_COMPARE_TEXT
             MENUITEM "T&able",                      ID_MERGE_COMPARE_TABLE
@@ -760,150 +778,86 @@ BEGIN
             MENUITEM "A&rchive",                    ID_MERGE_COMPARE_FOLDER
             MENUITEM "< Empty >",                   ID_NO_UNPACKER
         END
+        MENUITEM "Start Merge Sess&ion", ID_MERGE_START_SESSION
+        MENUITEM "Compare P&arent Folders", ID_EAZY_COMPARE_PARENTS
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tCtrl+Q", ID_APP_EXIT
+    END
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open File...", ID_EAZY_OPEN_FILE
+        MENUITEM "Open C&lipboard", ID_FILE_OPENCLIPBOARD
+        MENUITEM "Open Conflic&t File...", ID_FILE_OPENCONFLICT
+        POPUP "Open &With"
+        BEGIN
+            MENUITEM "With &Registered Application", ID_FILE_OPEN_REGISTERED
+            MENUITEM "With &External Editor\tCtrl+Alt+E", ID_FILE_OPEN_WITHEDITOR
+            MENUITEM "&With...", ID_FILE_OPEN_WITH
+            MENUITEM SEPARATOR
+            MENUITEM "Open &Parent Folder...", ID_FILE_OPEN_PARENT_FOLDER
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Save\tCtrl+S", ID_FILE_SAVE
+        MENUITEM "Save File &As...", ID_EAZY_SAVE_AS
+        POPUP "Save Sid&e"
+        BEGIN
+            MENUITEM "Save &Left",                  ID_FILE_SAVE_LEFT
+            MENUITEM "Save &Middle",                ID_FILE_SAVE_MIDDLE
+            MENUITEM "Save &Right",                 ID_FILE_SAVE_RIGHT
+            MENUITEM "&Save Merge Result",          ID_FILE_SAVE_MERGE_RESULT
+        END
+        POPUP "Save Side As"
+        BEGIN
+            MENUITEM "Save &Left As...",            ID_FILE_SAVEAS_LEFT
+            MENUITEM "Save &Middle As...",          ID_FILE_SAVEAS_MIDDLE
+            MENUITEM "Save &Right As...",           ID_FILE_SAVEAS_RIGHT
+            MENUITEM "Save Merge Result &As...",    ID_FILE_SAVEAS_MERGE_RESULT
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "E&xplorer Menu...", ID_FILE_SHELLMENU
+        POPUP "&Read-Only"
+        BEGIN
+            MENUITEM "L&eft Read-Only",             ID_FILE_LEFT_READONLY
+            MENUITEM "M&iddle Read-Only",           ID_FILE_MIDDLE_READONLY
+            MENUITEM "Ri&ght Read-Only",            ID_FILE_RIGHT_READONLY
+        END
+        MENUITEM "File En&coding...", ID_FILE_ENCODING
+        MENUITEM SEPARATOR
+        MENUITEM "&Print...\tCtrl+P", ID_FILE_PRINT
+        MENUITEM "Page Set&up...", ID_FILE_PAGE_SETUP
+        MENUITEM "Print Previe&w...", ID_FILE_PRINT_PREVIEW
         MENUITEM SEPARATOR
         POPUP "Recent F&iles or Folders"
         BEGIN
             MENUITEM "< Empty >",                   ID_NO_MRU
         END
-        MENUITEM SEPARATOR
-        MENUITEM "E&xit\tCtrl+Q",               ID_APP_EXIT
     END
     POPUP "&Edit"
     BEGIN
-        MENUITEM "&Undo\tCtrl+Z",               ID_EDIT_UNDO
-        MENUITEM "&Redo\tCtrl+Y",               ID_EDIT_REDO
+        MENUITEM "&Undo\tCtrl+Z", ID_EDIT_UNDO
+        MENUITEM "&Redo\tCtrl+Y", ID_EDIT_REDO
         MENUITEM SEPARATOR
-        MENUITEM "Cu&t\tCtrl+X",                ID_EDIT_CUT
-        MENUITEM "&Copy\tCtrl+C",               ID_EDIT_COPY
-        MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
-        MENUITEM SEPARATOR
-        MENUITEM "Select Line &Difference\tF4", ID_SELECTLINEDIFF
-        MENUITEM "Select &All\tCtrl+A",         ID_EDIT_SELECT_ALL
-        MENUITEM SEPARATOR
-        MENUITEM "F&ind...\tCtrl+F",            ID_EDIT_FIND
-        MENUITEM "Repla&ce...\tCtrl+H",         ID_EDIT_REPLACE
-        MENUITEM "&Marker...\tCtrl+Shift+M",    ID_EDIT_MARK
-        MENUITEM SEPARATOR
-        POPUP "Advanced"
+        MENUITEM "&Align With...", ID_EAZY_ALIGN
+        MENUITEM "Clear Ali&gnment", ID_CLEAR_SYNCPOINTS
+        MENUITEM "Repla&cement...", ID_ADD_TO_SUBSTITUTION_FILTERS
+        MENUITEM "Cop&y to Right", ID_EAZY_COPY_SIDE
+        MENUITEM "Copy &Line to Right", ID_EAZY_COPY_LINE
+        POPUP "&More Copy Commands"
         BEGIN
-            MENUITEM "&Copy With Line Numbers\tCtrl+Shift+C", ID_EDIT_COPY_LINENUMBERS
-        END
-        POPUP "&Bookmarks"
-        BEGIN
-            MENUITEM "&Toggle Bookmark\tCtrl+F2",   ID_EDIT_TOGGLE_BOOKMARK
-            MENUITEM "&Next Bookmark\tF2",          ID_EDIT_GOTO_NEXT_BOOKMARK
-            MENUITEM "&Previous Bookmark\tShift+F2", ID_EDIT_GOTO_PREV_BOOKMARK
-            MENUITEM "&Clear All Bookmarks",        ID_EDIT_CLEAR_ALL_BOOKMARKS
-        END
-        MENUITEM "&Go to...\tCtrl+G",           ID_EDIT_WMGOTO
-        MENUITEM "Go to &Definition\tF12",      ID_EDIT_GOTO_DEFINITION
-        MENUITEM SEPARATOR
-        MENUITEM "&Options...\tCtrl+,",         ID_OPTIONS
-    END
-    POPUP "&View"
-    BEGIN
-        MENUITEM "Select &Font...",             ID_VIEW_SELECTFONT
-        MENUITEM "Use Default Font",            ID_VIEW_USEDEFAULTFONT
-        POPUP "&Zoom"
-        BEGIN
-            MENUITEM "Zoom &In\tCtrl++",            ID_VIEW_ZOOMIN
-            MENUITEM "Zoom &Out\tCtrl+-",           ID_VIEW_ZOOMOUT
+            MENUITEM "Copy to &Right\tAlt+Right", ID_L2R
+            MENUITEM "Copy to L&eft\tAlt+Left", ID_R2L
             MENUITEM SEPARATOR
-            MENUITEM "&Normal\tCtrl+*",             ID_VIEW_ZOOMNORMAL //#. Zoom to normal
-        END
-        POPUP "Syntax Highlight"
-        BEGIN
-            MENUITEM "<PlaceHolder>",               ID_VIEW_CHANGESCHEME
-        END
-        MENUITEM SEPARATOR
-        POPUP "&Diff Context"
-        BEGIN
-            MENUITEM "&All Lines",                  ID_VIEW_DIFFCONTEXT_ALL
+            MENUITEM "Copy from Left\tAlt+Shift+Right", ID_COPY_FROM_LEFT
+            MENUITEM "Copy from Right\tAlt+Shift+Left", ID_COPY_FROM_RIGHT
             MENUITEM SEPARATOR
-            MENUITEM "&0 Lines",                    ID_VIEW_DIFFCONTEXT_0
-            MENUITEM "&1 Line",                     ID_VIEW_DIFFCONTEXT_1
-            MENUITEM "&3 Lines",                    ID_VIEW_DIFFCONTEXT_3
-            MENUITEM "&5 Lines",                    ID_VIEW_DIFFCONTEXT_5
-            MENUITEM "&7 Lines",                    ID_VIEW_DIFFCONTEXT_7
-            MENUITEM "&9 Lines",                    ID_VIEW_DIFFCONTEXT_9
+            MENUITEM "C&opy to Right and Advance\tCtrl+Alt+Right", ID_L2RNEXT
+            MENUITEM "Copy &to Left and Advance\tCtrl+Alt+Left", ID_R2LNEXT
             MENUITEM SEPARATOR
-            MENUITEM "&Toggle All and 0-9 Lines\tCtrl+D", ID_VIEW_DIFFCONTEXT_TOGGLE
+            MENUITEM "Copy &All to Right", ID_ALL_RIGHT
+            MENUITEM "Cop&y All to Left", ID_ALL_LEFT
             MENUITEM SEPARATOR
-            MENUITEM "&Invert (Hide Different Lines)", ID_VIEW_DIFFCONTEXT_INVERT
-        END
-        MENUITEM SEPARATOR
-        MENUITEM "&Lock Panes",                 ID_VIEW_RESIZE_PANES
-        MENUITEM "&View Whitespace",            ID_VIEW_WHITESPACE
-        MENUITEM "View E&OL",                   ID_VIEW_EOL
-        MENUITEM "Vie&w Line Differences",      ID_VIEW_LINEDIFFS
-        MENUITEM "View Line &Numbers",          ID_VIEW_LINENUMBERS
-        MENUITEM "View &Margins",               ID_VIEW_SELMARGIN
-        MENUITEM "View To&p Margins",           ID_VIEW_TOPMARGIN
-        MENUITEM "W&rap Lines",                 ID_VIEW_WORDWRAP
-        MENUITEM SEPARATOR
-        POPUP "Sw&ap Panes"
-        BEGIN
-            MENUITEM "Swap &1st | 2nd",             ID_SWAPPANES_SWAP12
-            MENUITEM "Swap &2nd | 3rd",             ID_SWAPPANES_SWAP23
-            MENUITEM "Swap 1st | &3rd",             ID_SWAPPANES_SWAP13
-        END
-        MENUITEM "Split V&ertically",           ID_VIEW_SPLITVERTICALLY
-        MENUITEM SEPARATOR
-        POPUP "Ta&b Bar"
-        BEGIN
-            MENUITEM "&View Tab Bar",               ID_VIEW_TAB_BAR
-            MENUITEM "&On Title Bar",               ID_VIEW_TAB_BAR_ON_TITLE_BAR
-        END
-        POPUP "&Toolbar"
-        BEGIN
-            MENUITEM "&None",                       ID_TOOLBAR_NONE
-            MENUITEM "&Small",                      ID_TOOLBAR_SMALL
-            MENUITEM "&Medium",                     ID_TOOLBAR_MEDIUM
-            MENUITEM "&Big",                        ID_TOOLBAR_BIG
-            MENUITEM "&Huge",                       ID_TOOLBAR_HUGE
-        END
-        MENUITEM "Men&u Bar",                   ID_VIEW_MENU_BAR
-        MENUITEM "Displa&y Filter Bar\tCtrl+Shift+L", ID_VIEW_DISPLAY_FILTER_BAR_MENU
-        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
-        MENUITEM "Line De&tails",               ID_EAZY_LINE_DETAILS
-        MENUITEM "Diff &Pane",                  ID_VIEW_DETAIL_BAR
-        MENUITEM "Lo&cation Pane",              ID_VIEW_LOCATION_BAR
-        MENUITEM "Merge Result Pane",           ID_VIEW_MERGE_RESULT_BAR
-        MENUITEM "Output Pane",                 ID_VIEW_OUTPUT_BAR
-        MENUITEM SEPARATOR
-        MENUITEM "Refresh\tF5",                 ID_REFRESH
-    END
-    POPUP "&Merge"
-    BEGIN
-        MENUITEM "&Next Difference\tAlt+Down",  ID_NEXTDIFF
-        MENUITEM "&Previous Difference\tAlt+Up", ID_PREVDIFF
-        MENUITEM SEPARATOR
-        MENUITEM "Ne&xt Conflict\tAlt+Shift+Down", ID_NEXTCONFLICT
-        MENUITEM "Pre&vious Conflict\tAlt+Shift+Up", ID_PREVCONFLICT
-        MENUITEM SEPARATOR
-        MENUITEM "&First Difference\tAlt+Home", ID_FIRSTDIFF
-        MENUITEM "&Current Difference\tAlt+Enter", ID_CURDIFF
-        MENUITEM "&Last Difference\tAlt+End",   ID_LASTDIFF
-        MENUITEM SEPARATOR
-        POPUP "A&dvanced"
-        BEGIN
-            MENUITEM "Next Difference (Left/Middle)\tAlt+1", ID_NEXTDIFFLM
-            MENUITEM "Previous Difference (Left/Middle)\tAlt+Shift+1", ID_PREVDIFFLM
-            MENUITEM SEPARATOR
-            MENUITEM "Next Difference (Left/Right)\tAlt+2", ID_NEXTDIFFLR
-            MENUITEM "Previous Difference (Left/Right)\tAlt+Shift+2", ID_PREVDIFFLR
-            MENUITEM SEPARATOR
-            MENUITEM "Next Difference (Middle/Right)\tAlt+3", ID_NEXTDIFFMR
-            MENUITEM "Previous Difference (Middle/Right)\tAlt+Shift+3", ID_PREVDIFFMR
-            MENUITEM SEPARATOR
-            MENUITEM "Next Left-Only Difference\tAlt+7", ID_NEXTDIFFLO
-            MENUITEM "Previous Left-Only Difference\tAlt+Shift+7", ID_PREVDIFFLO
-            MENUITEM SEPARATOR
-            MENUITEM "Next Middle-Only Difference\tAlt+8", ID_NEXTDIFFMO
-            MENUITEM "Previous Middle-Only Difference\tAlt+Shift+8", ID_PREVDIFFMO
-            MENUITEM SEPARATOR
-            MENUITEM "Next Right-Only Difference\tAlt+9", ID_NEXTDIFFRO
-            MENUITEM "Previous Right-Only Difference\tAlt+Shift+9", ID_PREVDIFFRO
+            MENUITEM "A&uto Merge\tCtrl+Alt+M", ID_AUTO_MERGE
+            MENUITEM "Mer&ge Mode\tF9", ID_FILE_MERGINGMODE
             MENUITEM SEPARATOR
             POPUP "Copy from &Left to"
             BEGIN
@@ -937,95 +891,238 @@ BEGIN
                 MENUITEM "&Middle",                     ID_COPY_LINES_TO_MIDDLE_R
             END
         END
+        MENUITEM "&Increase Indent", ID_EAZY_INDENT_MORE
+        MENUITEM "&Decrease Indent", ID_EAZY_INDENT_LESS
         MENUITEM SEPARATOR
-        MENUITEM "Copy to &Right\tAlt+Right",   ID_L2R
-        MENUITEM "Copy to L&eft\tAlt+Left",     ID_R2L
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Copy With Line Numbers\tCtrl+Shift+C", ID_EDIT_COPY_LINENUMBERS
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM "Dele&te", ID_EDIT_DELETE
         MENUITEM SEPARATOR
-        MENUITEM "Copy from Left\tAlt+Shift+Right", ID_COPY_FROM_LEFT
-        MENUITEM "Copy from Right\tAlt+Shift+Left", ID_COPY_FROM_RIGHT
+        MENUITEM "Select &All\tCtrl+A", ID_EDIT_SELECT_ALL
+        MENUITEM "Select &Section", ID_EAZY_SELECT_SECTION
+        MENUITEM "Select Line &Difference\tF4", ID_SELECTLINEDIFF
+        MENUITEM "Compare Selection to Clip&board", ID_EAZY_COMPARE_CLIPBOARD
         MENUITEM SEPARATOR
-        MENUITEM "C&opy to Right and Advance\tCtrl+Alt+Right", ID_L2RNEXT
-        MENUITEM "Copy &to Left and Advance\tCtrl+Alt+Left", ID_R2LNEXT
+        POPUP "Con&vert File"
+        BEGIN
+            MENUITEM "&Windows (CRLF)", ID_EOL_TO_DOS
+            MENUITEM "&Unix (LF)", ID_EOL_TO_UNIX
+            MENUITEM "&Mac (CR)", ID_EOL_TO_MAC
+            MENUITEM SEPARATOR
+            MENUITEM "&Tabs to Spaces", ID_EAZY_TABS_TO_SPACES
+            MENUITEM "&Leading Spaces to Tabs", ID_EAZY_SPACES_TO_TABS
+            MENUITEM "Trim T&railing Spaces", ID_EAZY_TRIM_SPACES
+            MENUITEM SEPARATOR
+            MENUITEM "U&pper Case", ID_EDIT_UPPERCASE
+            MENUITEM "L&ower Case", ID_EDIT_LOWERCASE
+        END
+    END
+    POPUP "&Search"
+    BEGIN
+        MENUITEM "&Find", ID_EAZY_FIND
+        MENUITEM "Find &Next", ID_EAZY_FIND_NEXT
+        MENUITEM "Find &Previous", ID_EAZY_FIND_PREV
+        MENUITEM "&Replace", ID_EAZY_REPLACE
+        POPUP "Find in a &Window"
+        BEGIN
+            MENUITEM "F&ind...\tCtrl+F", ID_EDIT_FIND
+            MENUITEM "Repla&ce...\tCtrl+H", ID_EDIT_REPLACE
+        END
+        MENUITEM "&Marker...\tCtrl+Shift+M", ID_EDIT_MARK
         MENUITEM SEPARATOR
-        MENUITEM "Copy &All to Right",          ID_ALL_RIGHT
-        MENUITEM "Cop&y All to Left",           ID_ALL_LEFT
+        MENUITEM "Next &Difference Section", ID_NEXTDIFF
+        MENUITEM "Previous Difference S&ection", ID_PREVDIFF
+        MENUITEM "&First Difference\tAlt+Home", ID_FIRSTDIFF
+        MENUITEM "&Current Difference\tAlt+Enter", ID_CURDIFF
+        MENUITEM "&Last Difference\tAlt+End", ID_LASTDIFF
+        POPUP "M&ore Differences"
+        BEGIN
+            MENUITEM "Next Difference (Left/Middle)\tAlt+1", ID_NEXTDIFFLM
+            MENUITEM "Previous Difference (Left/Middle)\tAlt+Shift+1", ID_PREVDIFFLM
+            MENUITEM SEPARATOR
+            MENUITEM "Next Difference (Left/Right)\tAlt+2", ID_NEXTDIFFLR
+            MENUITEM "Previous Difference (Left/Right)\tAlt+Shift+2", ID_PREVDIFFLR
+            MENUITEM SEPARATOR
+            MENUITEM "Next Difference (Middle/Right)\tAlt+3", ID_NEXTDIFFMR
+            MENUITEM "Previous Difference (Middle/Right)\tAlt+Shift+3", ID_PREVDIFFMR
+            MENUITEM SEPARATOR
+            MENUITEM "Next Left-Only Difference\tAlt+7", ID_NEXTDIFFLO
+            MENUITEM "Previous Left-Only Difference\tAlt+Shift+7", ID_PREVDIFFLO
+            MENUITEM SEPARATOR
+            MENUITEM "Next Middle-Only Difference\tAlt+8", ID_NEXTDIFFMO
+            MENUITEM "Previous Middle-Only Difference\tAlt+Shift+8", ID_PREVDIFFMO
+            MENUITEM SEPARATOR
+            MENUITEM "Next Right-Only Difference\tAlt+9", ID_NEXTDIFFRO
+            MENUITEM "Previous Right-Only Difference\tAlt+Shift+9", ID_PREVDIFFRO
+        END
         MENUITEM SEPARATOR
-        MENUITEM "Start Merge Sess&ion",        ID_MERGE_START_SESSION
-        MENUITEM "A&uto Merge\tCtrl+Alt+M",     ID_AUTO_MERGE
+        MENUITEM "Ne&xt Conflict\tAlt+Shift+Down", ID_NEXTCONFLICT
+        MENUITEM "Pre&vious Conflict\tAlt+Shift+Up", ID_PREVCONFLICT
         MENUITEM SEPARATOR
-        MENUITEM "Add &Synchronization Point\tAlt+S", ID_ADD_SYNCPOINT
-        MENUITEM "Clear Sync&hronization Points", ID_CLEAR_SYNCPOINTS
+        MENUITEM "Next Ed&it", ID_EAZY_NEXT_EDIT
+        MENUITEM "Previo&us Edit", ID_EAZY_PREV_EDIT
+        MENUITEM SEPARATOR
+        MENUITEM "&Go to...\tCtrl+G", ID_EDIT_WMGOTO
+        MENUITEM "Go to &Definition\tF12", ID_EDIT_GOTO_DEFINITION
+        POPUP "&Bookmarks"
+        BEGIN
+            MENUITEM "&Toggle Bookmark\tCtrl+F2",   ID_EDIT_TOGGLE_BOOKMARK
+            MENUITEM "&Next Bookmark\tF2",          ID_EDIT_GOTO_NEXT_BOOKMARK
+            MENUITEM "&Previous Bookmark\tShift+F2", ID_EDIT_GOTO_PREV_BOOKMARK
+            MENUITEM "&Clear All Bookmarks",        ID_EDIT_CLEAR_ALL_BOOKMARKS
+        END
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "Show &All", ID_EAZY_SHOW_ALL
+        MENUITEM "Show &Differences", ID_EAZY_SHOW_DIFFS
+        MENUITEM "Show &Same", ID_EAZY_SHOW_SAME
+        MENUITEM "Show Conte&xt", ID_EAZY_SHOW_CONTEXT
+        POPUP "&Diff Context"
+        BEGIN
+            MENUITEM "&All Lines",                  ID_VIEW_DIFFCONTEXT_ALL
+            MENUITEM SEPARATOR
+            MENUITEM "&0 Lines",                    ID_VIEW_DIFFCONTEXT_0
+            MENUITEM "&1 Line",                     ID_VIEW_DIFFCONTEXT_1
+            MENUITEM "&3 Lines",                    ID_VIEW_DIFFCONTEXT_3
+            MENUITEM "&5 Lines",                    ID_VIEW_DIFFCONTEXT_5
+            MENUITEM "&7 Lines",                    ID_VIEW_DIFFCONTEXT_7
+            MENUITEM "&9 Lines",                    ID_VIEW_DIFFCONTEXT_9
+            MENUITEM SEPARATOR
+            MENUITEM "&Toggle All and 0-9 Lines\tCtrl+D", ID_VIEW_DIFFCONTEXT_TOGGLE
+            MENUITEM SEPARATOR
+            MENUITEM "&Invert (Hide Different Lines)", ID_VIEW_DIFFCONTEXT_INVERT
+        END
+        MENUITEM "Highlight &Minor Differences", ID_EAZY_SHOW_MINOR
+        MENUITEM "Vie&w Line Differences", ID_VIEW_LINEDIFFS
+        MENUITEM SEPARATOR
+        MENUITEM "&View Whitespace", ID_VIEW_WHITESPACE
+        MENUITEM "View E&OL", ID_VIEW_EOL
+        MENUITEM "View Line &Numbers", ID_VIEW_LINENUMBERS
+        MENUITEM "View &Margins", ID_VIEW_SELMARGIN
+        MENUITEM "View To&p Margins", ID_VIEW_TOPMARGIN
+        MENUITEM "W&rap Lines", ID_VIEW_WORDWRAP
+        MENUITEM SEPARATOR
+        POPUP "Syntax Highlight"
+        BEGIN
+            MENUITEM "<PlaceHolder>",               ID_VIEW_CHANGESCHEME
+        END
+        POPUP "&Font"
+        BEGIN
+            MENUITEM "Select &Font...", ID_VIEW_SELECTFONT
+            MENUITEM "Use Default Font", ID_VIEW_USEDEFAULTFONT
+        END
+        POPUP "&Zoom"
+        BEGIN
+            MENUITEM "Zoom &In\tCtrl++",            ID_VIEW_ZOOMIN
+            MENUITEM "Zoom &Out\tCtrl+-",           ID_VIEW_ZOOMOUT
+            MENUITEM SEPARATOR
+            MENUITEM "&Normal\tCtrl+*",             ID_VIEW_ZOOMNORMAL //#. Zoom to normal
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "O&verview", ID_VIEW_LOCATION_BAR
+        MENUITEM "Line De&tails", ID_EAZY_LINE_DETAILS
+        MENUITEM "Diff &Pane", ID_VIEW_DETAIL_BAR
+        MENUITEM "Merge Result Pane", ID_VIEW_MERGE_RESULT_BAR
+        MENUITEM "Output Pane", ID_VIEW_OUTPUT_BAR
+        MENUITEM "Displa&y Filter Bar\tCtrl+Shift+L", ID_VIEW_DISPLAY_FILTER_BAR_MENU
+        POPUP "Ta&b Bar"
+        BEGIN
+            MENUITEM "&View Tab Bar",               ID_VIEW_TAB_BAR
+            MENUITEM "&On Title Bar",               ID_VIEW_TAB_BAR_ON_TITLE_BAR
+        END
+        POPUP "&Toolbar"
+        BEGIN
+            MENUITEM "Show &Labels", ID_EAZY_TOOLBAR_LABELS
+            MENUITEM SEPARATOR
+            MENUITEM "&None", ID_TOOLBAR_NONE
+            MENUITEM "&Small", ID_TOOLBAR_SMALL
+            MENUITEM "&Medium", ID_TOOLBAR_MEDIUM
+            MENUITEM "&Big", ID_TOOLBAR_BIG
+            MENUITEM "&Huge", ID_TOOLBAR_HUGE
+        END
+        MENUITEM "Men&u Bar", ID_VIEW_MENU_BAR
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "Split V&ertically", ID_VIEW_SPLITVERTICALLY
+        MENUITEM "&Lock Panes", ID_VIEW_RESIZE_PANES
+        POPUP "&Window"
+        BEGIN
+            MENUITEM "Change &Pane\tF6", ID_NEXT_PANE
+            MENUITEM "Sp&lit", ID_WINDOW_SPLIT
+            MENUITEM "P&reserve Splitter Position", ID_WINDOW_PRESERVE_SPLITTER_RATIOS
+            MENUITEM SEPARATOR
+            MENUITEM "Tile &Horizontally", ID_WINDOW_TILE_HORZ
+            MENUITEM "Tile &Vertically", ID_WINDOW_TILE_VERT
+            MENUITEM "&Cascade", ID_WINDOW_CASCADE
+        END
     END
     POPUP "&Tools"
     BEGIN
-        MENUITEM "&Filters...",                 ID_TOOLS_FILTERS
-        MENUITEM "&Generate Patch...",          ID_TOOLS_GENERATEPATCH
-        MENUITEM "Generate &Report...",         ID_TOOLS_GENERATEREPORT
-        MENUITEM "Generate &Archive...",        ID_TOOLS_GENERATEARCHIVE
-    END
-    POPUP "&Plugins"
-    BEGIN
-        MENUITEM "P&lugin Settings...",         ID_PLUGINS_LIST
-        MENUITEM SEPARATOR
-        MENUITEM "Ma&nual Prediffer",           ID_PREDIFFER_MANUAL
-        MENUITEM "A&utomatic Prediffer",        ID_PREDIFFER_AUTO
-        MENUITEM SEPARATOR
-        MENUITEM "&Manual Unpacking",           ID_UNPACK_MANUAL
-        MENUITEM "&Automatic Unpacking",        ID_UNPACK_AUTO
-        MENUITEM SEPARATOR
-        POPUP "Unpac&ker"
+        MENUITEM "&Options...\tCtrl+,", ID_OPTIONS
+        MENUITEM "Compare R&ules...", ID_EAZY_RULES
+        POPUP "&Keyboard Shortcuts"
         BEGIN
-            MENUITEM "< Empty >",                   ID_NO_UNPACKER
+            MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
+            MENUITEM "&WinMerge Classic", ID_EAZY_KEYS_CLASSIC
         END
-        MENUITEM "&Edit with Unpacker...",      ID_OPEN_WITH_UNPACKER
         MENUITEM SEPARATOR
-        POPUP "&Prediffer"
+        MENUITEM "&Filters...", ID_TOOLS_FILTERS
+        POPUP "&Plugins"
         BEGIN
-            MENUITEM "<PlaceHolder>",               ID_NO_PREDIFFER
-        END
-        MENUITEM "Apply Pre&differ...",         ID_APPLY_PREDIFFER
-        MENUITEM SEPARATOR
-        POPUP "&Scripts"
-        BEGIN
-            MENUITEM "< Empty >",                   ID_NO_EDIT_SCRIPTS
-        END
-        MENUITEM "&Transform with Editor Script...", ID_TRANSFORM_WITH_SCRIPT
-        POPUP "Scripts for &Copying"
-        BEGIN
+            MENUITEM "P&lugin Settings...",         ID_PLUGINS_LIST
+            MENUITEM SEPARATOR
+            MENUITEM "Ma&nual Prediffer",           ID_PREDIFFER_MANUAL
+            MENUITEM "A&utomatic Prediffer",        ID_PREDIFFER_AUTO
+            MENUITEM SEPARATOR
+            MENUITEM "&Manual Unpacking",           ID_UNPACK_MANUAL
+            MENUITEM "&Automatic Unpacking",        ID_UNPACK_AUTO
+            MENUITEM SEPARATOR
+            POPUP "Unpac&ker"
+            BEGIN
+                MENUITEM "< Empty >",                   ID_NO_UNPACKER
+            END
+            MENUITEM "&Edit with Unpacker...",      ID_OPEN_WITH_UNPACKER
+            MENUITEM SEPARATOR
+            POPUP "&Prediffer"
+            BEGIN
+                MENUITEM "<PlaceHolder>",               ID_NO_PREDIFFER
+            END
+            MENUITEM "Apply Pre&differ...",         ID_APPLY_PREDIFFER
+            MENUITEM SEPARATOR
             POPUP "&Scripts"
             BEGIN
-                MENUITEM "< Empty >",                   ID_NO_EDIT_SCRIPTS_FOR_COPYING
+                MENUITEM "< Empty >",                   ID_NO_EDIT_SCRIPTS
             END
-            MENUITEM "Select &Editor Script...",    ID_SELECT_EDITOR_SCRIPT_FOR_COPYING
+            MENUITEM "&Transform with Editor Script...", ID_TRANSFORM_WITH_SCRIPT
+            POPUP "Scripts for &Copying"
+            BEGIN
+                POPUP "&Scripts"
+                BEGIN
+                    MENUITEM "< Empty >",                   ID_NO_EDIT_SCRIPTS_FOR_COPYING
+                END
+                MENUITEM "Select &Editor Script...",    ID_SELECT_EDITOR_SCRIPT_FOR_COPYING
+            END
+            MENUITEM SEPARATOR
+            MENUITEM "&Reload Plugins",             ID_RELOAD_PLUGINS
         END
         MENUITEM SEPARATOR
-        MENUITEM "&Reload Plugins",             ID_RELOAD_PLUGINS
-    END
-    POPUP "&Window"
-    BEGIN
-        MENUITEM "Cl&ose\tCtrl+W",              ID_FILE_CLOSE
-        MENUITEM "Clo&se All",                  ID_WINDOW_CLOSEALL
-        MENUITEM SEPARATOR
-        MENUITEM "Change &Pane\tF6",            ID_NEXT_PANE
-        MENUITEM SEPARATOR
-        MENUITEM "Sp&lit",                      ID_WINDOW_SPLIT
-        MENUITEM SEPARATOR
-        MENUITEM "Tile &Horizontally",          ID_WINDOW_TILE_HORZ
-        MENUITEM "Tile &Vertically",            ID_WINDOW_TILE_VERT
-        MENUITEM "&Cascade",                    ID_WINDOW_CASCADE
-        MENUITEM SEPARATOR
-        MENUITEM "P&reserve Splitter Position", ID_WINDOW_PRESERVE_SPLITTER_RATIOS
+        MENUITEM "&Generate Patch...", ID_TOOLS_GENERATEPATCH
+        MENUITEM "Generate &Archive...", ID_TOOLS_GENERATEARCHIVE
     END
     POPUP "&Help"
     BEGIN
-        MENUITEM "Ea&zy Compare Help\tF1",          ID_HELP_CONTENTS
+        MENUITEM "Ea&zy Compare Help\tF1", ID_HELP_CONTENTS
+        MENUITEM "List of &Shortcuts", ID_EAZY_SHORTCUT_LIST
         MENUITEM SEPARATOR
-        MENUITEM "R&elease Notes",              ID_HELP_RELEASENOTES
-        MENUITEM "&Translations",               ID_HELP_TRANSLATIONS
-        MENUITEM "C&onfiguration",              ID_HELP_GETCONFIG
+        MENUITEM "R&elease Notes", ID_HELP_RELEASENOTES
+        MENUITEM "&Translations", ID_HELP_TRANSLATIONS
+        MENUITEM "C&onfiguration", ID_HELP_GETCONFIG
         MENUITEM SEPARATOR
         MENUITEM "&GNU General Public License", ID_HELP_GNULICENSE
-        MENUITEM "&About Eazy Compare...",          ID_APP_ABOUT
+        MENUITEM "&About Eazy Compare...", ID_APP_ABOUT
     END
 END
 
@@ -2201,6 +2298,97 @@ BEGIN
 END
 
 IDR_MAINFRAME ACCELERATORS
+BEGIN
+    "O", ID_EAZY_OPEN_FILE, VIRTKEY, CONTROL, NOINVERT
+    "T", ID_EAZY_NEW_TAB, VIRTKEY, CONTROL, NOINVERT
+    "O", ID_FILE_OPENPROJECT, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "S", ID_FILE_SAVEPROJECT, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "C", ID_EAZY_CLEAR_SESSION, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "I", ID_EAZY_COMPARE_INFO, VIRTKEY, CONTROL, NOINVERT
+    "V", ID_FILE_OPENCLIPBOARD, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "R", ID_EAZY_COPY_SIDE, VIRTKEY, CONTROL, NOINVERT
+    "R", ID_EAZY_COPY_LINE, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "I", ID_EAZY_INDENT_MORE, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "U", ID_EAZY_INDENT_LESS, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "D", ID_EAZY_SELECT_SECTION, VIRTKEY, CONTROL, NOINVERT
+    "L", ID_EDITOR_EDIT_PATH, VIRTKEY, CONTROL, NOINVERT
+    "C", ID_EDIT_COPY_LINENUMBERS, VIRTKEY, CONTROL, ALT, NOINVERT
+    VK_F12, ID_EAZY_SAVE_AS, VIRTKEY, NOINVERT
+    VK_F12, ID_EDIT_GOTO_DEFINITION, VIRTKEY, CONTROL, NOINVERT
+    VK_F7, ID_EAZY_ALIGN, VIRTKEY, NOINVERT
+    VK_F5, ID_RESCAN, VIRTKEY, NOINVERT
+    VK_F5, ID_REFRESH, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, ID_EAZY_FIND_NEXT, VIRTKEY, NOINVERT
+    VK_F3, ID_EAZY_FIND_PREV, VIRTKEY, SHIFT, NOINVERT
+    VK_F3, ID_EDIT_REPEAT, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, ID_EDIT_REPEAT, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "A",            ID_EDIT_SELECT_ALL,     VIRTKEY, CONTROL, NOINVERT
+    "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    "D",            ID_EDITOR_EDIT_PATH,    VIRTKEY, ALT, NOINVERT
+    "E",            ID_FILE_OPEN_WITHEDITOR, VIRTKEY, CONTROL, ALT, NOINVERT
+    "F",            ID_EAZY_FIND,           VIRTKEY, CONTROL, NOINVERT
+    "G",            ID_EDIT_WMGOTO,         VIRTKEY, CONTROL, NOINVERT
+    "G",            ID_GOTO_MOVED_LINE_LM,  VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "G",            ID_GOTO_MOVED_LINE_MR,  VIRTKEY, CONTROL, ALT, NOINVERT
+    "H",            ID_EAZY_REPLACE,        VIRTKEY, CONTROL, NOINVERT
+    "J",            ID_FILE_OPENPROJECT,    VIRTKEY, CONTROL, NOINVERT
+    "L",            ID_VIEW_DISPLAY_FILTER_BAR, VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "M",            ID_EDIT_MARK,           VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "M",            ID_AUTO_MERGE,          VIRTKEY, CONTROL, ALT, NOINVERT
+    "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_FILE_PRINT,          VIRTKEY, CONTROL, NOINVERT
+    "Q",            ID_ACCEL_QUIT,          VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
+    "W",            ID_FILE_CLOSE,          VIRTKEY, CONTROL, NOINVERT
+    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
+    "Y",            ID_EDIT_REDO,           VIRTKEY, CONTROL, NOINVERT
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
+    "Z",            ID_EDIT_REDO,           VIRTKEY, SHIFT, CONTROL, NOINVERT
+    VK_OEM_COMMA,   ID_OPTIONS,             VIRTKEY, CONTROL, NOINVERT
+    VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
+    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
+    VK_DOWN,        ID_NEXTDIFF,            VIRTKEY, ALT, NOINVERT
+    VK_DOWN,        ID_NEXTCONFLICT,        VIRTKEY, SHIFT, ALT, NOINVERT
+    VK_END,         ID_LASTDIFF,            VIRTKEY, ALT, NOINVERT
+    VK_F2,          ID_DIR_ITEM_RENAME,     VIRTKEY, NOINVERT
+    VK_F4,          ID_SELECTLINEDIFF,      VIRTKEY, NOINVERT
+    VK_F4,          ID_SELECTPREVLINEDIFF,  VIRTKEY, SHIFT, NOINVERT
+    VK_F6,          ID_NEXT_PANE,           VIRTKEY, NOINVERT
+    VK_F6,          ID_PREV_PANE,           VIRTKEY, SHIFT, NOINVERT
+    VK_F9,          ID_FILE_MERGINGMODE,    VIRTKEY, NOINVERT
+    VK_HOME,        ID_FIRSTDIFF,           VIRTKEY, ALT, NOINVERT
+    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
+    VK_LEFT,        ID_R2L,                 VIRTKEY, ALT, NOINVERT
+    VK_LEFT,        ID_R2LNEXT,             VIRTKEY, CONTROL, ALT, NOINVERT
+    VK_LEFT,        ID_COPY_FROM_RIGHT,     VIRTKEY, SHIFT, ALT, NOINVERT
+    VK_RETURN,      ID_CURDIFF,             VIRTKEY, ALT, NOINVERT
+    VK_RIGHT,       ID_L2R,                 VIRTKEY, ALT, NOINVERT
+    VK_RIGHT,       ID_L2RNEXT,             VIRTKEY, CONTROL, ALT, NOINVERT
+    VK_RIGHT,       ID_COPY_FROM_LEFT,      VIRTKEY, SHIFT, ALT, NOINVERT
+    VK_UP,          ID_PREVDIFF,            VIRTKEY, ALT, NOINVERT
+    VK_UP,          ID_PREVCONFLICT,        VIRTKEY, SHIFT, ALT, NOINVERT
+    VK_ADD,         ID_VIEW_ZOOMIN,         VIRTKEY, CONTROL, NOINVERT
+    VK_OEM_PLUS,    ID_VIEW_ZOOMIN,         VIRTKEY, CONTROL, NOINVERT
+    VK_SUBTRACT,    ID_VIEW_ZOOMOUT,        VIRTKEY, CONTROL, NOINVERT
+    VK_OEM_MINUS,   ID_VIEW_ZOOMOUT,        VIRTKEY, CONTROL, NOINVERT
+    VK_MULTIPLY,    ID_VIEW_ZOOMNORMAL,     VIRTKEY, CONTROL, NOINVERT
+    "0",            ID_VIEW_ZOOMNORMAL,     VIRTKEY, CONTROL, NOINVERT
+    "1",            ID_SEL_DIFF_COPY_1ST,   VIRTKEY, CONTROL, NOINVERT
+    "2",            ID_SEL_DIFF_COPY_2ND,   VIRTKEY, CONTROL, NOINVERT
+    "3",            ID_SEL_DIFF_COPY_3RD,   VIRTKEY, CONTROL, NOINVERT
+    VK_PRIOR,       ID_WINDOW_NEXT,         VIRTKEY, CONTROL, NOINVERT
+    VK_NEXT,        ID_WINDOW_PREV,         VIRTKEY, CONTROL, NOINVERT
+    VK_F8,          ID_NEXTDIFF,            VIRTKEY, NOINVERT
+    VK_F8,          ID_NEXTCONFLICT,        VIRTKEY, SHIFT, NOINVERT
+    VK_F8,          ID_NEXTFILE,            VIRTKEY, CONTROL, NOINVERT
+    VK_F7,          ID_PREVCONFLICT,        VIRTKEY, SHIFT, NOINVERT
+    VK_F7,          ID_PREVFILE,            VIRTKEY, CONTROL, NOINVERT
+END
+
+// Shortcuts of WinMerge, a choice in the Tools menu
+IDR_ACCEL_CLASSIC ACCELERATORS
 BEGIN
     "A",            ID_EDIT_SELECT_ALL,     VIRTKEY, CONTROL, NOINVERT
     "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
@@ -5483,6 +5671,7 @@ END
 // EAZY COMPARE TOOLBAR
 STRINGTABLE
 BEGIN
+    ID_EAZY_ALIGN           "Line up a line of one side with a line of the other side\nAlign with"
     ID_EAZY_LINE_DETAILS    "Show the current line of both sides at the bottom\nLine details"
     ID_EAZY_SESSIONS        "\nNew, saved and recent sessions"
     ID_EAZY_SHOW_ALL        "\nShow all lines"

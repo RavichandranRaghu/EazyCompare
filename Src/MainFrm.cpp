@@ -94,6 +94,8 @@
 #include "TableProps.h"
 #include "ToolbarButtons.h"
 #include "EazyIcons.h"
+#include "ShortcutKeys.h"
+#include "editcmd.h"
 #include <Poco/Logger.h>
 #include <Poco/AsyncChannel.h>
 #include <Poco/SimpleFileChannel.h>
@@ -118,6 +120,29 @@ DocClass * GetMergeDocForDiff(CMultiDocTemplate *pTemplate, IDirDoc *pDirDoc, in
  * @brief A table associating menuitem id, icon and menus to apply.
  */
 const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
+	{ ID_EAZY_NEW_TAB, IDB_EAZY_HOME, CMainFrame::MENU_ALL },
+	{ ID_FILE_SAVEPROJECT, IDB_EAZY_SESSION, CMainFrame::MENU_ALL },
+	{ ID_FILE_OPENPROJECT, IDB_EAZY_SESSIONS, CMainFrame::MENU_ALL },
+	{ ID_EAZY_CLEAR_SESSION, IDB_FILE_NEW, CMainFrame::MENU_ALL },
+	{ ID_SWAPPANES_SWAP12, IDB_EAZY_SWAP, CMainFrame::MENU_ALL },
+	{ ID_RESCAN, IDB_EAZY_RELOAD, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COMPARE_INFO, IDB_EAZY_INFO, CMainFrame::MENU_ALL },
+	{ ID_EAZY_OPEN_FILE, IDB_FILE_OPEN, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SAVE_AS, IDB_EAZY_SAVEAS, CMainFrame::MENU_ALL },
+	{ ID_FILE_SHELLMENU, IDB_EAZY_EXPLORER, CMainFrame::MENU_ALL },
+	{ ID_FILE_OPEN_WITH, IDB_EAZY_OPENWITH, CMainFrame::MENU_ALL },
+	{ ID_EAZY_ALIGN, IDB_EAZY_ALIGN, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COPY_SIDE, IDB_L2R, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COPY_LINE, IDB_EAZY_LINERIGHT, CMainFrame::MENU_ALL },
+	{ ID_EAZY_INDENT_MORE, IDB_EAZY_INDENTMORE, CMainFrame::MENU_ALL },
+	{ ID_EAZY_INDENT_LESS, IDB_EAZY_INDENTLESS, CMainFrame::MENU_ALL },
+	{ ID_EDIT_DELETE, IDB_MERGE_DELETE, CMainFrame::MENU_ALL },
+	{ ID_EAZY_RULES, IDB_EAZY_RULES, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_ALL, IDB_EAZY_SHOWALL, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_DIFFS, IDB_MERGE_COMPARE, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_SAME, IDB_EAZY_SHOWSAME, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_CONTEXT, IDB_EAZY_CONTEXT, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_MINOR, IDB_EAZY_MINOR, CMainFrame::MENU_ALL },
 	{ ID_FILE_OPENCONFLICT,			IDB_FILE_OPENCONFLICT,			CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW,					IDB_FILE_NEW,					CMainFrame::MENU_ALL },
 	{ ID_FILE_NEW_TABLE,			IDB_FILE_NEW_TABLE,				CMainFrame::MENU_ALL },
@@ -371,6 +396,20 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_SESSIONS, OnUpdateAlwaysEnabled)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_FORMAT, OnUpdateFormat)
 	ON_COMMAND(ID_EAZY_COPY_SIDE, OnCopySide)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_TOOLBAR_LABELS, OnUpdateToolbarLabels)
+	ON_COMMAND(ID_EAZY_COPY_LINE, OnCopyLine)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_LINE, OnUpdateCopyLine)
+	ON_COMMAND(ID_EAZY_NEW_TAB, OnNewTab)
+	ON_COMMAND(ID_EAZY_NEW_WINDOW, OnNewWindow)
+	ON_COMMAND(ID_EAZY_CLEAR_SESSION, OnClearSession)
+	ON_COMMAND(ID_EAZY_COMPARE_PARENTS, OnCompareParents)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_COMPARE_PARENTS, OnUpdateCompareParents)
+	ON_COMMAND(ID_EAZY_OPEN_FILE, OnOpenSideFile)
+	ON_COMMAND(ID_EAZY_SAVE_AS, OnSaveSideAs)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_SAVE_AS, OnUpdateHasCompare)
+	ON_COMMAND_RANGE(ID_EAZY_KEYS_NEW, ID_EAZY_KEYS_CLASSIC, OnShortcutSet)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_KEYS_NEW, ID_EAZY_KEYS_CLASSIC, OnUpdateShortcutSet)
+	ON_COMMAND(ID_EAZY_SHORTCUT_LIST, OnShortcutList)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_SIDE, OnUpdateCopySide)
 	ON_COMMAND_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnDiffWhitespace)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnUpdateDiffWhitespace)
@@ -661,7 +700,7 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 			m_pMergeResult2WayMenu.reset(new BCMenu);
 			m_pMergeResult2WayMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_MERGERESULT_2WAY));
 		}
-		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pMergeResult2WayMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_MERGERESULT_MENU).c_str()));
+		pMenu->InsertMenu(5, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pMergeResult2WayMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_MERGERESULT_MENU).c_str()));
 	}
 
 	if (view == MENU_MERGEVIEW_RESULTVIEW_3WAY)
@@ -671,7 +710,7 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 			m_pMergeResult3WayMenu.reset(new BCMenu);
 			m_pMergeResult3WayMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_MERGERESULT_3WAY));
 		}
-		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pMergeResult3WayMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_MERGERESULT_MENU).c_str()));
+		pMenu->InsertMenu(5, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pMergeResult3WayMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_MERGERESULT_MENU).c_str()));
 	}
 
 	if (view == MENU_IMGMERGEVIEW)
@@ -681,7 +720,7 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 			m_pImageMenu.reset(new BCMenu);
 			m_pImageMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_IMGMERGEVIEW));
 		}
-		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pImageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_IMAGE_MENU).c_str()));
+		pMenu->InsertMenu(5, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pImageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_IMAGE_MENU).c_str()));
 	}
 
 	if (view == MENU_WEBPAGEDIFFVIEW)
@@ -691,7 +730,7 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 			m_pWebPageMenu.reset(new BCMenu);
 			m_pWebPageMenu->LoadMenu(MAKEINTRESOURCE(IDR_POPUP_WEBPAGEDIFFVIEW));
 		}
-		pMenu->InsertMenu(4, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pWebPageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_WEBPAGE_MENU).c_str()));
+		pMenu->InsertMenu(5, MF_BYPOSITION | MF_POPUP, (UINT_PTR)m_pWebPageMenu->GetSubMenu(0)->m_hMenu, const_cast<tchar_t *>(I18n::LoadString(IDS_WEBPAGE_MENU).c_str()));
 	}
 
 	// Load bitmaps to menuitems
@@ -702,6 +741,7 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 	}
 
 	I18n::TranslateMenu(pMenu->m_hMenu);
+	ShortcutKeys::UpdateMenu(pMenu->m_hMenu, view == MENU_DIRVIEW);
 
 	const HMENU hMenu = pMenu->GetSafeHmenu();
 	m_pMenus[view] = pMenu.get();
@@ -3885,29 +3925,29 @@ void CMainFrame::SetDiffStatusIcon(int nDifferences)
 		m_wndStatusBar.SetPaneIcon(SBP_DIFFNUM, hIcon);
 }
 
+/** @brief Side that was used last, -1 without an open comparison. */
+int CMainFrame::GetSideInUse()
+{
+	auto* pMergeDoc = GetActiveIMergeDoc();
+	if (pMergeDoc == nullptr)
+		return -1;
+	if (auto* pTextDoc = dynamic_cast<CMergeDoc*>(pMergeDoc))
+		return pTextDoc->GetLastActivePane();
+	auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame());
+	IHeaderBar* pHeaderBar = pFrame != nullptr ? pFrame->GetHeaderInterface() : nullptr;
+	return pHeaderBar != nullptr ? (std::max)(pHeaderBar->GetActive(), 0) : 0;
+}
+
 /** @brief Command that copies from the side in use to the other side. */
 UINT CMainFrame::GetCopySideCommand()
 {
-	auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame());
 	auto* pMergeDoc = GetActiveIMergeDoc();
-	if (pFrame == nullptr || pMergeDoc == nullptr)
-		return ID_L2R;
-	int pane = -1;
-	if (auto* pTextDoc = dynamic_cast<CMergeDoc*>(pMergeDoc))
-		pane = pTextDoc->GetLastActivePane();
-	else if (IHeaderBar* pHeaderBar = pFrame->GetHeaderInterface())
-		pane = pHeaderBar->GetActive();
-	return pane == pMergeDoc->GetFileCount() - 1 ? ID_R2L : ID_L2R;
+	return pMergeDoc != nullptr && GetSideInUse() == pMergeDoc->GetFileCount() - 1 ? ID_R2L : ID_L2R;
 }
 
-void CMainFrame::OnCopySide()
+/** @brief Ask the active window whether it can run a command. */
+bool CMainFrame::CanRunInFrame(UINT nID)
 {
-	SendMessage(WM_COMMAND, GetCopySideCommand());
-}
-
-void CMainFrame::OnUpdateCopySide(CCmdUI* pCmdUI)
-{
-	// Ask the active window whether it can copy
 	class CProbeCmdUI : public CCmdUI
 	{
 	public:
@@ -3917,16 +3957,163 @@ void CMainFrame::OnUpdateCopySide(CCmdUI* pCmdUI)
 		void SetRadio(BOOL) override {}
 		void SetText(LPCTSTR) override {}
 	};
-	const UINT nID = GetCopySideCommand();
 	CProbeCmdUI probe;
 	probe.m_nID = nID;
 	if (CFrameWnd* pFrame = GetActiveFrame(); pFrame != nullptr && pFrame != this)
 		pFrame->OnCmdMsg(nID, CN_UPDATE_COMMAND_UI, &probe, nullptr);
-	pCmdUI->Enable(probe.m_bCanRun);
+	return probe.m_bCanRun;
+}
+
+void CMainFrame::OnCopySide()
+{
+	SendMessage(WM_COMMAND, GetCopySideCommand());
+}
+
+/** @brief Set a menu text and add the shortcut of the item. */
+static void SetTextWithShortcut(CCmdUI* pCmdUI, String text)
+{
+	if (pCmdUI->m_pMenu == nullptr)
+		return;
+	const String shortcut = ShortcutKeys::GetText(pCmdUI->m_nID);
+	if (!shortcut.empty())
+		text += _T("\t") + shortcut;
+	pCmdUI->SetText(text.c_str());
+}
+
+void CMainFrame::OnUpdateCopySide(CCmdUI* pCmdUI)
+{
+	const UINT nID = GetCopySideCommand();
+	pCmdUI->Enable(CanRunInFrame(nID));
+	SetTextWithShortcut(pCmdUI, nID == ID_R2L ? _("Cop&y to Left") : _("Cop&y to Right"));
 	CToolBarCtrl& barCtrl = m_wndToolBar.GetToolBarCtrl();
 	const int icon = nID == ID_R2L ? EazyIcons::CopyLeft : EazyIcons::CopyRight;
 	if (static_cast<int>(barCtrl.SendMessage(TB_GETBITMAP, ID_EAZY_COPY_SIDE)) != icon)
 		barCtrl.SendMessage(TB_CHANGEBITMAP, ID_EAZY_COPY_SIDE, icon);
+}
+
+void CMainFrame::OnCopyLine()
+{
+	SendMessage(WM_COMMAND, GetCopySideCommand() == ID_R2L ? ID_LINES_R2L : ID_LINES_L2R);
+}
+
+void CMainFrame::OnUpdateCopyLine(CCmdUI* pCmdUI)
+{
+	const bool bToLeft = GetCopySideCommand() == ID_R2L;
+	pCmdUI->Enable(CanRunInFrame(bToLeft ? ID_LINES_R2L : ID_LINES_L2R));
+	SetTextWithShortcut(pCmdUI, bToLeft ? _("Copy &Line to Left") : _("Copy &Line to Right"));
+}
+
+void CMainFrame::OnUpdateToolbarLabels(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+	pCmdUI->SetCheck(GetOptionsMgr()->GetBool(OPT_TOOLBAR_LABELS));
+}
+
+void CMainFrame::OnNewTab()
+{
+	DoFileOrFolderOpen();
+}
+
+/** @brief Start another window of the program. */
+void CMainFrame::OnNewWindow()
+{
+	tchar_t path[MAX_PATH]{};
+	GetModuleFileName(nullptr, path, MAX_PATH);
+	ShellExecute(m_hWnd, _T("open"), path, _T("/s-"), nullptr, SW_SHOWNORMAL);
+}
+
+/** @brief Close the comparison and choose new files. */
+void CMainFrame::OnClearSession()
+{
+	const int nCount = GetWindowsManager().GetChildCount();
+	SendMessage(WM_COMMAND, ID_FILE_CLOSE);
+	if (nCount == 0 || GetWindowsManager().GetChildCount() < nCount) // not cancelled
+		PostMessage(WM_COMMAND, ID_EAZY_NEW_TAB);
+}
+
+/** @brief Compare the folders that contain the open files. */
+void CMainFrame::OnCompareParents()
+{
+	auto* pMergeDoc = GetActiveIMergeDoc();
+	if (pMergeDoc == nullptr)
+		return;
+	PathContext folders;
+	for (int i = 0; i < pMergeDoc->GetFileCount(); ++i)
+		folders.SetPath(i, paths::AddTrailingSlash(paths::GetParentPath(pMergeDoc->GetPath(i))));
+	DoFileOrFolderOpen(&folders);
+}
+
+void CMainFrame::OnUpdateCompareParents(CCmdUI* pCmdUI)
+{
+	auto* pMergeDoc = GetActiveIMergeDoc();
+	bool bEnable = pMergeDoc != nullptr;
+	for (int i = 0; bEnable && i < pMergeDoc->GetFileCount(); ++i)
+		bEnable = !pMergeDoc->GetPath(i).empty() && !paths::IsURLorCLSID(pMergeDoc->GetPath(i));
+	pCmdUI->Enable(bEnable);
+}
+
+/** @brief Open another file in the side in use. */
+void CMainFrame::OnOpenSideFile()
+{
+	auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame());
+	IHeaderBar* pHeaderBar = pFrame != nullptr ? pFrame->GetHeaderInterface() : nullptr;
+	if (pHeaderBar != nullptr && GetActiveIMergeDoc() != nullptr)
+		pHeaderBar->SelectPath(GetSideInUse());
+	else
+		DoFileOrFolderOpen();
+}
+
+void CMainFrame::OnSaveSideAs()
+{
+	auto* pMergeDoc = GetActiveIMergeDoc();
+	if (pMergeDoc == nullptr)
+		return;
+	const int pane = GetSideInUse();
+	SendMessage(WM_COMMAND, pane == 0 ? ID_FILE_SAVEAS_LEFT :
+		pane == pMergeDoc->GetFileCount() - 1 ? ID_FILE_SAVEAS_RIGHT : ID_FILE_SAVEAS_MIDDLE);
+}
+
+void CMainFrame::OnUpdateHasCompare(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable(GetActiveIMergeDoc() != nullptr);
+}
+
+void CMainFrame::SetMenuIcons(BCMenu* pMenu, bool bFolders /*= false*/)
+{
+	for (auto& menu_icon : m_MenuIcons)
+	{
+		if ((menu_icon.menusToApply & (bFolders ? MENU_FOLDERCMP : MENU_FILECMP)) != 0)
+			pMenu->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.iconResID);
+	}
+}
+
+void CMainFrame::ApplyShortcutSet()
+{
+	ShortcutKeys::Reset();
+	m_hAccelTable = ShortcutKeys::LoadCurrent();
+	for (auto& pMenu : m_ownedMenus)
+		ShortcutKeys::UpdateMenu(pMenu->m_hMenu, pMenu.get() == m_pMenus[MENU_DIRVIEW]);
+}
+
+void CMainFrame::OnShortcutSet(UINT nID)
+{
+	GetOptionsMgr()->SaveOption(OPT_CLASSIC_SHORTCUTS, nID == ID_EAZY_KEYS_CLASSIC);
+	ApplyShortcutSet();
+}
+
+void CMainFrame::OnUpdateShortcutSet(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+	pCmdUI->SetRadio(GetOptionsMgr()->GetBool(OPT_CLASSIC_SHORTCUTS) == (pCmdUI->m_nID == ID_EAZY_KEYS_CLASSIC));
+}
+
+/** @brief Show all shortcuts of the current menu in the browser. */
+void CMainFrame::OnShortcutList()
+{
+	const HMENU hMenu = m_wndMenuBar.GetMenuHandle();
+	const String path = paths::ConcatPath(env::GetTemporaryPath(), _T("Shortcuts.html"));
+	if (hMenu != nullptr && ShortcutKeys::WriteList(hMenu, path))
+		ShellExecute(m_hWnd, _T("open"), path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
 
 void CMainFrame::OnDiffWhitespace(UINT nID)
