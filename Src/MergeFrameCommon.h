@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MergeFrameCommon.h
  *
  * @brief interface of the CMergeFrameCommon class
@@ -31,6 +31,9 @@ public:
 	static std::pair<int, int> MenuIDtoXY(UINT nID, int nActivePane, int nBuffers);
 	void SaveWindowState();
 	void SetSharedMenu(HMENU hMenu) { m_hMenuShared = hMenu; }
+	/** @brief Saved session that this window belongs to, empty if none. */
+	const String& GetSessionPath() const { return m_sSessionPath; }
+	void SetSessionPath(const String& path) { m_sSessionPath = path; }
 	virtual BOOL IsTabbedMDIChild()
 	{
 		return TRUE; // https://stackoverflow.com/questions/35553955/getting-rid-of-3d-look-of-mdi-frame-window
@@ -42,6 +45,7 @@ public:
 protected:
 	int m_nLastSplitPos[3];
 private:
+	String m_sSessionPath;
 	bool m_bActivated;
 	HICON m_hCurrent;
 	HICON m_hIdentical;

@@ -1760,6 +1760,45 @@
 #define IDB_EAZY_SHOWSAME               617
 #define ID_EAZY_FIND                    38978
 #define ID_EAZY_REPLACE                 38979
+#define ID_EAZY_HOME                    38981
+#define ID_EAZY_SAVE_SESSION            38982
+#define ID_EAZY_SAVE_WORKSPACE          38983
+#define ID_EAZY_REOPEN_TABS             38984
+#define ID_EAZY_LOCK_SESSION            38985
+#define ID_EAZY_ISOLATE                 38986
+#define ID_EAZY_FORMATS                 38987
+#define ID_EAZY_HOME_AT_START           38988
+#define ID_EAZY_SESSION_FIRST           39100
+#define ID_EAZY_SESSION_LAST            39149
+#define IDD_EAZY_RULES                  293
+#define IDD_EAZY_FORMATS                294
+#define IDC_RULE_WHITESPACE             1720
+#define IDC_RULE_CASE                   1721
+#define IDC_RULE_COMMENTS               1722
+#define IDC_RULE_NUMBERS                1723
+#define IDC_RULE_BLANKLINES             1724
+#define IDC_RULE_EOL                    1725
+#define IDC_RULE_LASTEOL                1726
+#define IDC_RULE_LINEBREAKS             1727
+#define IDC_RULE_CODEPAGE               1728
+#define IDC_RULE_ALGORITHM              1729
+#define IDC_RULE_MOVED                  1730
+#define IDC_RULE_SIMILAR                1731
+#define IDC_RULE_INDENT                 1732
+#define IDC_RULE_SCOPE                  1733
+#define IDC_RULE_DEFAULTS               1734
+#define IDC_FORMAT_LIST                 1740
+#define IDC_FORMAT_MASKS                1741
+#define IDC_FORMAT_TABSIZE              1742
+#define IDC_FORMAT_TABTYPE              1743
+#define IDC_FORMAT_KEYWORDS             1744
+#define IDC_FORMAT_NAMES                1745
+#define IDC_FORMAT_DIRECTIVES           1746
+#define IDC_FORMAT_APPLY                1747
+#define IDC_FORMAT_DEFAULTS             1748
+#define IDC_FORMAT_IMPORT               1749
+#define IDC_FORMAT_EXPORT               1750
+#define IDC_FORMAT_CONVERTERS           1751
 #define ID_EAZY_TOOLBAR_LABELS          38949
 #define IDS_SPLASH_GPLTEXT              38977
 #define IDS_MESSAGEBOX_OK               39001
@@ -2500,9 +2539,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        290
-#define _APS_NEXT_COMMAND_VALUE         39000
-#define _APS_NEXT_CONTROL_VALUE         1702
+#define _APS_NEXT_RESOURCE_VALUE        295
+#define _APS_NEXT_COMMAND_VALUE         39200
+#define _APS_NEXT_CONTROL_VALUE         1760
 #define _APS_NEXT_SYMED_VALUE           134
 #endif
 #endif

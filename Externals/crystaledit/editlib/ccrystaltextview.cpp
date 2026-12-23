@@ -1906,6 +1906,7 @@ CCrystalTextView::GetTextBlocks(int nLineIndex)
 
   //  Parse the line
   std::vector<TEXTBLOCK> blocks = ParseLine(nLineIndex);
+  AdjustSyntaxBlocks(nLineIndex, blocks);
   std::vector<TEXTBLOCK> additionalBlocks = GetAdditionalTextBlocks(nLineIndex);
   std::vector<TEXTBLOCK> mergedBlocks;
   if (m_pMarkers && m_pMarkers->GetEnabled() && m_pMarkers->GetMarkers().size() > 0)

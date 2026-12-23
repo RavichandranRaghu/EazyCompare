@@ -49,6 +49,10 @@
 #include "OptionsSyntaxColors.h"
 #include "Plugins.h"
 #include "ProjectFile.h"
+#include "SessionStore.h"
+#include "OptionsDiffOptions.h"
+#include "CompareOptions.h"
+#include "MergeDoc.h"
 #include "MergeEditSplitterView.h"
 #include "LanguageSelect.h"
 #include "OptionsDef.h"
@@ -1146,8 +1150,13 @@ bool CMergeApp::ParseArgsAndDoOpen(MergeCmdLineInfo& cmdInfo, CMainFrame* pMainF
 			else
 			{
 				bool showFiles = m_pOptions->GetBool(OPT_SHOW_SELECT_FILES_AT_STARTUP);
-				if (showFiles)
+				const String lastTabs = SessionStore::GetLastTabsPath();
+				if (m_pOptions->GetBool(OPT_REOPEN_TABS) && !m_bNonInteractive && paths::DoesPathExist(lastTabs) == paths::IS_EXISTING_FILE)
+					LoadAndOpenProjectFile(lastTabs);
+				else if (showFiles)
 					pMainFrame->DoFileOrFolderOpen();
+				else if (m_pOptions->GetBool(OPT_SHOW_HOME) && !m_bNonInteractive)
+					pMainFrame->OpenHome();
 			}
 		}
 	}
@@ -1545,6 +1554,7 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 	if (!LoadProjectFile(sProject, project))
 		return false;
 
+	const bool bSession = SessionStore::IsStored(sProject) || sProject == SessionStore::GetLastTabsPath();
 	bool rtn = true;
 	for (auto& projItem : project.Items())
 	{
@@ -1629,8 +1639,10 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 		}
 
 		GetOptionsMgr()->Set(OPT_CMP_INCLUDE_SUBDIRS, bRecursive);
+		DIFFOPTIONS defaultRules{};
+		Options::DiffOptions::Load(GetOptionsMgr(), defaultRules);
 
-		if (Options::Project::Get(GetOptionsMgr(), Options::Project::Operation::Open, Options::Project::Item::CompareOptions))
+		if (Options::Project::Get(GetOptionsMgr(), Options::Project::Operation::Open, Options::Project::Item::CompareOptions) || bSession)
 		{
 			if (projItem.HasIgnoreWhite())
 				GetOptionsMgr()->Set(OPT_CMP_IGNORE_WHITESPACE, projItem.GetIgnoreWhite());
@@ -1646,6 +1658,10 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 				GetOptionsMgr()->Set(OPT_CMP_IGNORE_CODEPAGE, projItem.GetIgnoreCodepage());
 			if (projItem.HasFilterCommentsLines())
 				GetOptionsMgr()->Set(OPT_CMP_FILTER_COMMENTLINES, projItem.GetFilterCommentsLines());
+			if (projItem.HasIgnoreMissingTrailingEol())
+				GetOptionsMgr()->Set(OPT_CMP_IGNORE_MISSING_TRAILING_EOL, projItem.GetIgnoreMissingTrailingEol());
+			if (projItem.HasIgnoreLineBreaks())
+				GetOptionsMgr()->Set(OPT_CMP_IGNORE_LINE_BREAKS, projItem.GetIgnoreLineBreaks());
 			if (projItem.HasCompareMethod())
 				GetOptionsMgr()->Set(OPT_CMP_METHOD, projItem.GetCompareMethod());
 		}
@@ -1661,9 +1677,29 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 			nID == ID_MERGE_COMPARE_TABLE ?
 				static_cast<CMainFrame::OpenParams*>(pOpenTableFileParams.get()) :
 				static_cast<CMainFrame::OpenParams*>(pOpenFolderParams.get()));
+
+		if (bSession)
+		{
+			CFrameWnd* pFrame = GetMainFrame()->GetActiveFrame();
+			if (project.Items().size() == 1 && !SessionStore::GetName(SessionStore::Kind::Session, sProject).empty())
+				if (auto* pMergeFrame = dynamic_cast<CMergeFrameCommon*>(pFrame))
+					pMergeFrame->SetSessionPath(sProject);
+			// The rules of the session belong to this comparison only
+			if (auto* pTextDoc = pFrame != nullptr ? dynamic_cast<CMergeDoc*>(pFrame->GetActiveDocument()) : nullptr)
+			{
+				DIFFOPTIONS sessionRules{};
+				Options::DiffOptions::Load(GetOptionsMgr(), sessionRules);
+				if (!(sessionRules == defaultRules))
+				{
+					pTextDoc->SetOwnRules(sessionRules);
+					Options::DiffOptions::Save(GetOptionsMgr(), defaultRules);
+				}
+			}
+		}
 	}
 
-	AddToRecentProjectsMRU(sProject.c_str());
+	if (!bSession)
+		AddToRecentProjectsMRU(sProject.c_str());
 	return rtn;
 }
 

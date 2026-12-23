@@ -95,6 +95,14 @@
 #include "ToolbarButtons.h"
 #include "EazyIcons.h"
 #include "ShortcutKeys.h"
+#include "SessionStore.h"
+#include "RulesPage.h"
+#include "TextFormatsDlg.h"
+#include "TextDefinition.h"
+#include "HomeFrame.h"
+#include "ProjectFile.h"
+#include "OptionsDiffOptions.h"
+#include "CompareOptions.h"
 #include "editcmd.h"
 #include <Poco/Logger.h>
 #include <Poco/AsyncChannel.h>
@@ -400,6 +408,19 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND(ID_EAZY_COPY_LINE, OnCopyLine)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_LINE, OnUpdateCopyLine)
 	ON_COMMAND(ID_EAZY_NEW_TAB, OnNewTab)
+	ON_COMMAND(ID_EAZY_HOME, OnHome)
+	ON_COMMAND(ID_EAZY_FORMATS, OnTextFormats)
+	ON_COMMAND(ID_EAZY_SAVE_SESSION, OnSaveSession)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_SAVE_SESSION, OnUpdateSaveSession)
+	ON_COMMAND(ID_EAZY_SAVE_WORKSPACE, OnSaveWorkspace)
+	ON_COMMAND_RANGE(ID_EAZY_REOPEN_TABS, ID_EAZY_REOPEN_TABS, OnReopenTabs)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_REOPEN_TABS, OnUpdateReopenTabs)
+	ON_COMMAND_RANGE(ID_EAZY_HOME_AT_START, ID_EAZY_HOME_AT_START, OnReopenTabs)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_HOME_AT_START, OnUpdateReopenTabs)
+	ON_COMMAND(ID_EAZY_LOCK_SESSION, OnLockSession)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_LOCK_SESSION, OnUpdateLockSession)
+	ON_COMMAND_RANGE(ID_EAZY_SESSION_FIRST, ID_EAZY_SESSION_LAST, OnSessionMenu)
+	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_SESSION_FIRST, ID_EAZY_SESSION_LAST, OnUpdateSessionMenu)
 	ON_COMMAND(ID_EAZY_NEW_WINDOW, OnNewWindow)
 	ON_COMMAND(ID_EAZY_CLEAR_SESSION, OnClearSession)
 	ON_COMMAND(ID_EAZY_COMPARE_PARENTS, OnCompareParents)
@@ -2148,6 +2169,13 @@ void CMainFrame::OnClose()
 			return;
 	}
 
+	if (GetOptionsMgr()->GetBool(OPT_REOPEN_TABS))
+	{
+		const String lastTabs = SessionStore::GetLastTabsPath();
+		if (!SaveTabs(lastTabs, false))
+			DeleteFile(lastTabs.c_str());
+	}
+
 	// save main window position
 	WINDOWPLACEMENT wp = { sizeof(WINDOWPLACEMENT) };
 	GetWindowPlacement(&wp);
@@ -2173,8 +2201,15 @@ void CMainFrame::OnClose()
 	__super::OnClose();
 }
 
-void CMainFrame::ApplyDiffOptions() 
+/**
+ * @brief Compare again with the current options.
+ * @param [in] bUseForAll The rules were changed for all comparisons, also for the active one.
+ */
+void CMainFrame::ApplyDiffOptions(bool bUseForAll /*= false*/)
 {
+	if (bUseForAll)
+		if (auto* pTextDoc = dynamic_cast<CMergeDoc*>(GetActiveIMergeDoc()))
+			pTextDoc->ClearOwnRules();
 	for (auto pMergeDoc : GetAllMergeDocs())
 	{
 		// Re-read MergeDoc settings (also updates view settings)
@@ -2637,7 +2672,12 @@ bool CMainFrame::DoFileNew(UINT nID, int nPanes,
  */
 void CMainFrame::OnToolsFilters()
 {
-	String title = _("Filters");
+	ShowFilters(false);
+}
+
+void CMainFrame::ShowFilters(bool bRules)
+{
+	String title = bRules ? _("Compare Rules") : _("Filters");
 	CFiltersPropertySheet sht(title.c_str());
 	LineFiltersDlg lineFiltersDlg;
 	SubstitutionFiltersDlg substitutionFiltersDlg;
@@ -2646,7 +2686,22 @@ void CMainFrame::OnToolsFilters()
 	auto SubstitutionFilters = std::make_unique<SubstitutionFiltersList>(SubstitutionFiltersList());
 	auto* pGlobalFileFilter = theApp.GetGlobalFileFilter();
 	const String origFilter = pGlobalFileFilter->GetMaskOrExpression();
-	sht.AddPage(&fileFiltersDlg);
+	auto* pTextDoc = dynamic_cast<CMergeDoc*>(GetActiveIMergeDoc());
+	DIFFOPTIONS rules{};
+	if (pTextDoc != nullptr)
+		pTextDoc->LoadDiffOptions(rules);
+	else
+		Options::DiffOptions::Load(GetOptionsMgr(), rules);
+	const DIFFOPTIONS rulesOrig = rules;
+	const bool bOwnOrig = pTextDoc != nullptr && pTextDoc->HasOwnRules();
+	const bool bMovedOrig = GetOptionsMgr()->GetBool(OPT_CMP_MOVED_BLOCKS);
+	const bool bSimilarOrig = GetOptionsMgr()->GetBool(OPT_CMP_ALIGN_SIMILAR_LINES);
+	const bool bCodepageOrig = GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_CODEPAGE);
+	CRulesPage rulesPage(rules, bMovedOrig, bSimilarOrig, bCodepageOrig, bOwnOrig, pTextDoc != nullptr);
+	if (bRules)
+		sht.AddPage(&rulesPage);
+	else
+		sht.AddPage(&fileFiltersDlg);
 	sht.AddPage(&lineFiltersDlg);
 	sht.AddPage(&substitutionFiltersDlg);
 	sht.m_psh.dwFlags |= PSH_NOAPPLYNOW; // Hide 'Apply' button since we don't need it
@@ -2664,7 +2719,8 @@ void CMainFrame::OnToolsFilters()
 	SubstitutionFilters->CloneFrom(theApp.m_pSubstitutionFiltersList.get());
 	substitutionFiltersDlg.SetList(SubstitutionFilters.get());
 
-	sht.SetActivePage(AfxGetApp()->GetProfileInt(_T("Settings"), _T("FilterStartPage"), 0));
+	if (!bRules)
+		sht.SetActivePage(AfxGetApp()->GetProfileInt(_T("Settings"), _T("FilterStartPage"), 0));
 
 	if (sht.DoModal() == IDOK)
 	{
@@ -2708,6 +2764,25 @@ void CMainFrame::OnToolsFilters()
 
 		theApp.m_pSubstitutionFiltersList->CloneFrom(SubstitutionFilters.get());
 		theApp.m_pSubstitutionFiltersList->SaveFilters();
+
+		if (bRules)
+		{
+			const bool bMoved = rulesPage.m_bMovedBlocks != FALSE, bSimilar = rulesPage.m_bAlignSimilar != FALSE, bCodepage = rulesPage.m_bCodepage != FALSE;
+			if (!(rulesPage.m_options == rulesOrig) || rulesPage.m_bOwn != bOwnOrig || bMoved != bMovedOrig || bSimilar != bSimilarOrig || bCodepage != bCodepageOrig)
+			{
+				GetOptionsMgr()->SaveOption(OPT_CMP_MOVED_BLOCKS, bMoved);
+				GetOptionsMgr()->SaveOption(OPT_CMP_ALIGN_SIMILAR_LINES, bSimilar);
+				GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_CODEPAGE, bCodepage);
+				if (rulesPage.m_bOwn && pTextDoc != nullptr)
+					pTextDoc->SetOwnRules(rulesPage.m_options);
+				else
+					Options::DiffOptions::Save(GetOptionsMgr(), rulesPage.m_options);
+				ApplyDiffOptions(!rulesPage.m_bOwn);
+				bFileCompareRescan = false;
+				if (frame == FRAME_FOLDER)
+					bFolderCompareRescan = true;
+			}
+		}
 
 		if (bFileCompareRescan)
 		{
@@ -3806,9 +3881,27 @@ void CMainFrame::ShowToolbarMenu(UINT nID, const CRect& rcButton)
 		menuNew.RemoveMenu(0, MF_BYPOSITION);
 		menuRecent.RemoveMenu(0, MF_BYPOSITION);
 		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(hNew), _("&New Session").c_str());
-		menu.AppendMenu(MF_STRING, ID_FILE_OPENPROJECT, _("&Open Session...").c_str());
-		menu.AppendMenu(MF_STRING, ID_FILE_SAVEPROJECT, _("&Save Session...").c_str());
+		menu.AppendMenu(MF_STRING, ID_EAZY_HOME, _("&Open Session...").c_str());
+		menu.AppendMenu(MF_STRING, ID_EAZY_SAVE_SESSION, _("&Save Session...").c_str());
+		menu.AppendMenu(MF_STRING, ID_EAZY_SAVE_WORKSPACE, _("Save &Workspace...").c_str());
 		menu.AppendMenu(MF_SEPARATOR);
+		m_sessionMenu.clear();
+		for (const auto kind : { SessionStore::Kind::Session, SessionStore::Kind::Workspace })
+		{
+			const size_t nBefore = m_sessionMenu.size();
+			for (const auto& entry : SessionStore::List(kind))
+			{
+				const UINT nItem = ID_EAZY_SESSION_FIRST + static_cast<UINT>(m_sessionMenu.size());
+				if (nItem > ID_EAZY_SESSION_LAST)
+					break;
+				String text = entry.name;
+				strutils::replace(text, _T("&"), _T("&&"));
+				menu.AppendMenu(MF_STRING, nItem, text.c_str());
+				m_sessionMenu.push_back(entry.path);
+			}
+			if (m_sessionMenu.size() > nBefore)
+				menu.AppendMenu(MF_SEPARATOR);
+		}
 		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(hRecent), _("&Recent").c_str());
 		menu.TrackPopupMenu(flags, rcButton.left, rcButton.bottom, this);
 	}
@@ -3829,6 +3922,7 @@ void CMainFrame::ShowToolbarMenu(UINT nID, const CRect& rcButton)
 		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(menuM_Z.Detach()), _T("M-Z"));
 		menu.AppendMenu(MF_SEPARATOR);
 		menu.AppendMenu(MF_STRING, ID_FILE_ENCODING, _("File &Encoding...").c_str());
+		menu.AppendMenu(MF_STRING, ID_EAZY_FORMATS, _("Edit &Formats...").c_str());
 		menu.TrackPopupMenu(flags, rcButton.left, rcButton.bottom, this);
 	}
 	else
@@ -3886,12 +3980,10 @@ void CMainFrame::OnUpdateShowMinor(CCmdUI* pCmdUI)
 	pCmdUI->SetCheck(!GetOptionsMgr()->GetBool(OPT_CMP_COMPLETELY_BLANK_OUT_IGNORED_CHANGES));
 }
 
-/** @brief Open the options at the Compare page. */
+/** @brief Open the Compare Rules window. */
 void CMainFrame::OnRules()
 {
-	constexpr int nComparePage = 1;
-	theApp.WriteProfileInt(_T("Settings"), _T("OptStartPage"), nComparePage);
-	OnOptions();
+	ShowFilters(true);
 }
 
 void CMainFrame::OnUpdateAlwaysEnabled(CCmdUI* pCmdUI)
@@ -4011,7 +4103,248 @@ void CMainFrame::OnUpdateToolbarLabels(CCmdUI* pCmdUI)
 
 void CMainFrame::OnNewTab()
 {
-	DoFileOrFolderOpen();
+	OpenHome();
+}
+
+/** @brief Edit the settings of the text formats. */
+void CMainFrame::OnTextFormats()
+{
+	int nFormat = 0;
+	if (auto* pTextDoc = dynamic_cast<CMergeDoc*>(GetActiveIMergeDoc()))
+		if (const auto* pDef = pTextDoc->GetView(0, (std::max)(GetSideInUse(), 0))->m_CurSourceDef)
+			nFormat = static_cast<int>(pDef->type);
+	CTextFormatsDlg dlg(nFormat, [this]() {
+		for (auto pMergeDoc : GetAllMergeDocs())
+			pMergeDoc->RefreshOptions();
+	}, this);
+	dlg.DoModal();
+}
+
+void CMainFrame::OnHome()
+{
+	OpenHome();
+}
+
+void CMainFrame::OpenHome()
+{
+	CHomeFrame::Show(this, m_hMenuDefault);
+}
+
+/** @brief Describe an open comparison as an item of a project file. */
+static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item)
+{
+	PathContext files;
+	String descriptions[3];
+	bool readOnly[3]{};
+	bool bRecurse = GetOptionsMgr()->GetBool(OPT_CMP_INCLUDE_SUBDIRS);
+	DIFFOPTIONS options{};
+	Options::DiffOptions::Load(GetOptionsMgr(), options);
+	CDocument* pDoc = pFrame->GetActiveDocument();
+	IMergeDoc* pMergeDoc = dynamic_cast<IMergeDoc*>(pDoc);
+	if (pMergeDoc == nullptr)
+		pMergeDoc = dynamic_cast<IMergeDoc*>(pFrame);
+	if (pMergeDoc != nullptr)
+	{
+		for (int i = 0; i < pMergeDoc->GetFileCount(); ++i)
+		{
+			if (pMergeDoc->GetPath(i).empty())
+				return false; // text that was never saved
+			files.SetPath(i, pMergeDoc->GetPath(i), false);
+			descriptions[i] = pMergeDoc->GetDescription(i);
+			readOnly[i] = pMergeDoc->GetReadOnly(i);
+		}
+		item.SetWindowType(pMergeDoc->GetDocumentType());
+		if (pMergeDoc->GetUnpacker() != nullptr && !pMergeDoc->GetUnpacker()->GetPluginPipeline().empty())
+			item.SetUnpacker(pMergeDoc->GetUnpacker()->GetPluginPipeline());
+		if (pMergeDoc->GetPrediffer() != nullptr && !pMergeDoc->GetPrediffer()->GetPluginPipeline().empty())
+			item.SetPrediffer(pMergeDoc->GetPrediffer()->GetPluginPipeline());
+		if (auto* pTextDoc = dynamic_cast<CMergeDoc*>(pMergeDoc))
+		{
+			pTextDoc->LoadDiffOptions(options);
+			if (pTextDoc->m_ptBuf[0]->GetTableEditing())
+			{
+				item.SetTableDelimiter(pTextDoc->m_ptBuf[0]->GetFieldDelimiter());
+				item.SetTableQuote(pTextDoc->m_ptBuf[0]->GetFieldEnclosure());
+				item.SetTableAllowNewLinesInQuotes(pTextDoc->m_ptBuf[0]->GetAllowNewlinesInQuotes());
+			}
+		}
+	}
+	else if (auto* pDirDoc = dynamic_cast<CDirDoc*>(pDoc); pDirDoc != nullptr && pDirDoc->HasDiffs())
+	{
+		const CDiffContext& ctxt = pDirDoc->GetDiffContext();
+		for (int i = 0; i < ctxt.GetCompareDirs(); ++i)
+		{
+			files.SetPath(i, paths::AddTrailingSlash(ctxt.GetNormalizedPath(i)), false);
+			descriptions[i] = pDirDoc->GetDescription(i);
+			readOnly[i] = pDirDoc->GetReadOnly(i);
+		}
+		bRecurse = ctxt.m_bRecursive;
+		item.SetFilter(static_cast<FileFilterHelper*>(ctxt.m_piFilterGlobal)->GetMaskOrExpression());
+		item.SetCompareMethod(GetOptionsMgr()->GetInt(OPT_CMP_METHOD));
+		item.SetHiddenItems(ctxt.m_vCurrentlyHiddenItems);
+	}
+	const int nFiles = files.GetSize();
+	if (nFiles < 2)
+		return false;
+	item.SetPaths(files, bRecurse);
+	item.SetLeft(files[0], &readOnly[0]);
+	item.SetRight(files[nFiles - 1], &readOnly[nFiles - 1]);
+	if (!descriptions[0].empty())
+		item.SetLeftDesc(descriptions[0]);
+	if (!descriptions[nFiles - 1].empty())
+		item.SetRightDesc(descriptions[nFiles - 1]);
+	if (nFiles > 2)
+	{
+		item.SetMiddle(files[1], &readOnly[1]);
+		if (!descriptions[1].empty())
+			item.SetMiddleDesc(descriptions[1]);
+	}
+	item.SetIgnoreWhite(options.nIgnoreWhitespace);
+	item.SetIgnoreBlankLines(options.bIgnoreBlankLines);
+	item.SetIgnoreCase(options.bIgnoreCase);
+	item.SetIgnoreEol(options.bIgnoreEol);
+	item.SetIgnoreNumbers(options.bIgnoreNumbers);
+	item.SetIgnoreCodepage(GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_CODEPAGE));
+	item.SetIgnoreMissingTrailingEol(options.bIgnoreMissingTrailingEol);
+	item.SetIgnoreLineBreaks(options.bIgnoreLineBreaks);
+	item.SetSaveIgnoreBreakLines(true);
+	item.SetSaveIgnoreMissingTrailingEol(true);
+	item.SetFilterCommentsLines(options.bFilterCommentsLines);
+	return true;
+}
+
+bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive)
+{
+	ProjectFile project;
+	if (bOnlyActive)
+	{
+		ProjectFileItem item;
+		if (MakeProjectItem(GetActiveFrame(), item))
+			project.Items().push_back(item);
+	}
+	else
+	{
+		const auto& frames = GetWindowsManager().GetChildArray();
+		for (INT_PTR i = frames.GetSize() - 1; i >= 0; --i)
+		{
+			ProjectFileItem item;
+			if (MakeProjectItem(frames[i], item))
+				project.Items().push_back(item);
+		}
+	}
+	if (project.Items().empty())
+		return false;
+	paths::CreateIfNeeded(paths::GetParentPath(path));
+	return CMergeApp::SaveProjectFile(path, project);
+}
+
+/** @brief Ask before a session is replaced. */
+static bool CanWriteSession(const String& path, const String& name)
+{
+	if (paths::DoesPathExist(path) == paths::DOES_NOT_EXIST)
+		return true;
+	if (SessionStore::IsLocked(path))
+	{
+		AfxMessageBox(strutils::format_string1(_("\"%1\" is locked. Choose another name or unlock it first."), name).c_str(), MB_ICONINFORMATION);
+		return false;
+	}
+	return AfxMessageBox(strutils::format_string1(_("\"%1\" already exists. Replace it?"), name).c_str(), MB_ICONQUESTION | MB_YESNO) == IDYES;
+}
+
+void CMainFrame::OnSaveSession()
+{
+	auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame());
+	if (pFrame == nullptr)
+		return;
+	String name = SessionStore::GetName(SessionStore::Kind::Session, pFrame->GetSessionPath());
+	if (name.empty())
+	{
+		CString title;
+		pFrame->GetWindowText(title);
+		for (int i = 0; i < title.GetLength(); ++i)
+			if (_tcschr(_T("\\/:*?\"<>|"), title[i]) != nullptr)
+				title.SetAt(i, ' ');
+		name = strutils::trim_ws(static_cast<LPCTSTR>(title)).substr(0, 100);
+	}
+	if (!SessionStore::AskName(this, _("Save Session"), _("Name. Use \\ to put it in a folder, for example Project\\Orders."), name))
+		return;
+	const String path = SessionStore::GetPath(SessionStore::Kind::Session, name);
+	if (!CanWriteSession(path, name))
+		return;
+	if (!SaveTabs(path, true))
+	{
+		AfxMessageBox(_("This comparison has no files yet, or its text was never saved. Save the files first.").c_str(), MB_ICONINFORMATION);
+		return;
+	}
+	pFrame->SetSessionPath(path);
+	SetMessageText(strutils::format_string1(_("Session saved: %1"), name).c_str());
+	CHomeFrame::RefreshAll();
+}
+
+void CMainFrame::OnUpdateSaveSession(CCmdUI* pCmdUI)
+{
+	auto* pFrame = GetActiveFrame();
+	const FRAMETYPE type = pFrame != nullptr && pFrame != this ? GetFrameType(pFrame) : FRAME_NONE;
+	pCmdUI->Enable(type != FRAME_NONE && type != FRAME_OTHER);
+}
+
+void CMainFrame::OnSaveWorkspace()
+{
+	String name = _("My Workspace");
+	if (!SessionStore::AskName(this, _("Save Workspace"), _("All open tabs are saved together. Name:"), name))
+		return;
+	const String path = SessionStore::GetPath(SessionStore::Kind::Workspace, name);
+	if (!CanWriteSession(path, name))
+		return;
+	if (!SaveTabs(path, false))
+	{
+		AfxMessageBox(_("There are no open comparisons to save.").c_str(), MB_ICONINFORMATION);
+		return;
+	}
+	SetMessageText(strutils::format_string1(_("Workspace saved: %1"), name).c_str());
+	CHomeFrame::RefreshAll();
+}
+
+void CMainFrame::OnReopenTabs(UINT nID)
+{
+	const String& option = nID == ID_EAZY_REOPEN_TABS ? OPT_REOPEN_TABS : OPT_SHOW_HOME;
+	GetOptionsMgr()->SaveOption(option, !GetOptionsMgr()->GetBool(option));
+}
+
+void CMainFrame::OnUpdateReopenTabs(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
+	pCmdUI->SetCheck(GetOptionsMgr()->GetBool(pCmdUI->m_nID == ID_EAZY_REOPEN_TABS ? OPT_REOPEN_TABS : OPT_SHOW_HOME));
+}
+
+void CMainFrame::OnLockSession()
+{
+	if (auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame()); pFrame != nullptr && !pFrame->GetSessionPath().empty())
+		SessionStore::SetLocked(pFrame->GetSessionPath(), !SessionStore::IsLocked(pFrame->GetSessionPath()));
+	CHomeFrame::RefreshAll();
+}
+
+void CMainFrame::OnUpdateLockSession(CCmdUI* pCmdUI)
+{
+	auto* pFrame = dynamic_cast<CMergeFrameCommon*>(GetActiveFrame());
+	const bool bStored = pFrame != nullptr && !pFrame->GetSessionPath().empty();
+	pCmdUI->Enable(bStored);
+	pCmdUI->SetCheck(bStored && SessionStore::IsLocked(pFrame->GetSessionPath()));
+}
+
+void CMainFrame::OnSessionMenu(UINT nID)
+{
+	const size_t nIndex = nID - ID_EAZY_SESSION_FIRST;
+	if (nIndex < m_sessionMenu.size())
+	{
+		const String path = m_sessionMenu[nIndex];
+		theApp.LoadAndOpenProjectFile(path);
+	}
+}
+
+void CMainFrame::OnUpdateSessionMenu(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable();
 }
 
 /** @brief Start another window of the program. */
@@ -4119,7 +4452,7 @@ void CMainFrame::OnShortcutList()
 void CMainFrame::OnDiffWhitespace(UINT nID)
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_WHITESPACE, nID - ID_DIFF_OPTIONS_WHITESPACE_COMPARE);
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffWhitespace(CCmdUI* pCmdUI)
@@ -4131,7 +4464,7 @@ void CMainFrame::OnUpdateDiffWhitespace(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreBlankLines()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_BLANKLINES, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_BLANKLINES));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreBlankLines(CCmdUI* pCmdUI)
@@ -4143,7 +4476,7 @@ void CMainFrame::OnUpdateDiffIgnoreBlankLines(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreCase()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_CASE, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_CASE));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreCase(CCmdUI* pCmdUI)
@@ -4155,7 +4488,7 @@ void CMainFrame::OnUpdateDiffIgnoreCase(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreNumbers()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_NUMBERS, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_NUMBERS));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreNumbers(CCmdUI* pCmdUI)
@@ -4167,7 +4500,7 @@ void CMainFrame::OnUpdateDiffIgnoreNumbers(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreEOL()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_EOL, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_EOL));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreEOL(CCmdUI* pCmdUI)
@@ -4179,7 +4512,7 @@ void CMainFrame::OnUpdateDiffIgnoreEOL(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreCP()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_CODEPAGE, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_CODEPAGE));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreCP(CCmdUI* pCmdUI)
@@ -4191,7 +4524,7 @@ void CMainFrame::OnUpdateDiffIgnoreCP(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreComments()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_FILTER_COMMENTLINES, !GetOptionsMgr()->GetBool(OPT_CMP_FILTER_COMMENTLINES));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreComments(CCmdUI* pCmdUI)
@@ -4203,7 +4536,7 @@ void CMainFrame::OnUpdateDiffIgnoreComments(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreMissingTrailingEol()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_MISSING_TRAILING_EOL, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_MISSING_TRAILING_EOL));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreMissingTrailingEol(CCmdUI* pCmdUI)
@@ -4215,7 +4548,7 @@ void CMainFrame::OnUpdateDiffIgnoreMissingTrailingEol(CCmdUI* pCmdUI)
 void CMainFrame::OnDiffIgnoreLineBreaks()
 {
 	GetOptionsMgr()->SaveOption(OPT_CMP_IGNORE_LINE_BREAKS, !GetOptionsMgr()->GetBool(OPT_CMP_IGNORE_LINE_BREAKS));
-	ApplyDiffOptions();
+	ApplyDiffOptions(true);
 }
 
 void CMainFrame::OnUpdateDiffIgnoreLineBreaks(CCmdUI* pCmdUI)

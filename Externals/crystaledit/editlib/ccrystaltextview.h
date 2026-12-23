@@ -624,6 +624,8 @@ protected:
     virtual std::vector<LangServices::TEXTBLOCK> GetWhitespaceTextBlocks(int nLineIndex) const;
     virtual std::vector<LangServices::TEXTBLOCK> GetMarkerTextBlocks(int nLineIndex) const;
     virtual std::vector<LangServices::TEXTBLOCK> GetAdditionalTextBlocks (int nLineIndex);
+    /** @brief Change the syntax colors of a line, for example for extra words. */
+    virtual void AdjustSyntaxBlocks (int nLineIndex, std::vector<LangServices::TEXTBLOCK>& blocks) {}
 
 public:
     virtual CString GetColumnName(int nColumn);

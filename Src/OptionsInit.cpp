@@ -13,6 +13,7 @@
 #include "OptionsDiffColors.h"
 #include "OptionsDirColors.h"
 #include "OptionsEditorSyntax.h"
+#include "TextFormats.h"
 #include "OptionsFont.h"
 #include "OptionsProject.h"
 #include "DiffWrapper.h" // CMP_CONTENT
@@ -67,6 +68,9 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_REBAR_STATE, _T(""));
 	pOptions->InitOption(OPT_TOOLBAR_SIZE, 0, 0, 3);
 	pOptions->InitOption(OPT_TOOLBAR_LABELS, true);
+	pOptions->InitOption(OPT_PINNED_SESSIONS, _T(""));
+	pOptions->InitOption(OPT_SHOW_HOME, true);
+	pOptions->InitOption(OPT_REOPEN_TABS, false);
 	pOptions->InitOption(OPT_CLASSIC_SHORTCUTS, false);
 	pOptions->InitOption(OPT_SHOW_LINE_DETAILS, true);
 	pOptions->InitOption(OPT_RESIZE_PANES, false);
@@ -286,6 +290,7 @@ void Init(COptionsMgr *pOptions)
 	Options::DiffColors::Init(pOptions);
 	Options::DirColors::Init(pOptions);
 	Options::EditorSyntax::Init(pOptions);
+	TextFormats::Init(pOptions);
 	Options::Font::Init(pOptions);
 	Options::Project::Init(pOptions);
 }
