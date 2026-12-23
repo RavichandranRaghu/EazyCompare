@@ -1,0 +1,14 @@
+# Changes from WinMerge 2.16.60.2
+
+All changes were made from 2026-12-23. The commit history shows every changed file.
+
+- New name, icon and program file `EazyCompare.exe`
+- Own settings and user data folder, with a one-time copy of WinMerge settings
+- New light theme and toolbar with labels
+- Path row and file details for each side
+- Copy arrows, pattern for missing lines, narrow overview strip and line details
+- New menus, right-click menu and two shortcut sets
+- Search bar with replace
+- Home page, saved sessions and workspaces
+- Compare Rules window, rules for one comparison, Align With and Isolate
+- Text Formats window

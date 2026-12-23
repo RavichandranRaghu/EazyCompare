@@ -1,0 +1,76 @@
+# Eazy Compare user guide
+
+## First comparison
+
+1. Start Eazy Compare. The **Home** page opens.
+2. Choose **Text Compare** or **Folder Compare**, or **Open Files...** to choose both sides at once.
+3. Click the folder button beside each path box to open a file, or drop files on the window.
+
+You can also start it with two paths: `EazyCompare.exe "C:\old\file.txt" "C:\new\file.txt"`
+
+![Home](Images/home.png)
+
+## Reading the result
+
+![Text compare](Images/text-compare.png)
+
+- **Light pink line:** the line is different. **Red letters:** the part that is different.
+- **Diagonal pattern:** this side does not have the line.
+- **Strip on the left:** a map of the file. Click it to jump.
+- **Bottom pane:** the line you clicked, from every side.
+- **All, Diffs, Same, Context:** choose which lines are shown.
+- **Minor:** show or hide the highlighting of minor differences.
+
+## Copying changes
+
+- Click the arrow beside a section to copy it to the other side.
+- Hold **Ctrl** and click in the margin to copy one line.
+- **Ctrl+S** saves. Nothing is written to your files before you save.
+
+## Rules
+
+**Rules** in the toolbar says which differences matter. Checked differences are important.
+Choose **Use for this comparison only** to leave other comparisons as they are.
+
+![Compare rules](Images/compare-rules.png)
+
+## Sessions and workspaces
+
+- **Session > Save Session...** keeps the paths, rules, filters and converters under a name. Use `\` to put it in a folder, for example `Project\Orders`.
+- **Locked** protects a saved session from being replaced.
+- **Session > Workspaces > Save Workspace...** saves all open tabs together.
+- **Reopen Tabs at Startup** brings back the tabs of the last run.
+- On the Home page, right-click a session to pin, lock, rename or delete it.
+
+## Lining up and isolating lines
+
+- **Edit > Align With...:** choose it on a line of one side, then on the matching line of the other side.
+- **Edit > Isolate:** compares the selected lines, or the section at the cursor, in a new tab.
+
+## Search
+
+![Search](Images/search.png)
+
+**Ctrl+F** opens the search bar and **Ctrl+H** adds replace. **F3** and **Shift+F3** go to the next and previous match.
+
+## Text formats
+
+**Tools > Text Formats...** sets the file types, tab width and extra colored words of each format. **Export...** writes your changes to a file that others can import.
+
+## Shortcuts
+
+| Key | Command |
+|---|---|
+| Ctrl+T | Home page |
+| Ctrl+O | Open a file in the side in use |
+| Ctrl+Shift+S | Save session |
+| Alt+Down, Alt+Up | Next, previous difference section |
+| Ctrl+R | Copy the section to the other side |
+| Ctrl+Shift+R | Copy the line to the other side |
+| Ctrl+D | Select the section |
+| F7 | Align with |
+| F5 | Reload files |
+| Ctrl+F5 | Compare again |
+| Ctrl+I | Compare info |
+
+**Help > List of Shortcuts** shows all of them. **Tools > Keyboard Shortcuts > WinMerge Classic** brings back the WinMerge keys.

@@ -1,5 +1,5 @@
 name: Question
-description: Ask a question about using WinMerge.
+description: Ask a question about using Eazy Compare.
 title: "[QUESTION] "
 labels:
   - question
@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Ask a question about WinMerge usage or behavior.
+        Ask a question about Eazy Compare usage or behavior.
 
   - type: textarea
     id: question

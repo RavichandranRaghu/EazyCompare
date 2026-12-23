@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug or unexpected behavior in WinMerge.
+description: Report a bug or unexpected behavior in Eazy Compare.
 title: "[BUG] "
 labels:
   - bug
@@ -11,7 +11,7 @@ body:
         Please describe the problem clearly. Steps to reproduce are especially helpful.
 
         If possible, please attach a minimal set of files to reproduce the issue,
-        or `WinMerge.txt` from **Help → Configuration**.
+        or the text from **Help → Configuration**.
         Please check for personal information and mask it if necessary.
 
   - type: textarea
@@ -27,7 +27,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open WinMerge
+        1. Open Eazy Compare
         2. Compare ...
         3. ...
     validations:
@@ -36,7 +36,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: WinMerge version
+      label: Eazy Compare version
       placeholder: "e.g. 2.16.54 or 2.16.55.0 (2026.03)"
     validations:
       required: true
