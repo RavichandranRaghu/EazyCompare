@@ -327,7 +327,7 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 
 IMPLEMENT_DYNAMIC(CMainFrame, CMDIFrameWnd)
 
-constexpr UINT MSG_UPDATE_CHECKED = WM_APP + 41, MSG_UPDATE_DOWNLOADED = WM_APP + 42, MSG_UPDATE_NOT_CLOSED = WM_APP + 43;
+constexpr UINT MSG_UPDATE_NOT_CLOSED = WM_APP + 43;
 
 BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	//{{AFX_MSG_MAP(CMainFrame)
@@ -485,8 +485,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND_RANGE(ID_EAZY_REPLACE, ID_EAZY_REPLACE, OnFindElsewhere)
 	ON_COMMAND_RANGE(ID_EAZY_FIND_NEXT, ID_EAZY_FIND_NEXT, OnFindElsewhere)
 	ON_COMMAND_RANGE(ID_EAZY_FIND_PREV, ID_EAZY_FIND_PREV, OnFindElsewhere)
-	ON_MESSAGE(MSG_UPDATE_CHECKED, OnUpdateChecked)
-	ON_MESSAGE(MSG_UPDATE_DOWNLOADED, OnUpdateDownloaded)
+	ON_MESSAGE(MSG_STARTED, OnStarted)
 	ON_MESSAGE(MSG_UPDATE_NOT_CLOSED, OnUpdateNotClosed)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_SIDE, OnUpdateCopySide)
 	ON_COMMAND_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnDiffWhitespace)
@@ -511,7 +510,6 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_DIFF_OPTIONS_INCLUDE_SUBFOLDERS, OnUpdateIncludeSubfolders)
 	ON_COMMAND_RANGE(ID_DIFF_OPTIONS_COMPMETHOD_FULL_CONTENTS, ID_DIFF_OPTIONS_COMPMETHOD_EXISTENCE, OnCompareMethod)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_DIFF_OPTIONS_COMPMETHOD_FULL_CONTENTS, ID_DIFF_OPTIONS_COMPMETHOD_EXISTENCE, OnUpdateCompareMethod)
-	ON_MESSAGE(CMenuBar::UWM_MDI_BUTTON_CONTEXTMENU, OnMDIButtonContextMenu)
 	// Status bar
 	ON_COMMAND(ID_FILE_MERGINGMODE, OnMergingMode)
 	ON_UPDATE_COMMAND_UI(ID_FILE_MERGINGMODE, OnUpdateMergingMode)
@@ -2230,7 +2228,7 @@ void CMainFrame::OnClose()
 		return;
 
 	// Check if there are multiple windows open and ask for closing them
-	bool bAskClosing = GetOptionsMgr()->GetBool(OPT_ASK_MULTIWINDOW_CLOSE);
+	bool bAskClosing = GetOptionsMgr()->GetBool(OPT_ASK_MULTIWINDOW_CLOSE) && GetOptionsMgr()->GetString(OPT_UPDATE_PENDING).empty();
 	if (bAskClosing)
 	{
 		bool quit = AskCloseConfirmation();
@@ -2238,7 +2236,8 @@ void CMainFrame::OnClose()
 			return;
 	}
 
-	if (GetOptionsMgr()->GetBool(OPT_REOPEN_TABS))
+	// After an update the program opens again with the same tabs
+	if (GetOptionsMgr()->GetBool(OPT_REOPEN_TABS) || !GetOptionsMgr()->GetString(OPT_UPDATE_PENDING).empty())
 	{
 		const String lastTabs = SessionStore::GetLastTabsPath();
 		if (!SaveTabs(lastTabs, false))
@@ -2254,6 +2253,7 @@ void CMainFrame::OnClose()
 	theApp.WriteProfileInt(_T("Settings"), _T("MainBottom"),wp.rcNormalPosition.bottom);
 	theApp.WriteProfileInt(_T("Settings"), _T("MainMax"), (wp.showCmd == SW_MAXIMIZE));
 
+	m_wndUpdateBar.Hide();
 	GetOptionsMgr()->SaveOption(OPT_REBAR_STATE, m_wndReBar.GenerateStateString());
 
 	for (auto pFrame: GetAllImgMergeFrames())
@@ -3371,7 +3371,6 @@ BOOL CMainFrame::CreateToolbar()
 	{
 		return FALSE;
 	}
-	m_wndMenuBar.SetMDIButtonVisibility(static_cast<MDIButtonVisibility>(GetOptionsMgr()->GetInt(OPT_MDI_BUTTON_VISIBILITY)));
 
 	// Remove TBSTYLE_TOOLTIPS if you don't want tooltips
 	if (!m_wndToolBar.CreateEx(this, TBSTYLE_FLAT | TBSTYLE_TRANSPARENT | TBSTYLE_TOOLTIPS))
@@ -3465,7 +3464,14 @@ void CMainFrame::UpdateToolbarBandSize()
 	REBARBANDINFO rbbi{ sizeof rbbi };
 	rbbi.fMask = RBBIM_CHILDSIZE;
 	rbbi.cyMinChild = sizeButton.cy;
-	m_wndReBar.GetReBarCtrl().SetBandInfo(1, &rbbi);
+	// Other lines can be shown before the toolbar
+	CReBarCtrl& rebar = m_wndReBar.GetReBarCtrl();
+	for (UINT i = 0; i < rebar.GetBandCount(); ++i)
+	{
+		REBARBANDINFO child{ sizeof child, RBBIM_CHILD };
+		if (rebar.GetBandInfo(i, &child) && child.hwndChild == m_wndToolBar.m_hWnd)
+			rebar.SetBandInfo(i, &rbbi);
+	}
 }
 
 std::vector<UINT> CMainFrame::GetToolbarButtons()
@@ -4961,15 +4967,6 @@ void CMainFrame::OnUpdateShortcutSet(CCmdUI* pCmdUI)
 	pCmdUI->SetRadio(GetOptionsMgr()->GetBool(OPT_CLASSIC_SHORTCUTS) == (pCmdUI->m_nID == ID_EAZY_KEYS_CLASSIC));
 }
 
-/** @brief Show all shortcuts of the current menu in the browser. */
-/** @brief Result of a download that runs in another thread. */
-struct DownloadedUpdate
-{
-	String path, error;
-};
-
-static bool s_bUpdateRunning = false;
-
 /** @brief The search shortcuts in windows without a search bar: the name filter of folders, or the search of the window. */
 void CMainFrame::OnFindElsewhere(UINT nID)
 {
@@ -4983,103 +4980,23 @@ void CMainFrame::OnFindElsewhere(UINT nID)
 /** @brief Look for a newer version. Only done when the user asks for it. */
 void CMainFrame::OnCheckUpdates()
 {
-	if (s_bUpdateRunning)
-		return;
-	s_bUpdateRunning = true;
-	SetMessageText(_("Looking for a newer version...").c_str());
-	std::thread([hWnd = m_hWnd]() {
-		auto* pResult = new UpdateCheck::Result(UpdateCheck::FindNewest());
-		if (!::PostMessage(hWnd, MSG_UPDATE_CHECKED, 0, reinterpret_cast<LPARAM>(pResult)))
-			delete pResult;
-	}).detach();
+	m_wndUpdateBar.Check(m_wndReBar);
 }
 
-LRESULT CMainFrame::OnUpdateChecked(WPARAM, LPARAM lParam)
+/** @brief The program has started. Tell the user how the last update ended. */
+LRESULT CMainFrame::OnStarted(WPARAM, LPARAM)
 {
-	const std::unique_ptr<UpdateCheck::Result> pResult(reinterpret_cast<UpdateCheck::Result*>(lParam));
-	s_bUpdateRunning = false;
-	SetMessageText(AFX_IDS_IDLEMESSAGE);
-	const String current = CVersionInfo().GetProductVersion();
-	const auto version = UpdateCheck::ParseVersion(ucr::toUTF8(strutils::trim_ws(current)));
-	if (pResult->status == UpdateCheck::Status::NoRelease)
-	{
-		AfxMessageBox(_("No version has been published yet.").c_str(), MB_ICONINFORMATION);
-		return 0;
-	}
-	if (pResult->status == UpdateCheck::Status::Failed || !version)
-	{
-		AfxMessageBox(_("Eazy Compare could not look for a newer version. Check your internet connection and try again.").c_str(), MB_ICONWARNING);
-		return 0;
-	}
-	if (pResult->version <= *version)
-	{
-		AfxMessageBox(strutils::format_string1(_("You have the newest version, %1."), current).c_str(), MB_ICONINFORMATION);
-		return 0;
-	}
-	const UpdateCheck::Version newVersion = pResult->version;
-	const String newName = ucr::toTString(UpdateCheck::ToString(newVersion));
-	// Only an installed program can be updated by the installer
-	if (paths::DoesPathExist(paths::ConcatPath(env::GetProgPath(), _T("unins000.exe"))) != paths::IS_EXISTING_FILE)
-	{
-		if (AfxMessageBox(strutils::format_string2(_("Version %1 is available. You have %2.\n\nOpen its page on GitHub?"), newName, current).c_str(), MB_ICONQUESTION | MB_YESNO) == IDYES)
-			shell::Open(UpdateCheck::GetReleaseURL(newVersion).c_str());
-		return 0;
-	}
-	if (AfxMessageBox(strutils::format_string2(_("Version %1 is available. You have %2.\n\nDownload it from GitHub and start the installer? Eazy Compare closes first and asks about unsaved text."), newName, current).c_str(), MB_ICONQUESTION | MB_YESNO) != IDYES)
-		return 0;
-	s_bUpdateRunning = true;
-	std::thread([hWnd = m_hWnd, newVersion, newName]() {
-		auto* pUpdate = new DownloadedUpdate;
-		const bool bCom = SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED));
-		{
-			CComPtr<IProgressDialog> pDialog;
-			if (SUCCEEDED(pDialog.CoCreateInstance(CLSID_ProgressDialog)))
-			{
-				pDialog->SetTitle(L"Eazy Compare");
-				pDialog->SetLine(1, ucr::toUTF16(strutils::format_string1(_("Downloading version %1"), newName)).c_str(), FALSE, nullptr);
-				pDialog->StartProgressDialog(hWnd, nullptr, PROGDLG_NORMAL | PROGDLG_AUTOTIME | PROGDLG_NOMINIMIZE, nullptr);
-			}
-			pUpdate->path = UpdateCheck::Download(newVersion, [&](unsigned long long received, unsigned long long total) {
-				if (pDialog == nullptr)
-					return true;
-				if (total > 0)
-					pDialog->SetProgress64(received, total);
-				return !pDialog->HasUserCancelled();
-			}, pUpdate->error);
-			if (pDialog != nullptr)
-				pDialog->StopProgressDialog();
-		}
-		if (bCom)
-			CoUninitialize();
-		if (!::PostMessage(hWnd, MSG_UPDATE_DOWNLOADED, 0, reinterpret_cast<LPARAM>(pUpdate)))
-			delete pUpdate;
-	}).detach();
+	m_wndUpdateBar.ShowLastUpdate(m_wndReBar);
 	return 0;
 }
 
-LRESULT CMainFrame::OnUpdateDownloaded(WPARAM, LPARAM lParam)
-{
-	const std::unique_ptr<DownloadedUpdate> pUpdate(reinterpret_cast<DownloadedUpdate*>(lParam));
-	s_bUpdateRunning = false;
-	if (pUpdate->path.empty())
-	{
-		if (!pUpdate->error.empty())
-			AfxMessageBox(pUpdate->error.c_str(), MB_ICONWARNING);
-		return 0;
-	}
-	theApp.SetInstallerToStart(pUpdate->path);
-	PostMessage(WM_CLOSE);
-	PostMessage(MSG_UPDATE_NOT_CLOSED);
-	return 0;
-}
-
-/** @brief The user kept the window open, for example to save text. Then the installer must not start later. */
 LRESULT CMainFrame::OnUpdateNotClosed(WPARAM, LPARAM)
 {
-	theApp.SetInstallerToStart(_T(""));
+	m_wndUpdateBar.KeptOpen();
 	return 0;
 }
 
+/** @brief Show all shortcuts of the current menu in the browser. */
 void CMainFrame::OnShortcutList()
 {
 	const HMENU hMenu = m_wndMenuBar.GetMenuHandle();
@@ -5225,44 +5142,6 @@ void CMainFrame::OnUpdateCompareMethod(CCmdUI* pCmdUI)
 {
 	pCmdUI->SetRadio((pCmdUI->m_nID - ID_DIFF_OPTIONS_COMPMETHOD_FULL_CONTENTS) == static_cast<UINT>(GetOptionsMgr()->GetInt(OPT_CMP_METHOD)));
 	pCmdUI->Enable();
-}
-
-LRESULT CMainFrame::OnMDIButtonContextMenu(WPARAM wParam, LPARAM lParam)
-{
-	CPoint pt(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
-	if (pt.x == -1 && pt.y == -1)
-		::GetCursorPos(&pt);
-	CMenu menu;
-	menu.CreatePopupMenu();
-
-	auto visibility = GetOptionsMgr()->GetInt(OPT_MDI_BUTTON_VISIBILITY);
-
-	UINT flagsAuto = MF_STRING | (visibility == static_cast<int>(MDIButtonVisibility::AutoHide) ? MF_CHECKED : 0);
-	UINT flagsShow = MF_STRING | (visibility == static_cast<int>(MDIButtonVisibility::AlwaysShow) ? MF_CHECKED : 0);
-	UINT flagsHide = MF_STRING | (visibility == static_cast<int>(MDIButtonVisibility::AlwaysHide) ? MF_CHECKED : 0);
-
-	menu.AppendMenu(flagsAuto, 1, _("&Auto-hide MDI buttons").c_str());
-	menu.AppendMenu(flagsShow, 2, _("Always &show MDI buttons").c_str());
-	menu.AppendMenu(flagsHide, 3, _("Always &hide MDI buttons").c_str());
-
-	int cmd = menu.TrackPopupMenu(
-		TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD | TPM_NONOTIFY,
-		pt.x, pt.y, this);
-
-	if (cmd == 0)
-		return 0;
-
-	MDIButtonVisibility newVis = MDIButtonVisibility::AutoHide;
-	switch (cmd)
-	{
-	case 2: newVis = MDIButtonVisibility::AlwaysShow; break;
-	case 3: newVis = MDIButtonVisibility::AlwaysHide; break;
-	}
-
-	GetOptionsMgr()->SaveOption(OPT_MDI_BUTTON_VISIBILITY, static_cast<int>(newVis));
-	m_wndMenuBar.SetMDIButtonVisibility(newVis);
-
-	return 0;
 }
 
 void CMainFrame::OnMRUs(UINT nID)
@@ -5931,7 +5810,8 @@ void CMainFrame::ReloadTheme()
 	EnumChildWindows(m_hWnd, [](HWND hWnd, LPARAM) -> BOOL {
 		const CWnd* pWnd = CWnd::FromHandlePermanent(hWnd);
 		if (dynamic_cast<const CTrDialogBar*>(pWnd) != nullptr || dynamic_cast<const CHomeFrame*>(pWnd) != nullptr ||
-			dynamic_cast<const CSearchBar*>(pWnd) != nullptr || dynamic_cast<const CDiffListBar*>(pWnd) != nullptr)
+			dynamic_cast<const CSearchBar*>(pWnd) != nullptr || dynamic_cast<const CDiffListBar*>(pWnd) != nullptr ||
+			dynamic_cast<const CUpdateBar*>(pWnd) != nullptr)
 		{
 			DarkMode::setWindowCtlColorSubclass(hWnd);
 			DarkMode::setChildCtrlsSubclassAndThemeEx(hWnd, true, true);

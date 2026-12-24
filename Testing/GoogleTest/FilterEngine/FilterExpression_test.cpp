@@ -7,6 +7,7 @@
 #include "PathContext.h"
 #include "UniFile.h"
 #include "Poco/DateTimeParser.h"
+#include "Poco/LocalDateTime.h"
 #include "Poco/Timezone.h"
 #include "Environment.h"
 #include "paths.h"
@@ -17,6 +18,12 @@
 #pragma execution_character_set("utf-8")
 
 struct FilterTestParam { bool optimize; };
+
+// Local time to UTC. Summer time on that day counts, not summer time today.
+static void ToUTC(Poco::DateTime& dt)
+{
+	dt = Poco::LocalDateTime(dt.year(), dt.month(), dt.day(), dt.hour(), dt.minute(), dt.second(), dt.millisecond(), dt.microsecond()).utc();
+}
 
 // Helper function to create a simple DIFFITEM for testing
 static void CreateSimpleDiffItem(DIFFITEM& di)
@@ -780,7 +787,7 @@ TEST_P(FilterExpressionTest, FileAttributes)
 	di.diffFileInfo[0].size = 1000;
 	di.diffFileInfo[0].flags.attributes = FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_ARCHIVE;
 	Poco::DateTime dt0 = Poco::DateTimeParser::parse("%Y-%m-%d %H:%M:%S", "2025-05-16 15:34:56", tzd);
-	dt0.makeUTC(Poco::Timezone::tzd());
+	ToUTC(dt0);
 	di.diffFileInfo[0].mtime = dt0.timestamp();
 	di.diffFileInfo[0].ctime = dt0.timestamp();
 	di.diffFileInfo[0].encoding.SetCodepage(65001);
@@ -791,7 +798,7 @@ TEST_P(FilterExpressionTest, FileAttributes)
 	di.diffFileInfo[2].size = 1100;
 	di.diffFileInfo[2].flags.attributes = FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_ARCHIVE;
 	Poco::DateTime dt1 = Poco::DateTimeParser::parse("%Y-%m-%d %H:%M:%S", "2025-05-16 15:34:57", tzd);
-	dt1.makeUTC(Poco::Timezone::tzd());
+	ToUTC(dt1);
 	di.diffFileInfo[2].mtime = dt1.timestamp();
 	di.diffFileInfo[2].ctime = dt1.timestamp();
 	di.diffFileInfo[2].encoding.SetCodepage(65001);
@@ -930,7 +937,7 @@ TEST_P(FilterExpressionTest, LineAttributes)
 	di.diffFileInfo[0].size = 1000;
 	di.diffFileInfo[0].flags.attributes = FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_ARCHIVE;
 	Poco::DateTime dt0 = Poco::DateTimeParser::parse("%Y-%m-%d %H:%M:%S", "2025-05-16 15:34:56", tzd);
-	dt0.makeUTC(Poco::Timezone::tzd());
+	ToUTC(dt0);
 	di.diffFileInfo[0].mtime = dt0.timestamp();
 	di.diffFileInfo[0].ctime = dt0.timestamp();
 	di.diffFileInfo[0].encoding.SetCodepage(65001);
@@ -941,7 +948,7 @@ TEST_P(FilterExpressionTest, LineAttributes)
 	di.diffFileInfo[2].size = 1100;
 	di.diffFileInfo[2].flags.attributes = FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM | FILE_ATTRIBUTE_ARCHIVE;
 	Poco::DateTime dt1 = Poco::DateTimeParser::parse("%Y-%m-%d %H:%M:%S", "2025-05-16 15:34:57", tzd);
-	dt1.makeUTC(Poco::Timezone::tzd());
+	ToUTC(dt1);
 	di.diffFileInfo[2].mtime = dt1.timestamp();
 	di.diffFileInfo[2].ctime = dt1.timestamp();
 	di.diffFileInfo[2].encoding.SetCodepage(65001);
@@ -1951,12 +1958,12 @@ TEST_P(FilterExpressionTest, Test1)
 	di.diffFileInfo[0].filename = L"Alice.txt";
 	di.diffFileInfo[0].size = 1000;
 	Poco::DateTime dt0 = Poco::DateTimeParser::parse("%Y-%m-%d %H:%M", "2025-05-16 15:34", tzd);
-	dt0.makeUTC(Poco::Timezone::tzd());
+	ToUTC(dt0);
 	di.diffFileInfo[0].mtime = dt0.timestamp();
 	di.diffFileInfo[1].filename = L"Alice.txt";
 	di.diffFileInfo[1].size = 1100;
 	Poco::DateTime dt1 = Poco::DateTimeParser::parse("%Y-%m-%d %H:%M:%S", "2025-05-16 15:34:57", tzd);
-	dt1.makeUTC(Poco::Timezone::tzd());
+	ToUTC(dt1);
 	di.diffFileInfo[1].mtime = dt1.timestamp();
 	di.diffcode.setSideFlag(0);
 	di.diffcode.setSideFlag(1);

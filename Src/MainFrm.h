@@ -15,6 +15,7 @@
 #include <memory>
 #include <optional>
 #include "MyReBar.h"
+#include "UpdateBar.h"
 #include "MenuBar.h"
 #include "MDITabBar.h"
 #include "OutputBar.h"
@@ -70,6 +71,8 @@ CMainFrame * GetMainFrame(); // access to the singleton main frame object
 /**
  * @brief Frame class containing save-routines etc
  */
+constexpr UINT MSG_STARTED = WM_APP + 41;
+
 class CMainFrame : public CMDIFrameWnd
 {
 	friend CLanguageSelect;
@@ -287,6 +290,7 @@ protected:
 	// control bar embedded members
 	CBasicFlatStatusBar  m_wndStatusBar;
 	CMyReBar m_wndReBar;
+	CUpdateBar m_wndUpdateBar;
 	CMenuBar m_wndMenuBar;
 	CToolBar m_wndToolBar;
 	CMDITabBar m_wndTabBar;
@@ -533,8 +537,7 @@ protected:
 	afx_msg void OnShortcutList();
 	afx_msg void OnCheckUpdates();
 	afx_msg void OnFindElsewhere(UINT nID);
-	afx_msg LRESULT OnUpdateChecked(WPARAM wParam, LPARAM lParam);
-	afx_msg LRESULT OnUpdateDownloaded(WPARAM wParam, LPARAM lParam);
+	afx_msg LRESULT OnStarted(WPARAM wParam, LPARAM lParam);
 	afx_msg LRESULT OnUpdateNotClosed(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnUpdateCopySide(CCmdUI* pCmdUI);
 	afx_msg void OnMenubarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
@@ -584,7 +587,6 @@ protected:
 	afx_msg void OnUpdateMergingMode(CCmdUI* pCmdUI);
 	afx_msg void OnUpdateMergingStatus(CCmdUI* pCmdUI);
 	afx_msg void OnStatusBarClick(NMHDR* pNMHDR, LRESULT* pResult);
-	afx_msg LRESULT OnMDIButtonContextMenu(WPARAM wParam, LPARAM lParam);
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 

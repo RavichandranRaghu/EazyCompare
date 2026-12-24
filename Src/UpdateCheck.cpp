@@ -53,10 +53,17 @@ DWORD Get(const std::wstring& host, const std::wstring& path, const std::functio
 	if (session == nullptr)
 		return 0;
 	WinHttpSetTimeouts(session.get(), 10000, 10000, 15000, 15000);
+#ifdef EAZY_UPDATE_TEST
+	// Only for a test build: a server on this computer
+	const InternetHandle connection(WinHttpConnect(session.get(), L"127.0.0.1", 8899, 0));
+	const DWORD flags = 0;
+#else
 	const InternetHandle connection(WinHttpConnect(session.get(), host.c_str(), INTERNET_DEFAULT_HTTPS_PORT, 0));
+	const DWORD flags = WINHTTP_FLAG_SECURE;
+#endif
 	if (connection == nullptr)
 		return 0;
-	const InternetHandle request(WinHttpOpenRequest(connection.get(), L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE));
+	const InternetHandle request(WinHttpOpenRequest(connection.get(), L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, flags));
 	if (request == nullptr)
 		return 0;
 	// GitHub sends downloads to another of its servers, but never to one without HTTPS
@@ -214,7 +221,7 @@ Result FindNewest()
 
 String Download(const Version& version, const std::function<bool(unsigned long long, unsigned long long)>& onProgress, String& error)
 {
-	error = _("The download failed. Check your internet connection and try again.");
+	error = _("The update could not be downloaded");
 	const std::string name = GetInstallerName(version);
 	std::string sums;
 	if (GetText(L"github.com", GetDownloadPath(version, "SHA256.txt"), sums) != 200)
@@ -222,7 +229,7 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 	const std::string expected = FindHash(sums, name);
 	if (expected.empty())
 	{
-		error = _("The release has no checksum for the installer, so it was not downloaded.");
+		error = _("The update has no checksum, so it was not downloaded");
 		return _T("");
 	}
 	tchar_t temp[MAX_PATH + 1]{};
@@ -244,41 +251,52 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 		RemoveDirectory(folder.c_str());
 		return _T("");
 	}
-	unsigned long long received = 0;
-	bool bStopped = false, bWritten = true;
-	const DWORD status = Get(L"github.com", GetDownloadPath(version, name), [&](const char* data, DWORD size, unsigned long long total) {
-		DWORD written = 0;
-		bWritten = WriteFile(hFile, data, size, &written, nullptr) && written == size;
-		received += size;
-		bStopped = !onProgress(received, total);
-		return bWritten && !bStopped && received <= MaxInstallerSize && total <= MaxInstallerSize;
-	});
-	std::vector<uint8_t> hash;
-	bool bOk = false;
-	if (status == 200)
+	bool bStopped = false, bWritten = true, bOk = false;
+	// A broken connection or a damaged file gets another chance
+	for (int attempt = 1; attempt <= 3 && !bOk && !bStopped && bWritten; ++attempt)
 	{
 		const LARGE_INTEGER zero{};
-		std::string actual;
-		if (SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) && CalculateHashValue(hFile, L"SHA256", hash) >= 0)
+		if (attempt > 1)
+			Sleep(2000);
+		if (!SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) || !SetEndOfFile(hFile))
+			break;
+		unsigned long long received = 0;
+		const DWORD status = Get(L"github.com", GetDownloadPath(version, name), [&](const char* data, DWORD size, unsigned long long total) {
+			DWORD written = 0;
+			bWritten = WriteFile(hFile, data, size, &written, nullptr) && written == size;
+			received += size;
+			bStopped = !onProgress(received, total);
+			return bWritten && !bStopped && received <= MaxInstallerSize && total <= MaxInstallerSize;
+		});
+		std::vector<uint8_t> hash;
+		if (status == 200)
 		{
-			for (const uint8_t byte : hash)
+			std::string actual;
+			if (SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) && CalculateHashValue(hFile, L"SHA256", hash) >= 0)
 			{
-				char hex[3];
-				sprintf_s(hex, "%02x", byte);
-				actual += hex;
+				for (const uint8_t byte : hash)
+				{
+					char hex[3];
+					sprintf_s(hex, "%02x", byte);
+					actual += hex;
+				}
 			}
+			bOk = actual == expected;
+			if (!bOk)
+				error = _("The downloaded file was damaged and has been deleted");
 		}
-		bOk = actual == expected;
-		if (!bOk)
-			error = _("The downloaded file does not match its checksum, so it was deleted.");
-	}
-	else if (bStopped)
-	{
-		error.clear();
-	}
-	else if (!bWritten)
-	{
-		error = _("The installer could not be saved. Is the disk full?");
+		else if (bStopped)
+		{
+			error.clear();
+		}
+		else if (!bWritten)
+		{
+			error = _("The update could not be saved. Is the disk full?");
+		}
+		else
+		{
+			error = _("The download was interrupted");
+		}
 	}
 	CloseHandle(hFile);
 	if (!bOk)

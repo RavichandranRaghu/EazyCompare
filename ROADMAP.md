@@ -23,7 +23,8 @@ These are plans, not promises. [Open an issue](https://github.com/RavichandranRa
 ## Later
 
 - [ ] Compare the classes inside JAR and WAR files
-- [ ] Result as an exit code and JSON for automatic builds
+- [x] Result as an exit code for automatic builds (`/enableexitcode`)
+- [ ] Result as JSON for automatic builds
 - [ ] Digitally signed packages
 - [ ] Regular updates from new WinMerge versions
 

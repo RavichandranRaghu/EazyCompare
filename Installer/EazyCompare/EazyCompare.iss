@@ -106,6 +106,17 @@ begin
     MoveMenuAway;
 end;
 
+// Eazy Compare started this installer to update itself. Open it again, also when the installation did not work.
+procedure DeinitializeSetup;
+var
+  Path: String;
+  Code: Integer;
+begin
+  Path := ExpandConstant('{param:EAZYRESTART|}');
+  if (Path <> '') and FileExists(Path) then
+    ExecAsOriginalUser(Path, '', '', SW_SHOWNORMAL, ewNoWait, Code);
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then

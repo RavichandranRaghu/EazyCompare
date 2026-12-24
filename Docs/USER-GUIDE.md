@@ -204,7 +204,15 @@ Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) d
 
 ## Updates
 
-**Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. If there is one, Eazy Compare can download and start the installer for the same kind of processor. With the portable version, the download page opens.
+**Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. A line at the right of the menu shows what happens:
+
+1. The newer version is downloaded. The line shows the percentage, and **Cancel** stops it.
+2. Choose **Restart** when it is ready. Eazy Compare asks about unsaved text, closes, installs the update and opens again with the same files.
+
+- A broken connection or a damaged file is tried again up to three times. After that, the line offers **Try Again**. A damaged file is never installed.
+- If you close Eazy Compare during the download, nothing changes. The next check starts again.
+- If the update could not be installed, the line says so after the restart.
+- The portable version cannot replace itself. **Open Page** shows the download.
 
 ## Shortcuts
 

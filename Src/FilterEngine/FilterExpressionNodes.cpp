@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  FilterExpressionNodes.cpp
  *
  * @brief This file implements the filter expression evaluation logic for the FilterExpression.
@@ -1029,8 +1029,13 @@ static std::optional<Poco::Timestamp> ParseDateTime(const std::string& str)
 		{
 			int tz = 0;
 			Poco::DateTimeParser::parse(fmt, str, dt, tz);
-			dt.makeUTC((str.find_first_of("zZ+") != std::string::npos) ? tz : Poco::Timezone::tzd());
-			return dt.timestamp();
+			if (str.find_first_of("zZ+") != std::string::npos)
+			{
+				dt.makeUTC(tz);
+				return dt.timestamp();
+			}
+			// Summer time on that day counts, not summer time today
+			return Poco::LocalDateTime(dt.year(), dt.month(), dt.day(), dt.hour(), dt.minute(), dt.second(), dt.millisecond(), dt.microsecond()).utc().timestamp();
 		}
 		catch (Poco::SyntaxException&)
 		{
@@ -1069,7 +1074,7 @@ static auto DateStrField(int index, const FilterEvalContext& ectxt) -> ValueType
 {
 	if (!ectxt.di->diffcode.exists(index))
 		return std::monostate{};
-	Poco::LocalDateTime ldt(Poco::Timezone::tzd(), ectxt.di->diffFileInfo[index].mtime);
+	Poco::LocalDateTime ldt(ectxt.di->diffFileInfo[index].mtime);
 	return Poco::DateTimeFormatter::format(ldt, "%Y-%m-%d");
 }
 
