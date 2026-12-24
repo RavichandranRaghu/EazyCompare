@@ -42,6 +42,12 @@ cd Testing\GoogleTest\UnitTests
 
 All tests must pass.
 
+To check the notices, the list of pictures and the links in the documents, run this in the source folder with [PowerShell 7](https://github.com/PowerShell/PowerShell):
+
+```powershell
+pwsh Testing/CheckRepoRules.ps1
+```
+
 ## Icons
 
 All new icons are drawn in `Artwork/icons.js`. `node Artwork/icons.js` writes the SVG files. The PNG strips in `Src/res/EazyIcons*.png` are rendered from the same drawings, in the order of `Artwork/icon-order.txt`.
@@ -63,3 +69,10 @@ powershell -ExecutionPolicy Bypass -File Installer\EazyCompare\MakePackage.ps1
 ```
 
 The files are written to `Build\EazyCompare`.
+
+## Make a release (maintainer)
+
+1. Check that the newest build on `main` passed.
+2. Push a version tag, for example `git tag v2.16.60.2` and then `git push origin v2.16.60.2`.
+3. GitHub builds and tests it again and makes a **draft** release with the installer, the ZIP and `SHA256.txt`.
+4. Try the installer, edit the notes, then publish the draft on the Releases page.

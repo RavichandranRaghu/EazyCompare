@@ -155,6 +155,7 @@ AboutInfo::AboutInfo()
 	copyright += _T("\nBased on WinMerge - https://winmerge.org/\n");
 	copyright += verinfo.GetLegalCopyright();
 	copyright += _(" - All rights reserved.");
+	copyright += _T("\r\nParts of code by Andrei Stcherbatchenko (Crystal Edit).");
 
 	website = WinMergeURL;
 }

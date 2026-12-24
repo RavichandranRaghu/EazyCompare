@@ -1,22 +1,16 @@
-# WinMerge Documentation
+# Documents
 
-This folder contains WinMerge's user- and developer-documentation.
+## Eazy Compare
 
-## User Documentation
+- [User guide](USER-GUIDE.md)
+- [How to build and test](BUILDING.md)
+- [Changes from WinMerge](CHANGES.md)
+- [How to contribute](../CONTRIBUTING.md)
 
-User documentation is in [Users](Users/README.md)-subfolder.
+## From WinMerge
 
-### Important files in user documentation:
+These older documents describe WinMerge itself. They are kept for its history and credits.
 
- * [ReadMe.txt](Users/ReadMe.txt)
- * [ChangeLog.md](Users/ChangeLog.md)
- * [ReleaseNotes.md](Users/ReleaseNotes.md)
- * [User manual in own folder](Manual/) note that it is XML files and needs to be processed into HTML files.
-
-## Developer Documentation
-
-Developer documentation is in [Developers](Developers/README.md)-subfolder.
-
-### Important files in developer documentation:
-
- * [ReadMe for developers](Developers/readme-developers.html) contains lots of development-related information.
+- [Original README](WinMerge-README.md)
+- [User documents](Users/README.md), with the [change log](Users/ChangeLog.md), [release notes](Users/ReleaseNotes.md) and [contributors](Users/Contributors.txt)
+- [Developer documents](Developers/README.md)

@@ -1,35 +1,51 @@
-name: CI
+name: Build and tests
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_call:
 
 permissions:
   contents: read
 
-jobs:
-  build:
-    if: "!contains(github.event.head_commit.message, 'skip ci')"
-    runs-on: windows-2022
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
+jobs:
+  rules:
+    name: Repository rules
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        filter: blob:none
+    - name: Check notices, attribution and links
+      shell: pwsh
+      run: ./Testing/CheckRepoRules.ps1
+
+  build:
+    name: Build, test and package
+    runs-on: windows-2022
     steps:
     - name: Configure Git for long paths
       run: git config --global core.longpaths true
 
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       with:
         submodules: 'recursive'
 
     - name: Cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: Build/WinMergeDownloadDeps
-        key: WinMergeDownloadDeps
+        key: WinMergeDownloadDeps-${{ hashFiles('DownloadDeps.cmd') }}
 
     - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
 
     - name: Get helper programs
       run: .\DownloadDeps.cmd
@@ -47,9 +63,10 @@ jobs:
       run: .\Installer\EazyCompare\MakePackage.ps1
 
     - name: Upload packages
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: EazyCompare-x64
+        if-no-files-found: error
         path: |
           Build/EazyCompare/*.zip
           Build/EazyCompare/*.exe

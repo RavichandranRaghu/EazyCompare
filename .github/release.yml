@@ -1,0 +1,12 @@
+changelog:
+  exclude:
+    labels: [ duplicate, invalid, wontfix ]
+  categories:
+    - title: New
+      labels: [ enhancement ]
+    - title: Fixed
+      labels: [ bug ]
+    - title: Documents and translations
+      labels: [ documentation, translation ]
+    - title: Other changes
+      labels: [ "*" ]
