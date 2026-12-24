@@ -1,4 +1,4 @@
-//*************************************************************************
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ //*************************************************************************
 // BCMenu.cpp : implementation file
 // Version : 3.036
 // Date : June 2005
@@ -29,6 +29,7 @@
 #include <afxpriv.h>       //SK: makes A2W and other spiffy AFX macros work
 #include <../src/mfc/afximpl.h>
 #include <cmath>
+#include "WindowBorder.h"
 
 #pragma comment(lib, "uxtheme.lib")
 
@@ -326,7 +327,7 @@ void BCMenu::DrawItem_Win9xNT2000 (LPDRAWITEMSTRUCT lpDIS)
 		rect.CopyRect(&lpDIS->rcItem);
 		pDC->FillRect (rect,&brBackground);
 		rect.top += (rect.Height()>>1);
-		pDC->DrawEdge(&rect,EDGE_ETCHED,BF_TOP);
+		pDC->FillSolidRect(rect.left, rect.top, rect.Width(), 1, WindowBorder::GetLineColor());
 	}
 	else{
 		CRect rect2;

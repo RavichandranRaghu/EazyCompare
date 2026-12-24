@@ -13,6 +13,7 @@
 #include "SplitterWndEx.h"
 #include "cecolor.h"
 #include "DarkModeLib.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -598,7 +599,7 @@ void CSplitterWndEx::OnDrawSplitter(CDC* pDC, ESplitType nType, const CRect& rec
 	if (nType == splitBorder && pDC != nullptr && !m_bHideBorders)
 	{
 		CRect rect = rectArg;
-		COLORREF clrShadow  = GetSysColor(COLOR_BTNSHADOW);
+		COLORREF clrShadow  = WindowBorder::GetLineColor();
 		COLORREF clrFace    = GetSysColor(COLOR_BTNFACE);
 		COLORREF clrShadow2 = CEColor::GetIntermediateColor(clrFace, clrShadow, 0.9f);
 		COLORREF clrShadow3 = CEColor::GetIntermediateColor(clrFace, clrShadow2, 0.5f);

@@ -30,7 +30,7 @@ The picture above shows the text compare. Two or three sides. Changed letters ar
 
 ### Compare folders
 
-Filter, copy, move, delete and make reports.
+Red dots mark different files and blue dots files that are only on one side. Filter by name, copy, move, delete and make reports.
 
 ![Folder compare](Docs/Images/folder-compare.png)
 

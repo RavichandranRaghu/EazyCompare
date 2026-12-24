@@ -25,6 +25,7 @@
 #include "memdc.h"
 #include "SyntaxColors.h"
 #include "MergeLineFlags.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -358,7 +359,7 @@ void CLocationView::OnDraw(CDC* pDC)
 	const CRect rcPage(m_bar[0].left, m_bar[0].top, m_bar[pDoc->m_nBuffers - 1].right, m_bar[0].bottom);
 	dc.FillSolidRect(&rcPage, pDoc->GetView(nGroup, 0)->GetColor(COLORINDEX_WHITESPACE));
 	// Only a thin edge at the left and top
-	const COLORREF clrEdge = GetSysColor(COLOR_3DSHADOW);
+	const COLORREF clrEdge = WindowBorder::GetLineColor();
 	dc.FillSolidRect(rcPage.left - 1, rcPage.top - 1, rcPage.Width() + 1, 1, clrEdge);
 	dc.FillSolidRect(rcPage.left - 1, rcPage.top - 1, 1, rcPage.Height() + 1, clrEdge);
 
@@ -879,7 +880,7 @@ void CLocationView::DrawVisibleAreaRect(CDC *pClientDC, int nTopLine, int nBotto
 	m_visibleBottom = nBottomCoord;
 
 	CRect rcVisibleArea(m_bar[0].left - pointToPixel(3), m_visibleTop, m_bar[pDoc->m_nBuffers - 1].right + pointToPixel(3), m_visibleBottom);
-	const COLORREF clrFrame = CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.5f);
+	const COLORREF clrFrame = CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.35f);
 	pClientDC->Draw3dRect(&rcVisibleArea, clrFrame, clrFrame);
 	DrawCursorMarker(pClientDC);
 }

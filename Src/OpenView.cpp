@@ -44,6 +44,7 @@
 #include "ClipboardHistory.h"
 #include "ClipboardHistoryMenu.h"
 #include "PluginMenu.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -492,7 +493,7 @@ void COpenView::OnPaint()
 	}
 
 	// Draw a line to separate the Status Line
-	CPen newPen(PS_SOLID, 1, RGB(208, 208, 208));	// a very light gray
+	CPen newPen(PS_SOLID, 1, WindowBorder::GetLineColor());
 	CPen* oldpen = (CPen*)dc.SelectObject(&newPen);
 
 	CRect rcStatus;

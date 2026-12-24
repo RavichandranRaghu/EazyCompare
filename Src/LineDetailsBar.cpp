@@ -18,6 +18,7 @@
 #include "Merge.h"
 #include "cecolor.h"
 #include "utils/hqbitmap.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -299,7 +300,7 @@ void CLineDetailsBar::OnPaint()
 	CBitmap* pOldBitmap = dc.SelectObject(&bitmap);
 	CFont* pOldFont = dc.SelectObject(&m_font);
 	const COLORREF clrFace = GetSysColor(COLOR_3DFACE);
-	const COLORREF clrShadow = GetSysColor(COLOR_3DSHADOW);
+	const COLORREF clrShadow = WindowBorder::GetLineColor();
 	const CEColor clrText = theApp.GetMainSyntaxColors()->GetColor(COLORINDEX_NORMALTEXT);
 	dc.FillSolidRect(&rc, clrFace);
 	dc.FillSolidRect(0, 0, rc.right, 1, clrShadow);

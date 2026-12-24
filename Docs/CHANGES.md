@@ -31,3 +31,4 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - Project and plugin files with a document type (DOCTYPE) are refused, for safety
 - One open comparison shows only its title; tabs appear from the second one, and Home closes when a comparison is started from it
 - Name filter in the folder comparison, scroll bars only where they are needed, and a visible edge around every window
+- Thin, light lines between the areas in both themes

@@ -21,6 +21,7 @@
 #include "EazyIcons.h"
 #include "locality.h"
 #include "utils/hqbitmap.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -249,7 +250,7 @@ void CEditorFilePathBar::DrawPane(CDC& dc, int pane)
 	const COLORREF clrFace = GetSysColor(COLOR_3DFACE);
 	const COLORREF clrHot = CEColor::GetIntermediateColor(GetSysColor(COLOR_HIGHLIGHT), clrFace, 0.2f);
 
-	dc.FillSolidRect(&layout.rcPath, GetSysColor(COLOR_3DSHADOW));
+	dc.FillSolidRect(&layout.rcPath, WindowBorder::GetLineColor());
 	CRect rcInner = layout.rcPath;
 	rcInner.DeflateRect(1, 1);
 	dc.FillSolidRect(&rcInner, m_Edit[pane].GetBackColor());

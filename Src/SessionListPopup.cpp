@@ -19,6 +19,7 @@
 #include "OptionsDef.h"
 #include "DarkModeLib.h"
 #include "resource.h"
+#include "cecolor.h"
 #include <strsafe.h>
 
 #ifdef _DEBUG
@@ -84,8 +85,14 @@ void CSessionListPopup::Show(CMainFrame* pMainFrame, const CRect& rcButton)
 bool CSessionListPopup::CreateAt(const CRect& rcButton)
 {
 	m_dpi = CClientDC(m_pMainFrame).GetDeviceCaps(LOGPIXELSX);
-	const tchar_t* wndClass = AfxRegisterWndClass(CS_DROPSHADOW, ::LoadCursor(nullptr, IDC_ARROW), GetSysColorBrush(COLOR_WINDOW));
-	if (!CreateEx(WS_EX_TOOLWINDOW, wndClass, _("Sessions").c_str(), WS_POPUP | WS_BORDER | WS_CLIPCHILDREN, CRect(0, 0, 10, 10), m_pMainFrame, 0))
+	// The window shows through as a thin edge around the list. The brushes live as long as the program.
+	static std::map<COLORREF, HBRUSH> edgeBrushes;
+	const COLORREF clrEdge = CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.2f);
+	HBRUSH& hEdgeBrush = edgeBrushes[clrEdge];
+	if (hEdgeBrush == nullptr)
+		hEdgeBrush = CreateSolidBrush(clrEdge);
+	const tchar_t* wndClass = AfxRegisterWndClass(CS_DROPSHADOW, ::LoadCursor(nullptr, IDC_ARROW), hEdgeBrush);
+	if (!CreateEx(WS_EX_TOOLWINDOW, wndClass, _("Sessions").c_str(), WS_POPUP | WS_CLIPCHILDREN, CRect(0, 0, 10, 10), m_pMainFrame, 0))
 		return false;
 	if (!m_tree.Create(WS_CHILD | WS_VISIBLE | WS_TABSTOP | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_SHOWSELALWAYS | TVS_FULLROWSELECT | TVS_TRACKSELECT | TVS_INFOTIP | TVS_NOHSCROLL,
 		CRect(0, 0, 10, 10), this, TREE_ID))
@@ -120,6 +127,7 @@ bool CSessionListPopup::CreateAt(const CRect& rcButton)
 	SetWindowPos(&wndTop, x, rcButton.bottom, width, height, SWP_NOACTIVATE);
 	CRect rc;
 	GetClientRect(&rc);
+	rc.DeflateRect(1, 1);
 	m_tree.MoveWindow(&rc);
 	m_tree.SelectItem(m_tree.GetChildItem(m_tree.GetRootItem()));
 	m_tree.EnsureVisible(m_tree.GetRootItem());

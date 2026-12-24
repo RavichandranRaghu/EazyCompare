@@ -16,6 +16,7 @@
 #include "MergeLineFlags.h"
 #include "Merge.h"
 #include "OptionsMgr.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -208,7 +209,7 @@ void CSearchBar::OnPaint()
 	CRect rc;
 	GetClientRect(&rc);
 	dc.FillSolidRect(&rc, GetSysColor(COLOR_3DFACE));
-	dc.FillSolidRect(0, rc.bottom - 1, rc.right, 1, GetSysColor(COLOR_3DSHADOW));
+	dc.FillSolidRect(0, rc.bottom - 1, rc.right, 1, WindowBorder::GetLineColor());
 }
 
 HBRUSH CSearchBar::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)

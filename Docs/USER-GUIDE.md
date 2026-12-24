@@ -24,6 +24,8 @@ You can also start it with two paths: `EazyCompare.exe "C:\old\file.txt" "C:\new
 ## The strip, the bottom lines and the small buttons
 
 - **Left strip:** the whole file in small. Red marks are differences, the box is the part you see and the blue triangle is your line. Click or drag in it to go there.
+- **Tabs:** one comparison shows only its title. From the second one, each has a tab. Right-click a tab to close the others.
+- **Line numbers:** choose **View > View Line Numbers**.
 - **Bottom lines:** the current line of each side under each other. Click the arrow to copy only this line to the other side. The arrow is pale when both lines are the same. `»` is a tab and `¤` a line ending.
 - **Small buttons at the bottom right:** previous and next. The circle between them chooses what they go to: difference sections, search results, bookmarks, edits or conflicts.
 
@@ -177,4 +179,4 @@ Unsaved text is copied every 20 seconds. If Eazy Compare did not end normally, i
 | Ctrl+I | Compare info |
 | Ctrl+Shift+P | Find a command |
 
-**Help > List of Shortcuts** shows all of them. **Tools > Keyboard Shortcuts > Classic** brings back the WinMerge keys.
+**Help > List of Shortcuts**, or **Tools > Keyboard Shortcuts > Show List**, shows all of them. **Tools > Keyboard Shortcuts > Classic** brings back the WinMerge keys.
