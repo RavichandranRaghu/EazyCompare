@@ -188,6 +188,88 @@ namespace
 		EXPECT_FALSE(fs::exists(m_root / "R/a.txt.eazysync"));
 	}
 
+	TEST_F(FolderSyncFiles, NothingIsDeletedWithoutTheOtherSide)
+	{
+		Write("R/b.txt", "b");
+		Add(L"b.txt");
+		fs::rename(m_root / "L", m_root / "Gone");
+		EXPECT_FALSE(Sync(Mode::MirrorRight));
+		EXPECT_EQ("b", Read("R/b.txt"));
+	}
+
+	TEST_F(FolderSyncFiles, NothingIsDeletedWhenTheOtherSideWasChanged)
+	{
+		Write("R/b.txt", "b");
+		Write("R/c.txt", "c");
+		Add(L"b.txt");
+		Add(L"c.txt");
+		Write("L/b.txt", "new on the left");
+		m_entries[1].left.bUnknown = true;
+		EXPECT_FALSE(Sync(Mode::MirrorRight));
+		EXPECT_EQ("b", Read("R/b.txt"));
+		EXPECT_EQ("c", Read("R/c.txt"));
+	}
+
+	TEST_F(FolderSyncFiles, UnreadableIsNotMissing)
+	{
+		EXPECT_FALSE(ReadItem((m_root / "L" / "missing.txt").wstring()).bUnknown);
+		EXPECT_FALSE(ReadItem((m_root / "L" / "missing" / "a.txt").wstring()).bUnknown);
+		Write("L/file", "x");
+		EXPECT_TRUE(ReadItem((m_root / "L" / "file" / "a.txt").wstring()).bUnknown);
+	}
+
+	TEST_F(FolderSyncFiles, CancelledBetweenDeletes)
+	{
+		Write("R/a.txt", "a");
+		Write("R/b.txt", "b");
+		fs::create_directories(m_root / "R/c");
+		for (const wchar_t* path : { L"a.txt", L"b.txt", L"c" })
+			Add(path);
+		Write("R/b.txt", "changed");
+		for (Entry& entry : m_entries)
+			Decide(entry, Mode::MirrorRight);
+		// The message about b.txt comes while a.txt still waits for the Recycle Bin
+		EXPECT_FALSE(FolderSync::Run((m_root / "L").wstring(), (m_root / "R").wstring(), m_entries, Options{}, m_bCancel, [&](size_t) { m_bCancel = true; }));
+		EXPECT_EQ("a", Read("R/a.txt"));
+		EXPECT_TRUE(fs::exists(m_root / "R/c"));
+	}
+
+	TEST_F(FolderSyncFiles, LeftoverCopyIsKept)
+	{
+		Write("L/a.txt", "new");
+		Write("R/a.txt.eazysync", "only copy");
+		Add(L"a.txt");
+		const HANDLE h = CreateFileW((m_root / "L/a.txt").c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+		ASSERT_NE(INVALID_HANDLE_VALUE, h);
+		EXPECT_FALSE(Sync(Mode::UpdateRight));
+		CloseHandle(h);
+		EXPECT_EQ("only copy", Read("R/a.txt.eazysync"));
+		EXPECT_NE(String::npos, m_entries[0].error.find(L"a.txt.eazysync"));
+	}
+
+	TEST_F(FolderSyncFiles, NameThatEndsWithADot)
+	{
+		Write("R/a", "a");
+		const std::wstring dotted = L"\\\\?\\" + (m_root / "R").wstring() + L"\\a.";
+		ASSERT_TRUE(CopyFileW((m_root / "R/a").c_str(), dotted.c_str(), TRUE));
+		Add(L"a.");
+		EXPECT_FALSE(Sync(Mode::MirrorRight, true));
+		EXPECT_EQ("a", Read("R/a"));
+		EXPECT_TRUE(Sync(Mode::MirrorRight));
+		EXPECT_EQ("a", Read("R/a"));
+		EXPECT_EQ(INVALID_FILE_ATTRIBUTES, GetFileAttributesW(dotted.c_str()));
+	}
+
+	TEST_F(FolderSyncFiles, FolderOfAWebPageIsKept)
+	{
+		Write("R/page.htm", "page");
+		Write("R/page_files/not_listed.txt", "keep me");
+		Add(L"page.htm");
+		EXPECT_TRUE(Sync(Mode::MirrorRight, true));
+		EXPECT_EQ("(missing)", Read("R/page.htm"));
+		EXPECT_EQ("keep me", Read("R/page_files/not_listed.txt"));
+	}
+
 	TEST_F(FolderSyncFiles, ReadOnlyFileIsNotReplaced)
 	{
 		Write("L/a.txt", "new", 1);
@@ -279,6 +361,8 @@ namespace
 		EXPECT_TRUE(Overlap((root / "a").wstring(), (root / "A").wstring() + L"\\"));
 		EXPECT_TRUE(Overlap((root / "a").wstring(), (root / "a" / "b").wstring()));
 		EXPECT_FALSE(Overlap((root / "a").wstring(), (root / "ab").wstring()));
+		EXPECT_TRUE(IsInside((root / "a" / "b").wstring(), (root / "a").wstring()));
+		EXPECT_FALSE(IsInside((root / "a").wstring(), (root / "a" / "b").wstring()));
 		fs::remove_all(root);
 	}
 }

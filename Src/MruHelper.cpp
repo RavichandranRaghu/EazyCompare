@@ -7,6 +7,7 @@
 #include "MruHelper.h"
 #include "paths.h"
 #include "JumpList.h"
+#include "MergeCmdLineInfo.h"
 #include "MergeApp.h"
 #include "OptionsMgr.h"
 #include <afxwin.h>
@@ -153,27 +154,17 @@ namespace MruHelper
 	}
 
 	/**
-	 * @brief Get the recent comparisons, newest first: the jump list where Windows keeps its history, otherwise Eazy Compare's own list
+	 * @brief Get the recent comparisons, newest first.
+	 * They come from Eazy Compare's own list. The history of Windows has no dates, and all settings files share it.
 	 */
 	std::vector<RecentCompare> GetRecentCompares(unsigned nMaxItems)
 	{
 		std::vector<RecentCompare> list;
-		if (!JumpList::IsRecentDocsTrackingEnabled())
+		for (const auto& entry : LoadRecentCompares())
 		{
-			for (const auto& entry : LoadRecentCompares())
-			{
-				if (list.size() >= nMaxItems)
-					break;
-				list.push_back(entry.item);
-			}
-			return list;
-		}
-		// The jump list does not tell when a comparison was opened
-		const auto stored = LoadRecentCompares();
-		for (const auto& doc : JumpList::GetRecentDocs(nMaxItems))
-		{
-			const auto it = std::find_if(stored.begin(), stored.end(), [&](const auto& entry) { return strutils::trim_ws(entry.item.params) == strutils::trim_ws(doc.params); });
-			list.push_back({ doc.title, doc.params, it != stored.end() ? it->time : 0 });
+			if (list.size() >= nMaxItems)
+				break;
+			list.push_back(entry.item);
 		}
 		return list;
 	}
@@ -209,5 +200,17 @@ namespace MruHelper
 	{
 		JumpList::RemoveRecentDocs();
 		AfxGetApp()->WriteProfileString(RecentCompareSection, nullptr, nullptr);
+	}
+
+	String GetLocation(const String& params, bool& bFolder)
+	{
+		const MergeCmdLineInfo cmdInfo((_T("EazyCompare.exe ") + params).c_str());
+		String location;
+		for (int i = 0; i < cmdInfo.m_Files.GetSize(); ++i)
+			location += (i > 0 ? _T("  |  ") : _T("")) + cmdInfo.m_Files[i];
+		// Only folder comparisons are stored with a file filter
+		bFolder = cmdInfo.m_nWindowType == MergeCmdLineInfo::FOLDER || !cmdInfo.m_sFileFilter.empty() ||
+			(cmdInfo.m_Files.GetSize() > 0 && paths::EndsWithSlash(cmdInfo.m_Files[0]));
+		return location.empty() ? params : location;
 	}
 }

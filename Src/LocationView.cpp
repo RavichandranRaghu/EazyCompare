@@ -32,12 +32,10 @@
 
 using std::vector;
 
-/** @brief Size of empty frame above and below bars (in pixels). */
-static const int Y_OFFSET = 5;
-/** @brief Max pixels in view per line in file. */
-static const double MAX_LINEPIX = 2.0;
-/** @brief Minimum height of the visible area indicator */
-static const int INDICATOR_MIN_HEIGHT = 12;
+/** @brief Size of empty frame above and below bars (in pixels at 100% scaling). */
+static const int Y_OFFSET = 10;
+/** @brief Minimum height of the visible area indicator (in pixels at 100% scaling) */
+static const int INDICATOR_MIN_HEIGHT = 16;
 
 /** 
  * @brief Bars in location pane
@@ -187,32 +185,36 @@ void CLocationView::CalculateBars()
 	GetClientRect(rc);
 	// One narrow page, divided between the sides
 	const int dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
-	const int left = MulDiv(13, dpi, 96);
-	const int width = (std::max)(static_cast<int>(rc.Width()) - left - MulDiv(11, dpi, 96), MulDiv(12, dpi, 96));
+	const int left = MulDiv(11, dpi, 96);
+	const int width = MulDiv(26, dpi, 96);
+	m_nTopOffset = MulDiv(Y_OFFSET, dpi, 96);
 	int pane;
 	for (pane = 0; pane < pDoc->m_nBuffers; pane++)
 	{
 		m_bar[pane].left = left + width * pane / pDoc->m_nBuffers;
 		m_bar[pane].right = left + width * (pane + 1) / pDoc->m_nBuffers;
 	}
-	const double hTotal = rc.Height() - (2 * Y_OFFSET); // Height of draw area
+	const double hTotal = (std::max)(static_cast<int>(rc.Height()) - 2 * m_nTopOffset, 1); // Height of draw area
 	int nbLines = 0;
 	pDoc->ForEachActiveGroupView([&](auto& pView) {
 		nbLines = max(nbLines, pView->GetSubLineCount());
 	});
+	nbLines = (std::max)(nbLines, 1);
 
+	// Whole pixels, so that all lines have the same height
+	const double maxLinePix = (std::max)(dpi / 96, 1);
 	m_lineInPix = hTotal / nbLines;
 	m_pixInLines = nbLines / hTotal;
-	if (m_lineInPix > MAX_LINEPIX)
+	if (m_lineInPix > maxLinePix)
 	{
-		m_lineInPix = MAX_LINEPIX;
-		m_pixInLines = 1 / MAX_LINEPIX;
+		m_lineInPix = maxLinePix;
+		m_pixInLines = 1 / maxLinePix;
 	}
 
 	for (pane = 0; pane < pDoc->m_nBuffers; pane++)
 	{
-		m_bar[pane].top = Y_OFFSET - 1;
-		m_bar[pane].bottom = (LONG)(m_lineInPix * nbLines + Y_OFFSET + 1);
+		m_bar[pane].top = m_nTopOffset;
+		m_bar[pane].bottom = (LONG)(m_lineInPix * nbLines + 0.5) + m_nTopOffset;
 	}
 }
 
@@ -272,14 +274,12 @@ void CLocationView::CalculateBlocks()
 			bs[nBlocks++] = maxY;
 		}
 		bs[nBlocks] = diff.dend + 1;
-		if (bs[nBlocks] >= nLineCount)
-			bs[nBlocks] = nLineCount - 1;
 
 		for (i = 0; i < nBlocks; i++)
 		{
 			CalculateBlocksPixel(
 				pView->GetSubLineIndex(bs[i]),
-				pView->GetSubLineIndex(bs[i + 1]),
+				bs[i + 1] < nLineCount ? pView->GetSubLineIndex(bs[i + 1]) : pView->GetSubLineCount(),
 				nBeginY, nEndY);
 
 			block.top_line = bs[i];
@@ -312,8 +312,8 @@ void CLocationView::CalculateBlocksPixel(int nBlockStart, int nBlockEnd,
 	const int nBlockHeight = nBlockEnd - nBlockStart;
 
 	// Convert diff block size from lines to pixels.
-	nBeginY = (int)(nBlockStart * m_lineInPix + Y_OFFSET);
-	nEndY = (int)((nBlockStart + nBlockHeight) * m_lineInPix + Y_OFFSET);
+	nBeginY = (int)(nBlockStart * m_lineInPix + m_nTopOffset);
+	nEndY = (int)((nBlockStart + nBlockHeight) * m_lineInPix + m_nTopOffset);
 }
 
 /** 
@@ -349,34 +349,23 @@ void CLocationView::OnDraw(CDC* pDC)
 
 	CMyMemDC dc(pDC, &rc);
 
-	CEColor cr[3] = {CLR_NONE, CLR_NONE, CLR_NONE};
-
 	m_movedLines.RemoveAll();
 
 	CalculateBars();
 	DrawBackground(&dc);
 
-	// Draw bar outlines
-	CPen* oldObj = (CPen*)dc.SelectStockObject(NULL_PEN);
-	CBrush brush(pDoc->GetView(nGroup, 0)->GetColor(COLORINDEX_WHITESPACE));
-	CBrush* oldBrush = (CBrush*)dc.SelectObject(&brush);
-	for (int pane = 0; pane < pDoc->m_nBuffers; pane++)
-	{
-		CBrush *pOldBrush = nullptr;
-		if (pDoc->IsEditedAfterRescan(pane))
-			pOldBrush = (CBrush *)dc.SelectStockObject(HOLLOW_BRUSH);
-		dc.Rectangle(m_bar[pane]);
-		if (pOldBrush != nullptr)
-			dc.SelectObject(pOldBrush);
-
-	}
-	dc.SelectObject(oldBrush);
-	dc.SelectObject(oldObj);
+	// One plain sheet for all sides
+	const CRect rcPage(m_bar[0].left, m_bar[0].top, m_bar[pDoc->m_nBuffers - 1].right, m_bar[0].bottom);
+	dc.FillSolidRect(&rcPage, pDoc->GetView(nGroup, 0)->GetColor(COLORINDEX_WHITESPACE));
 	// Only a thin edge at the left and top
 	const COLORREF clrEdge = GetSysColor(COLOR_3DSHADOW);
-	const int nEdge = m_bar[0].left - MulDiv(3, dc.GetDeviceCaps(LOGPIXELSX), 96);
-	dc.FillSolidRect(nEdge, m_bar[0].top - 1, m_bar[pDoc->m_nBuffers - 1].right - nEdge, 1, clrEdge);
-	dc.FillSolidRect(nEdge, m_bar[0].top - 1, 1, m_bar[0].Height() + 1, clrEdge);
+	dc.FillSolidRect(rcPage.left - 1, rcPage.top - 1, rcPage.Width() + 1, 1, clrEdge);
+	dc.FillSolidRect(rcPage.left - 1, rcPage.top - 1, 1, rcPage.Height() + 1, clrEdge);
+
+	// The theme decides the color of the marks, unless it uses plain text there
+	COLORREF clrMark = static_cast<COLORREF>(GetOptionsMgr()->GetInt(OPT_CLR_WORDDIFF_TEXT));
+	if (clrMark == CLR_NONE || clrMark == RGB(0, 0, 0) || clrMark == static_cast<COLORREF>(GetOptionsMgr()->GetInt(OPT_CLR_DIFF_TEXT)))
+		clrMark = RGB(224, 64, 64);
 
 	// Iterate the differences list and draw differences as colored blocks.
 
@@ -385,7 +374,7 @@ void CLocationView::OnDraw(CDC* pDC)
 	if (m_bRecalculateBlocks)
 		CalculateBlocks();
 
-	unsigned nPrevEndY = static_cast<unsigned>(-1);
+	unsigned nPrevEndY[3] = { UINT_MAX, UINT_MAX, UINT_MAX };
 	const unsigned nCurDiff = pDoc->GetCurrentDiff();
 	DIFFRANGE diCur;
 	if (nCurDiff != -1)
@@ -399,20 +388,18 @@ void CLocationView::OnDraw(CDC* pDC)
 		CMergeEditView *pView = pDoc->GetView(nGroup, nPaneNotModified);
 		const bool bInsideDiff = (nCurDiff == (*iter).diff_index);
 
-		if ((nPrevEndY != (*iter).bottom_coord) || bInsideDiff)
+		for (int pane = 0; pane < pDoc->m_nBuffers; pane++)
 		{
-			for (int pane = 0; pane < pDoc->m_nBuffers; pane++)
-			{
-				if (pDoc->IsEditedAfterRescan(pane))
-					continue;
-				// Draw block
-				const lineflags_t dwFlags = pDoc->m_ptBuf[pane]->GetLineFlags((*iter).top_line);
-				cr[pane] = (dwFlags & LF_GHOST) ? CLR_NONE : (dwFlags & LF_MOVED) ? RGB(138, 95, 192) : RGB(224, 64, 64);
-				CRect r(m_bar[pane].left, (*iter).top_coord, m_bar[pane].right, (*iter).bottom_coord);
-				DrawRect(&dc, r, cr[pane], bInsideDiff);
-			}
+			if (pDoc->IsEditedAfterRescan(pane) || (*iter).top_line >= static_cast<unsigned>(pDoc->m_ptBuf[pane]->GetLineCount()))
+				continue;
+			const lineflags_t dwFlags = pDoc->m_ptBuf[pane]->GetLineFlags((*iter).top_line);
+			if ((dwFlags & LF_GHOST) != 0 || nPrevEndY[pane] == (*iter).bottom_coord)
+				continue;
+			// Draw block
+			CRect r(m_bar[pane].left, (*iter).top_coord, m_bar[pane].right, (*iter).bottom_coord);
+			DrawRect(&dc, r, (dwFlags & LF_MOVED) ? RGB(138, 95, 192) : clrMark);
+			nPrevEndY[pane] = (*iter).bottom_coord;
 		}
-		nPrevEndY = (*iter).bottom_coord;
 
 		if (bEditedAfterRescan)
 			continue;
@@ -433,9 +420,9 @@ void CLocationView::OnDraw(CDC* pDC)
 					apparent0 = pView->GetSubLineIndex(apparent0);
 					apparent1 = pView->GetSubLineIndex(apparent1);
 
-					int leftUpper = (int) (apparent0 * m_lineInPix + Y_OFFSET);
+					int leftUpper = (int) (apparent0 * m_lineInPix + m_nTopOffset);
 					int leftLower = leftUpper + nBlockHeight - 1;
-					int rightUpper = (int) (apparent1 * m_lineInPix + Y_OFFSET);
+					int rightUpper = (int) (apparent1 * m_lineInPix + m_nTopOffset);
 					int rightLower = rightUpper + nBlockHeight - 1;
 					line.ptLeftUpper.x = line.ptLeftLower.x = m_bar[pane].right - 1;
 					line.ptLeftUpper.y = leftUpper;
@@ -470,9 +457,13 @@ void CLocationView::OnDraw(CDC* pDC)
 	if (auto* pFrame = dynamic_cast<CMergeEditFrame*>(pDoc->GetParentFrame()))
 	{
 		int nLastY[3] = { -1, -1, -1 };
+		const int nLineCount = pDoc->GetView(nGroup, 0)->GetLineCount();
 		for (const auto& match : pFrame->GetSearchBar().GetMatches())
 		{
-			const int y = static_cast<int>(pDoc->GetView(nGroup, 0)->GetSubLineIndex(match.line) * m_lineInPix + Y_OFFSET);
+			// The file can be shorter until the text is searched again
+			if (match.line >= nLineCount)
+				continue;
+			const int y = static_cast<int>(pDoc->GetView(nGroup, 0)->GetSubLineIndex(match.line) * m_lineInPix + m_nTopOffset);
 			if (y == nLastY[match.pane])
 				continue;
 			nLastY[match.pane] = y;
@@ -499,19 +490,19 @@ void CLocationView::OnDraw(CDC* pDC)
  * @param [in] pDC Draw context.
  * @param [in] r Rectangle to draw.
  * @param [in] cr Color for rectangle.
- * @param [in] bSelected Is rectangle for selected difference?
  */
-void CLocationView::DrawRect(CDC* pDC, const CRect& r, COLORREF cr, bool bSelected /*= false*/)
+void CLocationView::DrawRect(CDC* pDC, const CRect& r, COLORREF cr)
 {
 	// Draw only colored blocks
-	if (cr != CLR_NONE && cr != GetSysColor(COLOR_WINDOW))
+	if (cr != CLR_NONE)
 	{
 		CRect drawRect(r);
 
 		// With long files and small difference areas rect may become 0-height.
 		// Make sure all diffs are drawn at least one pixel height.
-		if (drawRect.Height() < 2)
-			drawRect.bottom = drawRect.top + 2;
+		const int nMinHeight = (std::max)(pDC->GetDeviceCaps(LOGPIXELSY) / 96, 1);
+		if (drawRect.Height() < nMinHeight)
+			drawRect.bottom = drawRect.top + nMinHeight;
 		pDC->FillSolidRect(drawRect, cr);
 	}
 }
@@ -555,11 +546,11 @@ void CLocationView::OnMouseMove(UINT nFlags, CPoint point)
 		int nGroup = pDoc->GetActiveMergeView()->m_nThisGroup;
 
 		// Don't go above bars.
-		point.y = max(point.y, Y_OFFSET);
+		point.y = (std::max)(static_cast<int>(point.y), m_nTopOffset);
 
 		// Vertical scroll handlers are range safe, so there is no need to
 		// make sure value is valid and in range.
-		int nSubLine = (int) (m_pixInLines * (point.y - Y_OFFSET));
+		int nSubLine = (int) (m_pixInLines * (point.y - m_nTopOffset));
 		nSubLine -= pDoc->GetView(nGroup, 0)->GetScreenLines() / 2;
 		if (nSubLine < 0)
 			nSubLine = 0;
@@ -781,7 +772,7 @@ int CLocationView::GetLineFromYPos(int nYCoord, int bar, bool bRealLine /*= true
 {
 	CMergeEditView *pView = GetDocument()->GetActiveMergeGroupView(bar);
 
-	int nSubLineIndex = (int) (m_pixInLines * (nYCoord - Y_OFFSET));
+	int nSubLineIndex = (int) (m_pixInLines * (nYCoord - m_nTopOffset));
 
 	// Keep sub-line index in range.
 	if (nSubLineIndex < 0)
@@ -797,12 +788,6 @@ int CLocationView::GetLineFromYPos(int nYCoord, int bar, bool bRealLine /*= true
 	int nLine = 0;
 	int nSubLine = 0;
 	pView->GetLineBySubLine(nSubLineIndex, nLine, nSubLine);
-
-	// Convert line number to line index.
-	if (nLine > 0)
-	{
-		nLine -= 1;
-	}
 
 	// We've got a view line now
 	if (!bRealLine)
@@ -828,7 +813,7 @@ int CLocationView::IsInsideBar(const CRect& rc, const POINT& pt)
 		if (m_bar[pane].PtInRect(pt))
 			return BAR_0 + pane;
 	}
-	if (pt.y > m_bar[0].top && pt.y <= m_bar[0].bottom)
+	if (pt.y >= m_bar[0].top && pt.y < m_bar[0].bottom)
 		return BAR_YAREA;
 	return BAR_NONE;
 }
@@ -864,29 +849,28 @@ void CLocationView::DrawVisibleAreaRect(CDC *pClientDC, int nTopLine, int nBotto
 		nbLines = min(nbLines, pView->GetSubLineCount());
 	});
 
-	int nTopCoord = static_cast<int>(Y_OFFSET +
+	int nTopCoord = static_cast<int>(m_nTopOffset +
 			(static_cast<double>(nTopLine * m_lineInPix)));
-	int nBottomCoord = static_cast<int>(Y_OFFSET +
+	int nBottomCoord = static_cast<int>(m_nTopOffset +
 			(static_cast<double>(nBottomLine * m_lineInPix)));
 	
-	double xbarBottom = min(nbLines / m_pixInLines + Y_OFFSET, rc.Height() - Y_OFFSET);
+	double xbarBottom = min(nbLines / m_pixInLines + m_nTopOffset, rc.Height() - m_nTopOffset);
 	int barBottom = (int)xbarBottom;
 	// Make sure bottom coord is in bar range
 	nBottomCoord = min(nBottomCoord, barBottom);
 
 	// Ensure visible area is at least minimum height
-	if (nBottomCoord - nTopCoord < INDICATOR_MIN_HEIGHT)
+	const int nMinHeight = MulDiv(INDICATOR_MIN_HEIGHT, lpx, 96);
+	if (nBottomCoord - nTopCoord < nMinHeight)
 	{
-		// If area is near top of file, add additional area to bottom
-		// of the bar and vice versa.
-		if (nTopCoord < Y_OFFSET + 20)
-			nBottomCoord += INDICATOR_MIN_HEIGHT - (nBottomCoord - nTopCoord);
-		else
+		// If we have a high number of lines, it may be better
+		// to keep the topline, otherwise the cursor can 
+		// jump up and down unexpected
+		nBottomCoord = nTopCoord + nMinHeight;
+		if (nBottomCoord > rc.Height())
 		{
-			// If we have a high number of lines, it may be better
-			// to keep the topline, otherwise the cursor can 
-			// jump up and down unexpected
-			nBottomCoord = nTopCoord + INDICATOR_MIN_HEIGHT;
+			nBottomCoord = rc.Height();
+			nTopCoord = (std::max)(nBottomCoord - nMinHeight, 0);
 		}
 	}
 
@@ -928,9 +912,9 @@ void CLocationView::UpdateVisiblePos(int nTopLine, int nBottomLine)
 		if (std::all_of(m_nSubLineCount, m_nSubLineCount + pDoc->m_nBuffers,
 			[&](int nSubLineCount) { return nSubLineCount == pDoc->GetView(nGroup, pane++)->GetSubLineCount(); }))
 		{
-			int nTopCoord = static_cast<int>(Y_OFFSET +
+			int nTopCoord = static_cast<int>(m_nTopOffset +
 					(static_cast<double>(nTopLine * m_lineInPix)));
-			int nBottomCoord = static_cast<int>(Y_OFFSET +
+			int nBottomCoord = static_cast<int>(m_nTopOffset +
 					(static_cast<double>(nBottomLine * m_lineInPix)));
 			if (m_visibleTop != nTopCoord || m_visibleBottom != nBottomCoord)
 			{
@@ -1060,7 +1044,7 @@ void CLocationView::DrawCursorMarker(CDC* pDC)
 	if (m_nCursorLine < 0 || m_nCursorLine >= pView->GetLineCount())
 		return;
 	const float unit = pDC->GetDeviceCaps(LOGPIXELSX) / 96.0f;
-	const float y = static_cast<float>(Y_OFFSET + (pView->GetSubLineIndex(m_nCursorLine) + 0.5) * m_lineInPix);
+	const float y = static_cast<float>(m_nTopOffset + (pView->GetSubLineIndex(m_nCursorLine) + 0.5) * m_lineInPix);
 	const COLORREF clr = GetSysColor(COLOR_HIGHLIGHT);
 	Gdiplus::Graphics graphics(pDC->GetSafeHdc());
 	graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);

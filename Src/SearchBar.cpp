@@ -8,6 +8,7 @@
  */
 #include "StdAfx.h"
 #include "SearchBar.h"
+#include "EazyIcons.h"
 #include "FindTextHelper.h"
 #include "ccrystaltextmarkers.h"
 #include "MergeDoc.h"
@@ -36,6 +37,7 @@ BEGIN_MESSAGE_MAP(CSearchBar, CControlBar)
 	ON_WM_ERASEBKGND()
 	ON_WM_SIZE()
 	ON_WM_TIMER()
+	ON_WM_DESTROY()
 	ON_WM_CTLCOLOR()
 	ON_CBN_EDITCHANGE(BAR_TEXT, OnTextChanged)
 	ON_CBN_SELENDOK(BAR_TEXT, OnTextSelected)
@@ -104,7 +106,33 @@ BOOL CSearchBar::Create(CWnd* pParentWnd, CMergeDoc* pDoc, UINT nID)
 
 CSize CSearchBar::CalcFixedLayout(BOOL, BOOL)
 {
-	return CSize(SHRT_MAX, Scale(m_bReplace ? 60 : 32));
+	// The overview beside this bar needs a part of the width
+	CRect rc;
+	GetParentFrame()->GetClientRect(&rc);
+	const int nWidth = rc.Width() - Scale(60);
+	m_bWrapOptions = m_text.m_hWnd != nullptr && GetOneRowWidth(nWidth) > nWidth;
+	return CSize(SHRT_MAX, Scale(32 + (m_bWrapOptions ? 28 : 0) + (m_bReplace ? 28 : 0)));
+}
+
+int CSearchBar::GetTextWidth(CDC& dc, const CWnd& wnd) const
+{
+	CString text;
+	wnd.GetWindowText(text);
+	return static_cast<int>(dc.GetTextExtent(text).cx);
+}
+
+/** @brief Width that is needed to show the search text and all options in one row. */
+int CSearchBar::GetOneRowWidth(int nWidth)
+{
+	CClientDC dc(this);
+	CFont* pOldFont = dc.SelectObject(&m_font);
+	const int gap = Scale(6);
+	int x = Scale(12) + (std::max)(GetTextWidth(dc, m_labelFind), m_bReplace ? GetTextWidth(dc, m_labelReplace) : 0);
+	x += std::clamp(nWidth / 4, Scale(140), Scale(360)) + gap + 2 * Scale(28) + gap + Scale(140) + gap;
+	for (const CButton* pButton : { &m_case, &m_word, &m_regex })
+		x += GetTextWidth(dc, *pButton) + Scale(24) + gap;
+	dc.SelectObject(pOldFont);
+	return x + Scale(130) + Scale(34);
 }
 
 void CSearchBar::Layout()
@@ -113,11 +141,7 @@ void CSearchBar::Layout()
 		return;
 	CClientDC dc(this);
 	CFont* pOldFont = dc.SelectObject(&m_font);
-	auto textWidth = [&](CWnd& wnd) {
-		CString text;
-		wnd.GetWindowText(text);
-		return static_cast<int>(dc.GetTextExtent(text).cx);
-	};
+	auto textWidth = [&](const CWnd& wnd) { return GetTextWidth(dc, wnd); };
 	CRect rc;
 	GetClientRect(&rc);
 	const int top = Scale(5), height = Scale(23), gap = Scale(6);
@@ -134,22 +158,25 @@ void CSearchBar::Layout()
 		x += Scale(26) + Scale(2);
 	}
 	x += gap;
-	const int widthCount = Scale(96);
+	const int widthCount = Scale(140);
 	m_count.MoveWindow(x, top, widthCount, height);
 	x += widthCount + gap;
-	const int right = rc.right - Scale(34);
+	const int right = rc.right - (m_bWrapOptions ? Scale(4) : Scale(34));
+	const int topOptions = m_bWrapOptions ? top + Scale(28) : top;
+	if (m_bWrapOptions)
+		x = Scale(8);
 	for (CButton* pButton : { &m_case, &m_word, &m_regex })
 	{
 		const int width = textWidth(*pButton) + Scale(24);
 		pButton->ShowWindow(x + width <= right ? SW_SHOW : SW_HIDE);
-		pButton->MoveWindow(x, top, width, height);
+		pButton->MoveWindow(x, topOptions, width, height);
 		x += width + gap;
 	}
 	const int widthScope = Scale(130);
 	m_scope.ShowWindow(x + widthScope <= right ? SW_SHOW : SW_HIDE);
-	m_scope.MoveWindow(x, top, widthScope, Scale(200));
+	m_scope.MoveWindow(x, topOptions, widthScope, Scale(200));
 	m_close.MoveWindow(rc.right - Scale(30), top, Scale(24), height);
-	const int top2 = top + Scale(28), show = m_bReplace ? SW_SHOW : SW_HIDE;
+	const int top2 = topOptions + Scale(28), show = m_bReplace ? SW_SHOW : SW_HIDE;
 	m_labelReplace.MoveWindow(Scale(8), top2, label, height);
 	m_replace.MoveWindow(xText, top2, widthText, height);
 	x = xText + widthText + gap;
@@ -187,10 +214,10 @@ void CSearchBar::OnPaint()
 HBRUSH CSearchBar::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
 	const HBRUSH hBrush = __super::OnCtlColor(pDC, pWnd, nCtlColor);
-	if (pWnd == &m_count && (m_bError || (m_matches.empty() && !m_searched.empty())))
+	if (pWnd == &m_count && m_bError)
 	{
 		pDC->SetBkMode(TRANSPARENT);
-		pDC->SetTextColor(RGB(208, 0, 0));
+		pDC->SetTextColor(EazyIcons::g_bDark ? RGB(255, 138, 138) : RGB(208, 0, 0));
 	}
 	return hBrush;
 }
@@ -256,8 +283,10 @@ void CSearchBar::SaveHistory()
 		return;
 	if (nOld > 0)
 		m_text.DeleteString(nOld);
+	const DWORD dwSel = m_text.GetEditSel();
 	m_text.InsertString(0, text);
 	m_text.SetWindowText(text);
+	m_text.SetEditSel(LOWORD(dwSel), HIWORD(dwSel));
 	while (m_text.GetCount() > MAX_HISTORY)
 		m_text.DeleteString(m_text.GetCount() - 1);
 	for (int i = 0; i < m_text.GetCount(); ++i)
@@ -320,21 +349,40 @@ void CSearchBar::OnTimer(UINT_PTR nIDEvent)
 	}
 }
 
-void CSearchBar::SearchLine(int pane, int line, int from, int to)
+void CSearchBar::OnDestroy()
+{
+	// The other windows show this highlight too
+	if (!m_searched.empty())
+		theApp.GetMainMarkers()->DeleteMarker(MarkerKey);
+	__super::OnDestroy();
+}
+
+/** @param [in] pNode The regular expression, or nullptr to search for plain text. */
+void CSearchBar::SearchLine(int pane, int line, int from, int to, unsigned nFlags, RxNode* pNode)
 {
 	const CDiffTextBuffer* pBuf = m_pDoc->m_ptBuf[pane].get();
 	const int nLength = (std::min)(pBuf->GetLineLength(line), to);
 	if (nLength <= 0 || (pBuf->GetLineFlags(line) & (LF_GHOST | LF_INVISIBLE)) != 0)
 		return;
 	const tchar_t* pszLine = pBuf->GetLineChars(line);
-	const unsigned nFlags = GetFlags();
 	for (int nPos = from; nPos < nLength; )
 	{
-		RxNode* pNode = nullptr;
-		RxMatchRes matches;
 		int nMatchLength = 0;
-		const ptrdiff_t nFound = FindStringHelper(pszLine, nLength, pszLine + nPos, m_searched.c_str(), nFlags, nMatchLength, pNode, &matches);
-		RxFree(pNode);
+		ptrdiff_t nFound = -1;
+		if (pNode == nullptr)
+		{
+			RxNode* pUnused = nullptr;
+			nFound = FindStringHelper(pszLine, nLength, pszLine + nPos, m_searched.c_str(), nFlags, nMatchLength, pUnused, nullptr);
+		}
+		else if (m_searched[0] != '^' || nPos == 0)
+		{
+			RxMatchRes matches;
+			if (RxExec(pNode, pszLine, nLength, pszLine + nPos, &matches))
+			{
+				nFound = matches.Open[0];
+				nMatchLength = static_cast<int>(matches.Close[0] - matches.Open[0]);
+			}
+		}
 		if (nFound < 0)
 			break;
 		const int nBegin = static_cast<int>(nFound);
@@ -348,7 +396,7 @@ void CSearchBar::SearchLine(int pane, int line, int from, int to)
 
 static uint64_t GetRevision(CMergeDoc* pDoc)
 {
-	uint64_t nRevision = 0;
+	uint64_t nRevision = pDoc->GetView(0, 0)->GetLoadCount();
 	for (int pane = 0; pane < pDoc->m_nBuffers; ++pane)
 		nRevision = nRevision * 1000003 + pDoc->m_ptBuf[pane]->m_dwCurrentRevisionNumber * 31 + pDoc->m_ptBuf[pane]->GetLineCount();
 	return nRevision;
@@ -362,9 +410,12 @@ void CSearchBar::Search()
 	m_matches.clear();
 	m_nCurrent = -1;
 	m_bTooMany = false;
-	m_bError = false;
-	m_nRevision = GetRevision(m_pDoc);
-	if (!m_searched.empty())
+	m_nRevision = m_nWaitingRevision = GetRevision(m_pDoc);
+	const unsigned nFlags = GetFlags();
+	const bool bRegex = (nFlags & FIND_REGEXP) != 0 && !m_searched.empty();
+	RxNode* pNode = bRegex ? RxCompile(m_searched.c_str(), (nFlags & FIND_MATCH_CASE) != 0 ? RX_CASE : 0) : nullptr;
+	m_bInvalid = bRegex && pNode == nullptr;
+	if (!m_searched.empty() && !m_bInvalid)
 	{
 		const int nScope = m_scope.GetCurSel();
 		const int nActive = m_pDoc->GetLastActivePane();
@@ -387,11 +438,12 @@ void CSearchBar::Search()
 					from = line == m_selStart.y ? m_selStart.x : 0;
 					to = line == m_selEnd.y ? m_selEnd.x : INT_MAX;
 				}
-				SearchLine(pane, line, from, to);
+				SearchLine(pane, line, from, to, nFlags, pNode);
 			}
 		}
 		m_bTooMany = m_matches.size() >= MAX_MATCHES;
 	}
+	RxFree(pNode);
 	SetMarker();
 	ShowCount();
 	m_pDoc->GetActiveMergeView()->RepaintLocationPane();
@@ -401,7 +453,7 @@ void CSearchBar::Search()
 void CSearchBar::SetMarker()
 {
 	CCrystalTextMarkers* pMarkers = theApp.GetMainMarkers();
-	if (m_searched.empty())
+	if (m_searched.empty() || m_bInvalid)
 		pMarkers->DeleteMarker(MarkerKey);
 	else
 		pMarkers->SetMarker(MarkerKey, m_searched.c_str(), GetFlags(), COLORINDEX_MARKERBKGND0, false);
@@ -413,20 +465,30 @@ void CSearchBar::ShowCount()
 	String text;
 	if (m_searched.empty())
 		text = _T("");
+	else if (m_bInvalid)
+		text = _("Invalid expression");
 	else if (m_matches.empty())
 		text = _("Not found");
 	else if (m_nCurrent >= 0)
 		text = strutils::format_string2(_("%1 of %2"), strutils::to_str(m_nCurrent + 1), strutils::to_str(m_matches.size())) + (m_bTooMany ? _T("+") : _T(""));
 	else
 		text = strutils::format_string1(_("%1 found"), strutils::to_str(m_matches.size()) + (m_bTooMany ? _T("+") : _T("")));
+	m_bError = m_matches.empty() && !m_searched.empty();
 	m_count.SetWindowText(text.c_str());
 	m_count.Invalidate();
 }
 
 void CSearchBar::UpdateMatches()
 {
-	if (m_hWnd != nullptr && IsWindowVisible() && !m_searched.empty() && GetRevision(m_pDoc) != m_nRevision)
-		Search();
+	if (m_hWnd == nullptr || !IsWindowVisible() || m_searched.empty())
+		return;
+	// Wait until the typing stops, because a search in large files takes time
+	const uint64_t nRevision = GetRevision(m_pDoc);
+	if (nRevision != m_nRevision && nRevision != m_nWaitingRevision)
+	{
+		m_nWaitingRevision = nRevision;
+		SetTimer(TIMER_SEARCH, 200, nullptr);
+	}
 }
 
 void CSearchBar::ShowMatch(int nMatch)
@@ -434,7 +496,8 @@ void CSearchBar::ShowMatch(int nMatch)
 	m_nCurrent = nMatch;
 	const Match& match = m_matches[nMatch];
 	CMergeEditView* pView = m_pDoc->GetView(m_pDoc->GetActiveMergeView()->m_nThisGroup, match.pane);
-	const bool bFocusHere = GetFocus() != nullptr && IsChild(GetFocus());
+	const HWND hFocus = ::GetFocus();
+	const bool bFocusHere = hFocus != nullptr && ::IsChild(m_hWnd, hFocus);
 	m_pDoc->SetLastActivePane(match.pane);
 	if (bFocusHere)
 		pView->SetActivePane();
@@ -445,6 +508,9 @@ void CSearchBar::ShowMatch(int nMatch)
 	pView->SetCursorPos(ptEnd);
 	pView->SetSelection(ptStart, ptEnd);
 	pView->EnsureVisible(ptStart, ptEnd);
+	// The change to another side takes the keyboard away from this bar
+	if (bFocusHere && ::GetFocus() != hFocus)
+		::SetFocus(hFocus);
 	ShowCount();
 }
 
@@ -498,7 +564,7 @@ bool CSearchBar::GoTo(bool bNext)
 }
 
 /** @brief Replace one match. The caller keeps the undo group. */
-bool CSearchBar::ReplaceMatch(const Match& match, CString& error)
+bool CSearchBar::ReplaceMatch(const Match& match, CString& error, int& nEndLine, int& nEndChar)
 {
 	CDiffTextBuffer* pBuf = m_pDoc->m_ptBuf[match.pane].get();
 	CMergeEditView* pView = m_pDoc->GetView(0, match.pane);
@@ -526,16 +592,28 @@ bool CSearchBar::ReplaceMatch(const Match& match, CString& error)
 		text = pszNew != nullptr ? String(pszNew, nNewLength) : String();
 		free(pszNew);
 	}
-	int nEndLine, nEndChar;
+	nEndLine = match.line;
+	nEndChar = match.begin;
 	pBuf->DeleteText(pView, match.line, match.begin, match.line, match.begin + match.length, CE_ACTION_REPLACE);
 	if (!text.empty())
 		pBuf->InsertText(pView, match.line, match.begin, text.c_str(), text.length(), nEndLine, nEndChar, CE_ACTION_REPLACE);
+	// The end of the searched lines moves with the text
+	if (match.pane == m_selPane && match.line <= m_selEnd.y)
+	{
+		if (match.line == m_selEnd.y)
+			m_selEnd.x += nEndChar - match.begin - match.length;
+		m_selEnd.y += nEndLine - match.line;
+	}
 	return true;
 }
 
 void CSearchBar::OnReplace()
 {
-	UpdateMatches();
+	CString searched;
+	m_text.GetWindowText(searched);
+	KillTimer(TIMER_SEARCH);
+	if (m_searched != static_cast<LPCTSTR>(searched) || GetRevision(m_pDoc) != m_nRevision)
+		Search();
 	if (m_nCurrent < 0 || m_nCurrent >= static_cast<int>(m_matches.size()))
 	{
 		GoTo(true);
@@ -548,15 +626,18 @@ void CSearchBar::OnReplace()
 		MessageBeep(MB_ICONEXCLAMATION);
 		return;
 	}
-	CMergeEditView* pView = m_pDoc->GetView(0, match.pane);
 	CString error;
+	int nEndLine = 0, nEndChar = 0;
 	pBuf->BeginUndoGroup();
-	const bool bReplaced = ReplaceMatch(match, error);
-	pBuf->FlushUndoGroup(pView);
+	const bool bReplaced = ReplaceMatch(match, error, nEndLine, nEndChar);
+	pBuf->FlushUndoGroup(bReplaced ? m_pDoc->GetView(0, match.pane) : nullptr);
 	if (!error.IsEmpty())
 		AfxMessageBox(error, MB_ICONEXCLAMATION);
 	if (!bReplaced)
 		return;
+	// Go on after the new text, which can contain the searched text again
+	m_pDoc->SetLastActivePane(match.pane);
+	m_pDoc->GetView(m_pDoc->GetActiveMergeView()->m_nThisGroup, match.pane)->GoToChar(nEndLine, nEndChar);
 	m_pDoc->UpdateHeaderPath(match.pane);
 	m_pDoc->FlushAndRescan(true);
 	Search();
@@ -575,6 +656,7 @@ void CSearchBar::OnReplaceAll()
 	int nReplaced = 0;
 	bool bReadOnly = false;
 	const auto matches = m_matches;
+	const bool bTooMany = m_bTooMany;
 	for (int pane = 0; pane < m_pDoc->m_nBuffers; ++pane)
 	{
 		CDiffTextBuffer* pBuf = m_pDoc->m_ptBuf[pane].get();
@@ -585,12 +667,14 @@ void CSearchBar::OnReplaceAll()
 			bReadOnly = true;
 			continue;
 		}
+		const int nBefore = nReplaced;
+		int nEndLine = 0, nEndChar = 0;
 		pBuf->BeginUndoGroup();
 		// From the end so that the earlier positions stay valid
 		for (auto it = matches.rbegin(); it != matches.rend() && error.IsEmpty(); ++it)
-			if (it->pane == pane && ReplaceMatch(*it, error))
+			if (it->pane == pane && ReplaceMatch(*it, error, nEndLine, nEndChar))
 				++nReplaced;
-		pBuf->FlushUndoGroup(m_pDoc->GetView(0, pane));
+		pBuf->FlushUndoGroup(nReplaced > nBefore ? m_pDoc->GetView(0, pane) : nullptr);
 		m_pDoc->UpdateHeaderPath(pane);
 	}
 	if (nReplaced > 0)
@@ -601,7 +685,11 @@ void CSearchBar::OnReplaceAll()
 	String text = strutils::format_string1(_("%1 replaced"), strutils::to_str(nReplaced));
 	if (bReadOnly)
 		text += _T(" (") + _("Read-Only") + _T(")");
+	if (bTooMany && !m_matches.empty())
+		text += _T(", ") + strutils::format_string1(_("%1 found"), strutils::to_str(m_matches.size()) + (m_bTooMany ? _T("+") : _T("")));
+	m_bError = nReplaced == 0;
 	m_count.SetWindowText(text.c_str());
+	m_count.Invalidate();
 }
 
 bool CSearchBar::IsActiveControlEdit() const
@@ -617,7 +705,8 @@ BOOL CSearchBar::PreTranslateMessage(MSG* pMsg)
 		m_tips.RelayEvent(pMsg);
 	if (pMsg->message == WM_KEYDOWN)
 	{
-		const bool bControl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+		// AltGr is Ctrl+Alt and writes letters
+		const bool bControl = (GetKeyState(VK_CONTROL) & 0x8000) != 0 && (GetKeyState(VK_MENU) & 0x8000) == 0;
 		const bool bShift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
 		switch (pMsg->wParam)
 		{
@@ -660,7 +749,19 @@ BOOL CSearchBar::PreTranslateMessage(MSG* pMsg)
 				case 'X': nMessage = WM_CUT; break;
 				case 'V': nMessage = WM_PASTE; break;
 				case 'Z': nMessage = WM_UNDO; break;
+				case 'Y': return TRUE; // would change the compared text
 				}
+			}
+			else if (bControl && pMsg->wParam == 'Z')
+			{
+				return TRUE;
+			}
+			else if (bShift && !bControl)
+			{
+				if (pMsg->wParam == VK_DELETE)
+					nMessage = WM_CUT;
+				else if (pMsg->wParam == VK_INSERT)
+					nMessage = WM_PASTE;
 			}
 			if (nMessage != 0)
 			{

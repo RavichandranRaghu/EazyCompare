@@ -958,6 +958,8 @@
     <ClCompile Include="DiffListBar.cpp" />
     <ClCompile Include="CommandSearchDlg.cpp" />
     <ClCompile Include="SessionListPopup.cpp" />
+    <ClCompile Include="StateIcons.cpp" />
+    <ClCompile Include="WindowBorder.cpp" />
     <ClCompile Include="NavigateButtons.cpp" />
     <ClCompile Include="GitFile.cpp" />
     <ClCompile Include="Recovery.cpp" />
@@ -1621,6 +1623,9 @@
     <ClInclude Include="DiffListBar.h" />
     <ClInclude Include="CommandSearchDlg.h" />
     <ClInclude Include="SessionListPopup.h" />
+    <ClInclude Include="Common\ShortenTitle.h" />
+    <ClInclude Include="StateIcons.h" />
+    <ClInclude Include="WindowBorder.h" />
     <ClInclude Include="NavigateButtons.h" />
     <ClInclude Include="GitFile.h" />
     <ClInclude Include="Recovery.h" />

@@ -112,6 +112,10 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 - **File > Release Summary...** makes a web page with the added, removed and changed files of two versions.
 - **File > Compare Report...** makes a full report. To get a PDF, open it in a browser and print to PDF.
 
+## Filter a folder comparison
+
+Type names in the box above the list, for example `*.java;*.xml`, and choose **Apply**. Only those files are shown. Close the box if you do not need it; **Ctrl+Shift+L** brings it back.
+
 ## Folder Sync
 
 Folder Sync makes two folders alike. Choose **Folder Sync** on the Home page, or **Session > Synchronize Folders...** in a folder comparison.

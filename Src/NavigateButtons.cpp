@@ -68,7 +68,10 @@ CRect CNavigateButtons::GetButtonRect(int nButton) const
 {
 	CRect rc;
 	GetClientRect(&rc);
-	return CRect(0, rc.Height() * nButton / ButtonCount, rc.Width(), rc.Height() * (nButton + 1) / ButtonCount);
+	// The buttons are at the bottom when the window is higher
+	const int nHeight = (std::min)(static_cast<int>(rc.Height()), GetHeight());
+	const int nTop = rc.Height() - nHeight;
+	return CRect(0, nTop + nHeight * nButton / ButtonCount, rc.Width(), nTop + nHeight * (nButton + 1) / ButtonCount);
 }
 
 int CNavigateButtons::HitTest(CPoint point) const
@@ -92,6 +95,10 @@ void CNavigateButtons::OnPaint()
 	CPaintDC dc(this);
 	const COLORREF clrFace = GetSysColor(COLOR_3DFACE), clrText = GetSysColor(COLOR_BTNTEXT);
 	const float unit = GetDpi() / 96.0f;
+	CRect rcAbove;
+	GetClientRect(&rcAbove);
+	rcAbove.bottom = GetButtonRect(0).top;
+	dc.FillSolidRect(&rcAbove, clrFace);
 	auto toColor = [](COLORREF clr) { return Gdiplus::Color(255, GetRValue(clr), GetGValue(clr), GetBValue(clr)); };
 	for (int i = 0; i < ButtonCount; ++i)
 	{

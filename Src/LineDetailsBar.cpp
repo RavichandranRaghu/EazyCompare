@@ -35,12 +35,14 @@ END_MESSAGE_MAP()
 
 /** @brief Characters that are read and drawn, to stay fast with very long lines. */
 static constexpr int MAX_CHARS = 20000;
+/** @brief Characters that are measured and drawn at once. Windows cannot draw more than 8192. */
+static constexpr int MAX_RUN = 1000;
 
 BOOL CLineDetailsBar::Create(CWnd* pParentWnd, UINT nID)
 {
 	m_dwStyle = CBRS_ALIGN_BOTTOM;
 	const CString className = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(nullptr, IDC_ARROW));
-	if (!CWnd::Create(className, _T(""), WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_HSCROLL, CRect(0, 0, 0, 0), pParentWnd, nID))
+	if (!CWnd::Create(className, _T(""), WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS, CRect(0, 0, 0, 0), pParentWnd, nID))
 		return FALSE;
 	RefreshOptions();
 	return TRUE;
@@ -72,6 +74,7 @@ void CLineDetailsBar::RefreshOptions()
 
 CSize CLineDetailsBar::CalcFixedLayout(BOOL, BOOL)
 {
+	// Always with room for the scroll bar, so that the height stays the same
 	const int nRows = m_pDoc != nullptr ? m_pDoc->m_nBuffers : 2;
 	return CSize(SHRT_MAX, nRows * (m_nRowHeight + 1) + 1 + GetSystemMetrics(SM_CYHSCROLL));
 }
@@ -118,6 +121,12 @@ void CLineDetailsBar::UpdateLine()
 			row.bEol = pBuf->GetFullLineLength(nLine) > pBuf->GetLineLength(nLine);
 		}
 	}
+	uint64_t nState = m_pDoc->IsEditedAfterRescan() ? 1 : 0;
+	for (int pane = 0; pane < nBuffers; ++pane)
+		nState = nState * 1000003 + m_pDoc->m_ptBuf[pane]->m_dwCurrentRevisionNumber * 31 + m_pDoc->m_ptBuf[pane]->GetLineCount();
+	const bool bSameText = nState == m_nState && nLine == m_nLine && std::equal(rows.begin(), rows.end(), m_rows.begin(), m_rows.end(),
+		[](const Row& a, const Row& b) { return a.text == b.text && a.bMissing == b.bMissing && a.bDiff == b.bDiff && a.bTrivial == b.bTrivial; });
+	m_nState = nState;
 	const bool bAnyMissing = std::any_of(rows.begin(), rows.end(), [](const Row& row) { return row.bMissing; });
 	const bool bAnyDiff = std::any_of(rows.begin(), rows.end(), [](const Row& row) { return row.bDiff || row.bMissing; });
 	if (bAnyDiff && !m_pDoc->IsEditedAfterRescan())
@@ -130,6 +139,12 @@ void CLineDetailsBar::UpdateLine()
 				if (nBuffers == 2 && !row.text.empty())
 					row.diffs.emplace_back(0, static_cast<int>(row.text.length()));
 			}
+		}
+		else if (bSameText)
+		{
+			// Finding the different words again is slow with long lines
+			for (int pane = 0; pane < nBuffers; ++pane)
+				rows[pane].diffs = m_rows[pane].diffs;
 		}
 		else
 		{
@@ -203,7 +218,7 @@ std::vector<CLineDetailsBar::Run> CLineDetailsBar::MakeRuns(CDC& dc, const Row& 
 		int end = i + 1;
 		if (kind != '\t')
 		{
-			while (end < nLimit && end < nLength && (kind != 0 ? row.text[end] == kind : row.text[end] != ' ' && row.text[end] != '\t'))
+			while (end < nLimit && end < nLength && (end - i < MAX_RUN || IS_LOW_SURROGATE(row.text[end])) && (kind != 0 ? row.text[end] == kind : row.text[end] != ' ' && row.text[end] != '\t'))
 				++end;
 		}
 		int width = 0;
@@ -368,7 +383,7 @@ void CLineDetailsBar::UpdateScrollBar()
 	dc.SelectObject(pOldFont);
 	CRect rc;
 	GetClientRect(&rc);
-	SCROLLINFO si{ sizeof si, SIF_PAGE | SIF_RANGE | SIF_DISABLENOSCROLL };
+	SCROLLINFO si{ sizeof si, SIF_PAGE | SIF_RANGE };
 	si.nMax = m_nTextWidth;
 	si.nPage = (std::max)(static_cast<int>(rc.Width()) - GetTextLeft(), 1);
 	SetScrollInfo(SB_HORZ, &si);
@@ -419,7 +434,10 @@ void CLineDetailsBar::OnHScroll(UINT nSBCode, UINT, CScrollBar*)
 
 bool CLineDetailsBar::CanCopyLine(int pane) const
 {
-	return pane >= 0 && pane < static_cast<int>(m_rows.size()) && m_rows[pane].bDiff && !m_rows[pane].bMissing && !m_pDoc->GetMergeResultBuildState();
+	const int nRows = static_cast<int>(m_rows.size());
+	const int nTarget = pane == nRows - 1 ? pane - 1 : pane + 1;
+	return pane >= 0 && pane < nRows && nTarget >= 0 && m_rows[pane].bDiff && !m_rows[pane].bTrivial && !m_rows[pane].bMissing &&
+		!m_pDoc->GetMergeResultBuildState() && !m_pDoc->m_ptBuf[nTarget]->GetReadOnly();
 }
 
 /** @brief Draw the arrow that copies a line. It is pale if both sides are the same. */
@@ -444,8 +462,12 @@ void CLineDetailsBar::DrawCopyArrow(CDC& dc, const CRect& rc, bool bLeft, bool b
 void CLineDetailsBar::CopyLine(int pane)
 {
 	CMergeEditView* pView = m_pDoc->GetView(m_pDoc->GetActiveMergeView()->m_nThisGroup, pane);
+	if (m_nLine < 0 || m_nLine >= pView->GetLineCount())
+		return;
 	pView->SetFocus();
 	pView->GoToChar(m_nLine, 0);
+	// Another difference can still be selected
+	m_pDoc->SetCurrentDiff(m_pDoc->m_diffList.LineToDiff(m_nLine));
 	pView->SendMessage(WM_COMMAND, pane == m_pDoc->m_nBuffers - 1 ? ID_LINES_R2L : ID_LINES_L2R);
 	UpdateLine();
 }

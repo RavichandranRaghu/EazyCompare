@@ -190,6 +190,7 @@ void CTextFormatsDlg::OnImport()
 	String path;
 	if (!SelectFile(m_hWnd, path, true, nullptr, _("Import Formats"), _("Format Files (*.ini)|*.ini||"), _T(".ini")))
 		return;
+	OnApply(); // changes in this window to other formats are kept
 	const int nCount = TextFormats::Import(path);
 	m_settings.clear();
 	ShowFormat();

@@ -44,6 +44,7 @@ namespace FolderSync
 		bool bExists = false;
 		bool bFolder = false;
 		bool bLink = false;
+		bool bUnknown = false; /**< It could not be read, so it may exist */
 		long long time = 0;
 		long long size = 0;
 	};
@@ -84,6 +85,8 @@ namespace FolderSync
 	Summary Summarize(const std::vector<Entry>& entries);
 	/** @brief Is one folder inside the other, or are they the same? */
 	bool Overlap(const String& left, const String& right);
+	/** @brief Is the path this folder, or something inside it? */
+	bool IsInside(const String& path, const String& folder);
 	/**
 	 * @brief Run all actions: folders, copies, deletes. Deletes are not done if a copy failed.
 	 * @param [in] onEntry Called after each entry with its index.

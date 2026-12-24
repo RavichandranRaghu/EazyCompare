@@ -76,8 +76,26 @@ void CLocationBar::SetStrip()
 	m_bStrip = true;
 	SetSCBStyle(SCBS_EDGERIGHT | SCBS_SIZECHILD);
 	const int dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
-	m_szMinVert.cx = MulDiv(40, dpi, 96);
-	m_szVert.cx = MulDiv(46, dpi, 96);
+	m_szMinVert.cx = m_szVert.cx = MulDiv(42, dpi, 96) + m_cxEdge;
+}
+
+/** @brief Read the saved sizes. The strip always starts with its own width. */
+void CLocationBar::LoadState(LPCTSTR lpszProfileName)
+{
+	TViewBarBase::LoadState(lpszProfileName);
+	if (m_bStrip)
+		m_szVert.cx = m_szMinVert.cx;
+}
+
+/** @brief The strip has no border, only the edge that changes its width. */
+void CLocationBar::NcCalcClient(LPRECT pRc, UINT nDockBarID)
+{
+	const CRect rcBar(pRc);
+	TViewBarBase::NcCalcClient(pRc, nDockBarID);
+	if (!m_bStrip)
+		return;
+	const bool bRight = nDockBarID == AFX_IDW_DOCKBAR_RIGHT;
+	::SetRect(pRc, rcBar.left + (bRight ? m_cxEdge : 0), rcBar.top, rcBar.right - (bRight ? 0 : m_cxEdge), rcBar.bottom);
 }
 
 /**

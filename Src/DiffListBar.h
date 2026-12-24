@@ -58,7 +58,7 @@ private:
 	std::map<String, Review> m_reviews;
 	uint64_t m_nState = 0;
 	bool m_bFilling = false;
-	bool m_bLoaded = false;
+	String m_sStorePath; /**< File of the reviews that were read */
 	int m_nDark = -1;
 	void UpdateColors();
 };

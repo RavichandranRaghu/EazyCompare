@@ -228,6 +228,14 @@ private:
 			}
 			if (m_text.compare(m_pos, 2, _T("<!")) == 0)
 			{
+				// A document type can have its own rules in brackets
+				const size_t mark = m_text.find_first_of(_T("[>"), m_pos);
+				if (mark != String::npos && m_text[mark] == '[')
+				{
+					m_pos = mark;
+					if (!SkipPast(_T("]")))
+						return false;
+				}
 				if (!SkipPast(_T(">")))
 					return false;
 				continue;
@@ -604,12 +612,17 @@ String HideSecrets(const String& text)
 				size_t last = i;
 				while (last < line.length() && line[last] != '\r' && line[last] != '\n' &&
 					(quote ? line[last] != quote : line[last] != '<' && line[last] != '&' && line[last] != ',' && line[last] != ';'))
+				{
+					// A quote after a backslash belongs to the secret
+					if (quote && line[last] == '\\' && last + 1 < line.length() && (line[last + 1] == quote || line[last + 1] == '\\'))
+						++last;
 					++last;
+				}
 				if (last == i)
 					continue;
 				// Always the same length, because the length is a hint too
 				line.replace(i, last - i, _T("******"));
-				lower = strutils::makelower(line);
+				lower.replace(i, last - i, _T("******"));
 			}
 		}
 		result += line;

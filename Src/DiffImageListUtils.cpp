@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  DiffImageListUtils.cpp
  *
  * @brief Utilities for initializing list control image lists.
@@ -9,6 +9,8 @@
 #include "IMergeDoc.h"
 #include "DirActions.h"
 #include "resource.h"
+#include "EazyIcons.h"
+#include "StateIcons.h"
 
 namespace DiffImageListUtils
 {
@@ -29,28 +31,27 @@ namespace DiffImageListUtils
 		}();
 		imageList.Create(iconCX, iconCX, ILC_COLOR32 | ILC_MASK, 15, 1);
 
-		const int iconIds[] = {
-			IDI_LFILE, IDI_MFILE, IDI_RFILE,
-			IDI_MRFILE, IDI_LRFILE, IDI_LMFILE,
-			IDI_NOTEQUALFILE, IDI_EQUALFILE, IDI_FILE,
-			IDI_EQUALBINARY, IDI_BINARYDIFF,
-			IDI_LFOLDER, IDI_MFOLDER, IDI_RFOLDER,
-			IDI_MRFOLDER, IDI_LRFOLDER, IDI_LMFOLDER,
-			IDI_FILESKIP, IDI_FOLDERSKIP,
-			IDI_NOTEQUALFOLDER, IDI_EQUALFOLDER, IDI_FOLDER,
-			IDI_COMPARE_ERROR,
-			IDI_FOLDERUP, IDI_FOLDERUP_DISABLE,
-			IDI_COMPARE_ABORTED,
-			IDI_NOTEQUALTEXTFILE, IDI_EQUALTEXTFILE,
-			IDI_NOTEQUALIMAGE, IDI_EQUALIMAGE,
-			IDI_NOTEQUALWEBPAGE, IDI_EQUALWEBPAGE,
+		using StateIcons::Badge;
+		// In the order of DIFFIMG_LUNIQUE and the following
+		const struct { int icon; Badge badge; } states[] = {
+			{ EazyIcons::TypeText, Badge::OneSide }, { EazyIcons::TypeText, Badge::OneSide }, { EazyIcons::TypeText, Badge::OneSide },
+			{ EazyIcons::TypeText, Badge::Missing }, { EazyIcons::TypeText, Badge::Missing }, { EazyIcons::TypeText, Badge::Missing },
+			{ EazyIcons::TypeText, Badge::Different }, { EazyIcons::TypeText, Badge::None }, { EazyIcons::TypeText, Badge::Faded },
+			{ EazyIcons::TypeHex, Badge::None }, { EazyIcons::TypeHex, Badge::Different },
+			{ EazyIcons::TypeFolder, Badge::OneSide }, { EazyIcons::TypeFolder, Badge::OneSide }, { EazyIcons::TypeFolder, Badge::OneSide },
+			{ EazyIcons::TypeFolder, Badge::Missing }, { EazyIcons::TypeFolder, Badge::Missing }, { EazyIcons::TypeFolder, Badge::Missing },
+			{ EazyIcons::TypeText, Badge::Faded }, { EazyIcons::TypeFolder, Badge::Faded },
+			{ EazyIcons::TypeFolder, Badge::Different }, { EazyIcons::TypeFolder, Badge::None }, { EazyIcons::TypeFolder, Badge::Faded },
+			{ EazyIcons::StateError, Badge::None },
+			{ EazyIcons::PrevSection, Badge::None }, { EazyIcons::PrevSection, Badge::Faded },
+			{ EazyIcons::StateError, Badge::Faded },
+			{ EazyIcons::TypeText, Badge::Different }, { EazyIcons::TypeText, Badge::None },
+			{ EazyIcons::TypePicture, Badge::Different }, { EazyIcons::TypePicture, Badge::None },
+			{ EazyIcons::TypeWebpage, Badge::Different }, { EazyIcons::TypeWebpage, Badge::None },
 		};
-		const size_t iconCount = std::size(iconIds);
-		for (size_t i = 0; i < iconCount; ++i)
+		for (const auto& state : states)
 		{
-			HICON icon = static_cast<HICON>(::LoadImage(
-				AfxGetInstanceHandle(), MAKEINTRESOURCE(iconIds[i]), IMAGE_ICON,
-				iconCX, iconCX, LR_DEFAULTCOLOR));
+			const HICON icon = StateIcons::Create(state.icon, state.badge, iconCX);
 			if (icon != nullptr)
 			{
 				imageList.Add(icon);

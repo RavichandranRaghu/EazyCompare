@@ -35,6 +35,7 @@ static void RemoveCopy(const String& copy)
 {
 	DeleteFile(copy.c_str());
 	DeleteFile((copy + _T(".path")).c_str());
+	DeleteFile((copy + _T(".new")).c_str());
 }
 
 void SaveCopies(const std::vector<CMergeDoc*>& docs)
@@ -53,16 +54,20 @@ void SaveCopies(const std::vector<CMergeDoc*>& docs)
 			if (it != s_saved.end() && it->second == pBuf->m_dwCurrentRevisionNumber)
 				continue;
 			paths::CreateIfNeeded(GetFolder());
+			// The last good copy is replaced only after the new one was written
+			const String newCopy = copy + _T(".new");
 			UniStdioFile file, pathFile;
-			if (!file.OpenCreateUtf8(copy) || !pathFile.OpenCreateUtf8(copy + _T(".path")))
-				continue;
-			for (int nLine = 0; nLine < pBuf->GetLineCount(); ++nLine)
+			bool bOk = file.OpenCreateUtf8(newCopy) && pathFile.OpenCreateUtf8(copy + _T(".path"));
+			for (int nLine = 0; bOk && nLine < pBuf->GetLineCount(); ++nLine)
 				if ((pBuf->GetLineFlags(nLine) & LF_GHOST) == 0 && pBuf->GetFullLineLength(nLine) > 0)
-					file.WriteString(String(pBuf->GetLineChars(nLine), pBuf->GetFullLineLength(nLine)));
-			pathFile.WriteString(pDoc->m_filePaths[pane]);
+					bOk = file.WriteString(String(pBuf->GetLineChars(nLine), pBuf->GetFullLineLength(nLine)));
+			bOk = bOk && pathFile.WriteString(pDoc->m_filePaths[pane]);
 			file.Close();
 			pathFile.Close();
-			s_saved[copy] = pBuf->m_dwCurrentRevisionNumber;
+			if (bOk && MoveFileEx(newCopy.c_str(), copy.c_str(), MOVEFILE_REPLACE_EXISTING))
+				s_saved[copy] = pBuf->m_dwCurrentRevisionNumber;
+			else
+				DeleteFile(newCopy.c_str());
 		}
 	}
 	for (auto it = s_saved.begin(); it != s_saved.end(); )
@@ -91,10 +96,10 @@ static bool IsRunning(DWORD nProcess)
 	const HANDLE hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, nProcess);
 	if (hProcess == nullptr)
 		return false;
-	tchar_t name[MAX_PATH]{};
-	DWORD nLength = MAX_PATH;
-	const bool bRunning = WaitForSingleObject(hProcess, 0) == WAIT_TIMEOUT && QueryFullProcessImageName(hProcess, 0, name, &nLength) &&
-		strutils::compare_nocase(paths::FindFileName(name), _T("EazyCompare.exe")) == 0;
+	std::vector<tchar_t> name(32767);
+	DWORD nLength = static_cast<DWORD>(name.size());
+	const bool bRunning = WaitForSingleObject(hProcess, 0) == WAIT_TIMEOUT && QueryFullProcessImageName(hProcess, 0, name.data(), &nLength) &&
+		strutils::compare_nocase(paths::FindFileName(name.data()), _T("EazyCompare.exe")) == 0;
 	CloseHandle(hProcess);
 	return bRunning;
 }

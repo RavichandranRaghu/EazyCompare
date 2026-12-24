@@ -112,11 +112,10 @@ String CDiffListBar::GetStorePath() const
 
 void CDiffListBar::LoadReviews()
 {
-	m_bLoaded = true;
-	m_reviews.clear();
+	// Notes that are already here are kept, because the files can get a new name
+	m_sStorePath = GetStorePath();
 	UniMemFile file;
-	const String path = GetStorePath();
-	if (paths::DoesPathExist(path) != paths::IS_EXISTING_FILE || !file.OpenReadOnly(path))
+	if (paths::DoesPathExist(m_sStorePath) != paths::IS_EXISTING_FILE || !file.OpenReadOnly(m_sStorePath))
 		return;
 	file.ReadBom();
 	file.SetUnicoding(ucr::UTF8);
@@ -133,11 +132,13 @@ void CDiffListBar::LoadReviews()
 
 void CDiffListBar::SaveReviews()
 {
-	const String path = GetStorePath();
-	paths::CreateIfNeeded(paths::GetParentPath(path));
+	paths::CreateIfNeeded(paths::GetParentPath(m_sStorePath));
 	UniStdioFile file;
-	if (!file.OpenCreateUtf8(path))
+	if (!file.OpenCreateUtf8(m_sStorePath))
+	{
+		AfxMessageBox(_("The file cannot be written.").c_str(), MB_ICONEXCLAMATION);
 		return;
+	}
 	for (const auto& [key, review] : m_reviews)
 		if (review.bDone || !review.note.empty())
 			file.WriteString(key + (review.bDone ? _T("\t1\t") : _T("\t0\t")) + review.note + _T("\n"));
@@ -149,17 +150,30 @@ void CDiffListBar::UpdateList()
 	if (m_hWnd == nullptr || !IsWindowVisible())
 		return;
 	UpdateColors();
-	uint64_t nState = m_pDoc->m_diffList.GetSize();
+	// The differences do not fit to the text until the files are compared again
+	if (m_pDoc->IsEditedAfterRescan() && !m_items.empty())
+		return;
+	const int nDiffs = (std::min)(static_cast<int>(m_pDoc->m_diffList.GetSize()), MAX_ITEMS);
+	uint64_t nState = m_pDoc->m_diffList.GetSize() + static_cast<uint64_t>(m_pDoc->GetView(0, 0)->GetLoadCount()) * 1000003;
+	for (int nDiff = 0; nDiff < nDiffs; ++nDiff)
+	{
+		DIFFRANGE cd;
+		if (m_pDoc->m_diffList.GetDiff(nDiff, cd))
+			nState = (nState ^ ((static_cast<uint64_t>(cd.dbegin) << 32) + cd.dend)) * 1099511628211ull + static_cast<int>(cd.op);
+	}
 	for (int pane = 0; pane < m_pDoc->m_nBuffers; ++pane)
 		nState = Hash(m_pDoc->m_filePaths[pane], nState * 31 + m_pDoc->m_ptBuf[pane]->m_dwCurrentRevisionNumber * 7 + m_pDoc->m_ptBuf[pane]->GetLineCount());
 	if (nState == m_nState)
 		return;
 	m_nState = nState;
-	if (!m_bLoaded)
+	if (m_sStorePath != GetStorePath())
 		LoadReviews();
 	m_bFilling = true;
+	const int nOldItem = m_list.GetNextItem(-1, LVNI_SELECTED);
+	const int nOldTop = m_list.GetTopIndex();
+	const String sOldKey = nOldItem >= 0 && nOldItem < static_cast<int>(m_items.size()) ? m_items[nOldItem].key : String();
 	m_items.clear();
-	const int nDiffs = (std::min)(m_pDoc->m_diffList.GetSize(), MAX_ITEMS);
+	std::map<String, int> counts;
 	for (int nDiff = 0; nDiff < nDiffs; ++nDiff)
 	{
 		DIFFRANGE cd;
@@ -189,6 +203,9 @@ void CDiffListBar::UpdateList()
 			item.lines[pane] = nFirst == -1 ? _T("") : nFirst == nLast ? strutils::to_str(nFirst) : strutils::to_str(nFirst) + _T("-") + strutils::to_str(nLast);
 		}
 		item.key = strutils::format(_T("%016llx"), hash);
+		// Differences with the same text have their own marks
+		if (const int nSame = counts[item.key]++; nSame > 0)
+			item.key += _T("-") + strutils::to_str(nSame);
 		item.kind = cd.op == OP_TRIVIAL ? _("Minor") : nPresent == m_pDoc->m_nBuffers ? _("Changed") : _("One side");
 		m_items.push_back(std::move(item));
 	}
@@ -208,6 +225,21 @@ void CDiffListBar::UpdateList()
 		{
 			m_list.SetItemText(i, nColumn, it->second.note.c_str());
 			m_list.SetCheck(i, it->second.bDone);
+		}
+	}
+	// Stay at the same place in the list
+	const int nCount = static_cast<int>(m_items.size());
+	if (nCount > 0 && nOldTop > 0)
+	{
+		m_list.EnsureVisible(nCount - 1, FALSE);
+		m_list.EnsureVisible((std::min)(nOldTop, nCount - 1), FALSE);
+	}
+	for (int i = 0; i < nCount && !sOldKey.empty(); ++i)
+	{
+		if (m_items[i].key == sOldKey)
+		{
+			m_list.SetItemState(i, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
+			break;
 		}
 	}
 	m_list.SetRedraw(TRUE);
@@ -254,6 +286,17 @@ void CDiffListBar::EditNote(int nItem)
 void CDiffListBar::OnContextMenu(CWnd*, CPoint point)
 {
 	const int nItem = m_list.GetNextItem(-1, LVNI_SELECTED);
+	if (point.x == -1 && point.y == -1)
+	{
+		// Opened with the keyboard
+		CRect rc;
+		m_list.GetClientRect(&rc);
+		CRect rcItem;
+		if (nItem >= 0 && m_list.GetItemRect(nItem, &rcItem, LVIR_BOUNDS))
+			rc.top = std::clamp(static_cast<int>(rcItem.bottom), 0, static_cast<int>(rc.bottom));
+		point = rc.TopLeft();
+		m_list.ClientToScreen(&point);
+	}
 	enum { CmdNote = 1, CmdReport, CmdClose };
 	CMenu menu;
 	menu.CreatePopupMenu();
@@ -315,10 +358,15 @@ void CDiffListBar::SaveReport()
 	String files;
 	for (int pane = 0; pane < m_pDoc->m_nBuffers; ++pane)
 		files += _T("<div>") + Escape(m_pDoc->m_filePaths[pane]) + _T("</div>");
-	file.WriteString(_T("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>") + Escape(_("Review Report")) +
+	const bool bWritten = file.WriteString(_T("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>") + Escape(_("Review Report")) +
 		_T("</title><style>body{font:10pt 'Segoe UI',sans-serif;margin:24px}table{border-collapse:collapse;margin-top:16px}td,th{padding:4px 10px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}code{font:9pt Consolas,monospace}</style></head><body><h1>") +
 		Escape(_("Review Report")) + _T("</h1>") + files + _T("<p>") + Escape(strutils::format_string2(_("%1 of %2 differences are done."), strutils::to_str(nDone), strutils::to_str(m_items.size()))) +
 		_T("</p><table>") + head + rows + _T("</table></body></html>\n"));
 	file.Close();
+	if (!bWritten)
+	{
+		AfxMessageBox(_("The file cannot be written.").c_str(), MB_ICONEXCLAMATION);
+		return;
+	}
 	ShellExecute(m_hWnd, _T("open"), path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }

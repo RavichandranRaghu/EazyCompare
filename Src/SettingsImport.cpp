@@ -71,7 +71,8 @@ namespace SettingsImport
 
 bool ImportWinMergeSettingsOnce()
 {
-	if (KeyExists(RegDir))
+	// The Explorer menu can create the main key before the program runs for the first time
+	if (KeyExists((String(RegDir) + _T("\\Settings")).c_str()))
 		return false;
 
 	CopyUserFolder(env::GetAppDataPath());
@@ -93,6 +94,9 @@ bool ImportWinMergeSettingsOnce()
 		// These point to the WinMerge program file
 		RegDeleteValue(hKeyTo, _T("Executable"));
 		RegDeleteValue(hKeyTo, _T("PriExecutable"));
+		// The left side that was chosen in the Explorer menu of WinMerge
+		RegDeleteValue(hKeyTo, _T("FirstSelection"));
+		RegDeleteValue(hKeyTo, _T("SecondSelection"));
 		RegCloseKey(hKeyTo);
 	}
 	RegCloseKey(hKeyFrom);

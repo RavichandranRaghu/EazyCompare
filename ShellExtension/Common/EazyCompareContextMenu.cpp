@@ -57,6 +57,14 @@ static std::wstring GetDisplayName(const std::wstring& path, const std::wstring&
 	return name;
 }
 
+/** @brief Is a file or folder gone? Network paths are not checked, because a missing server would block Explorer. */
+static bool IsMissing(const std::wstring& path)
+{
+	if (PathIsNetworkPathW(path.c_str()))
+		return false;
+	const std::wstring full = path.length() >= MAX_PATH && path.compare(0, 4, L"\\\\?\\") != 0 ? L"\\\\?\\" + path : path;
+	return GetFileAttributesW(full.c_str()) == INVALID_FILE_ATTRIBUTES;
+}
 
 /// Reads Eazy Compare path from registry
 static BOOL GetEazyCompareDir(String &strDir)
@@ -96,7 +104,7 @@ static String FormatCmdLine(DWORD verb, const String &eazyComparePath,
 	// Check if user wants to use context menu
 	BOOL bSubfoldersByDefault = FALSE;
 	CRegKeyEx reg;
-	if (reg.Open(HKEY_CURRENT_USER, f_RegSettingsDir) == ERROR_SUCCESS)
+	if (reg.OpenNoCreateWithAccess(HKEY_CURRENT_USER, f_RegSettingsDir, KEY_READ) == ERROR_SUCCESS)
 		bSubfoldersByDefault = reg.ReadBool(f_Recurse, FALSE);
 
 	if (bAlterSubFolders && !bSubfoldersByDefault)
@@ -262,7 +270,7 @@ EazyCompareContextMenu::EazyCompareContextMenu(HINSTANCE hInstance)
 	, m_pSite(nullptr)
 {
 	CRegKeyEx reg;
-	if (reg.Open(HKEY_CURRENT_USER, f_RegDir) == ERROR_SUCCESS)
+	if (reg.OpenNoCreateWithAccess(HKEY_CURRENT_USER, f_RegDir, KEY_READ) == ERROR_SUCCESS)
 		m_dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, f_DefaultEnabled);
 }
 
@@ -270,21 +278,34 @@ bool EazyCompareContextMenu::UpdateMenuState(const std::vector<std::wstring>& pa
 {
 	m_strPaths = paths;
 
-	// Check if user wants to use context menu
-	CRegKeyEx reg;
-	if (reg.Open(HKEY_CURRENT_USER, f_RegDir) != ERROR_SUCCESS)
+	if (m_strPaths.empty())
 	{
 		m_dwMenuState = MENU_HIDDEN;
 		return false;
 	}
 
-	DWORD dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, f_DefaultEnabled);
-	m_strPreviousPaths[0] = reg.ReadString(f_FirstSelection, _T("")).c_str();
-	m_strPreviousPaths[1] = reg.ReadString(f_SecondSelection, _T("")).c_str();
+	// Check if user wants to use context menu
+	// The key is not created here: the program imports settings if it has none yet
+	CRegKeyEx reg;
+	DWORD dwContextMenuEnabled = f_DefaultEnabled;
+	m_strPreviousPaths[0].clear();
+	m_strPreviousPaths[1].clear();
+	const LONG result = reg.OpenNoCreateWithAccess(HKEY_CURRENT_USER, f_RegDir, KEY_READ);
+	if (result == ERROR_SUCCESS)
+	{
+		dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, f_DefaultEnabled);
+		m_strPreviousPaths[0] = reg.ReadString(f_FirstSelection, _T("")).c_str();
+		m_strPreviousPaths[1] = reg.ReadString(f_SecondSelection, _T("")).c_str();
+	}
+	else if (result != ERROR_FILE_NOT_FOUND)
+	{
+		m_dwMenuState = MENU_HIDDEN;
+		return false;
+	}
 	// Forget a left side that was deleted or moved, or that is the clicked item itself
-	if (!m_strPreviousPaths[1].empty() && (!PathFileExists(m_strPreviousPaths[1].c_str()) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[1].c_str(), paths[0].c_str()) == 0)))
+	if (!m_strPreviousPaths[1].empty() && (IsMissing(m_strPreviousPaths[1]) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[1].c_str(), paths[0].c_str()) == 0)))
 		m_strPreviousPaths[1].clear();
-	if (!m_strPreviousPaths[0].empty() && (!PathFileExists(m_strPreviousPaths[0].c_str()) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[0].c_str(), paths[0].c_str()) == 0)))
+	if (!m_strPreviousPaths[0].empty() && (IsMissing(m_strPreviousPaths[0]) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[0].c_str(), paths[0].c_str()) == 0)))
 	{
 		m_strPreviousPaths[0].clear();
 		m_strPreviousPaths[1].clear();
@@ -500,7 +521,7 @@ std::wstring EazyCompareContextMenu::GetResourceString(UINT id) const
 	if (m_langID == 0)
 	{
 		CRegKeyEx reg;
-		if (reg.Open(HKEY_CURRENT_USER, f_RegLocaleDir) == ERROR_SUCCESS)
+		if (reg.OpenNoCreateWithAccess(HKEY_CURRENT_USER, f_RegLocaleDir, KEY_READ) == ERROR_SUCCESS)
 			m_langID = static_cast<LANGID>(reg.ReadDword(f_LanguageId, m_langID));
 	}
 	if (s_pLang->GetLangId() != m_langID)

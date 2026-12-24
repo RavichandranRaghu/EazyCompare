@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -13,6 +13,8 @@
 
 #include "stdafx.h"
 #include "DirFrame.h"
+#include "OptionsDef.h"
+#include "OptionsMgr.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -164,6 +166,8 @@ void CDirFrame::SetFilterStatusDisplay(const tchar_t* szFilter)
  */
 void CDirFrame::ActivateFrame(int nCmdShow) 
 {
+	if (!IsActivated() && GetOptionsMgr()->GetBool(OPT_DIRVIEW_FILTER_BAR))
+		ShowFilterBar();
 	__super::ActivateFrame(nCmdShow);
 }
 
@@ -228,6 +232,7 @@ void CDirFrame::OnViewDisplayFilterBar()
 		ShowFilterBar();
 	else
 		HideFilterBar();
+	GetOptionsMgr()->SaveOption(OPT_DIRVIEW_FILTER_BAR, m_pFilterBar != nullptr);
 }
 
 void CDirFrame::OnUpdateDisplayViewFilterBar(CCmdUI* pCmdUI) 
@@ -239,6 +244,7 @@ void CDirFrame::OnUpdateDisplayViewFilterBar(CCmdUI* pCmdUI)
 void CDirFrame::OnDisplayFilterBarClose()
 {
 	HideFilterBar();
+	GetOptionsMgr()->SaveOption(OPT_DIRVIEW_FILTER_BAR, false);
 	GetActiveView()->SetFocus();
 }
 

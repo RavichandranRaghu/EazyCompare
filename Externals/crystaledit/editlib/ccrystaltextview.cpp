@@ -4061,6 +4061,7 @@ RecalcVertScrollBar (bool bPositionOnly /*= false*/, bool bRedraw /*= true */)
       if( m_nTopSubLine > 0 && nScreenLines >= GetSubLineCount() )
         {
           m_nTopLine = 0;
+          m_nTopSubLine = 0;
           Invalidate ();
           UpdateCaret ();
         }

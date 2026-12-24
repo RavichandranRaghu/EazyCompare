@@ -32,7 +32,8 @@ static String FindGit()
 	GetEnvironmentVariable(_T("PATH"), buffer.data(), static_cast<DWORD>(buffer.size()));
 	for (const auto& item : strutils::split(StringView(buffer.data()), ';'))
 	{
-		const String folder = strutils::trim_ws(String(item.data(), item.length()));
+		String folder = strutils::trim_ws(String(item.data(), item.length()));
+		strutils::replace(folder, _T("\""), _T(""));
 		if (!paths::IsPathAbsolute(folder))
 			continue;
 		const String path = paths::ConcatPath(folder, _T("git.exe"));
@@ -52,8 +53,14 @@ String Export(const String& path, const String& revision, const String& target)
 	SECURITY_ATTRIBUTES sa{ sizeof sa, nullptr, TRUE };
 	const HANDLE hOut = CreateFile(target.c_str(), GENERIC_WRITE, FILE_SHARE_READ, &sa, CREATE_ALWAYS, FILE_ATTRIBUTE_TEMPORARY, nullptr);
 	HANDLE hErrRead = nullptr, hErrWrite = nullptr;
-	if (hOut == INVALID_HANDLE_VALUE || !CreatePipe(&hErrRead, &hErrWrite, &sa, 0))
+	if (hOut == INVALID_HANDLE_VALUE)
 		return GetSysError();
+	if (!CreatePipe(&hErrRead, &hErrWrite, &sa, 0))
+	{
+		const String pipeError = GetSysError();
+		CloseHandle(hOut);
+		return pipeError;
+	}
 	SetHandleInformation(hErrRead, HANDLE_FLAG_INHERIT, 0);
 	STARTUPINFO si{ sizeof si };
 	si.dwFlags = STARTF_USESTDHANDLES;
@@ -61,27 +68,49 @@ String Export(const String& path, const String& revision, const String& target)
 	si.hStdError = hErrWrite;
 	PROCESS_INFORMATION pi{};
 	const String folder = paths::GetParentPath(path);
-	String command = _T("\"") + git + _T("\" --no-pager show --no-textconv \"") + revision + _T(":./") + paths::FindFileName(path) + _T("\"");
-	const BOOL bStarted = CreateProcess(git.c_str(), command.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW, nullptr, folder.c_str(), &si, &pi);
+	// The filters give the same line endings as the file in the folder
+	String command = _T("\"") + git + _T("\" --no-pager cat-file --filters \"") + revision + _T(":./") + paths::FindFileName(path) + _T("\"");
+	// git.exe starts other programs, which are stopped together with it
+	const HANDLE hJob = CreateJobObject(nullptr, nullptr);
+	const BOOL bStarted = CreateProcess(git.c_str(), command.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, folder.c_str(), &si, &pi);
 	const String startError = bStarted ? String() : GetSysError();
 	CloseHandle(hOut);
 	CloseHandle(hErrWrite);
 	std::string error;
 	DWORD nExit = 1;
+	bool bTimeout = false;
 	if (bStarted)
 	{
-		char buffer[1024];
-		DWORD nRead = 0;
-		while (ReadFile(hErrRead, buffer, sizeof buffer, &nRead, nullptr) && nRead > 0)
-			error.append(buffer, nRead);
-		WaitForSingleObject(pi.hProcess, 30000);
+		const bool bInJob = hJob != nullptr && AssignProcessToJobObject(hJob, pi.hProcess);
+		ResumeThread(pi.hThread);
+		const ULONGLONG nStart = GetTickCount64();
+		for (bool bEnded = false; !bEnded && !bTimeout; )
+		{
+			bEnded = WaitForSingleObject(pi.hProcess, 50) == WAIT_OBJECT_0;
+			char buffer[1024];
+			DWORD nRead = 0, nAvailable = 0;
+			while (PeekNamedPipe(hErrRead, nullptr, 0, nullptr, &nAvailable, nullptr) && nAvailable > 0 &&
+				ReadFile(hErrRead, buffer, sizeof buffer, &nRead, nullptr) && nRead > 0)
+				error.append(buffer, nRead);
+			bTimeout = !bEnded && GetTickCount64() - nStart > 30000;
+		}
+		if (bTimeout)
+		{
+			if (!bInJob || !TerminateJobObject(hJob, 1))
+				TerminateProcess(pi.hProcess, 1);
+			WaitForSingleObject(pi.hProcess, 5000);
+		}
 		GetExitCodeProcess(pi.hProcess, &nExit);
 		CloseHandle(pi.hThread);
 		CloseHandle(pi.hProcess);
 	}
 	CloseHandle(hErrRead);
+	if (hJob != nullptr)
+		CloseHandle(hJob);
 	if (!bStarted)
 		return startError;
+	if (bTimeout)
+		return _("Git did not answer in 30 seconds.");
 	return nExit == 0 ? String() : _("Git cannot read this version:") + _T("\n") + ucr::toTString(error);
 }
 

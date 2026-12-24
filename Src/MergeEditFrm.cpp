@@ -606,6 +606,9 @@ void CMergeEditFrame::SaveOptions()
  */
 void CMergeEditFrame::OnIdleUpdateCmdUI()
 {
+	for (int iRow = 0; iRow < m_wndSplitter.GetRowCount(); ++iRow)
+		if (auto* pView = dynamic_cast<CMergeEditView*>(GetMergeEditSplitterWnd(iRow).GetPane(0, 0)))
+			pView->UpdateScrollBars();
 	UpdateHeaderSizes();
 	m_wndFilePathBar.UpdateInfoRow();
 	m_wndLineDetailsBar.UpdateLine();

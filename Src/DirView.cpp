@@ -2909,7 +2909,12 @@ LRESULT CDirView::OnUpdateUIMessage(WPARAM wParam, LPARAM lParam)
 		if (pDoc->GetOpenSync())
 		{
 			pDoc->SetOpenSync(false);
-			GetMainFrame()->PostMessage(WM_COMMAND, ID_EAZY_FOLDER_SYNC);
+			if (!pDoc->m_diffThread.IsAborting())
+			{
+				// The command works on the active window, which can be another comparison by now
+				GetParentFrame()->ActivateFrame();
+				GetMainFrame()->PostMessage(WM_COMMAND, ID_EAZY_FOLDER_SYNC);
+			}
 		}
 
 		if (!pDoc->GetReportFile().empty())
