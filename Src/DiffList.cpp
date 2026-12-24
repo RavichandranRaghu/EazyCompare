@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  DiffList.cpp
  *
@@ -155,28 +155,6 @@ bool DiffList::IsDiffSignificant(int nDiff) const
 		return true;
 	else
 		return false;
-}
-
-/**
- * @brief Get significant difference index of the diff.
- * This function returns the index of diff when only significant differences
- * are calculated.
- * @param [in] nDiff Index of difference to check.
- * @return Significant difference index of the diff.
- */
-int DiffList::GetSignificantIndex(int nDiff) const
-{
-	int significants = -1;
-
-	for (int i = 0; i <= nDiff; i++)
-	{
-		const DIFFRANGE * dfi = DiffRangeAt(i);
-		if (dfi->op != OP_TRIVIAL)
-		{
-			++significants;
-		}
-	}
-	return significants;
 }
 
 /**
@@ -523,28 +501,6 @@ void DiffList::ConstructSignificantChain()
 	}
 }
 
-
-/**
- * @brief Return pointer to first significant diff.
- * @return Constant pointer to first significant difference.
- */
-const DIFFRANGE * DiffList::FirstSignificantDiffRange() const
-{
-	if (m_firstSignificant == -1)
-		return nullptr;
-	return DiffRangeAt(m_firstSignificant);
-}
-
-/**
- * @brief Return pointer to last significant diff.
- * @return Constant pointer to last significant difference.
- */
-const DIFFRANGE * DiffList::LastSignificantDiffRange() const
-{
-	if (m_lastSignificant == -1)
-		return nullptr;
-	return DiffRangeAt(m_lastSignificant);
-}
 
 /**
  * @brief Return previous diff index from given line.

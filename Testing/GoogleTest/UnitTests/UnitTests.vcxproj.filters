@@ -407,9 +407,6 @@
     <ClInclude Include="..\..\..\Src\FilterList.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Src\Common\LogFile.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\..\Src\Common\lwdisp.h">
       <Filter>Header Files</Filter>
     </ClInclude>

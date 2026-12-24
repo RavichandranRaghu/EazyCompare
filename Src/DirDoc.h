@@ -92,7 +92,6 @@ public:
 	void UpdateChangedItem(const PathContext & paths,
 		UINT nDiffs, UINT nTrivialDiffs, bool bIdentical);
 	void UpdateResources();
-	void InitStatusStrings();
 	void ReloadItemStatus(DIFFITEM *diffPos, int idx);
 	void Redisplay();
 	virtual ~CDirDoc();
@@ -105,7 +104,6 @@ public:
 	void AbortCurrentScan();
 	void PauseCurrentScan();
 	void ContinueCurrentScan();
-	bool IsCurrentScanAbortable() const;
 	void SetDescriptions(const String strDesc[]);
 	void ApplyDisplayRoot(int nIndex, String &);
 

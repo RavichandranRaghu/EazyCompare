@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file I18n.h
  * @brief Declaration of GUI-related internationalization functions
  */
@@ -11,7 +11,6 @@ class CStatusBar;
 namespace I18n
 {
 	short GetLangId();
-	String GetLangName();
 	void TranslateMenu(HMENU);
 	void TranslateDialog(HWND);
 	String LoadString(UINT);

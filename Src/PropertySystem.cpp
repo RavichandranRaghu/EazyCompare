@@ -110,21 +110,6 @@ int64_t PropertyValues::DiffValues(const PropertyValues& values1, const Property
 	return PropVariantCompare(values1.m_values[index], values2.m_values[index]);
 }
 
-int PropertyValues::CompareAllValues(const PropertyValues& values1, const PropertyValues& values2)
-{
-	if (values1.m_values.size() < values2.m_values.size())
-		return -1;
-	if (values1.m_values.size() > values2.m_values.size())
-		return 1;
-	for (size_t i = 0; i < values1.m_values.size(); ++i)
-	{
-		int result = PropVariantCompare(values1.m_values[i], values2.m_values[i]);
-		if (result != 0)
-			return result;
-	}
-	return 0;
-}
-
 bool PropertyValues::IsEmptyValue(size_t index) const
 {
 	return (index < m_values.size() && m_values[index].vt == VT_EMPTY);

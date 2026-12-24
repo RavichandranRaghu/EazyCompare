@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  ValidatingEdit.h
  *
  * @brief Declaration file for CValidatingEdit class
@@ -16,7 +16,6 @@ public:
 	std::function<bool(const CString&, CString&)> m_validator;
 
 	void SetBackColor(COLORREF color);
-	void SetAppliedColor(COLORREF color);
 	void SetApplied(bool applied);
 	void Validate();
 	void OnEnChange();

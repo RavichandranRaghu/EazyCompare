@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  *  @file VersionInfo.h
  *
  *  @brief Declaration of CVersionInfo class
@@ -62,7 +62,6 @@ public:
 	const String& GetComments() const;
 	const String& GetSpecialBuild() const;
 	const String& GetPrivateBuild() const;
-	String GetFixedProductVersion();
 	String GetFixedFileVersion();
 	DLLVERSIONINFO m_dvi;
 	bool GetFixedFileVersion(unsigned& versionMS, unsigned& versionLS);

@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MergeResultBar.cpp
  *
  * @brief Implementation file for CMergeResultBar
@@ -135,14 +135,6 @@ void CMergeResultBar::OnWindowPosChanged(WINDOWPOS* lpwndpos)
 void CMergeResultBar::SetFrameHwnd(HWND hwndFrame)
 {
 	m_hwndFrame = hwndFrame;
-}
-
-/**
- * @brief Stores create context for MFC view creation.
- */
-void CMergeResultBar::SetCreateContext(CCreateContext* pContext)
-{
-	m_pCreateContext = pContext;
 }
 
 /**

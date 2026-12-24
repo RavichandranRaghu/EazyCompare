@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  WebPageDiffFrm.h
  *
  * @brief interface of the CWebPageDiffFrame class
@@ -101,7 +101,6 @@ private:
 	void SavePosition();
 	void SaveActivePane();
 	virtual ~CWebPageDiffFrame();
-	void CreateWebWndStatusBar(CStatusBar &, CWnd *);
 	void OnWebDiffEvent(const WebDiffEvent& event);
 	bool OpenUrls(IWebDiffCallback* callback);
 	void UpdateHeaderSizes();

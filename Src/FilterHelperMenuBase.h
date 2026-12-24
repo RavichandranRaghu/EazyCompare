@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  FilterHelperMenuBase.h
  *
  * @brief Base class for filter helper menu implementations
@@ -77,19 +77,6 @@ protected:
 	 * @return The generated condition string
 	 */
 	String GenerateAllEqualCondition(const String& content, bool negate) const;
-
-	/**
-	 * @brief Generate a condition from a template array based on command offset
-	 * @param templates Array of condition templates
-	 * @param templateCount Number of templates in array
-	 * @param commandOffset Offset from base command ID
-	 * @param identifier The identifier to use in the condition
-	 * @return Formatted condition string
-	 */
-	String GenerateConditionFromArray(const tchar_t* templates[], 
-									   size_t templateCount,
-									   int commandOffset, 
-									   const String& identifier) const;
 
 	/**
 	 * @brief Check menu items for target side selection

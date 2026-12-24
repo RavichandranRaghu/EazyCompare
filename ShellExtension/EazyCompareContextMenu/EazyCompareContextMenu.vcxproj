@@ -219,8 +219,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\Resources\EazyCompare.ico" />
-    <Image Include="..\Resources\EazyCompareDir.ico" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EazyCompareContextMenu.rc" />

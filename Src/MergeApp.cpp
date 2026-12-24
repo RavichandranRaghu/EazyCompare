@@ -42,18 +42,6 @@ COptionsMgr * GetOptionsMgr()
 	return pApp->GetMergeOptionsMgr();
 }
 
-// Send message to log and debug window
-void LogErrorString(const String& sz)
-{
-	RootLogger::Error(sz);
-}
-
-// Send message to log and debug window
-void LogErrorStringUTF8(const std::string& sz)
-{
-	RootLogger::Error(sz);
-}
-
 void AppErrorMessageBox(const String& msg)
 {
 	AppMsgBox::error(msg);
@@ -135,12 +123,8 @@ AboutInfo::AboutInfo()
 
 #if defined _M_IX86
 	version += _T(" x86");
-#elif defined _M_IA64
-	version += _T(" IA64");
 #elif defined _M_X64
 	version += _T(" X64");
-#elif defined _M_ARM
-	version += _T(" ARM");
 #elif defined _M_ARM64
 	version += _T(" ARM64");
 #endif

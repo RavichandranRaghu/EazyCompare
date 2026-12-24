@@ -163,29 +163,6 @@ int GetPropertyGetsFromScript(IDispatch *piDispatch, vector<String>& namesArray,
 }
 
 
-/** 
- * @return ID of the function or -1 if no function with this index
- */
-int GetMethodIDInScript(LPDISPATCH piDispatch, int methodIndex)
-{
-	int fncID;
-
-	vector<String> namesArray;
-	vector<int> IdArray;
-	const int nFnc = GetMethodsFromScript(piDispatch, namesArray, IdArray);
-
-	if (methodIndex < nFnc)
-	{
-		fncID = IdArray[methodIndex];
-	}
-	else
-	{
-		fncID = -1;
-	}
-	
-	return fncID;
-}
-
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1563,11 +1540,6 @@ bool InvokePackFile(const String& fileSource, const String& fileDest, int & nCha
 bool InvokeUnpackFolder(const String& fileSource, const String& folderDest, int & nChanged, IDispatch *piScript, int & subCode)
 {
 	return unpack(L"UnpackFolder", fileSource, folderDest, nChanged, piScript, subCode);
-}
-
-bool InvokePackFolder(const String& folderSource, const String& fileDest, int & nChanged, IDispatch *piScript, int subCode)
-{
-	return pack(L"PackFolder", folderSource, fileDest, nChanged, piScript, subCode);
 }
 
 bool InvokePrediffFile(const String& fileSource, const String& fileDest, int & nChanged, IDispatch *piScript)

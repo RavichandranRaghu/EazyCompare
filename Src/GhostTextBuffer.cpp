@@ -421,25 +421,6 @@ DeleteText2 (CCrystalTextView * pSource, int nStartLine, int nStartChar,
 }
 
 #if 0
-/**
- * @brief Insert a ghost line to the buffer (and view).
- * @param [in] pSource The view to which to add the ghost line.
- * @param [in] Line index (apparent/screen) where to add the ghost line.
- * @return true if the addition succeeded, false otherwise.
- */
-bool CGhostTextBuffer::InsertGhostLine (CCrystalTextView * pSource, int nLine)
-{
-	if (!InternalInsertGhostLine (pSource, nLine))
-		return false;
-
-	// Set Eazy Compare flags  
-	SetLineFlag (nLine, LF_GHOST, true, false, false);
-	RecomputeRealityMapping();
-
-	// Don't need to recompute EOL as real lines are unchanged.
-	// Never AddUndoRecord as Rescan clears the ghost lines.
-	return true;
-}
 #endif
 
 /**

@@ -41,8 +41,6 @@ public:
 	bool SetActivePage(int nIndex, bool bAndFocus = true);
 	bool SetActivePage(CPropertyPage* pPage, bool bAndFocus = true);
 	int GetPageCount() { return (int) m_aPages.GetSize(); }
-	CString GetPageTitle(int nIndex);
-	DWORD GetPageItemData(int nIndex);
 	CPropertyPage* GetPage(int nIndex);
 	CPropertyPage* FindPage(DWORD dwItemData);
 

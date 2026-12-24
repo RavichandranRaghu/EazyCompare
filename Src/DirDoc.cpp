@@ -597,11 +597,6 @@ void CDirDoc::ReloadItemStatus(DIFFITEM *diffPos, int idx)
 	}
 }
 
-void CDirDoc::InitStatusStrings()
-{
-
-}
-
 /**
  * @brief Update any resources necessary after a GUI language change
  */
@@ -820,15 +815,6 @@ void CDirDoc::PauseCurrentScan()
 void CDirDoc::ContinueCurrentScan()
 {
 	m_diffThread.Continue();
-}
-
-/**
- * @brief Returns true if there is an active scan that hasn't been aborted.
- */
-bool CDirDoc::IsCurrentScanAbortable() const
-{
-	return (m_diffThread.GetThreadState() == CDiffThread::THREAD_COMPARING 
-		&& !m_diffThread.IsAborting());
 }
 
 /**

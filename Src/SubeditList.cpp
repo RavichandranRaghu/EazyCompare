@@ -1,9 +1,8 @@
-// SubeditList.cpp : implementation file
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ // SubeditList.cpp : implementation file
 //
 
 #include "stdafx.h"
 #include "SubeditList.h"
-#include "Win_VersionHelper.h"
 #include "WildcardDropList.h"
 
 #ifdef _DEBUG
@@ -42,10 +41,7 @@ void CSubeditList::SetColumnAttribute(int nCol, int limit, int attribute)
 
 void CSubeditList::SetItemBooleanValue(int nItem, int nSubItem, bool value)
 {
-	if (IsWin7_OrGreater())
-		SetItemText(nItem, nSubItem, value ? _T("\u2611") : _T("\u2610"));
-	else
-		SetItemText(nItem, nSubItem, value ? _T("true") : _T("false"));
+	SetItemText(nItem, nSubItem, value ? _T("\u2611") : _T("\u2610"));
 }
 
 bool CSubeditList::GetItemBooleanValue(int nItem, int nSubItem) const
@@ -116,23 +112,6 @@ int CSubeditList::GetLimitTextSize(int nCol) const
 		return 0;
 
 	return m_columnsAttributes[nCol].first;
-}
-
-/**
- * @brief Set the character limit for the specified column.
- * @param [in] nCol Column to set the character limit
- * @param [in] nLimitTextSize Character limit to set
- * @remarks Currently, this setting is valid only for columns whose edit style is EditStyle::WILDCARD_DROPLIST.
- */
-void CSubeditList::SetLimitTextSize(int nCol, int nLimitTextSize)
-{
-	if (!IsValidCol(nCol) || GetEditStyle(nCol) != EditStyle::WILDCARD_DROP_LIST)
-		return;
-
-	if (m_columnsAttributes.size() <= static_cast<size_t>(nCol))
-		m_columnsAttributes.resize(static_cast<size_t>(nCol) + 1);
-
-	m_columnsAttributes[nCol].first = nLimitTextSize;
 }
 
 /**
@@ -468,16 +447,8 @@ void CSubeditList::OnLButtonDown(UINT nFlags, CPoint point)
 				if (pr.second & BOOLEAN_VALUE)
 				{
 					CString text = GetItemText(index, colnum);
-					if (IsWin7_OrGreater())
-					{
-						SetItemText(index, colnum, text.Compare(_T("\u2611")) == 0 ?
-							_T("\u2610") : _T("\u2611"));
-					}
-					else
-					{
-						SetItemText(index, colnum, text.Compare(_T("true")) == 0 ?
-							_T("false") : _T("true"));
-					}
+					SetItemText(index, colnum, text.Compare(_T("\u2611")) == 0 ?
+						_T("\u2610") : _T("\u2611"));
 				}
 				else
 				{

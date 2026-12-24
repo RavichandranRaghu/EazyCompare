@@ -103,7 +103,6 @@ public:
 public:
 	CDirFrame * GetParentFrame();
 
-	void StartCompare(CompareStats *pCompareStats);
 	void Redisplay();
 	int RedisplayChildren(DIFFITEM *diffpos, int level, UINT &index, int &alldiffs);
 	DirViewUIState* SaveUIState();

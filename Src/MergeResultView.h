@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MergeResultView.h
  *
  * @brief Declaration of CMergeResultView class (kdiff3-style merge result pane)
@@ -47,7 +47,6 @@ public:
 	void RefreshOptions();
 	/** @brief Scroll view so that the segment of the given diff is visible. */
 	void ScrollToDiff(int nDiff);
-	bool IsResultPaneVisible() const;
 	/** @brief Make this view the frame's active, focused view. */
 	void TakeFocus();
 	void GetSelectedDiffs(int& firstDiff, int& lastDiff);

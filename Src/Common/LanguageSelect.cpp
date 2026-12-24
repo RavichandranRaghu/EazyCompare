@@ -680,9 +680,7 @@ bool CLanguageSelect::SetLanguage(LANGID wLangId, bool bShowError /*= false*/)
 	}
 	m_wCurLanguage = wLangId;
 	SetThreadLocale(MAKELCID(m_wCurLanguage, SORT_DEFAULT));
-#ifdef _WIN64
 	SetThreadUILanguage(wLangId);
-#endif
 	return true;
 }
 
@@ -785,11 +783,7 @@ void CLanguageSelect::TranslateMenu(HMENU h) const
 	{
 		--i;
 		MENUITEMINFO mii = {0};
-#if(WINVER >= 0x0500)
 		mii.cbSize = sizeof mii - sizeof HBITMAP;
-#else
-		mii.cbSize = sizeof mii;
-#endif
 		mii.fMask = MIIM_STATE|MIIM_ID|MIIM_SUBMENU|MIIM_DATA;
 		::GetMenuItemInfo(h, i, TRUE, &mii);
 		if (mii.hSubMenu)

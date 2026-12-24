@@ -1,4 +1,4 @@
-// WindowsManagerDialog.cpp : implementation file
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ // WindowsManagerDialog.cpp : implementation file
 //
 
 #include "stdafx.h"
@@ -169,12 +169,6 @@ void CWindowsManagerDialog::AdjustSize()
 	// Task List's border is 1px smaller than ::GetSystemMetrics(SM_CYFRAME) returns
 	_rc.bottom += ::GetSystemMetrics(SM_CYFRAME);
 	MoveWindow(_rc, FALSE);
-}
-
-void CWindowsManagerDialog::SetParentWnd(CWnd* pWnd)
-{
-	ASSERT(NULL != pWnd);
-	m_pFrame = DYNAMIC_DOWNCAST(CMDIFrameWnd, pWnd);
 }
 
 void CWindowsManagerDialog::OnSize(UINT nType, int cx, int cy)

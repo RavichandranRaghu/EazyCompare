@@ -17,22 +17,15 @@
 #define IDR_POPUP_IMGMERGEVIEW          114
 #define IDR_POPUP_PROJECT               115
 #define IDR_POPUP_MERGEEDITFRAME_STATUSBAR_EOL 116
-#define IDR_POPUP_NEW                   117
-#define IDR_POPUP_OPEN                  118
 #define IDR_POPUP_COMPARE               119
-#define IDR_POPUP_SAVE                  120
 #define IDR_POPUP_IMG_CTXT              121
 #define IDR_POPUP_PROJECT_DIFF_OPTIONS  122
-#define IDR_POPUP_WEBPAGE_COMPARE       123
-#define IDR_POPUP_WEBPAGE_SYNC_EVENTS   124
 #define IDR_POPUP_PLUGIN_PIPELINE_MENU  125
 #define IDR_POPUP_PLUGIN_COMMAND_LINE_MENU 126
 #define IDR_POPUP_PLUGIN_ADD_MENU       127
 #define IDR_POPUP_DIRVIEW_COMPAREMETHOD 128
 #define IDR_POPUP_OUTPUTVIEW            129
 #define IDR_POPUP_FILTERMENU            130
-#define IDR_POPUP_FILTERMENU_FILTER     131
-#define IDR_POPUP_FILTERMENU_FILE       132
 #define IDR_POPUP_FILTERMENU_ATTR       133
 #define IDR_POPUP_FILTERMENU_SIZE       134
 #define IDR_POPUP_FILTERMENU_DATE       135
@@ -113,7 +106,6 @@
 #define IDD_COMPARISON_RESULT_FILTER    290
 #define IDD_FILTERS_MATCHINSIDE         291
 #define IDI_ROTATE2                     302
-#define IDR_LOGO                        307
 #define IDR_MARGIN_ICONS_PNG            310
 #define IDR_ACCEL_CLASSIC               311
 #define IDR_EAZY_ICONS16_PNG            303
@@ -356,7 +348,6 @@
 #define IDC_REPORT_WINDOW_LIST          1290
 #define IDC_REPORT_INCLUDE_ALL_IMAGE_PAGES 1291
 #define IDC_REPORT_OPENREPORTFILE       1292
-#define IDC_REPORT_INFOICON             1293
 #define IDC_REPORT_INFO                 1294
 #define IDC_FILTER_USER_BROWSE          1297
 #define IDC_FILTER_USER_PATH            1298
@@ -425,8 +416,6 @@
 #define IDC_SYSCOLOR_NAME               1367
 #define IDC_SYSCOLOR                    1368
 #define IDC_RENDERING_MODE              1369
-#define IDC_REGISTER_EAZYCOMPARECONTEXTMENU 1370
-#define IDC_UNREGISTER_EAZYCOMPARECONTEXTMENU 1371
 #define IDC_RESET                       1378
 #define IDC_LEFT1                       1379
 #define IDC_MIDDLE1                     1380
@@ -562,7 +551,6 @@
 #define IDC_PLUGIN_TARGETS              1636
 #define IDC_PLUGIN_NAME                 1637
 #define IDC_PLUGIN_ALLOW_ALL            1638
-#define IDC_PLUGIN_EVENT_TYPE           1639
 #define IDC_PLUGIN_SUPPORTED_EXTENSIONS 1640
 #define IDC_PLUGIN_ARGUMENTS            1641
 #define IDC_PLUGIN_PIPELINE             1642
@@ -1194,7 +1182,6 @@
 #define ID_NO_MRU                       35451
 #define ID_MRU_FIRST                    35452
 #define ID_MRU_LAST                     35500
-#define ID_SCRIPT_FOR_COPYING_NONE      35501
 #define ID_SCRIPT_FOR_COPYING_FIRST     35501
 #define ID_SCRIPT_FOR_COPYING_LAST      35600
 #define ID_PLUGIN_PIPELINE_MACRO_FIRST  35700
@@ -1781,13 +1768,10 @@
 #define IDS_CONFLICT_MINE_FILE          40807
 #define IDS_SELFCOMPARE_ORIGINAL_FILE   40808
 #define IDS_LINE_STATUS_INFO_SEL        40831
-#define IDS_LINE_STATUS_INFO_EOL        40832
 #define IDS_EMPTY_LINE_STATUS_INFO      40833
 #define IDS_LINE_STATUS_INFO            40834
 #define IDS_DIFF_NUMBER_STATUS_FMT      40836
 #define IDS_DIFF_NUMBER_STATUS_IGNORED_FMT 40837
-#define IDS_NO_DIFF_SEL_FMT             40838
-#define IDS_1_DIFF_FOUND                40839
 #define IDS_STATUSBAR_READONLY          40840
 #define IDS_DIRVIEW_STATUS_FMT_FOCUS    40841
 #define IDS_DIRVIEW_STATUS_FMT_NOFOCUS  40842
@@ -1807,7 +1791,6 @@
 #define IDS_OPEN_LEFTRIGHTINVALID       41208
 #define IDS_OPEN_MIDDLERIGHTINVALID     41209
 #define IDS_OPEN_ALLINVALID             41210
-#define IDS_OPEN_UNPACKERDISABLED       41211
 #define IDS_OPEN_MISMATCH               41212
 #define IDS_OPEN_RIGHTINVALID3          41213
 #define IDS_ERROR_FILE_NOT_FOUND        41216
@@ -1819,7 +1802,6 @@
 #define IDS_ERROR_CONF_RESOLVE          41222
 #define IDS_NOT_CONFLICT_FILE           41223
 #define IDS_SAVE_AS_TITLE               41232
-#define IDS_SAVE_FMT                    41233
 #define IDS_SAVEREADONLY_FMT            41234 // Persistent key for "Don't ask again"
 #define IDS_ERROR_BACKUP                41236
 #define IDS_BACKUP_FAILED_PROMPT        41237 // Persistent key for "Don't ask again"
@@ -2067,7 +2049,6 @@
 #define IDS_TEMP_FILEERROR              42108
 #define IDS_SUGGEST_IGNOREEOL           42109 // Persistent key for "Don't ask again"
 #define IDS_INVALID_DIRECTORY           42110
-#define IDS_CANNOT_OPEN_BINARYFILE      42111
 #define IDS_CREATE_PAIR_FOLDER          42112 // Persistent key for "Don't ask again"
 #define IDS_MOVE_TO_NEXTFILE            42113 // Persistent key for "Don't ask again"
 #define IDS_MOVE_TO_PREVFILE            42114 // Persistent key for "Don't ask again"
@@ -2080,7 +2061,6 @@
 #define IDS_LOSSY_TRANSCODING_SECOND    42133
 #define IDS_LOSSY_TRANSCODING_THIRD     42134
 #define IDS_LOSSY_TRANSCODING_BOTH      42135
-#define IDS_LINEDIFF_NODIFF             42151
 #define IDS_LINEDIFF_NODIFF_CAPTION     42152
 #define IDS_NUM_REPLACED                42161 // Persistent key for "Don't ask again"
 #define IDS_EDIT_TEXT_NOT_FOUND         42162
@@ -2178,10 +2158,8 @@
 #define IDS_UNPACK_AUTO                 43498
 #define IDS_MESSAGEBOX_MESSAGE          43499
 #define IDS_MESSAGEBOX_ANSWER           43500
-#define IDS_NO_PREDIFFER                43501
 #define IDS_SUGGESTED_PLUGINS           43502
 #define IDS_NOT_SUGGESTED_PLUGINS       43503
-#define IDS_PRIVATEBUILD_FMT            43504
 #define IDS_PROJECT_ITEM                43505
 #define IDS_PROJECT_OPEN                43506
 #define IDS_PROJECT_LOAD                43507
@@ -2193,13 +2171,11 @@
 #define IDS_TITLE_PLUGINS_SETTINGS      43524
 #define IDS_NO_EDIT_SCRIPTS             43525
 #define IDS_ALLRIGHTS_RESERVED          43526
-#define IDS_NO_SCT_SCRIPTS              43541
 #define IDS_USERCHOICE_NONE             43542
 #define IDS_USERCHOICE_AUTOMATIC        43543
 #define IDS_CLOSE_LEFT_TABS             43544
 #define IDS_CLOSE_RIGHT_TABS            43545
 #define IDS_CLOSE_OTHER_TABS            43644
-#define IDS_TABBAR_AUTO_MAXWIDTH        43645
 #define IDS_CREATE_FOLDER               43657
 #define IDS_CREATE_FOLDER_ERROR         43658
 #define IDS_DIFF_ALGORITHM_DEFAULT      43700
@@ -2243,7 +2219,6 @@
 #define IDS_IMGCMP_STATUS_RC_FMT        44153
 #define IDS_IMGCMP_STATUS_FLIPPED_FMT   44154
 #define IDS_IMGCMP_STATUS_ROTATED_FMT   44155
-#define IDS_IMGCMP_REPORT_ALLPAGES      44156
 #define IDS_COMPARE_LARGE_FILES         44165 // Persistent key for "Don't ask again"
 #define IDS_OCRRESULT_TEXTONLY          44166
 #define IDS_OCRRESULT_POS_LINE          44167
@@ -2390,9 +2365,6 @@
 #define IDS_HILITE_SYNTAX_MODE_BUILT_IN_FIRST 44725
 #define IDS_HILITE_SYNTAX_MODE_TREE_SITTER_FIRST 44726
 #define IDS_HILITE_SYNTAX_MODE_TREE_SITTER_ONLY 44727
-#define IDS_MDIBUTTONS_AUTOHIDE         44730
-#define IDS_MDIBUTTONS_ALWAYSSHOW       44731
-#define IDS_MDIBUTTONS_ALWAYSHIDE       44732
 #define IDS_MERGE_RESULT_UNRESOLVED_CONFIRM_CLOSE 44733
 #define IDS_MERGE_RESULT_UNSAVED_CONFIRM_SAVE 44734
 #define IDS_MERGE_RESULT_CONFLICT_WHITESPACE 44736

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  ExConverter.cpp
  *
  * @brief Codepage converter using external libraries.
@@ -260,18 +260,6 @@ public:
 		return cpinfo;
 	}
 
-	bool getCodepageFromCharsetName(const String& sCharsetName, int& codepage)
-	{
-		MIMECSETINFO charsetInfo;
-		BSTR bstrCharsetName = SysAllocString(ucr::toUTF16(sCharsetName).c_str());
-		HRESULT hr = m_pmlang->GetCharsetInfo(bstrCharsetName, &charsetInfo);
-		SysFreeString(bstrCharsetName);
-		if (FAILED(hr))
-			return false;
-		codepage = charsetInfo.uiInternetEncoding;
-		return true;
-	}
-
 	bool getCodepageDescription(int codepage, String& sDescription)
 	{
 		wchar_t szDescription[256];
@@ -281,12 +269,6 @@ public:
 
 		sDescription = ucr::toTString(szDescription);
 		return true;
-	}
-
-	bool isValidCodepage(int codepage)
-	{
-		String sDesc;
-		return getCodepageDescription(codepage, sDesc);
 	}
 
 	bool getCodePageInfo(int codepage, CodePageInfo *pCodePageInfo)

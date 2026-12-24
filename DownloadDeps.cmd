@@ -12,15 +12,12 @@ set downloadsdir=%~dp0\build\DownloadDeps
 set urls_destdirs=^
 https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-x86.zip!Build\x86\Release ^
 https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-x64.zip!Build\X64\Release ^
-https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-ARM.zip!Build\ARM\Release ^
 https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-ARM64.zip!Build\ARM64\Release ^
 https://github.com/WinMerge/frhed/releases/download/0.10904.2017/frhed-0.10904.2017.22-x86.zip!Build\x86\Release ^
 https://github.com/WinMerge/frhed/releases/download/0.10904.2017/frhed-0.10904.2017.22-x64.zip!Build\x64\Release ^
-https://github.com/WinMerge/frhed/releases/download/0.10904.2017/frhed-0.10904.2017.22-ARM.zip!Build\ARM\Release ^
 https://github.com/WinMerge/frhed/releases/download/0.10904.2017/frhed-0.10904.2017.22-ARM64.zip!Build\ARM64\Release ^
 https://github.com/WinMerge/winimerge/releases/download/v1.0.60/winimerge-1.0.60-x86.zip!Build\x86\Release ^
 https://github.com/WinMerge/winimerge/releases/download/v1.0.60/winimerge-1.0.60-x64.zip!Build\x64\Release ^
-https://github.com/WinMerge/winimerge/releases/download/v1.0.60/winimerge-1.0.60-ARM.zip!Build\ARM\Release ^
 https://github.com/WinMerge/winimerge/releases/download/v1.0.60/winimerge-1.0.60-ARM64.zip!Build\ARM64\Release ^
 https://github.com/WinMerge/winwebdiff/releases/download/v1.0.21/winwebdiff-1.0.21-x86.zip!Build\x86\Release ^
 https://github.com/WinMerge/winwebdiff/releases/download/v1.0.21/winwebdiff-1.0.21-x64.zip!Build\x64\Release ^
@@ -30,7 +27,6 @@ https://github.com/WinMerge/darkmodelib/releases/download/v0.77.1/darkmodelib-0.
 https://github.com/WinMerge/darkmodelib/releases/download/v0.77.1/darkmodelib-0.77.1-ARM64.zip!Build\ARM64\Release ^
 https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-sitter-grammars-0.2.1-x86.zip!Build\x86\Release ^
 https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-sitter-grammars-0.2.1-x64.zip!Build\X64\Release ^
-https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-sitter-grammars-0.2.1-ARM.zip!Build\ARM\Release ^
 https://github.com/WinMerge/tree-sitter-grammars/releases/download/v0.2.1/tree-sitter-grammars-0.2.1-ARM64.zip!Build\ARM64\Release ^
 https://github.com/htacg/tidy-html5/releases/download/5.4.0/tidy-5.4.0-w32-mt-XP.zip!Build\tidy-html5 ^
 https://github.com/htacg/tidy-html5/archive/refs/tags/5.4.0.zip!Build\tidy-html5 ^
@@ -84,7 +80,7 @@ copy Build\msys2_tmp\usr\bin\re2c.exe Build\msys2\usr\bin\
 xcopy /s /y Build\msys2_tmp\usr\share\*.* Build\msys2\usr\share\
 rmdir /q /s Build\msys2_tmp\ > NUL 2> NUL
 
-for %%i in (x86 x64 ARM ARM64) do (
+for %%i in (x86 x64 ARM64) do (
   for %%j in (Release Debug Test) do (
     echo **** %%i %%j ****
     mkdir Build\%%i\%%j\Merge7z 2> NUL

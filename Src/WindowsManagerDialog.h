@@ -1,4 +1,4 @@
-// WindowsManagerDialog.h : header file
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ // WindowsManagerDialog.h : header file
 
 #pragma once
 
@@ -37,7 +37,6 @@ public:
 
 public:
 	void PopulateList();
-	void SetParentWnd(CWnd* pWnd);
 	CWnd* GetParentWnd() { return DYNAMIC_DOWNCAST(CWnd, m_pFrame); }
 	BOOL GetAutoCleanup() const { return m_bAutoCleanup; }
 	void SetAutoCleanup(const BOOL bSet) { m_bAutoCleanup = bSet; }

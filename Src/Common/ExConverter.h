@@ -1,4 +1,4 @@
-#pragma once
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ #pragma once
 
 #include "UnicodeString.h"
 #include <vector>
@@ -22,9 +22,7 @@ struct IExconverter
 	virtual void clearCookie() = 0;
 	virtual int detectInputCodepage(int autodetectType, int defcodepage, const char *data, size_t size) = 0;
 	virtual std::vector<CodePageInfo> enumCodePages() = 0;
-	virtual bool getCodepageFromCharsetName(const String& sCharsetName, int& codepage) = 0;
 	virtual bool getCodepageDescription(int codepage, String& sCharsetName) = 0;
-	virtual bool isValidCodepage(int codepage) = 0;
 	virtual bool getCodePageInfo(int codePage, CodePageInfo *pCodePageInfo) = 0;
 };
 

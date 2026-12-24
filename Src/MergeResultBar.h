@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MergeResultBar.h
  *
  * @brief Declaration of CMergeResultBar class
@@ -33,7 +33,6 @@ public:
 		CMergeDoc* pDoc = nullptr);
 
 	void SetFrameHwnd(HWND hwndFrame);
-	void SetCreateContext(CCreateContext* pContext);
 	void SetMergeDoc(CMergeDoc* pDoc);
 	void UpdateResources();
 	void UpdateConflictInfo(const String& sOutputPath, bool bModified, int nConflicts, int nUnresolved, int nWhiteSpaceOnly);

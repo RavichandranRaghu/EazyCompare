@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DirTravel.cpp
  *
  * @brief Implementation file for Directory traversal functions.
@@ -15,7 +15,6 @@
 #include "UnicodeString.h"
 #include "DirItem.h"
 #include "paths.h"
-#include "Win_VersionHelper.h"
 #include "DebugNew.h"
 
 using Poco::DirectoryIterator;
@@ -55,11 +54,7 @@ void LoadFiles(const String& sDir, DirItemArray* dirs, DirItemArray* files, cons
 	String sPattern = paths::ConcatPath(sDir, pattern);
 
 	WIN32_FIND_DATA ff;
-	HANDLE h;
-	if (IsWin7_OrGreater())	// (also 'Windows Server 2008 R2' and greater) for FindExInfoBasic and FIND_FIRST_EX_LARGE_FETCH
-		h = FindFirstFileEx(TFile(sPattern).wpath().c_str(), FindExInfoBasic, &ff, FindExSearchNameMatch, nullptr, FIND_FIRST_EX_LARGE_FETCH);
-	else
-		h = FindFirstFile(TFile(sPattern).wpath().c_str(), &ff);
+	const HANDLE h = FindFirstFileEx(TFile(sPattern).wpath().c_str(), FindExInfoBasic, &ff, FindExSearchNameMatch, nullptr, FIND_FIRST_EX_LARGE_FETCH);
 	if (h != INVALID_HANDLE_VALUE)
 	{
 		do

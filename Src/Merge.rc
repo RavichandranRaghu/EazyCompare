@@ -516,7 +516,6 @@ BEGIN
             MENUITEM SEPARATOR
             MENUITEM "Tile &Horizontally", ID_WINDOW_TILE_HORZ
             MENUITEM "Tile &Vertically", ID_WINDOW_TILE_VERT
-            MENUITEM "&Cascade", ID_WINDOW_CASCADE
         END
     END
     POPUP "&Tools"
@@ -741,7 +740,6 @@ BEGIN
             MENUITEM SEPARATOR
             MENUITEM "Tile &Horizontally", ID_WINDOW_TILE_HORZ
             MENUITEM "Tile &Vertically", ID_WINDOW_TILE_VERT
-            MENUITEM "&Cascade", ID_WINDOW_CASCADE
         END
     END
     POPUP "&Tools"
@@ -1175,7 +1173,6 @@ BEGIN
             MENUITEM SEPARATOR
             MENUITEM "Tile &Horizontally", ID_WINDOW_TILE_HORZ
             MENUITEM "Tile &Vertically", ID_WINDOW_TILE_VERT
-            MENUITEM "&Cascade", ID_WINDOW_CASCADE
         END
     END
     POPUP "&Tools"
@@ -1497,19 +1494,6 @@ BEGIN
     END
 END
 
-IDR_POPUP_NEW MENU
-BEGIN
-    POPUP "_POPUP_"
-    BEGIN
-        MENUITEM "&Text",                       ID_FILE_NEW
-        MENUITEM "T&able",                      ID_FILE_NEW_TABLE
-        MENUITEM "&Binary",                     ID_FILE_NEW_HEX
-        MENUITEM "&Image",                      ID_FILE_NEW_IMAGE
-        MENUITEM "&Webpage",                    ID_FILE_NEW_WEBPAGE
-        MENUITEM "&Folder",                     ID_FILE_NEW_FOLDER
-    END
-END
-
 IDR_POPUP_COMPARE MENU
 BEGIN
     POPUP "_POPUP_"
@@ -1520,14 +1504,6 @@ BEGIN
         MENUITEM "&Image",                      ID_MERGE_COMPARE_IMAGE
         MENUITEM "&Webpage",                    ID_MERGE_COMPARE_WEBPAGE
         MENUITEM "A&rchive",                    ID_MERGE_COMPARE_FOLDER
-    END
-END
-
-IDR_POPUP_OPEN MENU
-BEGIN
-    POPUP "_POPUP_"
-    BEGIN
-        MENUITEM "< Empty >",                   ID_NO_MRU
     END
 END
 
@@ -1546,22 +1522,6 @@ BEGIN
         MENUITEM "Open Pro&ject...\tCtrl+J",    ID_FILE_OPENPROJECT
         MENUITEM "&Load Project...",            ID_LOAD_PROJECT
         MENUITEM "Sa&ve Project...",            ID_SAVE_PROJECT
-    END
-END
-
-IDR_POPUP_SAVE MENU
-BEGIN
-    POPUP "_POPUP_"
-    BEGIN
-        MENUITEM "Save &Left",                  ID_FILE_SAVE_LEFT
-        MENUITEM "Save &Middle",                ID_FILE_SAVE_MIDDLE
-        MENUITEM "Save &Right",                 ID_FILE_SAVE_RIGHT
-        MENUITEM "&Save Merge Result",          ID_FILE_SAVE_MERGE_RESULT
-        MENUITEM SEPARATOR
-        MENUITEM "Save &Left As...",            ID_FILE_SAVEAS_LEFT
-        MENUITEM "Save &Middle As...",          ID_FILE_SAVEAS_MIDDLE
-        MENUITEM "Save &Right As...",           ID_FILE_SAVEAS_RIGHT
-        MENUITEM "Save Merge Result &As...",    ID_FILE_SAVEAS_MERGE_RESULT
     END
 END
 
@@ -1594,31 +1554,6 @@ BEGIN
         MENUITEM "Rectangle &Select",           ID_IMG_DRAGGINGMODE_RECTANGLE_SELECT
         MENUITEM SEPARATOR
         MENUITEM "S&hell Menu",                 ID_FILE_SHELLMENU
-    END
-END
-
-IDR_POPUP_WEBPAGE_COMPARE MENU
-BEGIN
-    POPUP "_POPUP_"
-    BEGIN
-        MENUITEM "&Screenshots",                ID_WEB_COMPARE_SCREENSHOTS
-        MENUITEM "&Full Size Screenshots",      ID_WEB_COMPARE_FULLSIZE_SCREENSHOTS
-        MENUITEM "&HTMLs",                      ID_WEB_COMPARE_HTMLS
-        MENUITEM "&Texts",                      ID_WEB_COMPARE_TEXTS
-        MENUITEM "&Resource Trees",             ID_WEB_COMPARE_RESOURCETREES
-    END
-END
-
-IDR_POPUP_WEBPAGE_SYNC_EVENTS MENU
-BEGIN
-    POPUP "_POPUP_"
-    BEGIN
-        MENUITEM "&Enabled",                    ID_WEB_SYNC_ENABLED
-        MENUITEM SEPARATOR
-        MENUITEM "&Scroll",                     ID_WEB_SYNC_SCROLL
-        MENUITEM "&Click",                      ID_WEB_SYNC_CLICK
-        MENUITEM "&Input",                      ID_WEB_SYNC_INPUT
-        MENUITEM "&Go Back/Forward",            ID_WEB_SYNC_GOBACKFORWARD
     END
 END
 
@@ -5258,14 +5193,11 @@ END
 // STATUS BAR : OTHER PANES (MOSTLY FOR EDITOR)
 STRINGTABLE
 BEGIN
-    IDS_LINE_STATUS_INFO_EOL "Ln: %s  Col: %d/%d  Ch: %d/%d  EOL: %s"
     IDS_EMPTY_LINE_STATUS_INFO "Line: %s"
     IDS_LINE_STATUS_INFO    "Ln: %s  Col: %d/%d  Ch: %d/%d"
     IDS_LINE_STATUS_INFO_SEL "  Sel: %d | %d"
     IDS_DIFF_NUMBER_STATUS_FMT "Difference %1 of %2"
     IDS_DIFF_NUMBER_STATUS_IGNORED_FMT "Diff. %1 of %2 (%3 ign.)"
-    IDS_NO_DIFF_SEL_FMT     "%1 Differences Found"
-    IDS_1_DIFF_FOUND        "1 Difference Found"
     IDS_DIFFS_FOUND_IGNORED_FMT "%1 Differences (%2 ign.)"
     IDS_1_DIFF_FOUND_IGNORED_FMT "1 Difference (%1 ign.)"
     IDS_NO_ERR_SEL_FMT      "%1 Errors Found"
@@ -5299,7 +5231,6 @@ BEGIN
     IDS_OPEN_MIDDLERIGHTINVALID 
                             "Middle (2nd) and Right (3rd) paths are invalid!"
     IDS_OPEN_ALLINVALID     "All paths are invalid!"
-    IDS_OPEN_UNPACKERDISABLED "Only enabled for file comparisons"
     IDS_OPEN_MISMATCH       "Cannot compare file and folder!"
     IDS_COLHDR_RECENT_COMPARISON
                             "Comparison"
@@ -5325,7 +5256,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_SAVE_AS_TITLE       "Save As"
-    IDS_SAVE_FMT            "Save changes to %1?"
     IDS_SAVEREADONLY_FMT    "%1 is read-only. Override? Or 'No' to save as new filename?"
     IDS_ERROR_BACKUP        "Error backing up file"
     IDS_BACKUP_FAILED_PROMPT 
@@ -5755,7 +5685,6 @@ BEGIN
     IDS_TEMP_FILEERROR      "Could not create temporary files. Check your temporary path settings."
     IDS_SUGGEST_IGNOREEOL   "Files use different EOL.\n\nTreat all EOL as equivalent?\n\nSet 'Ignore EOL differences (Windows/Unix/Mac)' in Compare section of Options."
     IDS_INVALID_DIRECTORY   "Selected folder is invalid."
-    IDS_CANNOT_OPEN_BINARYFILE "Cannot open a binary file in Editor."
     IDS_CREATE_PAIR_FOLDER  "Create matching folder:\n%1\non the other side and open?"
     IDS_CONFIRM_COPY_ALL_DIFFS "Copy all differences to other file?"
 END
@@ -5788,7 +5717,6 @@ END
 // EDITOR : SHOW LINE DIFF
 STRINGTABLE
 BEGIN
-    IDS_LINEDIFF_NODIFF     "No difference"
     IDS_LINEDIFF_NODIFF_CAPTION "Line difference"
 END
 
@@ -5970,7 +5898,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_UNPACK_AUTO         "Adapted unpacker applied to both files (one needs extension)."
-    IDS_NO_PREDIFFER        "No Prediffer (Normal)"
     IDS_SUGGESTED_PLUGINS   "Suggested Plugins"
     IDS_NOT_SUGGESTED_PLUGINS "All Plugins"
 END
@@ -5978,7 +5905,6 @@ END
 // HELP MENU
 STRINGTABLE
 BEGIN
-    IDS_PRIVATEBUILD_FMT    "Private Build: %1"
     IDS_ALLRIGHTS_RESERVED  " - All rights reserved."
 END
 
@@ -5987,7 +5913,6 @@ STRINGTABLE
 BEGIN
     IDS_TITLE_PLUGINS_SETTINGS "Plugin Settings"
     IDS_NO_EDIT_SCRIPTS     "< Empty >"
-    IDS_NO_SCT_SCRIPTS      "WSH not found - .sct scripts disabled"
     IDS_USERCHOICE_NONE     "<None>"
     IDS_USERCHOICE_AUTOMATIC "<Automatic>"
 END
@@ -6084,7 +6009,6 @@ BEGIN
     IDS_CLOSE_LEFT_TABS     "Close &Left Tabs"
     IDS_CLOSE_RIGHT_TABS    "Close R&ight Tabs"
     IDS_CLOSE_OTHER_TABS    "Close &Other Tabs"
-    IDS_TABBAR_AUTO_MAXWIDTH "Enable &Auto Max Width"
 END
 
 STRINGTABLE
@@ -6178,7 +6102,6 @@ BEGIN
     IDS_IMGCMP_STATUS_RC_FMT "Rc: (%d, %d)  "
     IDS_IMGCMP_STATUS_FLIPPED_FMT "Flipped: %s  "
     IDS_IMGCMP_STATUS_ROTATED_FMT "Rotated: %d  "
-    IDS_IMGCMP_REPORT_ALLPAGES "All pages"
 END
 
 STRINGTABLE
@@ -6422,13 +6345,6 @@ BEGIN
     IDS_HILITE_SYNTAX_MODE_BUILT_IN_FIRST "Built-in first"
     IDS_HILITE_SYNTAX_MODE_TREE_SITTER_FIRST "Tree-sitter first"
     IDS_HILITE_SYNTAX_MODE_TREE_SITTER_ONLY "Tree-sitter only"
-END
-
-STRINGTABLE
-BEGIN
-    IDS_MDIBUTTONS_AUTOHIDE          "&Auto-hide MDI buttons"
-    IDS_MDIBUTTONS_ALWAYSSHOW        "Always &show MDI buttons"
-    IDS_MDIBUTTONS_ALWAYSHIDE        "Always &hide MDI buttons"
 END
 
 STRINGTABLE

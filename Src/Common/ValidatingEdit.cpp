@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  ValidatingEdit.cpp
  *
  * @brief Implementation file for CValidatingEdit
@@ -59,13 +59,6 @@ void CValidatingEdit::SetBackColor(COLORREF color)
 	m_errorColor = color;
 	m_errorBrush.DeleteObject();
 	m_errorBrush.CreateSolidBrush(m_errorColor);
-}
-
-void CValidatingEdit::SetAppliedColor(COLORREF color)
-{
-	m_appliedColor = color;
-	m_appliedBrush.DeleteObject();
-	m_appliedBrush.CreateSolidBrush(m_appliedColor);
 }
 
 void CValidatingEdit::SetApplied(bool applied)

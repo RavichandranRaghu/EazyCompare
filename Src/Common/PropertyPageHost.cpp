@@ -349,22 +349,6 @@ int CPropertyPageHost::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	return 0;
 }
 
-CString CPropertyPageHost::GetPageTitle(int nIndex)
-{
-	if (nIndex < 0 || nIndex > m_aPages.GetSize())
-		return _T("");
-
-	return m_aPages[nIndex].sTitle;
-}
-
-DWORD CPropertyPageHost::GetPageItemData(int nIndex)
-{
-	if (nIndex < 0 || nIndex > m_aPages.GetSize())
-		return 0;
-
-	return m_aPages[nIndex].dwItemData;
-}
-
 CPropertyPage* CPropertyPageHost::GetPage(int nIndex)
 {
 	if (nIndex < 0 || nIndex > m_aPages.GetSize())

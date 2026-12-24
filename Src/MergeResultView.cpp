@@ -574,15 +574,6 @@ void CMergeResultView::GetSelectedDiffs(int& firstDiff, int& lastDiff)
 	}
 }
 
-/**
- * @brief Is the hosting bar visible?
- */
-bool CMergeResultView::IsResultPaneVisible() const
-{
-	const CWnd* pParent = GetParent();
-	return pParent != nullptr && !!pParent->IsWindowVisible();
-}
-
 void CMergeResultView::UpdateStatusbar()
 {
 	OnUpdateCaret();

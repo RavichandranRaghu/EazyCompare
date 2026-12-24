@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  *  @file VersionInfo.cpp
  *
  *  @brief Implementation of CVersionInfo class
@@ -129,19 +129,6 @@ static String MakeVersionString(DWORD hi, DWORD lo)
 	}
 	String sver(ver);
 	return sver;
-}
-
-/** 
- * @brief Return numeric product's version number.
- * This function returns version number given as a number in version info.
- * @return Product's version number as string.
- */
-String CVersionInfo::GetFixedProductVersion()
-{
-	if (!m_bVersionFound)
-		return _T("");
-	return MakeVersionString(m_FixedFileInfo.dwProductVersionMS
-		, m_FixedFileInfo.dwProductVersionLS);
 }
 
 /** 

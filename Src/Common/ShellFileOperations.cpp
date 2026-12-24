@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * @file  ShellFileOperations.cpp
  *
@@ -55,16 +55,6 @@ void ShellFileOperations::AddSourceAndDestination(const String &source,
 void ShellFileOperations::AddSource(const String &source)
 {
 	m_sources.push_back(source);
-	m_bOneToOneMapping = false;
-}
-
-/**
- * @brief Add destination path.
- * @param [in] destination Destination path.
- */
-void ShellFileOperations::SetDestination(const String &destination)
-{
-	m_destinations.push_back(destination);
 	m_bOneToOneMapping = false;
 }
 

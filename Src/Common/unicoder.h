@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  *  @file   unicoder.h
  *  @author Perry Rapp, Creator, 2003-2004
  *  @date   Created: 2003-10
@@ -83,7 +83,6 @@ size_t Utf8len_of_string(const C* text, size_t size)
 }
 size_t stringlen_of_utf8(const char* text, size_t size);
 unsigned GetUtf8Char(unsigned char * str);
-int to_utf8_advance(unsigned u, unsigned char * &lpd);
 void maketchar(String & ch, unsigned unich, bool & lossy);
 int writeBom(void* dest, UNICODESET unicoding);
 int getBomSize(UNICODESET unicoding);

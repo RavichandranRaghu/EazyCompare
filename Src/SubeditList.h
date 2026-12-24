@@ -1,4 +1,4 @@
-#if !defined(AFX_SUBEDITLIST_H__335134F3_37B4_4739_AC9B_4AFB32C37E60__INCLUDED_)
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ #if !defined(AFX_SUBEDITLIST_H__335134F3_37B4_4739_AC9B_4AFB32C37E60__INCLUDED_)
 #define AFX_SUBEDITLIST_H__335134F3_37B4_4739_AC9B_4AFB32C37E60__INCLUDED_
 
 #if _MSC_VER > 1000
@@ -120,7 +120,6 @@ public:
 	EditStyle GetEditStyle(int nCol) const;
 	void SetEditStyle(int nCol, EditStyle style);
 	int GetLimitTextSize(int nCol) const;
-	void SetLimitTextSize(int nCol, int nLimitTextSize);
 	String GetDropListFixedPattern(int nItem, int nSubItem) const;
 	void SetDropListFixedPattern(int nItem, int nSubItem, const String& fixedPattern);
 	std::vector<String> GetDropdownList(int nItem, int nSubItem) const;

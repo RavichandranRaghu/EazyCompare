@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  SysColorHook.cpp
  *
  * @brief Provides functionality to hook the GetSysColor() API and return custom colors.
@@ -46,13 +46,6 @@ HBRUSH __stdcall MyGetSysColorBrush(int nIndex)
 	if (nIndex < 0 || nIndex >= static_cast<int>(std::size(g_syscolor)))
 		return 0;
 	return g_syscolor[nIndex].brush;
-}
-
-bool IsCustomSysColor(int nIndex)
-{
-	if (nIndex < 0 || nIndex >= static_cast<int>(std::size(g_syscolor)))
-		return false;
-	return g_syscolor[nIndex].isCustom;
 }
 
 size_t GetSysColorCount()

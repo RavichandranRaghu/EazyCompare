@@ -1,4 +1,4 @@
-#pragma once
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ #pragma once
 
 #include "UnicodeString.h"
 #include "I18n.h"
@@ -19,8 +19,6 @@ struct AboutInfo
 String GetSysError(int nerr = -1);
 
 COptionsMgr * GetOptionsMgr();
-void LogErrorString(const String& sz);
-void LogErrorStringUTF8(const std::string& sz);
 void AppErrorMessageBox(const String& msg);
 void* AppGetMainHWND();
 

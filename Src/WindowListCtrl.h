@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file WindowListCtrl.h
  * @brief Declaration of CWindowListCtrl class for displaying a list of windows with checkboxes.
  */
@@ -26,7 +26,6 @@ public:
 	CImageList& GetImageList() { return m_imageList; }
 	void SetItems(const std::vector<Item>& items);
 	std::vector<uintptr_t> GetCheckedData() const;
-	std::vector<bool> GetChecked() const;
 
 protected:
 	virtual BOOL PreTranslateMessage(MSG* pMsg);

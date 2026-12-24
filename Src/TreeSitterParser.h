@@ -184,17 +184,6 @@ public:
 	/** @brief Check if a language is set. */
 	bool HasLanguage() const { return m_pLang != nullptr; }
 
-	/**
-	 * @brief Get the node type name at a specific position.
-	 * @param nLineIndex  Zero-based line index.
-	 * @param nCharPos    Zero-based character position in line.
-	 * @return Node type name (e.g. "comment", "string_literal"), or empty string.
-	 * 
-	 * This is used by TreeSitterHighlightService to determine if a position
-	 * is within a comment or string for filtering purposes.
-	 */
-	String GetNodeTypeAt(int nLineIndex, int nCharPos);
-
 	bool FindDefinition(int nLineIndex, int nCharPos, int& nDefLine, int& nDefChar);
 
 private:

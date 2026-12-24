@@ -37,7 +37,6 @@
 #include "MergeAppCOMClass.h"
 #include "BCMenu.h"
 #include "LanguageSelect.h"
-#include "Win_VersionHelper.h"
 #include "OptionsProject.h"
 #include "Merge7zFormatMergePluginImpl.h"
 #include "DarkModeLib.h"
@@ -221,13 +220,6 @@ BOOL COpenView::PreCreateWindow(CREATESTRUCT& cs)
 
 void COpenView::OnInitialUpdate()
 {
-	if (!IsVista_OrGreater())
-	{
-		// fallback for XP 
-		for (int id : { IDC_OPTIONS, ID_SAVE_PROJECT, IDOK, IDC_SELECT_FILTER, IDC_PATH0_BUTTON, IDC_PATH1_BUTTON, IDC_PATH2_BUTTON })
-			SendDlgItemMessage(id, BM_SETSTYLE, BS_PUSHBUTTON, TRUE);
-	}
-
 	m_sizeOrig = GetTotalSize();
 
 	I18n::TranslateDialog(m_hWnd);
@@ -479,7 +471,7 @@ void COpenView::OnPaint()
 	CRect rcGrip = rc;
 	rcGrip.left = rc.right - GetSystemMetrics(SM_CXVSCROLL);
 	rcGrip.top = rc.bottom - GetSystemMetrics(SM_CYHSCROLL);
-	if (IsVista_OrGreater() && m_hTheme == nullptr && IsThemeActive())
+	if (m_hTheme == nullptr && IsThemeActive())
 	{
 		m_hTheme = OpenThemeData(m_hWnd, WC_SCROLLBAR);
 	}

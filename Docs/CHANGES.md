@@ -35,5 +35,6 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - **Help > Check for Updates...** downloads a newer version from GitHub, checks it and installs it after a restart, with the progress in a line beside the menu
 - F1 opens the right part of our own user guide
 - Differences are updated while you type
+- Parts of WinMerge that are not used any more are removed: code for Windows XP to 8 and 32-bit ARM, old project files, pictures, menus and texts
 - The question to reload a file that another program changed comes once for each change
 - All icons are drawn again in one light, rounded style, with light and dark versions; menus use the same sharp pictures as the toolbars

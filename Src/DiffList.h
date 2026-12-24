@@ -122,7 +122,6 @@ public:
 	DiffCounts GetDiffCounts(int currentDiff) const;
 	void AddDiff(const DIFFRANGE & di);
 	bool IsDiffSignificant(int nDiff) const;
-	int GetSignificantIndex(int nDiff) const;
 	int GetDiffFromSignificantIndex(int nSignificantIndex) const;
 	bool GetDiff(int nDiff, DIFFRANGE & di) const;
 	bool SetDiff(int nDiff, const DIFFRANGE & di);
@@ -138,8 +137,6 @@ public:
 	int NextSignificantDiff(int nDiff) const;
 	int PrevSignificantDiff(int nDiff) const;
 	int LastSignificantDiff() const;
-	const DIFFRANGE * FirstSignificantDiffRange() const;
-	const DIFFRANGE * LastSignificantDiffRange() const;
 	int PrevSignificant3wayDiffFromLine(int nLine, int nDiffType) const;
 	int NextSignificant3wayDiffFromLine(int nLine, int nDiffType) const;
 	int FirstSignificant3wayDiff(int nDiffType) const;
