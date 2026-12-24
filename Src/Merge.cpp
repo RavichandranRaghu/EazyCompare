@@ -414,6 +414,7 @@ BOOL CMergeApp::InitInstance()
 		DarkMode::initDarkMode();
 		DarkMode::setDarkModeConfigEx(static_cast<unsigned>(dmType));
 		DarkMode::setDefaultColors(true);
+		WindowBorder::SoftenDarkEdges();
 	}
 #endif
 

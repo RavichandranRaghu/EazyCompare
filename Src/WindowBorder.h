@@ -17,4 +17,9 @@ void Install();
 void Update(HWND hWnd);
 void Uninstall();
 
+/** @brief Color of the thin lines between areas: just visible in each theme. */
+COLORREF GetLineColor();
+/** @brief Use soft borders for buttons and fields in the dark theme. Call after the dark colors were set. */
+void SoftenDarkEdges();
+
 }

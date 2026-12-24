@@ -17,6 +17,7 @@
 #include "DarkModeLib.h"
 #include "UniFile.h"
 #include "paths.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -97,7 +98,7 @@ BOOL CDiffListBar::OnEraseBkgnd(CDC* pDC)
 {
 	CRect rc;
 	GetClientRect(&rc);
-	pDC->FillSolidRect(0, 0, rc.right, 1, GetSysColor(COLOR_3DSHADOW));
+	pDC->FillSolidRect(0, 0, rc.right, 1, WindowBorder::GetLineColor());
 	return TRUE;
 }
 

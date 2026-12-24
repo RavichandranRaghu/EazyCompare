@@ -1646,6 +1646,7 @@ void CMainFrame::OnOptions()
 		{
 			DarkMode::setDarkModeConfigEx(static_cast<UINT>(dmTypeNew));
 			DarkMode::setDefaultColors(true);
+			WindowBorder::SoftenDarkEdges();
 			DarkMode::setDarkTitleBarEx(m_hWnd, true);
 			CMergeApp::ReloadCustomSysColors();
 			AfxGetMainWnd()->SendMessage(WM_SYSCOLORCHANGE);
@@ -1724,6 +1725,8 @@ static void AppendComparisonCommandLineParams(
 		params += _T("/prediffer \"") + pipeline + _T("\" ");
 	}
 }
+
+static LRESULT CALLBACK LightDividersProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR nId, DWORD_PTR);
 
 static bool AddToRecentDocs(const PathContext& paths,
 	const unsigned flags[], const String desc[],
@@ -3331,6 +3334,7 @@ BOOL CMainFrame::CreateToolbar()
 	m_wndToolBar.SetBarStyle(m_wndToolBar.GetBarStyle() |
 		CBRS_FLYBY | CBRS_SIZE_DYNAMIC);
 	m_wndToolBar.GetToolBarCtrl().SetExtendedStyle(TBSTYLE_EX_DRAWDDARROWS);
+	SetWindowSubclass(m_wndToolBar.m_hWnd, LightDividersProc, 1, 0);
 	NONCLIENTMETRICS ncm{ sizeof ncm };
 	if (SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof ncm, &ncm, 0) && m_fontToolbar.CreateFontIndirect(&ncm.lfMenuFont))
 		m_wndToolBar.SetFont(&m_fontToolbar);
@@ -3903,6 +3907,36 @@ void CMainFrame::OnPluginsList()
 {
 	PluginsListDlg dlg;
 	dlg.DoModal();
+}
+
+/** @brief Draw thin, short dividers in the toolbar instead of the dark ones of Windows. */
+static LRESULT CALLBACK LightDividersProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR nId, DWORD_PTR)
+{
+	const LRESULT result = DefSubclassProc(hWnd, message, wParam, lParam);
+	if (message == WM_NCDESTROY)
+		RemoveWindowSubclass(hWnd, LightDividersProc, nId);
+	if (message != WM_PAINT && message != WM_PRINTCLIENT)
+		return result;
+	const HDC hdc = message == WM_PRINTCLIENT ? reinterpret_cast<HDC>(wParam) : ::GetDC(hWnd);
+	if (hdc == nullptr)
+		return result;
+	CDC& dc = *CDC::FromHandle(hdc);
+	const int nCount = static_cast<int>(::SendMessage(hWnd, TB_BUTTONCOUNT, 0, 0));
+	for (int i = 0; i < nCount; ++i)
+	{
+		TBBUTTON button{};
+		CRect rc;
+		if (!::SendMessage(hWnd, TB_GETBUTTON, i, reinterpret_cast<LPARAM>(&button)) || (button.fsStyle & BTNS_SEP) == 0 || (button.fsState & TBSTATE_HIDDEN) != 0 ||
+			!::SendMessage(hWnd, TB_GETITEMRECT, i, reinterpret_cast<LPARAM>(&rc)))
+			continue;
+		const COLORREF clrBack = dc.GetPixel(rc.left, rc.top);
+		if (clrBack != CLR_INVALID)
+			dc.FillSolidRect(&rc, clrBack);
+		dc.FillSolidRect(rc.CenterPoint().x, rc.top + rc.Height() / 5, 1, rc.Height() * 3 / 5, WindowBorder::GetLineColor());
+	}
+	if (message == WM_PAINT)
+		::ReleaseDC(hWnd, hdc);
+	return result;
 }
 
 void CMainFrame::OnMenubarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult)
@@ -5691,6 +5725,7 @@ void CMainFrame::ReloadTheme()
 
 	DarkMode::setDarkModeConfigEx(static_cast<UINT>(dmTypeNew));
 	DarkMode::setDefaultColors(true);
+	WindowBorder::SoftenDarkEdges();
 	DarkMode::setDarkTitleBarEx(m_hWnd, true);
 	CMergeApp::ReloadCustomSysColors();
 
@@ -5713,7 +5748,9 @@ void CMainFrame::ReloadTheme()
 	LoadToolbarImages();
 	// Scroll bars and dialog bars of windows that are already open
 	EnumChildWindows(m_hWnd, [](HWND hWnd, LPARAM) -> BOOL {
-		if (dynamic_cast<CTrDialogBar*>(CWnd::FromHandlePermanent(hWnd)) != nullptr)
+		const CWnd* pWnd = CWnd::FromHandlePermanent(hWnd);
+		if (dynamic_cast<const CTrDialogBar*>(pWnd) != nullptr || dynamic_cast<const CHomeFrame*>(pWnd) != nullptr ||
+			dynamic_cast<const CSearchBar*>(pWnd) != nullptr || dynamic_cast<const CDiffListBar*>(pWnd) != nullptr)
 		{
 			DarkMode::setWindowCtlColorSubclass(hWnd);
 			DarkMode::setChildCtrlsSubclassAndThemeEx(hWnd, true, true);

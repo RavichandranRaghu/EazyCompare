@@ -76,6 +76,11 @@ namespace DarkMode
 	inline COLORREF (*getBackgroundColor)() = DummyGetBackgroundColor;
 	inline HBRUSH (*getDlgBackgroundBrush)() = DummyGetDlgBackgroundBrush;
 	inline LPCCHOOKPROC HookDlgProc = DummyHookDlgProc;
+	// Null if the library does not have them
+	inline COLORREF (*setEdgeColor)(COLORREF) = nullptr;
+	inline COLORREF (*setHotEdgeColor)(COLORREF) = nullptr;
+	inline COLORREF (*setDisabledEdgeColor)(COLORREF) = nullptr;
+	inline void (*updateThemeBrushesAndPens)() = nullptr;
 
 	inline bool LoadDarkModeDll(const wchar_t* dllName = L"darkmodelib\\darkmode.dll")
 	{
@@ -113,6 +118,10 @@ namespace DarkMode
 		LOAD_FN(getBackgroundColor);
 		LOAD_FN(getDlgBackgroundBrush);
 		LOAD_FN(HookDlgProc);
+		LOAD_FN(setEdgeColor);
+		LOAD_FN(setHotEdgeColor);
+		LOAD_FN(setDisabledEdgeColor);
+		LOAD_FN(updateThemeBrushesAndPens);
 		EazyCompareDarkMode::LoadFunc(hDll);
 
 #undef LOAD_FN

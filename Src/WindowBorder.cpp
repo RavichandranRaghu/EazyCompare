@@ -9,6 +9,8 @@
 #include "StdAfx.h"
 #include "WindowBorder.h"
 #include "EazyIcons.h"
+#include "cecolor.h"
+#include "DarkModeLib.h"
 #include <dwmapi.h>
 #include <utility>
 
@@ -23,15 +25,37 @@ namespace WindowBorder
 
 static HHOOK s_hHook = nullptr;
 
+static bool IsHighContrast()
+{
+	HIGHCONTRAST hc{ sizeof hc };
+	return SystemParametersInfo(SPI_GETHIGHCONTRAST, sizeof hc, &hc, 0) && (hc.dwFlags & HCF_HIGHCONTRASTON) != 0;
+}
+
+COLORREF GetLineColor()
+{
+	if (IsHighContrast())
+		return GetSysColor(COLOR_WINDOWTEXT);
+	return CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.12f);
+}
+
+void SoftenDarkEdges()
+{
+	if (!DarkMode::isEnabled() || !DarkMode::setEdgeColor || !DarkMode::setHotEdgeColor || !DarkMode::setDisabledEdgeColor || !DarkMode::updateThemeBrushesAndPens)
+		return;
+	DarkMode::setEdgeColor(RGB(70, 75, 80));
+	DarkMode::setHotEdgeColor(RGB(104, 112, 120));
+	DarkMode::setDisabledEdgeColor(RGB(54, 58, 62));
+	DarkMode::updateThemeBrushesAndPens();
+}
+
 void Update(HWND hWnd)
 {
 	if ((GetWindowLongPtr(hWnd, GWL_STYLE) & WS_CHILD) != 0)
 		return;
-	HIGHCONTRAST hc{ sizeof hc };
-	if (SystemParametersInfo(SPI_GETHIGHCONTRAST, sizeof hc, &hc, 0) && (hc.dwFlags & HCF_HIGHCONTRASTON) != 0)
+	if (IsHighContrast())
 		return;
 	constexpr DWORD BorderColor = 34; // DWMWA_BORDER_COLOR, Windows 11
-	const COLORREF color = EazyIcons::g_bDark ? RGB(112, 112, 112) : RGB(152, 152, 152);
+	const COLORREF color = EazyIcons::g_bDark ? RGB(84, 88, 92) : RGB(188, 188, 188);
 	DwmSetWindowAttribute(hWnd, BorderColor, &color, sizeof color);
 }
 

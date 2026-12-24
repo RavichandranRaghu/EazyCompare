@@ -18,6 +18,7 @@
 #include "cecolor.h"
 #include "paths.h"
 #include "utils/hqbitmap.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -417,7 +418,7 @@ void CHomeFrame::OnDrawItem(int nIDCtl, LPDRAWITEMSTRUCT pDraw)
 	const COLORREF clrWindow = GetSysColor(COLOR_WINDOW), clrHighlight = GetSysColor(COLOR_HIGHLIGHT);
 	const bool bPressed = (pDraw->itemState & ODS_SELECTED) != 0, bFocus = (pDraw->itemState & ODS_FOCUS) != 0;
 	pDC->FillSolidRect(&rc, CEColor::GetIntermediateColor(clrHighlight, clrWindow, bPressed ? 0.25f : bFocus ? 0.10f : 0.03f));
-	const COLORREF clrFrame = bFocus ? clrHighlight : CEColor::GetIntermediateColor(GetSysColor(COLOR_WINDOWTEXT), clrWindow, 0.2f);
+	const COLORREF clrFrame = bFocus ? clrHighlight : WindowBorder::GetLineColor();
 	pDC->Draw3dRect(&rc, clrFrame, clrFrame);
 	const int size = Scale(32);
 	if (m_icons.GetSafeHandle())

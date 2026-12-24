@@ -534,6 +534,8 @@ BEGIN
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
             MENUITEM "&Classic", ID_EAZY_KEYS_CLASSIC
+            MENUITEM SEPARATOR
+            MENUITEM "Show &List", ID_EAZY_SHORTCUT_LIST
         END
         MENUITEM SEPARATOR
         MENUITEM "&Filters...", ID_TOOLS_FILTERS
@@ -756,6 +758,8 @@ BEGIN
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
             MENUITEM "&Classic", ID_EAZY_KEYS_CLASSIC
+            MENUITEM SEPARATOR
+            MENUITEM "Show &List", ID_EAZY_SHORTCUT_LIST
         END
         MENUITEM SEPARATOR
         MENUITEM "&Filters...", ID_TOOLS_FILTERS
@@ -1187,6 +1191,8 @@ BEGIN
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
             MENUITEM "&Classic", ID_EAZY_KEYS_CLASSIC
+            MENUITEM SEPARATOR
+            MENUITEM "Show &List", ID_EAZY_SHORTCUT_LIST
         END
         MENUITEM SEPARATOR
         MENUITEM "&Filters...", ID_TOOLS_FILTERS
