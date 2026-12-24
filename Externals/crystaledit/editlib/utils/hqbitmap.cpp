@@ -102,7 +102,7 @@ bool LoadPngResourceToImageList(HINSTANCE hInstance, int nIDResource, int nIconC
 			{
 				BYTE* gp = grow + x * 4;
 				// On a dark window the disabled icons are darker instead of lighter
-				const BYTE gray = bDarkWindow ? static_cast<BYTE>((pb * 29 + pg * 150 + pr * 77) / 640) : static_cast<BYTE>(
+				const BYTE gray = bDarkWindow ? static_cast<BYTE>((pb * 29 + pg * 150 + pr * 77) / 400) : static_cast<BYTE>(
 					(static_cast<int>(0.114 * 256) * (((255 - pb) >> 1) + pb)
 						+ static_cast<int>(0.587 * 256) * (((255 - pg) >> 1) + pg)
 						+ static_cast<int>(0.299 * 256) * (((255 - pr) >> 1) + pr)) >> 8);

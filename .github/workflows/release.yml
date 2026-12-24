@@ -22,8 +22,9 @@ jobs:
     steps:
     - uses: actions/download-artifact@v8
       with:
-        name: EazyCompare-x64
+        pattern: EazyCompare-*
         path: packages
+        merge-multiple: true
     - name: Create the draft
       env:
         GH_TOKEN: ${{ github.token }}
@@ -31,9 +32,14 @@ jobs:
         TAG: ${{ github.ref_name }}
       run: |
         version="${TAG#eazy-v}"
-        if [ ! -f "packages/EazyCompare-$version-x64-Setup.exe" ]; then
-          echo "::error::The tag $TAG does not match the version in Version.h"
-          ls packages
-          exit 1
-        fi
+        for platform in x64 arm64 x86; do
+          for kind in Setup.exe Portable.zip; do
+            if [ ! -f "packages/EazyCompare-$version-$platform-$kind" ]; then
+              echo "::error::EazyCompare-$version-$platform-$kind is missing. Does the tag $TAG match the version in Version.h?"
+              ls packages
+              exit 1
+            fi
+          done
+        done
+        (cd packages && sha256sum --text *.exe *.zip > SHA256.txt)
         gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare $version" --generate-notes

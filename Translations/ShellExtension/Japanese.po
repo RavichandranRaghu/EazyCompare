@@ -18,53 +18,64 @@ msgstr ""
 "X-Generator: Poedit 3.0\n"
 
 #. AFX_TARG_*
-#: ShellExtension.rc:19
+#: ShellExtension.rc:20
 #, c-format
 msgid "AFX_TARG_ENU"
 msgstr "AFX_TARG_JPN"
 
 #. LANGUAGE, SUBLANGUAGE
-#: ShellExtension.rc:20
+#: ShellExtension.rc:21
 #, c-format
 msgid "LANG_ENGLISH, SUBLANG_ENGLISH_US"
 msgstr "LANG_JAPANESE, SUBLANG_DEFAULT"
 
-#: ShellExtension.rc:111
+#: ShellExtension.rc:112
 #, c-format
 msgid "ShellExtension"
 msgstr "ShellExtension"
 
-#: ShellExtension.rc:112
+#: ShellExtension.rc:113
 #, c-format
 msgid "Ea&zy Compare"
 msgstr "Ea&zy Compare"
 
-#: ShellExtension.rc:113
+#: ShellExtension.rc:114
 #, c-format
 msgid "Compare &As"
 msgstr "形式を指定して比較(&A)"
 
-#: ShellExtension.rc:114
+#: ShellExtension.rc:115
 #, c-format
 msgid "&Compare"
 msgstr "比較(&C)"
 
-#: ShellExtension.rc:115
-#, c-format
-msgid "Compare&..."
-msgstr "比較&..."
-
 #: ShellExtension.rc:116
 #, c-format
-msgid "Select &Left"
-msgstr "左側として選択(&L)"
+msgid "&Open in Eazy Compare"
+msgstr ""
 
 #: ShellExtension.rc:117
+#: ShellExtension.rc:119
 #, c-format
-msgid "Select &Middle"
-msgstr "中央として選択(&M)"
+msgid "Select &Left File to Compare"
+msgstr ""
 
 #: ShellExtension.rc:118
 #, c-format
-msgid "Re-select &Left"
-msgstr "左側として再選択(&L)"
+msgid "Select &Middle for 3-Way Compare"
+msgstr ""
+
+#: ShellExtension.rc:120
+#, c-format
+msgid "Select &Left Folder to Compare"
+msgstr ""
+
+#: ShellExtension.rc:121
+#, c-format
+msgid "&Compare with \"%s\""
+msgstr ""
+
+#: ShellExtension.rc:122
+#, c-format
+msgid "&Compare with \"%s\" and \"%s\""
+msgstr ""

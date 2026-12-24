@@ -22,7 +22,7 @@ If the problem is also in WinMerge, please tell the [WinMerge project](https://g
 
 ## Checking a download
 
-Each package comes with `SHA256.txt`. Compare it with the result of this command:
+Each version comes with `SHA256.txt`, which lists all its installers and ZIPs. Compare the line of your file with the result of this command, with the name of your file:
 
 ```powershell
 Get-FileHash .\EazyCompare-1.0.0-x64-Setup.exe

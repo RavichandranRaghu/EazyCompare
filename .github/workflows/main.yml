@@ -28,8 +28,15 @@ jobs:
       run: ./Testing/CheckRepoRules.ps1
 
   build:
-    name: Build, test and package
+    name: Build and package (${{ matrix.name }})
     runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { name: x64, platform: x64 }
+        - { name: arm64, platform: ARM64 }
+        - { name: x86, platform: x86 }
     steps:
     - name: Configure Git for long paths
       run: git config --global core.longpaths true
@@ -50,26 +57,72 @@ jobs:
     - name: Get helper programs
       run: .\DownloadDeps.cmd
 
+    # WinMerge builds the 32-bit version with older tools for Windows XP. All our versions use the same tools.
     - name: Build
       run: |
         $env:PATH = "$PWD;$env:PATH"
-        msbuild EazyCompare.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
+        $options = '/t:Build', '/p:Configuration=Release', '/p:PlatformToolset=v143', '/p:WindowsTargetPlatformVersion=10.0', '/m', '/v:m', '/nologo'
+        msbuild EazyCompare.sln $options /p:Platform=${{ matrix.platform }}
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
+        msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj $options /p:Platform=${{ matrix.platform == 'x86' && 'Win32' || matrix.platform }}
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        if ('${{ matrix.name }}' -ne 'x86') {
+          msbuild ShellExtension\EazyCompareContextMenu\EazyCompareContextMenu.vcxproj $options /p:Platform=${{ matrix.platform }} /p:SolutionDir=$PWD\ShellExtension\
+        }
 
+    # The ARM64 tests cannot run on this computer, see the next job
     - name: Test
+      if: matrix.name != 'arm64'
       working-directory: Testing/GoogleTest/UnitTests
       run: .\UnitTests.exe --gtest_brief=1
 
+    - name: Keep the ARM64 tests
+      if: matrix.name == 'arm64'
+      uses: actions/upload-artifact@v7
+      with:
+        name: tests-arm64
+        if-no-files-found: error
+        retention-days: 3
+        path: Testing/GoogleTest/UnitTests/UnitTests.exe
+
     - name: Make installer and portable ZIP
-      run: .\Installer\EazyCompare\MakePackage.ps1
+      run: .\Installer\EazyCompare\MakePackage.ps1 -Platform ${{ matrix.name }}
 
     - name: Upload packages
       uses: actions/upload-artifact@v7
       with:
-        name: EazyCompare-x64
+        name: EazyCompare-${{ matrix.name }}
         if-no-files-found: error
         path: |
           Build/EazyCompare/*.zip
           Build/EazyCompare/*.exe
-          Build/EazyCompare/SHA256.txt
+
+  test-arm64:
+    name: Test (arm64)
+    needs: build
+    runs-on: windows-11-arm
+    steps:
+    - name: Configure Git for long paths
+      run: git config --global core.longpaths true
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
+      with:
+        name: tests-arm64
+        path: Testing/GoogleTest/UnitTests
+    - uses: actions/download-artifact@v8
+      with:
+        name: EazyCompare-arm64
+        path: packages
+    - name: Test
+      working-directory: Testing/GoogleTest/UnitTests
+      run: .\UnitTests.exe --gtest_brief=1
+    - name: Start the program
+      run: |
+        Expand-Archive (Get-Item packages/*Portable.zip) program
+        $program = Start-Process (Get-Item program/EazyCompare/EazyCompare.exe) -PassThru
+        Start-Sleep 15
+        if ($program.HasExited) { throw "The program closed itself with code $($program.ExitCode)" }
+        $program.Refresh()
+        "Window: $($program.MainWindowTitle)"
+        if (-not $program.MainWindowHandle) { throw 'The program has no window' }
+        Stop-Process -Id $program.Id

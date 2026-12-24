@@ -335,7 +335,7 @@ void CFolderSyncDlg::OnGetDispInfo(NMHDR* pNMHDR, LRESULT* pResult)
 	{
 		item.iImage = entry.result == Result::Failed ? EazyIcons::StateError :
 			entry.action == Action::CopyRight ? EazyIcons::CopyRight : entry.action == Action::CopyLeft ? EazyIcons::CopyLeft :
-			entry.action != Action::None ? EazyIcons::Delete : entry.reason == Reason::Same ? EazyIcons::StateSame : EazyIcons::StateMinor;
+			entry.action != Action::None ? EazyIcons::Delete : entry.reason == Reason::Same ? EazyIcons::StateSame : I_IMAGENONE;
 	}
 }
 

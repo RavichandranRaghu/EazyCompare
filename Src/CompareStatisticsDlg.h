@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * @file  CompareStatisticsDlg.h
  *
@@ -21,6 +21,7 @@ class CompareStatisticsDlg : public CTrDialog
 
 public:
 	explicit CompareStatisticsDlg(const CompareStats * pStats, CWnd* pParent = nullptr);   // standard constructor
+	~CompareStatisticsDlg();
 
 // Dialog Data
 	//{{AFX_DATA(CompareStatisticsDlg)
@@ -37,4 +38,5 @@ protected:
 // Implementation data
 private:
 	const CompareStats * m_pCompareStats; /**< Compare statistics structure. */
+	std::vector<HICON> m_icons; /**< Icons of the window, destroyed with it. */
 };

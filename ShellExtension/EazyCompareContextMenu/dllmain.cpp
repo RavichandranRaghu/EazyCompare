@@ -185,74 +185,6 @@ protected:
     ComPtr<IUnknown> m_site;
 };
 
-class SubExplorerCommandHandler final : public EazyCompareExplorerCommandBase
-{
-public:
-    SubExplorerCommandHandler(EazyCompareContextMenu *pContextMenu, const MenuItem& menuItem)
-        : EazyCompareExplorerCommandBase(pContextMenu)
-        , m_menuItem(menuItem)
-    {
-    }
-    const wchar_t* Title() override
-    {
-        return m_menuItem.text.c_str();
-    }
-    const int IconId(_In_opt_ IShellItemArray* selection) override
-    {
-        return m_menuItem.icon;
-    }
-    const int Verb() override
-    {
-        return m_menuItem.verb;
-    }
-    const EXPCMDSTATE State(_In_opt_ IShellItemArray* selection) override
-    {
-        return m_menuItem.enabled ? ECS_ENABLED : ECS_DISABLED;
-    }
-private:
-    MenuItem m_menuItem;
-};
-
-class EnumCommands : public RuntimeClass<RuntimeClassFlags<WinRtClassicComMix>, IEnumExplorerCommand>
-{
-public:
-    explicit EnumCommands(EazyCompareContextMenu* pContextMenu)
-    {
-        for (auto& menuItem : pContextMenu->GetMenuItemList())
-            m_commands.push_back(Make<SubExplorerCommandHandler>(pContextMenu, menuItem));
-        m_current = m_commands.cbegin();
-    }
-
-    // IEnumExplorerCommand
-    IFACEMETHODIMP Next(ULONG celt, __out_ecount_part(celt, *pceltFetched) IExplorerCommand** apUICommand, __out_opt ULONG* pceltFetched)
-    {
-        ULONG fetched{ 0 };
-        wil::assign_to_opt_param(pceltFetched, 0ul);
-
-        for (ULONG i = 0; (i < celt) && (m_current != m_commands.cend()); i++)
-        {
-            m_current->CopyTo(&apUICommand[0]);
-            m_current++;
-            fetched++;
-        }
-
-        wil::assign_to_opt_param(pceltFetched, fetched);
-        return (fetched == celt) ? S_OK : S_FALSE;
-    }
-
-    IFACEMETHODIMP Skip(ULONG /*celt*/) { return E_NOTIMPL; }
-    IFACEMETHODIMP Reset()
-    {
-        m_current = m_commands.cbegin();
-        return S_OK;
-    }
-    IFACEMETHODIMP Clone(__deref_out IEnumExplorerCommand** ppenum) { *ppenum = nullptr; return E_NOTIMPL; }
-
-private:
-    std::vector<ComPtr<IExplorerCommand>> m_commands;
-    std::vector<ComPtr<IExplorerCommand>>::const_iterator m_current;
-};
-
 class __declspec(uuid("90340779-F37E-468E-9728-A2593498ED32")) EazyCompareFileDirExplorerCommandHandler : public EazyCompareExplorerCommandBase
 {
 public:
@@ -261,7 +193,24 @@ public:
         , EazyCompareExplorerCommandBase(&m_contextMenu)
     {
     }
-    const wchar_t* Title() override { return L"Win&Merge"; }
+    // Windows 11 shows one line for each program. It is the next step: select the left side, or compare with it.
+    // Windows can ask for the title before the state, so the selection is read here too.
+    IFACEMETHODIMP GetTitle(_In_opt_ IShellItemArray* items, _Outptr_result_nullonfailure_ PWSTR* name)
+    {
+        *name = nullptr;
+        m_contextMenu.UpdateMenuState(GetPaths(items));
+        const auto list = m_contextMenu.GetMenuItemList();
+        std::wstring title = list.empty() ? L"Eazy Compare" : list[0].text;
+        // This menu has no underlined letters. A name with && keeps one &.
+        for (size_t pos = 0; (pos = title.find(L'&', pos)) != std::wstring::npos; )
+        {
+            title.erase(pos, 1);
+            if (pos < title.length() && title[pos] == L'&')
+                ++pos;
+        }
+        return SHStrDupW(title.c_str(), name);
+    }
+    const wchar_t* Title() override { return L"Eazy Compare"; }
     const int IconId(_In_opt_ IShellItemArray* selection) override
     {
         auto paths = GetPaths(selection);
@@ -269,15 +218,10 @@ public:
             return IDI_EAZYCOMPAREDIR;
         return IDI_EAZYCOMPARE;
     }
-    const int Verb() override { return EazyCompareContextMenu::CMD_COMPARE; }
-    const EXPCMDFLAGS Flags() override
+    const int Verb() override
     {
-        if ((m_contextMenu.GetContextMenuEnabled() & (EazyCompareContextMenu::EXT_ENABLED | EazyCompareContextMenu::EXT_ADVANCED))
-            == (EazyCompareContextMenu::EXT_ENABLED | EazyCompareContextMenu::EXT_ADVANCED) &&
-            (m_contextMenu.GetMenuItemList().size() > 1 || m_contextMenu.GetPaths().size() == 0))
-            return ECF_HASSUBCOMMANDS;
-        else
-            return ECF_DEFAULT;
+        const auto list = m_contextMenu.GetMenuItemList();
+        return list.empty() ? EazyCompareContextMenu::CMD_COMPARE : list[0].verb;
     }
     const EXPCMDSTATE State(_In_opt_ IShellItemArray* selection) override
     {
@@ -290,12 +234,6 @@ public:
             return ECS_HIDDEN;
         }
         return ECS_ENABLED;
-    }
-    IFACEMETHODIMP EnumSubCommands(_COM_Outptr_ IEnumExplorerCommand** enumCommands)
-    {
-        *enumCommands = nullptr;
-        auto e = Make<EnumCommands>(&m_contextMenu);
-        return e->QueryInterface(IID_PPV_ARGS(enumCommands));
     }
 private:
     EazyCompareContextMenu m_contextMenu;

@@ -14,6 +14,7 @@
 #define IDS_RESELECT_LEFT               108
 #define IDS_COMPARE_WITH                109
 #define IDS_COMPARE_WITH_TWO            110
+#define IDS_SELECT_LEFT_FOLDER          111
 #define IDI_EAZYCOMPARE                    208
 #define IDI_EAZYCOMPAREDIR                 209
 

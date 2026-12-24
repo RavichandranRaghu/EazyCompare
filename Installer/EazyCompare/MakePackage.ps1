@@ -1,12 +1,13 @@
-# Makes the portable ZIP and the installer of Eazy Compare from a finished x64 Release build.
+# Makes the portable ZIP and the installer of Eazy Compare from a finished Release build.
 # Part of Eazy Compare, which is based on WinMerge (https://winmerge.org/).
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Use: powershell -ExecutionPolicy Bypass -File Installer\EazyCompare\MakePackage.ps1
+# Use: powershell -ExecutionPolicy Bypass -File Installer\EazyCompare\MakePackage.ps1 [-Platform x64|arm64|x86]
+param([ValidateSet('x64', 'arm64', 'x86')][string]$Platform = 'x64')
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
-$release = "$root\Build\x64\Release"
+$release = "$root\Build\$Platform\Release"
 $output = "$root\Build\EazyCompare"
 $package = "$output\EazyCompare"
 $exe = "$release\EazyCompare.exe"
@@ -19,9 +20,11 @@ Copy-Item $exe, "$release\EazyCompare.VisualElementsManifest.xml" $package
 foreach ($folder in 'Commands', 'Filters', 'Languages', 'LogoImages', 'Merge7z', 'MergePlugins', 'TreeSitterGrammars', 'WinIMerge', 'WinWebDiff', 'darkmodelib', 'frhed') {
 	if (Test-Path "$release\$folder") { Copy-Item "$release\$folder" $package -Recurse } else { Write-Warning "Not found: $folder" }
 }
-$menu = "$release\ShellExtensionx64.dll"
+$menu = "$release\$(@{ x64 = 'ShellExtensionx64'; arm64 = 'ShellExtensionARM64'; x86 = 'ShellExtensionU' }[$Platform]).dll"
 if (-not (Test-Path $menu)) { throw "Build the File Explorer menu first: $menu" }
 Copy-Item $menu "$package\EazyCompareMenu.dll"
+# For the first right-click menu of Windows 11, see ShellExtension\Windows11Menu.ps1. There is no 32-bit Windows 11.
+if ($Platform -ne 'x86') { Copy-Item "$release\EazyCompareContextMenu.dll" $package }
 Copy-Item "$root\ColorSchemes" $package -Recurse
 Get-ChildItem $package -Recurse -Include *.pdb, *.map, *.lib, *.exp | Remove-Item
 Copy-Item ('LICENSE', 'NOTICE', 'ATTRIBUTION', 'README', 'CONTRIBUTING', 'CODE_OF_CONDUCT', 'SECURITY', 'SUPPORT', 'ROADMAP' | ForEach-Object { "$root\$_.md" }) $package
@@ -34,14 +37,14 @@ Copy-Item "$root\Docs\Users\Contributors.txt" "$package\Docs\Users"
 # With this file the program keeps its settings in its own folder
 Set-Content "$package\EazyCompare.ini" '[EazyCompare]' -Encoding Ascii
 
-$zip = "$output\EazyCompare-$version-x64-Portable.zip"
+$zip = "$output\EazyCompare-$version-$Platform-Portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path $package -DestinationPath $zip
 Write-Host "Made $zip"
 
 $iscc = @("$env:LOCALAPPDATA\Programs", ${env:ProgramFiles(x86)}, $env:ProgramFiles) | ForEach-Object { "$_\Inno Setup 6\ISCC.exe" } | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { Write-Warning 'Inno Setup 6 was not found, so no installer was made.'; exit 0 }
-& $iscc /Qp "/DAppVersion=$version" "/DPackageDir=$package" "/DOutputDir=$output" "$PSScriptRoot\EazyCompare.iss"
+& $iscc /Qp "/DAppVersion=$version" "/DPlatform=$Platform" "/DPackageDir=$package" "/DOutputDir=$output" "$PSScriptRoot\EazyCompare.iss"
 if ($LASTEXITCODE -ne 0) { throw 'The installer could not be made.' }
 $sums = Get-ChildItem $output -File | Where-Object { $_.Extension -in ".zip", ".exe" } | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name }
 Set-Content "$output\SHA256.txt" $sums -Encoding Ascii

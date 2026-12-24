@@ -81,7 +81,7 @@ constexpr UINT_PTR IDT_PREVIEWMODE = 3;
  * @brief Constructor.
  */
 CMergeEditFrame::CMergeEditFrame()
-: CMergeFrameCommon(IDI_EQUALTEXTFILE, IDI_NOTEQUALTEXTFILE)
+: CMergeFrameCommon(EazyIcons::TypeText)
 , m_pwndDetailMergeEditSplitterView(nullptr)
 , m_pMergeResultView(nullptr)
 , m_bResultBarVisible(false)

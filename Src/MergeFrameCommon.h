@@ -5,6 +5,7 @@
  *
  */
 #pragma once
+#include "EazyIcons.h"
 
 #include "UnicodeString.h"
 #include "PathContext.h"
@@ -21,7 +22,7 @@ class CMergeFrameCommon: public CMDIChildWnd
 {
 	DECLARE_DYNCREATE(CMergeFrameCommon)
 public:
-	CMergeFrameCommon(int nIdenticalIcon  = -1, int nDifferentIcon = -1);
+	explicit CMergeFrameCommon(int nIcon = -1);
 	bool IsActivated() const { return m_bActivated; }
 	void ActivateFrame(int nCmdShow);
 	void SetLastCompareResult(int nResult);

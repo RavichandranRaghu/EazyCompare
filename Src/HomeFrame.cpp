@@ -38,13 +38,13 @@ const Tile Tiles[] =
 {
 	{ ID_FILE_NEW, EazyIcons::TypeText },
 	{ ID_FILE_NEW_FOLDER, EazyIcons::TypeFolder },
-	{ ID_EAZY_NEW_FOLDER_SYNC, EazyIcons::Swap },
+	{ ID_EAZY_NEW_FOLDER_SYNC, EazyIcons::FolderSync },
 	{ ID_FILE_NEW3, EazyIcons::Merge },
 	{ ID_FILE_NEW_TABLE, EazyIcons::TypeTable },
 	{ ID_FILE_NEW_HEX, EazyIcons::TypeHex },
 	{ ID_FILE_NEW_IMAGE, EazyIcons::TypePicture },
 	{ ID_FILE_NEW_WEBPAGE, EazyIcons::TypeWebpage },
-	{ ID_FILE_OPEN, EazyIcons::Open },
+	{ ID_FILE_OPEN, EazyIcons::OpenWith },
 };
 
 String GetTileText(int i)

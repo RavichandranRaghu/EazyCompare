@@ -148,7 +148,7 @@ CMenu CWebPageDiffFrame::menu;
 // CWebPageDiffFrame construction/destruction
 
 CWebPageDiffFrame::CWebPageDiffFrame()
-: CMergeFrameCommon(IDI_EQUALWEBPAGE, IDI_NOTEQUALWEBPAGE)
+: CMergeFrameCommon(EazyIcons::TypeWebpage)
 , m_pDirDoc(nullptr)
 , m_bAutoMerged(false)
 , m_pWebDiffWindow(nullptr)

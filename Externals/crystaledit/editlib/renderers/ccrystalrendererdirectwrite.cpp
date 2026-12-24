@@ -460,8 +460,8 @@ void CCrystalRendererDirectWrite::DrawMarginIcon(int x, int y, int iconIndex, in
 		m_pIconBitmap.reset(new CD2DBitmap(nullptr, static_cast<UINT>(IDR_MARGIN_ICONS_PNG), _T("IMAGE")));
 		m_pIconBitmap->Create(&m_renderTarget);
 	}
-	auto size = m_pIconBitmap->GetPixelSize();
-	CD2DRectF rcSrc{static_cast<float>(iconIndex * MARGIN_ICON_SIZE), 0.0f, static_cast<float>((iconIndex + 1) * MARGIN_ICON_SIZE), static_cast<float>(MARGIN_ICON_SIZE)};
+	const float cell = m_pIconBitmap->GetSize().height;
+	CD2DRectF rcSrc{iconIndex * cell, 0.0f, (iconIndex + 1) * cell, cell};
 	m_renderTarget.DrawBitmap(m_pIconBitmap.get(),
 		{ static_cast<float>(x), static_cast<float>(y),
 		 static_cast<float>(x + iconsize), static_cast<float>(y + iconsize) },

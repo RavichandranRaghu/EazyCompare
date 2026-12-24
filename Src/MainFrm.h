@@ -407,7 +407,7 @@ protected:
 	struct MENUITEM_ICON
 	{
 		int menuitemID;   /**< Menu item's ID. */
-		int iconResID;    /**< Icon's resource ID. */
+		int icon;         /**< Position in EazyIcons. */
 		int menusToApply; /**< For which menus to apply. */
 	};
 

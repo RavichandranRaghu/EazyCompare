@@ -98,13 +98,16 @@ IDI_EAZYCOMPAREDIR         ICON                    "../../Src/res/Merge.ico"
 STRINGTABLE
 BEGIN
     IDS_PROJNAME            "ShellExtension"
-    IDS_CONTEXT_MENU        "Win&Merge"
+    IDS_CONTEXT_MENU        "Ea&zy Compare"
     IDS_COMPARE_AS          "Compare &As"
     IDS_COMPARE             "&Compare"
-    IDS_COMPARE_ELLIPSIS    "Compare&..."
-    IDS_SELECT_LEFT         "Select &Left"
-    IDS_SELECT_MIDDLE       "Select &Middle"
-    IDS_RESELECT_LEFT       "Re-select &Left"
+    IDS_COMPARE_ELLIPSIS    "&Open in Eazy Compare"
+    IDS_SELECT_LEFT         "Select &Left File to Compare"
+    IDS_SELECT_MIDDLE       "Select &Middle for 3-Way Compare"
+    IDS_RESELECT_LEFT       "Select &Left File to Compare"
+    IDS_SELECT_LEFT_FOLDER  "Select &Left Folder to Compare"
+    IDS_COMPARE_WITH        "&Compare with ""%s"""
+    IDS_COMPARE_WITH_TWO    "&Compare with ""%s"" and ""%s"""
 END
 
 #endif    // English (United States) resources

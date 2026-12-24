@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DirColsDlg.cpp
  *
  * @brief Implementation file for CDirColsDlg
@@ -75,9 +75,6 @@ BOOL CDirColsDlg::OnInitDialog()
 	CTrDialog::OnInitDialog();
 	InitList();
 	LoadLists();
-#ifndef _WIN64
-	EnableDlgItem(IDC_COLDLG_ADDITIONAL_PROPERTIES, false);
-#endif
 	
 	return TRUE;  // return TRUE unless you set the focus to a control
 	              // EXCEPTION: OCX Property Pages should return FALSE

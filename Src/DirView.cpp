@@ -29,6 +29,8 @@
 #include "7zCommon.h"
 #include "OptionsDef.h"
 #include "DiffImageListUtils.h"
+#include "EazyIcons.h"
+#include "StateIcons.h"
 #include "OptionsMgr.h"
 #include "BCMenu.h"
 #include "DirCmpReportDlg.h"
@@ -414,19 +416,34 @@ CDirDoc* CDirView::GetDocument() // non-debug version is inline
 /////////////////////////////////////////////////////////////////////////////
 // CDirView message handlers
 
+/** @brief Load the icons of the items and of the expanded and collapsed folders for the light or dark theme. */
+void CDirView::LoadIcons()
+{
+	m_bDarkIcons = EazyIcons::g_bDark;
+	const int iconCX = GetSystemMetrics(SM_CXSMICON);
+	DiffImageListUtils::InitializeDiffImageList(m_imageList);
+	m_pList->SetImageList(&m_imageList, LVSIL_SMALL);
+
+	// Load the icons used for the list view (expanded/collapsed state icons)
+	const HIMAGELIST hShown = ListView_GetImageList(m_pList->m_hWnd, LVSIL_STATE);
+	const bool bShown = hShown != nullptr && hShown == m_imageState.GetSafeHandle();
+	m_imageState.DeleteImageList();
+	VERIFY(m_imageState.Create(iconCX, iconCX, ILC_COLOR32 | ILC_MASK, 15, 1));
+	for (const int icon : { EazyIcons::Collapsed, EazyIcons::Expanded })
+	{
+		HICON hIcon = StateIcons::Create(icon, StateIcons::Badge::None, iconCX);
+		if (hIcon != nullptr)
+		{
+			VERIFY(-1 != m_imageState.Add(hIcon));
+			::DestroyIcon(hIcon);
+		}
+	}
+	if (bShown)
+		m_pList->SetImageList(&m_imageState, LVSIL_STATE);
+}
+
 void CDirView::OnInitialUpdate()
 {
-	const int iconCX = []() {
-		const int cx = GetSystemMetrics(SM_CXSMICON);
-		if (cx < 24)
-			return 16;
-		if (cx < 32)
-			return 24;
-		if (cx < 48)
-			return 32;
-		return 48;
-	}();
-	const int iconCY = iconCX;
 	__super::OnInitialUpdate();
 	m_pList = &GetListCtrl();
 	m_pIList.reset(new IListCtrlImpl(m_pList->m_hWnd, m_listViewItems));
@@ -453,20 +470,7 @@ void CDirView::OnInitialUpdate()
 	if (hWnd != nullptr)
 		m_ctlSortHeader.SubclassWindow(hWnd);
 
-	DiffImageListUtils::InitializeDiffImageList(m_imageList);
-	m_pList->SetImageList(&m_imageList, LVSIL_SMALL);
-
-	// Load the icons used for the list view (expanded/collapsed state icons)
-	VERIFY(m_imageState.Create(iconCX, iconCY, ILC_COLOR32 | ILC_MASK, 15, 1));
-	for (auto id : { IDI_TREE_STATE_COLLAPSED, IDI_TREE_STATE_EXPANDED })
-	{
-		HICON hIcon = (HICON)LoadImage(AfxGetInstanceHandle(), MAKEINTRESOURCE(id), IMAGE_ICON, iconCX, iconCY, 0);
-		if (hIcon != nullptr)
-		{
-			VERIFY(-1 != m_imageState.Add(hIcon));
-			::DestroyIcon(hIcon);
-		}
-	}
+	LoadIcons();
 
 	// Restore column orders as they had them last time they ran
 	m_pColItems->LoadColumnOrders(
@@ -3674,6 +3678,8 @@ void CDirView::RefreshOptions()
 	Options::DirColors::Load(GetOptionsMgr(), m_cachedColors);
 	m_bUseColors = GetOptionsMgr()->GetBool(OPT_DIRCLR_USE_COLORS);
 	m_pList->SetBkColor(m_bUseColors ? m_cachedColors.clrDirMargin : GetSysColor(COLOR_WINDOW));
+	if (m_bDarkIcons != EazyIcons::g_bDark)
+		LoadIcons();
 	Invalidate();
 }
 

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  HashCalc.cpp
  *
  * @brief Implementation file for HashCalc
@@ -6,7 +6,6 @@
 #include "pch.h"
 #include "HashCalc.h"
 
-#ifdef _WIN64
 
 #pragma comment(lib, "bcrypt.lib")
  
@@ -66,4 +65,3 @@ NTSTATUS CalculateHashValue(HANDLE hFile, const wchar_t *pAlgoId, std::vector<ui
 	return status;
 }
 
-#endif

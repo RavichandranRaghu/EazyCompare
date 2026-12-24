@@ -194,8 +194,8 @@ TEST(CommandLineTest, WindowType)
 		paths::ConcatPath(projectRoot, L"Externals/crystaledit/test/test.csv") + L" " +
 		paths::ConcatPath(projectRoot, L"Externals/crystaledit/test/test2.csv");
 	String pathsImage =
-		paths::ConcatPath(projectRoot, L"Src/res/aborted.ico") + L" " +
-		paths::ConcatPath(projectRoot, L"Src/res/binarydiff.ico");
+		paths::ConcatPath(projectRoot, L"Src/res/MergeDoc.ico") + L" " +
+		paths::ConcatPath(projectRoot, L"Src/res/MergeDir.ico");
 	String pathsWebpage =
 		paths::ConcatPath(projectRoot, L"Docs/Developers/Options.html") + L" " +
 		paths::ConcatPath(projectRoot, L"Docs/Developers/UnitTesting.html");
@@ -760,8 +760,8 @@ TEST(ImageCompareTest, Open)
 
 	String projectRoot = getProjectRoot();
 	PathContext tFiles = {
-		paths::ConcatPath(projectRoot, L"Src/res/copy_right_to_middle.bmp"),
-		paths::ConcatPath(projectRoot, L"Src/res/copy_right_to_left.bmp")
+		paths::ConcatPath(projectRoot, L"Testing/Data/Compare/Dir1/file123_same.png"),
+		paths::ConcatPath(projectRoot, L"Testing/Data/Compare/Dir2/file123_same.png")
 	};
 	CMessageBoxDialog dlg(nullptr, IDS_FILESSAME, 0U, 0U, IDS_FILESSAME);
 	const int nPrevFormerResult = dlg.SetFormerResult(IDOK);

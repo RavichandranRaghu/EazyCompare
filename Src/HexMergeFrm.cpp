@@ -67,7 +67,7 @@ enum
 // CHexMergeFrame construction/destruction
 
 CHexMergeFrame::CHexMergeFrame()
-	: CMergeFrameCommon(IDI_EQUALBINARY, IDI_BINARYDIFF)
+	: CMergeFrameCommon(EazyIcons::TypeHex)
 	, m_HScrollInfo{}, m_VScrollInfo{}
 {
 	m_pMergeDoc = 0;

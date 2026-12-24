@@ -39,10 +39,8 @@
 
 #define BCMENU_GAP 1
 
-bool BCMenu::hicolor_bitmaps=false;
 
-CImageList BCMenu::m_AllImages;
-bool BCMenu::m_bHasNotLoadedImages = false;
+BCMenu::IconSource BCMenu::m_pfnIconSource = nullptr;
 std::vector<BCMenu::ImageData> BCMenu::m_AllImagesID;
 int BCMenu::m_iconX = 16;
 int BCMenu::m_iconY = 15;
@@ -83,65 +81,6 @@ private:
 	ULONG_PTR m_token = 0;
 } m_gdiplusToken;
 
-// The Representation of a 32 bit color table entry
-#pragma pack(push)
-#pragma pack(1)
-typedef struct ssBGR {
-	unsigned char b;
-	unsigned char g;
-	unsigned char r;
-	unsigned char pad;
-} sBGR;
-
-typedef sBGR *pBGR;
-#pragma pack(pop)
-
-
-// Returns the DI (Device Independent) bits of the Bitmap
-// Here I use 32 bit since it's easy to address in memory and no
-// padding of the horizontal lines is required.
-static pBGR MyGetDibBits(HDC hdcSrc, HBITMAP hBmpSrc, int nx, int ny)
-{
-	BITMAPINFO bi;
-	int nRes;
-	pBGR buf;
-
-	bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
-	bi.bmiHeader.biWidth = nx;
-	bi.bmiHeader.biHeight = ny;
-	bi.bmiHeader.biPlanes = 1;
-	bi.bmiHeader.biBitCount = 32;
-	bi.bmiHeader.biCompression = BI_RGB;
-	bi.bmiHeader.biSizeImage = nx * 4 * ny;
-	bi.bmiHeader.biClrUsed = 0;
-	bi.bmiHeader.biClrImportant = 0;
-	
-	buf = (pBGR) malloc(static_cast<size_t>(nx) * 4 * ny);
-	nRes = GetDIBits(hdcSrc, hBmpSrc, 0, ny, buf, &bi, DIB_RGB_COLORS);
-	if (nRes == 0) {
-		free(buf);
-		buf = nullptr;
-	}
-	return buf;
-}
-
-static void MySetDibBits(HDC hdcDst, HBITMAP hBmpDst, pBGR pdstBGR, int nx, int ny)
-{
-	BITMAPINFO bi;
-
-	// Set the new Bitmap
-	bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
-	bi.bmiHeader.biWidth = nx;
-	bi.bmiHeader.biHeight = ny;
-	bi.bmiHeader.biPlanes = 1;
-	bi.bmiHeader.biBitCount = 32;
-	bi.bmiHeader.biCompression = BI_RGB;
-	bi.bmiHeader.biSizeImage = nx * 4 * ny;
-	bi.bmiHeader.biClrUsed = 0;
-	bi.bmiHeader.biClrImportant = 0;
-	SetDIBits(hdcDst, hBmpDst, 0, ny, pdstBGR, &bi, DIB_RGB_COLORS);
-}
-
 CString BCMenuData::GetString(void)//returns the menu text
 //depending on the MFC-Version we are using
 {
@@ -170,9 +109,6 @@ Constructor and Destructor.
 
 BCMenu::BCMenu()
 {
-	// set the color used for the transparent background in all bitmaps
-	m_bitmapBackground=RGB(192,192,192); //gray
-	m_bitmapBackgroundFlag=false;
 	m_loadmenu=false;
 	if (m_hTheme==nullptr && IsThemeActive())
 	{
@@ -303,7 +239,6 @@ void BCMenu::DrawItem(LPDRAWITEMSTRUCT)
 void BCMenu::DrawItem (LPDRAWITEMSTRUCT lpDIS)
 {
 	ASSERT(lpDIS != nullptr);
-	LoadImages();
 	CDC* pDC = CDC::FromHandle(lpDIS->hDC);
 	if((pDC->GetDeviceCaps(RASTERCAPS) & RC_PALETTE) != 0)DrawItem_Win9xNT2000(lpDIS);
 	else{
@@ -407,17 +342,10 @@ void BCMenu::DrawItem_Win9xNT2000 (LPDRAWITEMSTRUCT lpDIS)
 			pDC->Draw3dRect (rect2,clrBack,clrBack);
 			if(disableflag){
 				if(!selectedflag){
-					CBitmap bitmapstandard;
-					GetBitmapFromImageList(pDC,(int)xoffset,bitmapstandard);
 					rect2.SetRect(rect.left,rect.top+dy,rect.left+m_iconX+4,
                         rect.top+m_iconY+4+dy);
 					pDC->Draw3dRect (rect2,clrBack,clrBack);
-					if(hicolor_bitmaps)
-						DitherBlt3(pDC,rect.left+2,rect.top+2+dy,m_iconX,m_iconY,
-						bitmapstandard,clrBack);
-					else
-						DitherBlt2(pDC,rect.left+2,rect.top+2+dy,m_iconX,m_iconY,
-						bitmapstandard,0,0,clrBack);
+					DrawIcon(pDC->m_hDC,xoffset,CRect(CPoint(rect.left+2,rect.top+2+dy),CSize(m_iconX,m_iconY)),true);
 				}
 			}
 			else if(selectedflag){
@@ -431,7 +359,7 @@ void BCMenu::DrawItem_Win9xNT2000 (LPDRAWITEMSTRUCT lpDIS)
 					pDC->Draw3dRect(rect2,GetSysColor(COLOR_3DHILIGHT),
 					GetSysColor(COLOR_3DSHADOW));
 				CPoint ptImage(rect.left+2,rect.top+2+dy);
-				if(xoffset >= 0) m_AllImages.Draw(pDC,(int)xoffset,ptImage,ILD_TRANSPARENT);
+				DrawIcon(pDC->m_hDC,xoffset,CRect(ptImage,CSize(m_iconX,m_iconY)),false);
 			}
 			else{
 				if(state&ODS_CHECKED){
@@ -449,7 +377,7 @@ void BCMenu::DrawItem_Win9xNT2000 (LPDRAWITEMSTRUCT lpDIS)
 					pDC->Draw3dRect (rect2,clrBack,clrBack);
 				}
 				CPoint ptImage(rect.left+2,rect.top+2+dy);
-				if(xoffset >= 0) m_AllImages.Draw(pDC,(int)xoffset,ptImage,ILD_TRANSPARENT);
+				DrawIcon(pDC->m_hDC,xoffset,CRect(ptImage,CSize(m_iconX,m_iconY)),false);
 			}
 		}
 		if(xoffset<0 && (state&ODS_CHECKED)!=0){
@@ -579,20 +507,10 @@ void BCMenu::DrawItem_Theme(LPDRAWITEMSTRUCT lpDIS)
 	int cySMIcon = GetSystemMetrics(SM_CYSMICON);
 
 	if(xoffset >= 0){
-		CImage bitmapstandard;
-		GetBitmapFromImageList(pDC,(int)xoffset,bitmapstandard);
-		if((state & ODS_GRAYED)!=0)
-			GetDisabledBitmap(bitmapstandard);
-		m_gdiplusToken.InitGdiplus();
-		Gdiplus::Bitmap bm(bitmapstandard.GetWidth(), bitmapstandard.GetHeight(), 
-			bitmapstandard.GetPitch(), PixelFormat32bppARGB, (BYTE *)bitmapstandard.GetBits());
-		Gdiplus::Graphics dcDst(pDC->m_hDC);
-		dcDst.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
-		Gdiplus::Rect rcDst(
+		const CPoint ptImage(
 			static_cast<int>(rect.left + (rectGutter.right - cxSMIcon) / 2.0 + 0.5),
-			static_cast<int>(rect.top  + (rect.Height() - cySMIcon) / 2.0 + 0.5),
-			cxSMIcon, cySMIcon);
-		dcDst.DrawImage(&bm, rcDst, 0, 0, m_iconX, m_iconY, Gdiplus::UnitPixel);
+			static_cast<int>(rect.top  + (rect.Height() - cySMIcon) / 2.0 + 0.5));
+		DrawIcon(hDC, xoffset, CRect(ptImage, CSize(cxSMIcon, cySMIcon)), (state & ODS_GRAYED) != 0);
 	}
 	if(xoffset < 0 && (state&ODS_CHECKED)!=0){
 		CMenuItemInfo info;
@@ -639,84 +557,6 @@ void BCMenu::DrawItem_Theme(LPDRAWITEMSTRUCT lpDIS)
 		DrawThemeText(m_hTheme, hDC, MENU_POPUPITEM, stateId, leftStr, leftStr.GetLength(), nFormat, 0, &rectt);
 		if(tablocr!=-1) DrawThemeText(m_hTheme, hDC, MENU_POPUPITEM, stateId, rightStr, rightStr.GetLength(), nFormatr, 0, &rectt);
 	}
-}
-
-bool BCMenu::GetBitmapFromImageList(CDC* pDC,int nIndex,CImage &bmp)
-{
-	CDC dc;
-	dc.CreateCompatibleDC(pDC);
-	bmp.Create(m_iconX, -m_iconY, 32, CImage::createAlphaChannel);
-	memset(bmp.GetBits(), 0xff, static_cast<size_t>(abs(bmp.GetPitch())) * m_iconY);
-	HGDIOBJ pOldBmp = dc.SelectObject(bmp.operator HBITMAP());
-	POINT pt = {0};
-	SIZE  sz = {m_iconX, m_iconY};
-
-	IMAGELISTDRAWPARAMS drawing;
-
-	drawing.cbSize = IMAGELISTDRAWPARAMS_V3_SIZE;
-	drawing.himl = m_AllImages.m_hImageList;
-	drawing.i = nIndex;
-	drawing.hdcDst = dc.m_hDC;
-	drawing.x = pt.x;
-	drawing.y = pt.y;
-	drawing.cx = sz.cx;
-	drawing.cy = sz.cy;
-	drawing.xBitmap = pt.x;
-	drawing.yBitmap = pt.y;
-	drawing.rgbBk = CLR_NONE;
-	drawing.rgbFg = CLR_DEFAULT;
-	drawing.fStyle = ILD_NORMAL;
-	drawing.dwRop = SRCCOPY;
-
-	ImageList_DrawIndirect(&drawing);
-
-	int pitch = bmp.GetPitch();
-	BYTE *p = (BYTE *)bmp.GetBits();
-	for (int y = 0; y < m_iconY; ++y)
-	{
-		for (int x = 0; x < m_iconX; ++x)
-		{
-			if (p[x * 4 + y * pitch + 3] == 0xff)
-				p[x * 4 + y * pitch + 3] = 0;
-			else
-				p[x * 4 + y * pitch + 3] = 0xff;
-		}
-	}
-
-	dc.SelectObject( pOldBmp );
-	return true;
-}
-
-bool BCMenu::GetBitmapFromImageList(CDC* pDC,int nIndex,CBitmap &bmp)
-{
-	CDC dc;
-	dc.CreateCompatibleDC(pDC);
-	bmp.CreateCompatibleBitmap(pDC,m_iconX,m_iconY);
-	CBitmap* pOldBmp = dc.SelectObject(&bmp);
-	POINT pt = {0};
-	SIZE  sz = {m_iconX, m_iconY};
-
-	IMAGELISTDRAWPARAMS drawing;
-
-	drawing.cbSize = IMAGELISTDRAWPARAMS_V3_SIZE;
-	drawing.himl = m_AllImages.m_hImageList;
-	drawing.i = nIndex;
-	drawing.hdcDst = dc.m_hDC;
-	drawing.x = pt.x;
-	drawing.y = pt.y;
-	drawing.cx = sz.cx;
-	drawing.cy = sz.cy;
-	drawing.xBitmap = pt.x;
-	drawing.yBitmap = pt.y;
-	drawing.rgbBk = GetSysColor(COLOR_3DFACE);
-	drawing.rgbFg = CLR_DEFAULT;
-	drawing.fStyle = ILD_NORMAL;
-	drawing.dwRop = SRCCOPY;
-
-	ImageList_DrawIndirect(&drawing);
-
-	dc.SelectObject( pOldBmp );
-	return true;
 }
 
 /*
@@ -928,37 +768,6 @@ BCMenuData *BCMenu::NewODMenu(UINT pos,UINT nFlags,UINT_PTR nID,CString string)
 	
 	return mdata;
 };
-
-bool BCMenu::LoadToolbar(UINT nToolBar, CToolBar* pBar)
-{
-	bool returnflag=false;
-	CToolBar barIns;
-	CToolBar& bar = pBar ? *pBar : barIns;
-	
-	if (!pBar)
-	{
-		CWnd* pWnd = AfxGetMainWnd();
-		if (pWnd == nullptr)pWnd = CWnd::GetDesktopWindow();
-		bar.Create(pWnd);
-	}
-	if(pBar || bar.LoadToolBar(nToolBar)){
-		returnflag=true;
-		for(int i=0;i<bar.GetCount();++i){
-			UINT nID = bar.GetItemID(i); 
-			if(nID!=0 && GetMenuState(nID, MF_BYCOMMAND)!=0xFFFFFFFF){
-				int xoffset=bar.CommandToIndex(nID);
-				if(xoffset>=0){
-					UINT nStyle;
-					int xset;
-					bar.GetButtonInfo(xoffset,nID,nStyle,xset);
-					if(xset>0)xoffset=xset;
-				}
-				ModifyODMenu(nullptr, nID, MAKELONG(nToolBar, 0x4000 + xoffset));
-			}
-		}
-	}
-	return returnflag;
-}
 
 // O.S.
 BCMenuData *BCMenu::FindMenuItem(UINT_PTR nID)
@@ -1330,42 +1139,52 @@ void BCMenu::DeleteMenuList(void)
 	}
 }
 
+std::unique_ptr<Gdiplus::Bitmap> BCMenu::CreateIcon(intptr_t xoffset, int size, bool disabled)
+{
+	if (xoffset < 0 || m_pfnIconSource == nullptr)
+		return nullptr;
+	m_gdiplusToken.InitGdiplus();
+	return m_pfnIconSource(m_AllImagesID[xoffset].icon, size, disabled);
+}
+
+void BCMenu::DrawIcon(HDC hDC, intptr_t xoffset, const CRect& rect, bool disabled)
+{
+	const std::unique_ptr<Gdiplus::Bitmap> pIcon = CreateIcon(xoffset, rect.Width(), disabled);
+	if (pIcon == nullptr)
+		return;
+	Gdiplus::Graphics graphics(hDC);
+	graphics.DrawImage(pIcon.get(), Gdiplus::Rect(rect.left, rect.top, rect.Width(), rect.Height()));
+}
+
 void BCMenu::SetMenuItemBitmap(intptr_t xoffset, int pos, unsigned state)
 {
-	if (m_AllImagesID[xoffset].state == state && m_AllImagesID[xoffset].pBitmap)
+	const int size = GetSystemMetrics(SM_CXSMICON);
+	const bool disabled = (state & ODS_GRAYED) != 0;
+	const unsigned key = 1 | (disabled ? 2 : 0) | (DarkMode::isEnabled() ? 4 : 0) | (size << 3);
+	ImageData& data = m_AllImagesID[xoffset];
+	if (data.key != key || !data.pBitmap)
 	{
-		SetMenuItemBitmaps(static_cast<UINT>(pos), MF_BYPOSITION, m_AllImagesID[xoffset].pBitmap.get(), nullptr);
+		const std::unique_ptr<Gdiplus::Bitmap> pIcon = CreateIcon(xoffset, size, disabled);
+		if (pIcon == nullptr)
+			return;
+		// Windows needs the colors multiplied by the opacity
+		BYTE* pBits = nullptr;
+		BITMAPINFO bmi{ sizeof(BITMAPINFOHEADER), size, -size, 1, 32, BI_RGB };
+		const HBITMAP hBitmap = CreateDIBSection(nullptr, &bmi, DIB_RGB_COLORS, (void**)&pBits, nullptr, 0);
+		if (hBitmap == nullptr)
+			return;
+		Gdiplus::BitmapData bits{ static_cast<UINT>(size), static_cast<UINT>(size), size * 4, PixelFormat32bppPARGB, pBits, 0 };
+		const Gdiplus::Rect rect(0, 0, size, size);
+		if (pIcon->LockBits(&rect, Gdiplus::ImageLockModeRead | Gdiplus::ImageLockModeUserInputBuf, PixelFormat32bppPARGB, &bits) == Gdiplus::Ok)
+			pIcon->UnlockBits(&bits);
+		auto pBitmap = std::make_unique<CBitmap>();
+		pBitmap->Attach(hBitmap);
+		SetMenuItemBitmaps(static_cast<UINT>(pos), MF_BYPOSITION, pBitmap.get(), nullptr);
+		data.pBitmap = std::move(pBitmap);
+		data.key = key;
 		return;
 	}
-
-	const int cxSMIcon = GetSystemMetrics(SM_CXSMICON);
-	const int cySMIcon = GetSystemMetrics(SM_CYSMICON);
-
-	LoadImages();
-
-	BYTE* pBits;
-	BITMAPINFO bmi{ sizeof(BITMAPINFOHEADER), cxSMIcon, -cySMIcon, 1, 32, BI_RGB };
-	CBitmap *pBitmap = new CBitmap();
-	HBITMAP hBitmap = CreateDIBSection(nullptr, &bmi, DIB_RGB_COLORS, (void**)&pBits, nullptr, 0);
-	pBitmap->Attach(hBitmap);
-	CDC dcMem;
-	dcMem.CreateCompatibleDC(nullptr);
-	CBitmap* pOldBitmap = dcMem.SelectObject(pBitmap);
-	CImage bitmapstandard;
-	GetBitmapFromImageList(nullptr, (int)xoffset, bitmapstandard);
-	if ((state & ODS_GRAYED) != 0)
-		GetDisabledBitmap(bitmapstandard);
-	m_gdiplusToken.InitGdiplus();
-	Gdiplus::Bitmap bm(bitmapstandard.GetWidth(), bitmapstandard.GetHeight(),
-		bitmapstandard.GetPitch(), PixelFormat32bppARGB, (BYTE*)bitmapstandard.GetBits());
-	Gdiplus::Graphics dcDst(dcMem.m_hDC);
-	dcDst.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
-	Gdiplus::Rect rcDst(0, 0, cxSMIcon, cySMIcon);
-	dcDst.DrawImage(&bm, rcDst, 0, 0, m_iconX, m_iconY, Gdiplus::UnitPixel);
-	dcMem.SelectObject(pOldBitmap);
-	SetMenuItemBitmaps(static_cast<UINT>(pos), MF_BYPOSITION, pBitmap, nullptr);
-	m_AllImagesID[xoffset].pBitmap.reset(pBitmap);
-	m_AllImagesID[xoffset].state = state;
+	SetMenuItemBitmaps(static_cast<UINT>(pos), MF_BYPOSITION, data.pBitmap.get(), nullptr);
 }
 
 void BCMenu::SynchronizeMenu(void)
@@ -1454,149 +1273,6 @@ LRESULT BCMenu::FindKeyboardShortcut(UINT nChar, UINT nFlags,
 	return 0;
 }
 
-void BCMenu::GetTransparentBitmap(CBitmap &bmp)
-{
-	CDC ddc;
-	COLORREF col,newcol;
-	BITMAP BitMap;
-
-	bmp.GetBitmap(&BitMap);
-	ddc.CreateCompatibleDC(nullptr);
-	CBitmap * pddcOldBmp = ddc.SelectObject(&bmp);
-
-	// use this to get the background color, takes into account color shifting
-	CDC ddc2;
-	CBitmap bmp2;
-	ddc2.CreateCompatibleDC(nullptr);
-	bmp2.CreateCompatibleBitmap(&ddc,BitMap.bmWidth,BitMap.bmHeight);
-	col=RGB(255,0,255); // Original was RGB(192,192,192)
-	CBitmap * pddcOldBmp2 = ddc2.SelectObject(&bmp2);
-	CRect rect(0,0,BitMap.bmWidth,BitMap.bmHeight);
-	CBrush cbTemp = col;
-	ddc2.FillRect(rect, &cbTemp);
-	ddc2.SelectObject(pddcOldBmp2);
-	newcol=GetSysColor(COLOR_3DFACE);
-
-	pBGR pdstBGR = MyGetDibBits(ddc2.m_hDC,(HBITMAP)bmp.m_hObject,BitMap.bmWidth,BitMap.bmHeight);
-	sBGR bgcolBGR = *pdstBGR;
-	sBGR newcolBGR = {GetBValue(newcol),GetGValue(newcol), GetRValue(newcol),0};
-	pBGR pcurBGR = pdstBGR;
-
-	for(int i=0;i<BitMap.bmWidth;++i){
-		for(int j=0;j<BitMap.bmHeight;++j){
-			if(*(DWORD *)pcurBGR == *(DWORD *)&bgcolBGR)
-				*pcurBGR = newcolBGR;
-			pcurBGR++;
-		}
-	}
-
-	MySetDibBits(ddc2.m_hDC, (HBITMAP)bmp.m_hObject,pdstBGR,BitMap.bmWidth,BitMap.bmHeight);
-	free(pdstBGR);
-
-	ddc.SelectObject(pddcOldBmp);
-}
-
-void BCMenu::GetDisabledBitmap(CBitmap &bmp,COLORREF background)
-{
-	CDC ddc;
-	COLORREF discol;
-	BITMAP BitMap;
-
-	bmp.GetBitmap(&BitMap);
-	ddc.CreateCompatibleDC(nullptr);
-	CBitmap * pddcOldBmp = ddc.SelectObject(&bmp);
-
-	// use this to get the background color, takes into account color shifting
-	CDC ddc2;
-	CBitmap bmp2;
-	ddc2.CreateCompatibleDC(nullptr);
-	bmp2.CreateCompatibleBitmap(&ddc,BitMap.bmWidth,BitMap.bmHeight);
-	CBitmap * pddcOldBmp2 = ddc2.SelectObject(&bmp2);
-	CRect rect(0,0,BitMap.bmWidth,BitMap.bmHeight);
-	CBrush cbTemp = GetSysColor(COLOR_3DFACE);
-	ddc2.FillRect(rect, &cbTemp);
-	ddc2.SelectObject(pddcOldBmp2);
-	discol=GetSysColor(COLOR_BTNSHADOW);
-
-	pBGR pdstBGR = MyGetDibBits(ddc2.m_hDC,(HBITMAP)bmp.m_hObject,BitMap.bmWidth,BitMap.bmHeight);
-	sBGR bgcolBGR = *pdstBGR;
-	sBGR backgroundBGR = {GetBValue(background),GetGValue(background),GetRValue(background),0};
-	pBGR pcurBGR = pdstBGR;
-
-	for(int i=0;i<BitMap.bmWidth;++i){
-		for(int j=0;j<BitMap.bmHeight;++j){
-			if(*(DWORD *)pcurBGR != *(DWORD *)&bgcolBGR){
-				int avgcol = ((DWORD)pcurBGR->r+(DWORD)pcurBGR->g+(DWORD)pcurBGR->b)/3;
-				double factor = avgcol/255.0;
-				COLORREF newcol = LightenColor(discol,factor);
-				sBGR newcolBGR = {GetBValue(newcol),GetGValue(newcol),GetRValue(newcol),0};
-				*pcurBGR = newcolBGR;
-			}
-			else{
-				if(background)
-					*pcurBGR = backgroundBGR;
-			}
-			pcurBGR++;
-		}
-	}
-
-	MySetDibBits(ddc2.m_hDC,(HBITMAP)bmp.m_hObject,pdstBGR,BitMap.bmWidth,BitMap.bmHeight);
-	free(pdstBGR);
-
-	ddc.SelectObject(pddcOldBmp);
-}
-
-void BCMenu::GetDisabledBitmap(CImage &bmp)
-{
-	COLORREF discol=GetSysColor(COLOR_BTNSHADOW);
-	pBGR pcurBGR = static_cast<pBGR>(bmp.GetBits());
-
-	for(int i=0;i<bmp.GetWidth();++i){
-		for(int j=0;j<bmp.GetHeight();++j){
-			int avgcol = ((DWORD)pcurBGR->r+(DWORD)pcurBGR->g+(DWORD)pcurBGR->b)/3;
-			double factor = avgcol/255.0;
-			COLORREF newcol = LightenColor(discol,factor);
-			sBGR newcolBGR = {GetBValue(newcol),GetGValue(newcol),GetRValue(newcol),pcurBGR->pad};
-			*pcurBGR = newcolBGR;
-			pcurBGR++;
-		}
-	}
-}
-
-bool BCMenu::AddBitmapToImageList(CImageList *bmplist,UINT nResourceID)
-{
-	bool bReturn=false;
-
-	HBITMAP hbmp=LoadSysColorBitmap(nResourceID);
-	if(hbmp!=nullptr){
-		CBitmap bmp;
-		bmp.Attach(hbmp);
-		if(bmplist->Add(&bmp,GetBitmapBackground())>=0)bReturn=true;
-	}
-	else{ // a hicolor bitmap
-		CBitmap mybmp;
-		VERIFY(mybmp.LoadBitmap(nResourceID));
-		if (!mybmp.m_hObject)
-			mybmp.CreateBitmap(16, 15, 1, 32, nullptr);
-		hicolor_bitmaps=true;
-		GetTransparentBitmap(mybmp);
-		if(bmplist->Add(&mybmp,GetBitmapBackground())>=0)bReturn=true;
-	}
-	return bReturn;
-}
-
-bool BCMenu::ReplaceBitmapInImageList(CImageList* bmplist, int xoffset, UINT nResourceID)
-{
-	bool result = AddBitmapToImageList(bmplist, nResourceID);
-	const int cnt = bmplist->GetImageCount();
-	if (xoffset < cnt - 1)
-	{
-		bmplist->Copy(xoffset, cnt - 1);
-		bmplist->Remove(cnt - 1);
-	}
-	return result;
-}
-
 bool BCMenu::Draw3DCheckmark(CDC *dc, const CRect& rc,
                              bool bSelected, HBITMAP hbmCheck)
 {
@@ -1611,116 +1287,6 @@ bool BCMenu::Draw3DCheckmark(CDC *dc, const CRect& rc,
 	else 
 		DrawRadioDot(dc,rc.left+5,rc.top+4,GetSysColor(COLOR_MENUTEXT));
 	return true;
-}
-
-void BCMenu::DitherBlt2(CDC *drawdc, int nXDest, int nYDest, int nWidth, 
-                        int nHeight, CBitmap &bmp, int nXSrc, int nYSrc,
-						COLORREF bgcolor)
-{
-	// create a monochrome memory DC
-	CDC ddc;
-	ddc.CreateCompatibleDC(nullptr);
-	CBitmap bwbmp;
-	bwbmp.CreateCompatibleBitmap(&ddc, nWidth, nHeight);
-	CBitmap * pddcOldBmp = ddc.SelectObject(&bwbmp);
-	
-	CDC dc;
-	dc.CreateCompatibleDC(nullptr);
-	CBitmap * pdcOldBmp = dc.SelectObject(&bmp);
-	
-	// build a mask
-	ddc.PatBlt(0, 0, nWidth, nHeight, WHITENESS);
-	dc.SetBkColor(GetSysColor(COLOR_BTNFACE));
-	ddc.BitBlt(0, 0, nWidth, nHeight, &dc, nXSrc,nYSrc, SRCCOPY);
-	dc.SetBkColor(GetSysColor(COLOR_BTNHILIGHT));
-	ddc.BitBlt(0, 0, nWidth, nHeight, &dc, nXSrc,nYSrc, SRCPAINT);
-	
-	// Copy the image from the toolbar into the memory DC
-	// and draw it (grayed) back into the toolbar.
-	dc.FillSolidRect(0,0, nWidth, nHeight, bgcolor);
-	//SK: Looks better on the old shell
-	dc.SetBkColor(RGB(0, 0, 0));
-	dc.SetTextColor(RGB(255, 255, 255));
-	CBrush brHilight(GetSysColor(COLOR_BTNHILIGHT));
-	CBrush brShadow(GetSysColor(COLOR_BTNSHADOW));
-	CBrush * pOldBrush = dc.SelectObject(&brHilight);
-	dc.BitBlt(0,0, nWidth, nHeight, &ddc, 0, 0, 0x00E20746L);
-	drawdc->BitBlt(nXDest+1,nYDest+1,nWidth, nHeight, &dc,0,0,SRCCOPY);
-	dc.BitBlt(1,1, nWidth, nHeight, &ddc, 0, 0, 0x00E20746L);
-	dc.SelectObject(&brShadow);
-	dc.BitBlt(0,0, nWidth, nHeight, &ddc, 0, 0, 0x00E20746L);
-	drawdc->BitBlt(nXDest,nYDest,nWidth, nHeight, &dc,0,0,SRCCOPY);
-	// reset DCs
-	ddc.SelectObject(pddcOldBmp);
-	dc.SelectObject(pOldBrush);
-	dc.SelectObject(pdcOldBmp);
-}
-
-void BCMenu::DitherBlt3(CDC *drawdc, int nXDest, int nYDest, int nWidth, 
-                        int nHeight, CBitmap &bmp,COLORREF bgcolor)
-{
-	GetDisabledBitmap(bmp,bgcolor);
-	CDC dc;
-	dc.CreateCompatibleDC(nullptr);
-	CBitmap * pdcOldBmp = dc.SelectObject(&bmp);
-	drawdc->BitBlt(nXDest,nYDest,nWidth, nHeight, &dc,0,0,SRCCOPY);
-	// reset DCs
-	dc.SelectObject(pdcOldBmp);
-}
-
-WORD BCMenu::NumBitmapColors(LPBITMAPINFOHEADER lpBitmap)
-{
-	WORD returnval = 0;
-
-	if ( lpBitmap->biClrUsed != 0){
-		returnval=(WORD)lpBitmap->biClrUsed;
-	}
-	else{
-		switch (lpBitmap->biBitCount){
-			case 1:
-				returnval=2;
-				break;
-			case 4:
-				returnval=16;
-				break;
-			case 8:
-				returnval=256;
-				break;
-			default:
-				returnval=0;
-				break;
-		}
-	}
-	return returnval;
-}
-
-HBITMAP BCMenu::LoadSysColorBitmap(int nResourceId)
-{
-	HINSTANCE hInst = 
-		AfxFindResourceHandle(MAKEINTRESOURCE(nResourceId),RT_BITMAP);
-	HRSRC hRsrc = 
-		::FindResource(hInst,MAKEINTRESOURCE(nResourceId),RT_BITMAP);
-	if (hRsrc == nullptr){
-		hInst = nullptr;
-		hRsrc = ::FindResource(hInst,MAKEINTRESOURCE(nResourceId),RT_BITMAP);
-	}
-	if (hRsrc == nullptr)
-		return nullptr;
-
-	// determine how many colors in the bitmap
-	HGLOBAL hglb;
-	if ((hglb = LoadResource(hInst, hRsrc)) == nullptr)
-		return nullptr;
-	LPBITMAPINFOHEADER lpBitmap = (LPBITMAPINFOHEADER)LockResource(hglb);
-	if (lpBitmap == nullptr)
-		return nullptr;
-	WORD numcol = NumBitmapColors(lpBitmap);
-	::FreeResource(hglb);
-
-	if(numcol!=16)
-		return nullptr;
-
-	return ::AfxLoadSysColorBitmap(hInst, hRsrc, FALSE);
 }
 
 bool BCMenu::RemoveMenu(UINT uiId,UINT nFlags)
@@ -1942,63 +1508,14 @@ CBitmap* BCMenu::CreateRadioDotBitmap()
 	return pBitmap;
 }
 
-void BCMenu::LoadImages()
-{
-	if (!m_bHasNotLoadedImages)
-		return;
-	HIMAGELIST hImageList = m_AllImages.m_hImageList;
-	if(hImageList == nullptr)
-		m_AllImages.Create(m_iconX,m_iconY,ILC_COLORDDB|ILC_MASK,1,1);
-	std::map<int, std::unique_ptr<CImageList>> mapImageList;
-	for (size_t i = 0; i < m_AllImagesID.size(); ++i)
-	{
-		const int resourceId = m_AllImagesID[i].resourceId;
-		if (resourceId != -1)
-		{
-			if (m_AllImagesID[i].bitmapIndex >= 0)
-			{
-				if (mapImageList.find(resourceId) == mapImageList.end())
-				{
-					mapImageList.emplace(resourceId, new CImageList);
-					mapImageList[resourceId]->Create(m_iconX, m_iconY, ILC_COLORDDB | ILC_MASK, 1, 1);
-					AddBitmapToImageList(mapImageList[resourceId].get(), resourceId);
-				}
-				HICON hIcon = mapImageList[resourceId]->ExtractIcon(m_AllImagesID[i].bitmapIndex);
-				if (static_cast<int>(i) < m_AllImages.GetImageCount())
-					m_AllImages.Replace(static_cast<int>(i), hIcon);
-				else
-					m_AllImages.Add(hIcon);
-				DestroyIcon(hIcon);
-			}
-			else
-			{
-				ReplaceBitmapInImageList(&m_AllImages, static_cast<int>(i), resourceId);
-			}
-			m_AllImagesID[i].resourceId = -1;
-			m_AllImagesID[i].bitmapIndex = -1;
-		}
-	}
-	m_bHasNotLoadedImages = false;
-}
-
 INT_PTR BCMenu::AddToGlobalImageList(int nIconNormal,int nID)
 {
-	INT_PTR loc = -1;
-	INT_PTR numcurrent=m_AllImagesID.size();
-	int existsloc = GlobalImageListOffset(nID);
-	if(existsloc>=0){
-		m_AllImagesID[existsloc].resourceId = (nIconNormal & 0x40000000) ? (nIconNormal & 0xffff) : nIconNormal;
-		m_AllImagesID[existsloc].bitmapIndex = (nIconNormal & 0x40000000) ? ((nIconNormal & 0x3fff0000) >> 16) : -1;
-		m_AllImagesID[existsloc].pBitmap.reset();
-		m_AllImagesID[existsloc].state = 0;
-		loc = existsloc;
+	INT_PTR loc = GlobalImageListOffset(nID);
+	if(loc<0){
+		loc=m_AllImagesID.size();
+		m_AllImagesID.push_back({ nID });
 	}
-	else{
-		m_AllImagesID.push_back({ nID, 
-			(nIconNormal & 0x40000000) ? (nIconNormal & 0xffff) : nIconNormal, 
-			(nIconNormal & 0x40000000) ? ((nIconNormal & 0x3fff0000) >> 16) : -1 });
-		loc=numcurrent;
-	}
-	m_bHasNotLoadedImages = true;
+	m_AllImagesID[loc].icon = nIconNormal;
+	m_AllImagesID[loc].key = 0;
 	return loc;
 }

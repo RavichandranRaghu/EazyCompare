@@ -1,4 +1,4 @@
-//*************************************************************************
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ //*************************************************************************
 // BCMenu.h : header file
 // Version : 3.036
 // Date : June 2005
@@ -68,10 +68,9 @@ public:
 		return BCMenu::LoadMenu(MAKEINTRESOURCE(nResource));
 	}
 
-	bool LoadToolbar(UINT nToolBar, CToolBar* pBar = nullptr);
-	bool AddBitmapToImageList(CImageList *list,UINT nResourceID);
-	bool ReplaceBitmapInImageList(CImageList *list,int xoffset,UINT nResourceID);
-	static HBITMAP LoadSysColorBitmap(int nResourceId);
+	// Draws the icon with the number given as nIconNormal
+	using IconSource = std::unique_ptr<Gdiplus::Bitmap> (*)(int icon, int size, bool disabled);
+	static void SetIconSource(IconSource pfnIconSource) { m_pfnIconSource = pfnIconSource; }
 	
 	bool AppendMenu(UINT nFlags, UINT_PTR nIDNewItem = 0, const wchar_t* lpszNewItem = nullptr, int nIconNormal = -1)
 	{
@@ -122,18 +121,6 @@ public:
 		m_iconY = height;
 	}
 
-	// set the color in the bitmaps that is the background transparent color
-	void SetBitmapBackground(COLORREF color)
-	{
-		m_bitmapBackground=color;
-		m_bitmapBackgroundFlag=true;
-	}
-	void UnSetBitmapBackground(void)
-	{
-		m_bitmapBackgroundFlag=false;
-	}
-
-	COLORREF GetBitmapBackground() const { return m_bitmapBackgroundFlag ? m_bitmapBackground : GetSysColor(COLOR_3DFACE); }
 	// obsolete functions for setting how menu images are dithered for disabled menu options
 	static inline COLORREF LightenColor(COLORREF col,double factor);
 
@@ -156,21 +143,12 @@ protected:
 	void DrawItem_Win9xNT2000 (LPDRAWITEMSTRUCT lpDIS);
 	bool Draw3DCheckmark(CDC *dc, const CRect& rc,bool bSelected,HBITMAP hbmCheck);
 	void DrawItem_Theme (LPDRAWITEMSTRUCT lpDIS);
-	void DitherBlt2(CDC *drawdc, int nXDest, int nYDest, int nWidth, 
-		int nHeight, CBitmap &bmp, int nXSrc, int nYSrc,COLORREF bgcolor);
-	void DitherBlt3(CDC *drawdc, int nXDest, int nYDest, int nWidth, 
-		int nHeight, CBitmap &bmp,COLORREF bgcolor);
-	bool GetBitmapFromImageList(CDC* pDC,int nIndex,CBitmap &bmp);
-	bool GetBitmapFromImageList(CDC* pDC,int nIndex,CImage &bmp);
-	static WORD NumBitmapColors(LPBITMAPINFOHEADER lpBitmap);
+	std::unique_ptr<Gdiplus::Bitmap> CreateIcon(intptr_t xoffset, int size, bool disabled);
+	void DrawIcon(HDC hDC, intptr_t xoffset, const CRect& rect, bool disabled);
 	void RemoveTopLevelOwnerDraw(void);
 	int GetMenuStart(void);
-	void GetTransparentBitmap(CBitmap &bmp);
-	void GetDisabledBitmap(CBitmap &bmp,COLORREF background=0);
-	void GetDisabledBitmap(CImage &bmp);
 	INT_PTR AddToGlobalImageList(int nIconNormal,int nID);
 	int GlobalImageListOffset(int nID);
-	void LoadImages();
 	inline unsigned MakeOwnerDrawFlag() const { return BCMenu::m_bEnableOwnerDraw ? MF_OWNERDRAW : MF_STRING; }
 	inline const tchar_t *MakeItemData(const BCMenuData* mdata) const { return m_bEnableOwnerDraw ? reinterpret_cast<const tchar_t *>(mdata) : mdata->GetWideString(); }
 	static CBitmap* CreateRadioDotBitmap();
@@ -184,17 +162,12 @@ protected:
 	CTypedPtrArray<CPtrArray, HMENU>  m_SubMenus;  // Stores list of sub-menus 
 	// Stores a list of all BCMenu's ever created 
 	static CTypedPtrArray<CPtrArray, HMENU>  m_AllSubMenus;
-	// Global ImageList
-	static CImageList m_AllImages;
-	struct ImageData { int id; int resourceId; int bitmapIndex; std::unique_ptr<CBitmap> pBitmap; unsigned state; };
+	struct ImageData { int id; int icon; std::unique_ptr<CBitmap> pBitmap; unsigned key; };
 	static std::vector<ImageData> m_AllImagesID;
-	static bool m_bHasNotLoadedImages;
+	static IconSource m_pfnIconSource;
 	// icon size
 	static int m_iconX;
 	static int m_iconY;
-	COLORREF m_bitmapBackground;
-	bool m_bitmapBackgroundFlag;
-	static bool hicolor_bitmaps;
 	bool m_loadmenu;
 	static MARGINS m_marginCheck;
 	static MARGINS m_marginSeparator;

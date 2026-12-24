@@ -18,6 +18,7 @@ enum class Badge
 	OneSide,
 	Missing,
 	Faded,
+	Disabled,
 };
 
 /**
@@ -28,5 +29,8 @@ enum class Badge
  * @return New icon. The caller destroys it.
  */
 HICON Create(int icon, Badge badge, int size);
+
+/** @brief The same as a bitmap. */
+std::unique_ptr<Gdiplus::Bitmap> CreateBitmap(int icon, Badge badge, int size);
 
 }

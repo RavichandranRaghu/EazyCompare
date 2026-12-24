@@ -8,7 +8,7 @@ Free, open-source compare and merge for Windows: text, folders, tables, pictures
 <p align="center">
   <a href="https://github.com/RavichandranRaghu/EazyCompare/actions/workflows/main.yml"><img alt="Build and tests" src="https://github.com/RavichandranRaghu/EazyCompare/actions/workflows/main.yml/badge.svg?branch=main"></a>
   <a href="LICENSE.md"><img alt="Licence: GPL v2" src="https://img.shields.io/badge/licence-GPL_v2-1B7F8C?style=flat-square"></a>
-  <img alt="Windows 10 and 11, 64-bit" src="https://img.shields.io/badge/Windows-10_%7C_11_x64-3C4A57?style=flat-square">
+  <img alt="Windows 10 and 11: x64, ARM64 and x86" src="https://img.shields.io/badge/Windows-10_%7C_11-3C4A57?style=flat-square">
   <a href="CONTRIBUTING.md"><img alt="Contributions welcome" src="https://img.shields.io/badge/contributions-welcome-2E7D32?style=flat-square"></a>
 </p>
 
@@ -87,8 +87,18 @@ Light, dark and colour-safe themes.
 
 | | |
 |---|---|
-| **Ready-made installer and ZIP** | Will be on the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page. The first release is not published yet. |
+| **Ready-made installers and ZIPs** | Will be on the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page. The first release is not published yet. |
 | **Build it yourself** | Follow [How to build](Docs/BUILDING.md). |
+
+Each version has an installer (`-Setup.exe`) and a portable ZIP (`-Portable.zip`) for three kinds of computer. The kind is in the file name, for example `EazyCompare-1.0.0-x64-Setup.exe`.
+
+| Choose | If you have |
+|---|---|
+| `x64` | Most PCs: 64-bit Windows 10 or 11 with an Intel or AMD processor |
+| `arm64` | Windows 11 on an ARM processor |
+| `x86` | 32-bit Windows 10. The installer works only there; the portable ZIP also runs on 64-bit Windows. |
+
+**Settings > System > About > System type** in Windows shows which kind you have.
 
 Eazy Compare can be installed beside WinMerge. It keeps its own settings: on the first start it copies your WinMerge settings once, without colours and fonts, and never changes them. Project files are saved as `.eazy`, and `.WinMerge` project files still open.
 

@@ -22,6 +22,15 @@
 
 #pragma comment(lib, "winhttp.lib")
 
+// The same names as in Installer/EazyCompare/MakePackage.ps1
+#if defined(_M_ARM64)
+#define EAZY_PLATFORM "arm64"
+#elif defined(_M_IX86)
+#define EAZY_PLATFORM "x86"
+#else
+#define EAZY_PLATFORM "x64"
+#endif
+
 namespace UpdateCheck
 {
 namespace
@@ -109,7 +118,7 @@ void RemoveOldInstallers(const String& temp)
 	};
 	forEach(paths::ConcatPath(temp, _T("EazyCompare_Update_*")), [&](const String& name) {
 		const String folder = paths::ConcatPath(temp, name);
-		forEach(paths::ConcatPath(folder, _T("EazyCompare-*-x64-Setup.exe")), [&](const String& file) { DeleteFile(paths::ConcatPath(folder, file).c_str()); });
+		forEach(paths::ConcatPath(folder, _T("EazyCompare-*-Setup.exe")), [&](const String& file) { DeleteFile(paths::ConcatPath(folder, file).c_str()); });
 		RemoveDirectory(folder.c_str());
 	});
 }
@@ -175,7 +184,7 @@ std::string FindHash(const std::string& sums, const std::string& fileName)
 
 std::string GetInstallerName(const Version& version)
 {
-	return "EazyCompare-" + ToString(version) + "-x64-Setup.exe";
+	return "EazyCompare-" + ToString(version) + "-" EAZY_PLATFORM "-Setup.exe";
 }
 
 String GetReleaseURL(const Version& version)

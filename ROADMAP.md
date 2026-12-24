@@ -7,7 +7,8 @@ These are plans, not promises. [Open an issue](https://github.com/RavichandranRa
 - [x] New look, icons, menus and themes
 - [x] Home page, sessions and workspaces
 - [x] Difference list, notes and review report
-- [x] Installer and portable ZIP
+- [x] Installer and portable ZIP for x64
+- [ ] Installer and portable ZIP for ARM64 and x86, built and tested by GitHub
 - [ ] Test on Windows 10, at more scaling sizes and in high contrast
 - [ ] Test every window with the keyboard only
 - [ ] Publish the first release

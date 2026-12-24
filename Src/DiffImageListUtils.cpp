@@ -19,16 +19,7 @@ namespace DiffImageListUtils
 		if (imageList.GetSafeHandle() != nullptr)
 			imageList.DeleteImageList();
 
-		const int iconCX = []() {
-			const int cx = GetSystemMetrics(SM_CXSMICON);
-			if (cx < 24)
-				return 16;
-			if (cx < 32)
-				return 24;
-			if (cx < 48)
-				return 32;
-			return 48;
-		}();
+		const int iconCX = GetSystemMetrics(SM_CXSMICON);
 		imageList.Create(iconCX, iconCX, ILC_COLOR32 | ILC_MASK, 15, 1);
 
 		using StateIcons::Badge;
@@ -43,7 +34,7 @@ namespace DiffImageListUtils
 			{ EazyIcons::TypeText, Badge::Faded }, { EazyIcons::TypeFolder, Badge::Faded },
 			{ EazyIcons::TypeFolder, Badge::Different }, { EazyIcons::TypeFolder, Badge::None }, { EazyIcons::TypeFolder, Badge::Faded },
 			{ EazyIcons::StateError, Badge::None },
-			{ EazyIcons::PrevSection, Badge::None }, { EazyIcons::PrevSection, Badge::Faded },
+			{ EazyIcons::FolderUp, Badge::None }, { EazyIcons::FolderUp, Badge::Faded },
 			{ EazyIcons::StateError, Badge::Faded },
 			{ EazyIcons::TypeText, Badge::Different }, { EazyIcons::TypeText, Badge::None },
 			{ EazyIcons::TypePicture, Badge::Different }, { EazyIcons::TypePicture, Badge::None },

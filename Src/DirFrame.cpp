@@ -65,7 +65,7 @@ static UINT RO_PANEL_WIDTH = 30;
 IMPLEMENT_DYNCREATE(CDirFrame, CMergeFrameCommon)
 
 CDirFrame::CDirFrame()
-: CMergeFrameCommon(IDI_EQUALFOLDER, IDI_NOTEQUALFOLDER)
+: CMergeFrameCommon(EazyIcons::TypeFolder)
 {
 }
 

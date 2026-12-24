@@ -193,7 +193,7 @@ CMenu CImgMergeFrame::menu;
 // CImgMergeFrame construction/destruction
 
 CImgMergeFrame::CImgMergeFrame()
-: CMergeFrameCommon(IDI_EQUALIMAGE, IDI_NOTEQUALIMAGE)
+: CMergeFrameCommon(EazyIcons::TypePicture)
 , m_pDirDoc(nullptr)
 , m_bAutoMerged(false)
 , m_pImgMergeWindow(nullptr)
