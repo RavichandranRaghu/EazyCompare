@@ -1121,17 +1121,11 @@
     <ClInclude Include="..\Externals\boost\boost\config\compiler\visualc.hpp">
       <Filter>Boost\config\compiler</Filter>
     </ClInclude>
-    <ClInclude Include="..\Externals\boost\boost\config\select_compiler_config.hpp">
-      <Filter>Boost\config</Filter>
-    </ClInclude>
     <ClInclude Include="..\Version.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="TestMain.h">
       <Filter>MergeTest</Filter>
-    </ClInclude>
-    <ClInclude Include="Win_VersionHelper.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Merge7zFormatShellImpl.h">
       <Filter>Header Files</Filter>
@@ -1756,9 +1750,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="res\hand.cur">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="res\Merge.ico">
       <Filter>Resource Files</Filter>
     </None>

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DiffTextBuffer.h
  *
  * @brief Declaration of CDiffTextBuffer class
@@ -48,7 +48,6 @@ public :
 		const CEPoint & ptEndPos, const tchar_t* pszText, size_t cchText,
 		int nActionType = CE_ACTION_UNKNOWN,
 		std::vector<uint32_t> *paSavedRevisionNumbers = nullptr) override;
-	bool curUndoGroup();
 
 	int LoadFromFile(const tchar_t* pszFileName, PackingInfo& infoUnpacker,
 		const tchar_t* filteredFilenames, bool & readOnly, CRLFSTYLE nCrlfStyle,

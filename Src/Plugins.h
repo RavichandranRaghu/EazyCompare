@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -195,11 +195,6 @@ bool IsWindowsScriptThere();
 int GetMethodsFromScript(LPDISPATCH piDispatch, std::vector<String>& namesArray, std::vector<int>& IdArray);
 
 /**
-/**
- * @brief Get the ID of the a free function
- * @param methodOrdinal : index of the free function (0,1,2...)
- */
-int GetMethodIDInScript(LPDISPATCH piDispatch, int methodIndex);
 
 
 
@@ -247,10 +242,6 @@ bool InvokeIsFolder(const String& file, IDispatch *piScript);
  * @brief Call the plugin "UnpackFolder" method, event FILE_FOLDER_PACK_UNPACK or URL_PACK_UNPACK
  */
 bool InvokeUnpackFolder(const String& fileSource, const String& folderDest, int & nChanged, IDispatch *piScript, int & subCode);
-/**
- * @brief Call the plugin "PackFolder" method, event FILE_FOLDER_PACK_UNPACK or URL_PACK_UNPACK
- */
-bool InvokePackFolder(const String& folderSource, const String& fileDest, int & nChanged, IDispatch *piScript, int subCode);
 /**
  * @brief Call the plugin "PrediffFile" method, event FILE_PREDIFF
  */

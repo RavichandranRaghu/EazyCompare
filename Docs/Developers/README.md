@@ -8,4 +8,4 @@ Start with [how to contribute](../../CONTRIBUTING.md) and [how to build and test
 - [File Explorer menu](../../ShellExtension/README.md)
 - [Translations](../../Translations/README.md)
 
-[readme-developers.html](readme-developers.html) and `doxygen.cfg` are old files of the WinMerge project. Its rules about SourceForge and Subversion do not apply here.
+[readme-developers.html](readme-developers.html) is an old file of the WinMerge project. Its rules about SourceForge and Subversion do not apply here.

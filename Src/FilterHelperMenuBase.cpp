@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  FilterHelperMenuBase.cpp
  *
  * @brief Implementation of base class for filter helper menus
@@ -66,20 +66,6 @@ String CFilterHelperMenuBase::FormatCondition(const String& conditionTemplate,
 String CFilterHelperMenuBase::GenerateAllEqualCondition(const String& content, bool negate) const
 {
 	return (negate ? _T("not allequal(") : _T("allequal(")) + content + _T(")");
-}
-
-/**
- * @brief Generate a condition from a template array based on command offset
- */
-String CFilterHelperMenuBase::GenerateConditionFromArray(const tchar_t* templates[], 
-														  size_t templateCount,
-														  int commandOffset, 
-														  const String& identifier) const
-{
-	if (commandOffset < 0 || static_cast<size_t>(commandOffset) >= templateCount)
-		return _T("");
-
-	return FormatCondition(templates[commandOffset], identifier);
 }
 
 /**

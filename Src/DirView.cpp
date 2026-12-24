@@ -501,17 +501,6 @@ BOOL CDirView::PreCreateWindow(CREATESTRUCT& cs)
 }
 
 /**
- * @brief Called before compare is started.
- * CDirDoc calls this function before new compare is started, so this
- * is good place to setup GUI for compare.
- * @param [in] pCompareStats Pointer to class having current compare stats.
- */
-void CDirView::StartCompare(CompareStats *pCompareStats)
-{
-	m_elapsed = 0;
-}
-
-/**
  * @brief Called when folder compare row is double-clicked with mouse.
  * Selected item is opened to folder or file compare.
  */

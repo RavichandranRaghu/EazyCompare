@@ -87,11 +87,5 @@
     </CustomBuildStep>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="../Resrouces/EazyCompare.ico">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="../Resrouces/EazyCompareDir.ico">
-      <Filter>Resource Files</Filter>
-    </Image>
   </ItemGroup>
 </Project>

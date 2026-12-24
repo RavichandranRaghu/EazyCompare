@@ -597,7 +597,6 @@ private:
 	std::vector<CWebPageDiffFrame *> GetAllWebPageDiffFrames();
 	void UpdateFont(FRAMETYPE frame);
 	BOOL CreateToolbar();
-	CMergeEditView * GetActiveMergeEditView();
 	CSize GetToolbarButtonSize() const;
 	void LoadToolbarImages();
 	void UpdateToolbarBandSize();

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DirViewColItems.h
  *
  * @brief Declaration file for DirColInfo
@@ -62,8 +62,6 @@ public:
 	bool IsColLmTime(int col) const;
 	bool IsColMmTime(int col) const;
 	bool IsColRmTime(int col) const;
-	bool IsColStatus(int col) const;
-	bool IsColStatusAbbr(int col) const;
 	bool IsColSortableWhileComparing(int col) const;
 	bool IsDefaultSortAscending(int col) const;
 	String GetColDisplayName(int col) const;

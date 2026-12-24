@@ -71,7 +71,6 @@
 #include "OptionsFont.h"
 #include "MergeAppCOMClass.h"
 #include "RegKey.h"
-#include "Win_VersionHelper.h"
 #include "BCMenu.h"
 #include "MouseHook.h"
 #include "WindowBorder.h"
@@ -282,18 +281,8 @@ CMergeApp theApp;
 BOOL CMergeApp::InitInstance()
 {
 	// Prevents DLL hijacking
-#ifdef _WIN64
 	::SetSearchPathMode(BASE_SEARCH_PATH_ENABLE_SAFE_SEARCHMODE | BASE_SEARCH_PATH_PERMANENT);
 	::SetDllDirectory(_T(""));
-#else
-	HMODULE hLibrary = GetModuleHandle(_T("kernel32.dll"));
-	BOOL (WINAPI *pfnSetSearchPathMode)(DWORD) = (BOOL (WINAPI *)(DWORD))GetProcAddress(hLibrary, "SetSearchPathMode");
-	if (pfnSetSearchPathMode != nullptr)
-		pfnSetSearchPathMode(0x00000001L /*BASE_SEARCH_PATH_ENABLE_SAFE_SEARCHMODE*/ | 0x00008000L /*BASE_SEARCH_PATH_PERMANENT*/);
-	BOOL (WINAPI *pfnSetDllDirectoryA)(LPCSTR) = (BOOL (WINAPI *)(LPCSTR))GetProcAddress(hLibrary, "SetDllDirectoryA");
-	if (pfnSetDllDirectoryA != nullptr)
-		pfnSetDllDirectoryA("");
-#endif
 
 	JumpList::SetCurrentProcessExplicitAppUserModelID(L"EazyCompare.EazyCompare");
 
@@ -395,43 +384,30 @@ BOOL CMergeApp::InitInstance()
 	// Initialize i18n (multiple language) support
 	m_pLangDlg->InitializeLanguage((WORD)GetOptionsMgr()->GetInt(OPT_SELECTED_LANGUAGE));
 
-#if !defined(_M_ARM)
-	if (IsWin10_OrGreater())
-	{
-		DarkMode::LoadDarkModeDll();
+	DarkMode::LoadDarkModeDll();
 
-		const DarkMode::DarkModeType dmTypeOld =
-			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
-		const DarkMode::DarkModeType dmType =
-			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
-		if (dmTypeOld != dmType)
-		{
-			const String path = ColorSchemes::GetColorSchemePath( 
-				GetOptionsMgr()->GetString(dmType == DarkMode::DarkModeType::dark ? OPT_COLOR_SCHEME_DARK : OPT_COLOR_SCHEME));
-			GetOptionsMgr()->ImportOptions(path);
-			GetOptionsMgr()->SaveOption(OPT_COLOR_MODE_EFFECTIVE, dmType == DarkMode::DarkModeType::dark ? 1 : 0);
-		}
-		DarkMode::initDarkMode();
-		DarkMode::setDarkModeConfigEx(static_cast<unsigned>(dmType));
-		DarkMode::setDefaultColors(true);
-		WindowBorder::SoftenDarkEdges();
+	const DarkMode::DarkModeType dmTypeOld =
+		EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
+	const DarkMode::DarkModeType dmType =
+		EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+	if (dmTypeOld != dmType)
+	{
+		const String path = ColorSchemes::GetColorSchemePath( 
+			GetOptionsMgr()->GetString(dmType == DarkMode::DarkModeType::dark ? OPT_COLOR_SCHEME_DARK : OPT_COLOR_SCHEME));
+		GetOptionsMgr()->ImportOptions(path);
+		GetOptionsMgr()->SaveOption(OPT_COLOR_MODE_EFFECTIVE, dmType == DarkMode::DarkModeType::dark ? 1 : 0);
 	}
-#endif
+	DarkMode::initDarkMode();
+	DarkMode::setDarkModeConfigEx(static_cast<unsigned>(dmType));
+	DarkMode::setDefaultColors(true);
+	WindowBorder::SoftenDarkEdges();
 
 	SysColorHook::Init();
 	charsets_init();
 	UpdateCodepageModule();
 
 	// Install crash logger
-#ifndef _M_ARM
-	if (IsWin10_OrGreater())
-		CrashLogger::Install();
-#else
-// NOTE:
-// CrashLogger is disabled on ARM32.
-// Stack walking via DbgHelp/StackWalk64 is unreliable on ARM32
-// and may cause additional failures during exception handling.
-#endif
+	CrashLogger::Install();
 
 	FileTransform::AutoUnpacking = GetOptionsMgr()->GetBool(OPT_PLUGINS_UNPACKER_MODE);
 	FileTransform::AutoPrediffing = GetOptionsMgr()->GetBool(OPT_PLUGINS_PREDIFFER_MODE);
@@ -468,8 +444,7 @@ BOOL CMergeApp::InitInstance()
 	strdiff::Init(); // String diff init
 	strdiff::SetBreakChars(GetOptionsMgr()->GetString(OPT_BREAK_SEPARATORS).c_str());
 
-	if (IsWin10_OrGreater())
-		BCMenu::DisableOwnerDraw();
+	BCMenu::DisableOwnerDraw();
 
 	m_bMergingMode = GetOptionsMgr()->GetBool(OPT_MERGE_MODE);
 
@@ -693,9 +668,7 @@ void CMergeApp::OnAppAbout()
 int CMergeApp::ExitInstance()
 {
 	// Disable crash logging before shutdown (to avoid logging shutdown crashes)
-#ifndef _M_ARM
 	CrashLogger::Disable();
-#endif
 
 	CMouseHook::UnhookMouseHook();
 	WindowBorder::Uninstall();

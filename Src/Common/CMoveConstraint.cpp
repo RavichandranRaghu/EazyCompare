@@ -1,4 +1,4 @@
-/*!
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /*!
   \file    CMoveConstraint.cpp
   \author  Perry Rapp, Creator, 1998-2004
   \date    Created: 1998
@@ -17,7 +17,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 #include "StdAfx.h"
 #include "CMoveConstraint.h"
-#include "Win_VersionHelper.h"
 #include <afxtempl.h>       // MFC template collection classes
 #include <afxext.h> // needed for CFormView
 
@@ -650,7 +649,7 @@ CMoveConstraint::WindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam, L
 	} else if (WM_PAINT == msg && PaintGrip()) {
 		CPaintDC dc(CWnd::FromHandle(hWnd));
 		RECT rc = getGripRect(hWnd);
-		if (IsVista_OrGreater() && m_hTheme == nullptr && IsThemeActive()) {
+		if (m_hTheme == nullptr && IsThemeActive()) {
 			m_hTheme = OpenThemeData(hWnd, WC_SCROLLBAR);
 		}
 		if (m_hTheme != nullptr) {

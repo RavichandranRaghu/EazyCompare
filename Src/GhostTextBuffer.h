@@ -84,7 +84,6 @@ public :
 		int nStartPos, int nEndLine, int nEndPos,
 		int nAction = CE_ACTION_UNKNOWN, bool bHistory =true) override;
 #if 0
-	bool InsertGhostLine (CCrystalTextView * pSource, int nLine);
 #endif
 
 	virtual void AddUndoRecord (bool bInsert, const CEPoint & ptStartPos, const CEPoint & ptEndPos,

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropertySystem.h
  *
  * @brief Declaration file for PropertySystem
@@ -23,7 +23,6 @@ public:
 	~PropertyValues();
 	static int CompareValues(const PropertyValues& values1, const PropertyValues& values2, unsigned index);
 	static int64_t DiffValues(const PropertyValues& values1, const PropertyValues& values2, unsigned index, bool& numeric);
-	static int CompareAllValues(const PropertyValues& values1, const PropertyValues& values2);
 	bool IsEmptyValue(size_t index) const;
 	bool IsHashValue(size_t index) const;
 	std::vector<uint8_t> GetHashValue(size_t index) const;

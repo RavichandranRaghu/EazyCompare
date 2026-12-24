@@ -44,12 +44,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\Resources\EazyCompare.ico">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="..\Resources\EazyCompareDir.ico">
-      <Filter>Resource Files</Filter>
-    </Image>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="EazyCompareContextMenu.rc">

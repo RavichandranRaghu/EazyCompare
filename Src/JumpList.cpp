@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  JumpList.cpp
  *
  * @brief Implementation file for JumpList helper functions.
@@ -14,7 +14,6 @@
 #include <propvarutil.h>
 #include <propkey.h>
 #include "unicoder.h"
-#include "Win_VersionHelper.h"
 
 namespace
 {
@@ -182,18 +181,7 @@ namespace JumpList
 bool SetCurrentProcessExplicitAppUserModelID(const std::wstring& appid)
 {
 	g_appid = appid;
-#ifdef _WIN64
 	return ::SetCurrentProcessExplicitAppUserModelID(appid.c_str()) == S_OK;
-#else
-	HMODULE hLibrary = GetModuleHandle(_T("shell32.dll"));
-	if (hLibrary == nullptr)
-		return false;
-	HRESULT (__stdcall *pfnSetCurrentProcessExplicitAppUserModelID)(PCWSTR AppID) = 
-		(HRESULT (__stdcall *)(PCWSTR))GetProcAddress(hLibrary, "SetCurrentProcessExplicitAppUserModelID");
-	if (pfnSetCurrentProcessExplicitAppUserModelID == nullptr)
-		return false;
-	return pfnSetCurrentProcessExplicitAppUserModelID(appid.c_str()) == S_OK;
-#endif
 }
 
 bool AddToRecentDocs(const String& app_path, const String& params, const String& title, const String& desc, const String& icon_path, int icon_index)
@@ -215,23 +203,6 @@ bool AddToRecentDocs(const String& app_path, const String& params, const String&
 	}
 }
 
-std::vector<Item> GetRecentDocs(size_t nMaxItems)
-{
-	std::vector<Item> list;
-	IApplicationDocumentLists *pDocumentLists = nullptr;
-	if (FAILED(CreateApplicationDocumentLists(&pDocumentLists)))
-		return list;
-
-	IObjectArray *pObjectArray;
-	if (SUCCEEDED(pDocumentLists->GetList(ADLT_RECENT, static_cast<UINT>(nMaxItems), IID_IObjectArray, (void **)&pObjectArray)))
-	{
-		list = GetList(pObjectArray);
-		pObjectArray->Release();
-	}
-	pDocumentLists->Release();
-	return list;
-}
-
 bool RemoveRecentDocs()
 {
 	IApplicationDestinations* pDestinations = nullptr;
@@ -244,13 +215,11 @@ bool RemoveRecentDocs()
 
 /**
  * @brief Whether Windows keeps the recent documents history of the jump list (AddToRecentDocs, GetRecentDocs).
- * It does not before Windows 7, when the user has turned off "Show recently opened items" (Start_TrackDocs=0),
+ * It does not when the user has turned off "Show recently opened items" (Start_TrackDocs=0),
  * or when the NoRecentDocsHistory policy is set. Read each time, so a changed setting applies at once.
  */
 bool IsRecentDocsTrackingEnabled()
 {
-	if (!IsWin7_OrGreater())
-		return false;
 	DWORD value = 0;
 	if (ReadRegistryDword(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", L"Start_TrackDocs", value) && value == 0)
 		return false;

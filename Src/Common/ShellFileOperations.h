@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * @file  ShellFileOperations.h
  *
@@ -23,7 +23,6 @@ public:
 
 	void AddSourceAndDestination(const String &source, const String &destination);
 	void AddSource(const String &source);
-	void SetDestination(const String &destination);
 	void SetOperation(UINT operation, FILEOP_FLAGS flags, HWND parentWindow = nullptr);
 	bool Run();
 	bool IsCanceled() const;

@@ -26,10 +26,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 using Poco::UnicodeConverter;
 
-#if (WINVER < 0x0600)
-typedef enum _NORM_FORM { NormalizationOther = 0, NormalizationC = 0x1, NormalizationD = 0x2, NormalizationKC = 0x5, NormalizationKD = 0x6 } NORM_FORM;
-extern "C" __declspec(dllimport) int WINAPI NormalizeString(NORM_FORM NormForm, LPCWSTR lpSrcString, int cwSrcLength, LPWSTR lpDstString, int cwDstLength);
-#endif
+#pragma comment(lib, "normaliz.lib")
 
 namespace ucr
 {
@@ -210,64 +207,6 @@ unsigned GetUtf8Char(unsigned char * str)
 
 # pragma warning(push)          // Saves the current warning state.
 # pragma warning(disable:4244)  // Temporarily disables warning 4244: "conversion from 'int' to 'char', possible loss of data"
-/**
- * @brief Write unicode codepoint u out as UTF-8 to lpd, and advance lpd
- *
- * Returns number of bytes written (or -1 for error, in which case it writes '?')
- */
-int to_utf8_advance(unsigned u, unsigned char * &lpd)
-{
-	if (u < 0x80)
-	{
-		*lpd++ = u;
-		return 1;
-	}
-	else if (u < 0x800)
-	{
-		*lpd++ = 0xC0 + (u >> 6);
-		*lpd++ = 0x80 + (u & 0x3F);
-		return 2;
-	}
-	else if (u < 0x10000)
-	{
-		*lpd++ = 0xE0 + (u >> 12);
-		*lpd++ = 0x80 + ((u >> 6) & 0x3F);
-		*lpd++ = 0x80 + (u & 0x3F);
-		return 3;
-	}
-	else if (u < 0x200000)
-	{
-		*lpd++ = 0xF0 + (u >> 18);
-		*lpd++ = 0x80 + ((u >> 12) & 0x3F);
-		*lpd++ = 0x80 + ((u >> 6) & 0x3F);
-		*lpd++ = 0x80 + (u & 0x3F);
-		return 4;
-	}
-	else if (u < 0x4000000)
-	{
-		*lpd++ = 0xF8 + (u >> 24);
-		*lpd++ = 0x80 + ((u >> 18) & 0x3F);
-		*lpd++ = 0x80 + ((u >> 12) & 0x3F);
-		*lpd++ = 0x80 + ((u >> 6) & 0x3F);
-		*lpd++ = 0x80 + (u & 0x3F);
-		return 5;
-	}
-	else if (u < 0x80000000)
-	{
-		*lpd++ = 0xFC + (u >> 30);
-		*lpd++ = 0x80 + ((u >> 24) & 0x3F);
-		*lpd++ = 0x80 + ((u >> 18) & 0x3F);
-		*lpd++ = 0x80 + ((u >> 12) & 0x3F);
-		*lpd++ = 0x80 + ((u >> 6) & 0x3F);
-		*lpd++ = 0x80 + (u & 0x3F);
-		return 6;
-	}
-	else
-	{
-		*lpd++ = '?';
-		return 1;
-	}
-}
 # pragma warning(pop)           // Restores the warning state.
 
 /**
@@ -1315,37 +1254,15 @@ void setDefaultCodepage(int cp)
 	f_nDefaultCodepage = cp;
 }
 
-typedef int (WINAPI* PFN_NormalizeString)(_NORM_FORM NormForm, LPCWSTR lpSrcString, int cwSrcLength, LPWSTR lpDstString, int cwDstLength);
-
-static PFN_NormalizeString GetNormalizeStringProc()
-{
-	static PFN_NormalizeString pfn = nullptr;
-	static bool initialized = false;
-	if (!initialized)
-	{
-		initialized = true;
-		HMODULE hMod = ::LoadLibraryW(L"normaliz.dll");
-		if (hMod)
-		{
-			pfn = reinterpret_cast<PFN_NormalizeString>( ::GetProcAddress(hMod, "NormalizeString"));
-		}
-	}
-	return pfn;
-}
-
 String normalizeString(const String& str, NORMFORM form)
 {
 	if (str.empty())
 		return str;
 
-	PFN_NormalizeString pNormalizeString = GetNormalizeStringProc();
-	if (!pNormalizeString)
-		return str;
-
 	int winForm = static_cast<int>(form);
 
 #ifdef _UNICODE
-	int normalizedLen = pNormalizeString(static_cast<_NORM_FORM>(winForm), str.c_str(), static_cast<int>(str.length()), nullptr, 0);
+	int normalizedLen = NormalizeString(static_cast<_NORM_FORM>(winForm), str.c_str(), static_cast<int>(str.length()), nullptr, 0);
 	if (normalizedLen <= 0)
 		return str;
 
@@ -1359,7 +1276,7 @@ String normalizeString(const String& str, NORMFORM form)
 		return str;
 	}
 
-	normalizedLen = pNormalizeString(static_cast<_NORM_FORM>(winForm), str.c_str(), static_cast<int>(str.length()), &normalized[0], normalizedLen);
+	normalizedLen = NormalizeString(static_cast<_NORM_FORM>(winForm), str.c_str(), static_cast<int>(str.length()), &normalized[0], normalizedLen);
 	if (normalizedLen <= 0)
 		return str;
 
@@ -1380,7 +1297,7 @@ String normalizeString(const String& str, NORMFORM form)
 	if (wstr.empty())
 		return str;
 
-	int normalizedLen = pNormalizeString(static_cast<_NORM_FORM>(winForm), wstr.c_str(), static_cast<int>(wstr.length()), nullptr, 0);
+	int normalizedLen = NormalizeString(static_cast<_NORM_FORM>(winForm), wstr.c_str(), static_cast<int>(wstr.length()), nullptr, 0);
 	if (normalizedLen <= 0)
 		return str;
 
@@ -1394,7 +1311,7 @@ String normalizeString(const String& str, NORMFORM form)
 		return str;
 	}
 
-	normalizedLen = pNormalizeString(static_cast<_NORM_FORM>(winForm), wstr.c_str(), static_cast<int>(wstr.length()), &normalized[0], normalizedLen);
+	normalizedLen = NormalizeString(static_cast<_NORM_FORM>(winForm), wstr.c_str(), static_cast<int>(wstr.length()), &normalized[0], normalizedLen);
 	if (normalizedLen <= 0)
 		return str;
 
@@ -1411,42 +1328,16 @@ String normalizeString(const String& str, NORMFORM form)
 #endif
 }
 
-using LCMapStringEx_t = int (WINAPI*)(LPCWSTR lpLocaleName, DWORD dwMapFlags, LPCWSTR lpSrcStr, int cchSrc, LPWSTR lpDestStr, int cchDest, LPNLSVERSIONINFO lpVersionInformation, LPVOID lpReserved, LPARAM sortHandle);
-
 static String LCMapStringAuto(const String& input, unsigned mapFlags)
 {
 	if (input.empty())
 		return input;
 
-	static LCMapStringEx_t pLCMapStringEx = nullptr;
-	static bool checked = false;
-
-	if (!checked)
-	{
-		HMODULE hKernel32 = GetModuleHandleW(L"kernel32.dll");
-		if (hKernel32)
-			pLCMapStringEx = reinterpret_cast<LCMapStringEx_t>(GetProcAddress(hKernel32, "LCMapStringEx"));
-		checked = true;
-	}
-
-	if (pLCMapStringEx)
-	{
-		int len = pLCMapStringEx(nullptr, mapFlags, input.c_str(), static_cast<int>(input.size()), nullptr, 0, nullptr, nullptr, 0);
-		if (len <= 0)
-			return input;
-		std::wstring result(len, L'\0');
-		pLCMapStringEx(nullptr, mapFlags, input.c_str(), static_cast<int>(input.size()), result.data(), len, nullptr, nullptr, 0);
-		return result;
-	}
-
-	// XP fallback
-	int len = LCMapStringW(LOCALE_USER_DEFAULT, mapFlags, input.c_str(), static_cast<int>(input.size()), nullptr, 0);
+	int len = LCMapStringEx(nullptr, mapFlags, input.c_str(), static_cast<int>(input.size()), nullptr, 0, nullptr, nullptr, 0);
 	if (len <= 0)
 		return input;
-
 	std::wstring result(len, L'\0');
-	LCMapStringW(LOCALE_USER_DEFAULT, mapFlags, input.c_str(), static_cast<int>(input.size()), result.data(), len);
-
+	LCMapStringEx(nullptr, mapFlags, input.c_str(), static_cast<int>(input.size()), result.data(), len, nullptr, nullptr, 0);
 	return result;
 }
 

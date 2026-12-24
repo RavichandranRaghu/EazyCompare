@@ -2856,22 +2856,6 @@ void CMergeEditView::OnUpdateAutoMerge(CCmdUI* pCmdUI)
 }
 
 /**
- * @brief Difference the merge commands in this pane's context menu act on.
- *
- * It is the difference the user pointed at: the first one in the selection,
- * or else the one under the caret. There is deliberately no fallback to the
- * document's current difference, which may be somewhere else entirely.
- */
-int CMergeEditView::GetMergeTargetDiff()
-{
-	int firstDiff, lastDiff;
-	GetSelectedDiffs(firstDiff, lastDiff);
-	if (firstDiff != -1 && lastDiff != -1)
-		return firstDiff;
-	return LineToDiff(GetCursorPos().y);
-}
-
-/**
  * @brief Use this pane's content for every difference touched by the
  * selection in the merge result.
  */

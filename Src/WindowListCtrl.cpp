@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file WindowListCtrl.cpp
  * @brief Implementation of CWindowListCtrl class for displaying a list of windows with checkboxes.
  */
@@ -124,12 +124,4 @@ std::vector<uintptr_t> CWindowListCtrl::GetCheckedData() const
 		data.push_back(static_cast<uintptr_t>(item.lParam));
 	}
 	return data;
-}
-
-std::vector<bool> CWindowListCtrl::GetChecked() const
-{
-	std::vector<bool> checkedList;
-	for (int i = 0; i < GetItemCount(); ++i)
-		checkedList.push_back(GetCheck(i));
-	return checkedList;
 }

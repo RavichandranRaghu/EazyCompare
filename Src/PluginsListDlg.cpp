@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  PluginsListDlg.cpp
  *
  * @brief Implementation file for PluginsList dialog
@@ -16,7 +16,6 @@
 #include "unicoder.h"
 #include "Merge.h"
 #include "Constants.h"
-#include "Win_VersionHelper.h"
 #include "DarkModeLib.h"
 
 #ifndef BCN_DROPDOWN
@@ -72,13 +71,6 @@ BOOL PluginsListDlg::OnInitDialog()
 {
 	CTrDialog::OnInitDialog();
 
-	if (!IsVista_OrGreater())
-	{
-		// fallback for XP 
-		SendDlgItemMessage(IDC_PLUGIN_ADD, BM_SETSTYLE, BS_PUSHBUTTON, TRUE);
-	}
-
-	
 	InitList();
 	SetDlgItemComboBoxList(IDC_PLUGIN_TYPE, { _("Unpacker"), _("Prediffer"), _("Editor script") });
 	m_comboType.SetCurSel(0);

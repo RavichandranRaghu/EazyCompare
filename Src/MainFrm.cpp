@@ -81,7 +81,6 @@
 #include "MruHelper.h"
 #include "locality.h"
 #include "DirWatcher.h"
-#include "Win_VersionHelper.h"
 #include "FrameWndHelper.h"
 #include "ColorSchemes.h"
 #include "OptionsSyntaxColors.h"
@@ -189,7 +188,6 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 	{ ID_EDIT_UNDO,					EazyIcons::Undo,					CMainFrame::MENU_ALL },
 	{ ID_EDIT_REDO,					EazyIcons::Redo,					CMainFrame::MENU_ALL },
 	{ ID_EDIT_FIND,					EazyIcons::Find,				CMainFrame::MENU_ALL },
-	{ ID_WINDOW_CASCADE,			EazyIcons::Cascade,				CMainFrame::MENU_ALL },
 	{ ID_WINDOW_TILE_HORZ,			EazyIcons::TileHorizontal,			CMainFrame::MENU_ALL },
 	{ ID_WINDOW_TILE_VERT,			EazyIcons::TileVertical,			CMainFrame::MENU_ALL },
 	{ ID_FILE_CLOSE,				EazyIcons::Close,				CMainFrame::MENU_ALL },
@@ -626,12 +624,9 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	m_wndMDIClient.SubclassWindow(m_hWndMDIClient);
 
-	if (IsWin10_OrGreater())
-	{
-		m_bTabsOnTitleBar = GetOptionsMgr()->GetBool(OPT_TABBAR_ON_TITLEBAR);
-		if (HWND hSelf = GetSafeHwnd())
-			DarkMode::setDarkWndNotifySafeEx(hSelf, false, true);
-	}
+	m_bTabsOnTitleBar = GetOptionsMgr()->GetBool(OPT_TABBAR_ON_TITLEBAR);
+	if (HWND hSelf = GetSafeHwnd())
+		DarkMode::setDarkWndNotifySafeEx(hSelf, false, true);
 
 	m_wndTabBar.Update(m_bTabsOnTitleBar.value_or(false), false);
 
@@ -2631,26 +2626,6 @@ void CMainFrame::OnUpdatePluginRelatedMenu(CCmdUI* pCmdUI)
 void CMainFrame::OnReloadPlugins()
 {
 	CAllThreadsScripts::GetActiveSet()->ReloadAllScripts();
-}
-
-/** @brief Return active merge edit view, if can figure it out/is available */
-CMergeEditView * CMainFrame::GetActiveMergeEditView()
-{
-	// NB: GetActiveDocument does not return the Merge Doc 
-	//     even when the merge edit view is in front
-	// NB: CMergeEditFrame::GetActiveView returns `nullptr` when location view active
-	// So we have this rather complicated logic to try to get a merge edit view
-	// We look at the front child window, which should be a frame
-	// and we can get a MergeEditView from it, if it is a CMergeEditFrame
-	// (DirViews use a different frame type)
-	CMergeEditFrame * pFrame = dynamic_cast<CMergeEditFrame *>(GetActiveFrame());
-	if (pFrame == nullptr) return nullptr;
-	// Try to get the active MergeEditView (ie, left or right)
-	if (pFrame->GetActiveView() != nullptr && pFrame->GetActiveView()->IsKindOf(RUNTIME_CLASS(CMergeEditView)))
-	{
-		return dynamic_cast<CMergeEditView *>(pFrame->GetActiveView());
-	}
-	return pFrame->GetMergeDoc()->GetActiveMergeView();
 }
 
 /**

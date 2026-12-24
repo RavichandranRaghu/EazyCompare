@@ -299,18 +299,6 @@ void CWebPageDiffFrame::CheckFileChanged(void)
 	}
 }
 
-/**
- * @brief Create a status bar to be associated with a heksedit control
- */
-void CWebPageDiffFrame::CreateWebWndStatusBar(CStatusBar &wndStatusBar, CWnd *pwndPane)
-{
-	wndStatusBar.Create(pwndPane, WS_CHILD|WS_VISIBLE);
-	wndStatusBar.SetIndicators(0, 1);
-	wndStatusBar.SetPaneInfo(0, 0, SBPS_STRETCH, 0);
-	wndStatusBar.SetParent(this);
-	wndStatusBar.SetWindowPos(&wndBottom, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
-}
-
 static bool isTempFile(const String& path)
 {
 	String tmpDir = env::GetTemporaryPath();

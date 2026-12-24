@@ -18,13 +18,6 @@ short GetLangId()
 	return theApp.m_pLangDlg->GetLangId();
 }
 
-String GetLangName()
-{
-	String name, ext;
-	paths::SplitFilename(theApp.m_pLangDlg->GetFileName(GetLangId()), nullptr, &name, &ext);
-	return name;
-}
-
 /**
  * @brief Lang aware version of CStatusBar::SetIndicators()
  */

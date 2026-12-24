@@ -1911,22 +1911,6 @@ DirViewColItems::IsColRmTime(int col) const
 	return IsColById(col, COLHDR_RTIMEM);
 }
 /**
- * @brief Is specified physical column the full status (result) column?
- */
-bool
-DirViewColItems::IsColStatus(int col) const
-{
-	return IsColById(col, COLHDR_RESULT);
-}
-/**
- * @brief Is specified physical column the full status (result) column?
- */
-bool
-DirViewColItems::IsColStatusAbbr(int col) const
-{
-	return IsColById(col, COLHDR_RESULT_ABBR);
-}
-/**
  * @brief Return whether the column can be sorted while comparison results are being updated.
  * Such columns must not depend on values that are updated asynchronously.
  */

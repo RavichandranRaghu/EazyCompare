@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  JumpList.h
  *
  * @brief Declaration file for JumpList helper functions.
@@ -23,7 +23,6 @@ namespace JumpList
 	};
 	bool SetCurrentProcessExplicitAppUserModelID(const std::wstring& appid);
 	bool AddToRecentDocs(const String& app_path = _T(""), const String& params = _T(""), const String& title = _T(""), const String& desc = _T(""), const String& icon_path = _T(""), int icon_index = 0);
-	std::vector<Item> GetRecentDocs(size_t nMaxItems);
 	bool RemoveRecentDocs();
 	bool IsRecentDocsTrackingEnabled();
 	bool AddUserTasks(const std::vector<Item>& tasks);

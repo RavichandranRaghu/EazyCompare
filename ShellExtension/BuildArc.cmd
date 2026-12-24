@@ -12,7 +12,6 @@ mkdir ..\Build\ShellExtension\ARM64 2> NUL
 copy /y "..\Build\x86\Release\ShellExtensionU.dll" ..\Build\ShellExtension\
 copy /y "..\Build\x64\Release\ShellExtensionX64.dll" ..\Build\ShellExtension\
 copy /y "..\Build\x64\Release\EazyCompareContextMenu.dll" ..\Build\ShellExtension\x64
-copy /y "..\Build\ARM\Release\ShellExtensionARM.dll" ..\Build\ShellExtension\
 copy /y "..\Build\ARM64\Release\ShellExtensionARM64.dll" ..\Build\ShellExtension\
 copy /y "..\Build\ARM64\Release\EazyCompareContextMenu.dll" ..\Build\ShellExtension\ARM64
 

@@ -1601,37 +1601,6 @@ const CTreeSitterLanguage* TreeSitterRegistry::GetLanguageForName(const std::wst
 // CTreeSitterParser - Additional Methods
 // ============================================================================
 
-/**
- * @brief Get the node type name at a specific position.
- * 
- * This is used for comment filtering and other syntax-aware operations.
- */
-String CTreeSitterParser::GetNodeTypeAt(int nLineIndex, int nCharPos)
-{
-	EnsureParsed(nLineIndex);
-
-	if (!m_pTree || nLineIndex < 0 || nLineIndex >= m_nLineCount)
-		return _T("");
-
-	// Calculate byte offset
-	const uint32_t byteOffset = CharPosToByteOffset(nLineIndex, nCharPos);
-
-	// Get the tree-sitter node at this byte position
-	TSNode rootNode = ts_tree_root_node(m_pTree);
-	TSNode node = ts_node_descendant_for_byte_range(rootNode, byteOffset, byteOffset);
-
-	if (ts_node_is_null(node))
-		return _T("");
-
-	// Get node type
-	const char* pszType = ts_node_type(node);
-	if (!pszType)
-		return _T("");
-
-	// Convert from UTF-8 to String
-	return ucr::toTString(pszType);
-}
-
 bool CTreeSitterParser::FindMatchingBrace(int nLineIndex, int nCharPos, int& outLineIndex, int& outCharPos)
 {
 	EnsureParsed(nLineIndex);
