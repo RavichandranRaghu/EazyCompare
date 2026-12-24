@@ -72,10 +72,10 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_PINNED_SESSIONS, _T(""));
 	pOptions->InitOption(OPT_SHOW_HOME, true);
 	pOptions->InitOption(OPT_REOPEN_TABS, false);
+	pOptions->InitOption(OPT_UPDATE_PENDING, _T(""));
 	pOptions->InitOption(OPT_CLASSIC_SHORTCUTS, false);
 	pOptions->InitOption(OPT_SHOW_LINE_DETAILS, true);
 	pOptions->InitOption(OPT_RESIZE_PANES, false);
-	pOptions->InitOption(OPT_MDI_BUTTON_VISIBILITY, 0, 0, 2);
 
 	pOptions->InitOption(OPT_SYNTAX_HIGHLIGHT, true);
 	pOptions->InitOption(OPT_SYNTAX_HIGHLIGHT_MODE, 1);

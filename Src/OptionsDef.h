@@ -42,11 +42,12 @@ inline const String OPT_CLASSIC_SHORTCUTS {_T("Settings/ClassicShortcuts"s)};
 inline const String OPT_PINNED_SESSIONS {_T("Settings/PinnedSessions"s)};
 inline const String OPT_SHOW_HOME {_T("Settings/ShowHomeAtStartup"s)};
 inline const String OPT_REOPEN_TABS {_T("Settings/ReopenTabsAtStartup"s)};
+/** Version whose installer was started. Empty for none. */
+inline const String OPT_UPDATE_PENDING {_T("Settings/UpdatePending"s)};
 inline const String OPT_SHOW_DIFF_LIST {_T("Settings/ShowDifferenceList"s)};
 inline const String OPT_TOOLBAR_LABELS {_T("Settings/ToolbarLabels"s)};
 inline const String OPT_TOOLBAR_SIZE {_T("Settings/ToolbarSize"s)};
 inline const String OPT_RESIZE_PANES {_T("Settings/AutoResizePanes"s)};
-inline const String OPT_MDI_BUTTON_VISIBILITY {_T("Settings/MDIButtonVisibility"s)};
 
 inline const String OPT_SYNTAX_HIGHLIGHT {_T("Settings/HiliteSyntax"s)};
 inline const String OPT_SYNTAX_HIGHLIGHT_MODE {_T("Settings/HiliteSyntaxMode"s)};

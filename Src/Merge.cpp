@@ -524,6 +524,8 @@ BOOL CMergeApp::InitInstance()
 	bool bContinue = true;
 	if (!ParseArgsAndDoOpen(cmdInfo, pMainFrame) && bCommandLineInvoke)
 		bContinue = false;
+	if (bContinue && !m_bNonInteractive)
+		pMainFrame->PostMessage(MSG_STARTED);
 
 	if (!m_bNonInteractive && !bCommandLineInvoke)
 		pMainFrame->OfferRecovery();
@@ -717,7 +719,11 @@ int CMergeApp::ExitInstance()
 	CWinApp::ExitInstance();
 	
 	if (!m_sInstaller.empty())
-		ShellExecute(nullptr, _T("open"), m_sInstaller.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+	{
+		// It installs without questions. In the end it opens the program again, also when it did not work.
+		const String params = _T("/SILENT /SUPPRESSMSGBOXES /NORESTART /EAZYRESTART=\"") + paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe")) + _T("\"");
+		ShellExecute(nullptr, _T("open"), m_sInstaller.c_str(), params.c_str(), nullptr, SW_SHOWNORMAL);
+	}
 	const int exitstatus = m_bEnableExitCode ? ConvertLastCompareResultToExitCode(m_nLastCompareResult) : 0;
 	if (!WaitZombieThreads())
 		TerminateProcess(GetCurrentProcess(), exitstatus);
@@ -1171,7 +1177,7 @@ bool CMergeApp::ParseArgsAndDoOpen(MergeCmdLineInfo& cmdInfo, CMainFrame* pMainF
 			{
 				bool showFiles = m_pOptions->GetBool(OPT_SHOW_SELECT_FILES_AT_STARTUP);
 				const String lastTabs = SessionStore::GetLastTabsPath();
-				if (m_pOptions->GetBool(OPT_REOPEN_TABS) && !m_bNonInteractive && paths::DoesPathExist(lastTabs) == paths::IS_EXISTING_FILE)
+				if ((m_pOptions->GetBool(OPT_REOPEN_TABS) || !m_pOptions->GetString(OPT_UPDATE_PENDING).empty()) && !m_bNonInteractive && paths::DoesPathExist(lastTabs) == paths::IS_EXISTING_FILE)
 					LoadAndOpenProjectFile(lastTabs);
 				else if (showFiles)
 					pMainFrame->DoFileOrFolderOpen();

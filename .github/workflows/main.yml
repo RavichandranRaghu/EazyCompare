@@ -105,6 +105,8 @@ jobs:
     - name: Configure Git for long paths
       run: git config --global core.longpaths true
     - uses: actions/checkout@v7
+    - name: Get the manual, a test reads a file of it
+      run: git submodule update --init --depth 1 Docs/Manual
     - uses: actions/download-artifact@v8
       with:
         name: tests-arm64

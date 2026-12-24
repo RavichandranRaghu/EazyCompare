@@ -32,7 +32,7 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - One open comparison shows only its title; tabs appear from the second one, and Home closes when a comparison is started from it
 - Name filter in the folder comparison, scroll bars only where they are needed, and a visible edge around every window
 - Thin, light lines between the areas in both themes
-- **Help > Check for Updates...** downloads a newer version from GitHub, for the same kind of processor, and checks it before it starts
+- **Help > Check for Updates...** downloads a newer version from GitHub, checks it and installs it after a restart, with the progress in a line beside the menu
 - F1 opens the right part of our own user guide
 - Differences are updated while you type
 - The question to reload a file that another program changed comes once for each change

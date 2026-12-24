@@ -965,6 +965,7 @@
     <ClCompile Include="GitFile.cpp" />
     <ClCompile Include="Recovery.cpp" />
     <ClCompile Include="FolderSyncDlg.cpp" />
+    <ClCompile Include="UpdateBar.cpp" />
     <ClCompile Include="FolderSync.cpp">
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
@@ -1628,6 +1629,7 @@
     <ClInclude Include="StateIcons.h" />
     <ClInclude Include="WindowBorder.h" />
     <ClInclude Include="UpdateCheck.h" />
+    <ClInclude Include="UpdateBar.h" />
     <ClInclude Include="NavigateButtons.h" />
     <ClInclude Include="GitFile.h" />
     <ClInclude Include="Recovery.h" />
