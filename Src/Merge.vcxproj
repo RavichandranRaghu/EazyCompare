@@ -961,6 +961,11 @@
     <ClCompile Include="NavigateButtons.cpp" />
     <ClCompile Include="GitFile.cpp" />
     <ClCompile Include="Recovery.cpp" />
+    <ClCompile Include="FolderSyncDlg.cpp" />
+    <ClCompile Include="FolderSync.cpp">
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
     <ClCompile Include="DerivedText.cpp">
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
@@ -1619,6 +1624,8 @@
     <ClInclude Include="NavigateButtons.h" />
     <ClInclude Include="GitFile.h" />
     <ClInclude Include="Recovery.h" />
+    <ClInclude Include="FolderSync.h" />
+    <ClInclude Include="FolderSyncDlg.h" />
     <ClInclude Include="DerivedText.h" />
     <ClInclude Include="TextFormatsDlg.h" />
     <ClInclude Include="HomeFrame.h" />

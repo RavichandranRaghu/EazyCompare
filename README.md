@@ -34,6 +34,12 @@ Filter, copy, move, delete and make reports.
 
 ![Folder compare](Docs/Images/folder-compare.png)
 
+### Synchronize folders
+
+Update or mirror two folders. See every copy and delete first; replaced and deleted files go to the Recycle Bin.
+
+![Folder Sync](Docs/Images/folder-sync.png)
+
 ### Review the changes
 
 Work through a list of differences, tick what is done, add notes and save a report.

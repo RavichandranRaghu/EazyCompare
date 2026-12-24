@@ -36,6 +36,7 @@ const Tile Tiles[] =
 {
 	{ ID_FILE_NEW, EazyIcons::TypeText },
 	{ ID_FILE_NEW_FOLDER, EazyIcons::TypeFolder },
+	{ ID_EAZY_NEW_FOLDER_SYNC, EazyIcons::Swap },
 	{ ID_FILE_NEW3, EazyIcons::Merge },
 	{ ID_FILE_NEW_TABLE, EazyIcons::TypeTable },
 	{ ID_FILE_NEW_HEX, EazyIcons::TypeHex },
@@ -50,11 +51,12 @@ String GetTileText(int i)
 	{
 	case 0: return _("Text Compare");
 	case 1: return _("Folder Compare");
-	case 2: return _("Text Merge (3 sides)");
-	case 3: return _("Table Compare");
-	case 4: return _("Hex Compare");
-	case 5: return _("Picture Compare");
-	case 6: return _("Webpage Compare");
+	case 2: return _("Folder Sync");
+	case 3: return _("Text Merge (3 sides)");
+	case 4: return _("Table Compare");
+	case 5: return _("Hex Compare");
+	case 6: return _("Picture Compare");
+	case 7: return _("Webpage Compare");
 	default: return _("Open Files...");
 	}
 }
@@ -84,7 +86,7 @@ BEGIN_MESSAGE_MAP(CHomeFrame, CMergeFrameCommon)
 	ON_WM_MDIACTIVATE()
 	ON_WM_CONTEXTMENU()
 	ON_WM_TIMER()
-	ON_CONTROL_RANGE(BN_CLICKED, HOME_TILE, HOME_TILE + 7, OnTile)
+	ON_CONTROL_RANGE(BN_CLICKED, HOME_TILE, HOME_TILE + 8, OnTile)
 	ON_EN_CHANGE(HOME_FILTER, OnFilterChanged)
 	ON_NOTIFY(LVN_ITEMACTIVATE, HOME_LIST, OnListActivate)
 END_MESSAGE_MAP()

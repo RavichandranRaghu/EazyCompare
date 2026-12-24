@@ -22,4 +22,5 @@ All changes were made from 2026-12-23. The commit history shows every changed fi
 - Project files are saved as `.eazy`; `.WinMerge` files still open
 - Small buttons for previous and next beside the text
 - Encoding and saving rules for each text format
+- Folder Sync: update or mirror two folders, with a list to check first
 - Own installer and portable ZIP

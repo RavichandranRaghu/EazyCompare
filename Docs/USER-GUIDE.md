@@ -112,6 +112,28 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 - **File > Release Summary...** makes a web page with the added, removed and changed files of two versions.
 - **File > Compare Report...** makes a full report. To get a PDF, open it in a browser and print to PDF.
 
+## Folder Sync
+
+Folder Sync makes two folders alike. Choose **Folder Sync** on the Home page, or **Session > Synchronize Folders...** in a folder comparison.
+
+| Choice | What it does |
+|---|---|
+| Update Right, Update Left | Copies new and newer files in one direction. Nothing is deleted. |
+| Update Both | Copies new and newer files in both directions. Nothing is deleted. |
+| Mirror to Right, Mirror to Left | Makes one side the same as the other. Files that are only there are deleted, and newer files are replaced too. |
+
+1. Choose what to do. The list shows every file with its action and the reason.
+2. Right-click files to change their action, or to leave them alone.
+3. Choose **Synchronize...** and confirm the numbers.
+
+To keep your files safe:
+
+- Nothing is changed before you confirm.
+- Replaced and deleted files go to the Recycle Bin. A file that cannot go there, for example on some network drives, is left alone. Remove the check mark to replace and delete such files for good.
+- Files that were changed after the comparison, hidden or filtered files, and links are not touched.
+- If a file cannot be copied, nothing is deleted.
+- Files that your compare rules call the same are left alone.
+
 ## Themes
 
 ![Dark theme](Images/dark-theme.png)

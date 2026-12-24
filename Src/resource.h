@@ -1824,6 +1824,8 @@
 #define ID_EAZY_TEAM_IMPORT             39171
 #define ID_EAZY_VIEW_SECRETS            39172
 #define ID_EAZY_REVIEW_REPORT           39173
+#define ID_EAZY_FOLDER_SYNC             39174
+#define ID_EAZY_NEW_FOLDER_SYNC         39175
 #define IDR_EAZY_DARK16_PNG             295
 #define IDR_EAZY_DARK20_PNG             296
 #define IDR_EAZY_DARK24_PNG             297
@@ -1832,6 +1834,17 @@
 #define IDD_EAZY_COMMANDS               301
 #define IDC_COMMAND_TEXT                1755
 #define IDC_COMMAND_LIST                1756
+#define IDD_EAZY_FOLDER_SYNC            303
+#define IDC_SYNC_LEFT                   1757
+#define IDC_SYNC_MODE                   1758
+#define IDC_SYNC_RIGHT                  1759
+#define IDC_SYNC_SUMMARY                1760
+#define IDC_SYNC_RUN                    1761
+#define IDC_SYNC_LIST                   1762
+#define IDC_SYNC_SHOWSAME               1763
+#define IDC_SYNC_RECYCLE                1764
+#define IDC_SYNC_HINT                   1765
+#define IDC_SYNC_PROGRESS               1766
 #define ID_EAZY_TOOLBAR_LABELS          38949
 #define IDS_SPLASH_GPLTEXT              38977
 #define IDS_MESSAGEBOX_OK               39001
@@ -2574,7 +2587,7 @@
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        313
 #define _APS_NEXT_COMMAND_VALUE         39200
-#define _APS_NEXT_CONTROL_VALUE         1760
+#define _APS_NEXT_CONTROL_VALUE         1767
 #define _APS_NEXT_SYMED_VALUE           134
 #endif
 #endif

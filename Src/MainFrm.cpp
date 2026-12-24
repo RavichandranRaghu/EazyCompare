@@ -107,6 +107,7 @@
 #include "TextFormatsDlg.h"
 #include "TextDefinition.h"
 #include "HomeFrame.h"
+#include "FolderSyncDlg.h"
 #include "ProjectFile.h"
 #include "OptionsDiffOptions.h"
 #include "CompareOptions.h"
@@ -425,6 +426,9 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND_RANGE(ID_EAZY_THEME_LIGHT, ID_EAZY_THEME_COLORSAFE, OnTheme)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_THEME_LIGHT, ID_EAZY_THEME_COLORSAFE, OnUpdateTheme)
 	ON_COMMAND(ID_EAZY_COMMAND_SEARCH, OnCommandSearch)
+	ON_COMMAND(ID_EAZY_FOLDER_SYNC, OnFolderSync)
+	ON_UPDATE_COMMAND_UI(ID_EAZY_FOLDER_SYNC, OnUpdateReleaseSummary)
+	ON_COMMAND(ID_EAZY_NEW_FOLDER_SYNC, OnNewFolderSync)
 	ON_COMMAND(ID_EAZY_RELEASE_SUMMARY, OnReleaseSummary)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_RELEASE_SUMMARY, OnUpdateReleaseSummary)
 	ON_COMMAND_RANGE(ID_EAZY_GIT_LAST, ID_EAZY_GIT_REVISION, OnCompareGit)
@@ -4394,6 +4398,46 @@ void CMainFrame::OnReleaseSummary()
 	file.WriteString(html + _T("</body></html>\n"));
 	file.Close();
 	ShellExecute(m_hWnd, _T("open"), path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+}
+
+/** @brief Synchronize the folders of the active folder comparison. */
+void CMainFrame::OnFolderSync()
+{
+	CFrameWnd* pFrame = GetActiveFrame();
+	auto* pDirDoc = pFrame != nullptr ? dynamic_cast<CDirDoc*>(pFrame->GetActiveDocument()) : nullptr;
+	if (pDirDoc == nullptr)
+		return;
+	const String problem = CFolderSyncDlg::GetProblem(*pDirDoc);
+	if (!problem.empty())
+	{
+		AfxMessageBox(problem.c_str(), MB_ICONINFORMATION);
+		return;
+	}
+	CWaitCursor wait;
+	CFolderSyncDlg dlg(*pDirDoc, this);
+	dlg.DoModal();
+	if (dlg.IsChanged())
+		pFrame->PostMessage(WM_COMMAND, ID_REFRESH);
+}
+
+/** @brief Choose two folders, compare them, then show Folder Sync. */
+void CMainFrame::OnNewFolderSync()
+{
+	String left, right;
+	if (!SelectFolder(left, nullptr, _("Folder Sync: choose the left folder"), m_hWnd) ||
+		!SelectFolder(right, left.c_str(), _("Folder Sync: choose the right folder"), m_hWnd))
+		return;
+	if (FolderSync::Overlap(left, right))
+	{
+		AfxMessageBox(_("One folder is inside the other, or both are the same folder.").c_str(), MB_ICONINFORMATION);
+		return;
+	}
+	const PathContext paths(paths::AddTrailingSlash(left), paths::AddTrailingSlash(right));
+	const OpenFolderParams params(true);
+	if (!DoFileOrFolderOpen(&paths, nullptr, nullptr, _T(""), nullptr, nullptr, nullptr, 0, &params))
+		return;
+	if (auto* pDirDoc = dynamic_cast<CDirDoc*>(GetActiveFrame()->GetActiveDocument()))
+		pDirDoc->SetOpenSync(true);
 }
 
 void CMainFrame::OnUpdateReleaseSummary(CCmdUI* pCmdUI)
