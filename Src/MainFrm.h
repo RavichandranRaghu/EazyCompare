@@ -501,6 +501,8 @@ protected:
 	afx_msg void OnUpdateTheme(CCmdUI* pCmdUI);
 	afx_msg void OnCommandSearch();
 	afx_msg void OnReleaseSummary();
+	afx_msg void OnFolderSync();
+	afx_msg void OnNewFolderSync();
 	afx_msg void OnUpdateReleaseSummary(CCmdUI* pCmdUI);
 	afx_msg void OnCompareGit(UINT nID);
 	afx_msg void OnUpdateCompareGit(CCmdUI* pCmdUI);

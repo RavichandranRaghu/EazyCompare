@@ -2906,6 +2906,12 @@ LRESULT CDirView::OnUpdateUIMessage(WPARAM wParam, LPARAM lParam)
 		if (!pDoc->GetGeneratingReport())
 			Redisplay();
 
+		if (pDoc->GetOpenSync())
+		{
+			pDoc->SetOpenSync(false);
+			GetMainFrame()->PostMessage(WM_COMMAND, ID_EAZY_FOLDER_SYNC);
+		}
+
 		if (!pDoc->GetReportFile().empty())
 		{
 			OnToolsGenerateReport();

@@ -57,7 +57,7 @@ private:
 	void DeleteEntry(const SessionStore::Entry& entry);
 	int GetSelectedItem() const { return m_list.GetNextItem(-1, LVNI_SELECTED); }
 
-	CButton m_tiles[8];
+	CButton m_tiles[9];
 	CEdit m_filter;
 	CListCtrl m_list;
 	CFont m_font, m_fontTitle;

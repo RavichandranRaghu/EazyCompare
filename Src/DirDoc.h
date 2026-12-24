@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -99,6 +99,7 @@ public:
 	void SetDirView( CDirView *newView ); // TODO Perry
 	void AddMergeDoc(IMergeDoc * pMergeDoc);
 	void MergeDocClosing(IMergeDoc * pMergeDoc);
+	bool m_bOpenSync = false;
 	CDiffThread m_diffThread;
 	void UpdateHeaderPath(int nIndex);
 	void AbortCurrentScan();
@@ -114,6 +115,9 @@ public:
 	void SetMarkedRescan() {m_bMarkedRescan = true; }
 	const CompareStats * GetCompareStats() const { return m_pCompareStats.get(); };
 	bool IsArchiveFolders() const;
+	/** @brief Show Folder Sync when the comparison is ready. */
+	void SetOpenSync(bool bOpenSync) { m_bOpenSync = bOpenSync; }
+	bool GetOpenSync() const { return m_bOpenSync; }
 	PluginManager& GetPluginManager() { return m_pluginman; };
 	void Swap(int idx1, int idx2);
 	bool MoveableToNextDiff();
