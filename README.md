@@ -26,17 +26,43 @@ Eazy Compare is a modified version of [WinMerge](https://winmerge.org/) 2.16.60.
 
 ## See it work
 
-Click a picture for the full size.
+The picture above shows the text compare. Two or three sides. Changed letters are red, and an arrow beside each section copies it to the other side. Click a line to see both versions under each other.
 
-| Feature | Picture |
-|---|---|
-| **Compare text**<br>Two or three sides. Changed letters are red, and an arrow beside each section copies it to the other side. Click a line to see both versions under each other. | <a href="Docs/Images/text-compare.png"><img src="Docs/Images/text-compare.png" width="480" alt="Text compare"></a> |
-| **Compare folders**<br>Filter, copy, move, delete and make reports. | <a href="Docs/Images/folder-compare.png"><img src="Docs/Images/folder-compare.png" width="480" alt="Folder compare"></a> |
-| **Review the changes**<br>Work through a list of differences, tick what is done, add notes and save a report. | <a href="Docs/Images/difference-list.png"><img src="Docs/Images/difference-list.png" width="480" alt="Difference list"></a> |
-| **Decide what matters**<br>Ignore spaces, letter case, comments, numbers or line endings, for one comparison or for all. | <a href="Docs/Images/compare-rules.png"><img src="Docs/Images/compare-rules.png" width="480" alt="Compare rules"></a> |
-| **Search all sides at once**<br>With replace and regular expressions. | <a href="Docs/Images/search.png"><img src="Docs/Images/search.png" width="480" alt="Search bar"></a> |
-| **Start from Home**<br>Open recent comparisons, saved sessions and workspaces. | <a href="Docs/Images/home.png"><img src="Docs/Images/home.png" width="480" alt="Home page"></a> |
-| **Choose your colours**<br>Light, dark and colour-safe themes. | <a href="Docs/Images/dark-theme.png"><img src="Docs/Images/dark-theme.png" width="480" alt="Dark theme"></a> |
+### Compare folders
+
+Filter, copy, move, delete and make reports.
+
+![Folder compare](Docs/Images/folder-compare.png)
+
+### Review the changes
+
+Work through a list of differences, tick what is done, add notes and save a report.
+
+![Difference list](Docs/Images/difference-list.png)
+
+### Decide what matters
+
+Ignore spaces, letter case, comments, numbers or line endings, for one comparison or for all.
+
+![Compare rules](Docs/Images/compare-rules.png)
+
+### Search all sides at once
+
+With replace and regular expressions.
+
+![Search bar](Docs/Images/search.png)
+
+### Start from Home
+
+Open recent comparisons, saved sessions and workspaces.
+
+![Home page](Docs/Images/home.png)
+
+### Choose your colours
+
+Light, dark and colour-safe themes.
+
+![Dark theme](Docs/Images/dark-theme.png)
 
 <details>
 <summary><strong>Everything else it does</strong></summary>
