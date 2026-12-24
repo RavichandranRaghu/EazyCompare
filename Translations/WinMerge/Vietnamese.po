@@ -5467,16 +5467,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"So sánh tệp WinMerge"
+"EazyCompare.FileCompare\n"
+"So sánh tệp Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5486,16 +5486,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"So sánh thư mục WinMerge"
+"EazyCompare.FolderCompare\n"
+"So sánh thư mục Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5832,12 +5832,12 @@ msgstr "Bộ lọc tệp (*.flt)|*.flt|Tất cả các tệp (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Không thể tìm thấy bản mẫu bộ lọc!\n"
 "\n"
-"Hãy chép %1 vào thư mục WinMerge/Filters:\n"
+"Hãy chép %1 vào thư mục EazyCompare/Filters:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -9926,8 +9926,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Tuỳ chọn trình cắm CompareMSExcelFiles.sct của WinMerge"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Tuỳ chọn trình cắm CompareMSExcelFiles.sct của Eazy Compare"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10007,8 +10007,8 @@ msgid "Compare VBA macros"
 msgstr "So sánh vĩ lệnh VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Tuỳ chọn trình cắm CompareMSWordFiles.sct của WinMerge"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Tuỳ chọn trình cắm CompareMSWordFiles.sct của Eazy Compare"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10029,8 +10029,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "So sánh tài liệu dưới dạng tệp HTML (rất chậm)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Tuỳ chọn trình cắm CompareMSPowerPointFiles.sct của WinMerge"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Tuỳ chọn trình cắm CompareMSPowerPointFiles.sct của Eazy Compare"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10046,8 +10046,8 @@ msgid "Compare texts in notes page"
 msgstr "So sánh văn bản trong trang ghi chú"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Tuỳ chọn trình cắm CompareMSVisioFiles.sct của WinMerge"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Tuỳ chọn trình cắm CompareMSVisioFiles.sct của Eazy Compare"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10060,8 +10060,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "So sánh trang dưới dạng hình ảnh (rất chậm)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Tuỳ chọn trình cắm PrediffLineFilter.sct của WinMerge"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Tuỳ chọn trình cắm PrediffLineFilter.sct của Eazy Compare"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10138,8 +10138,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Đừng dùng '-p0' cho các tệp vá có đường dẫn tuyệt đối"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Tuỳ chọn trình cắm AI.sct của WinMerge"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Tuỳ chọn trình cắm AI.sct của Eazy Compare"
 
 #: Strings.rc:324
 msgid "Enter prompt"

@@ -5418,12 +5418,12 @@ msgstr ""
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-msgid "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
+msgid "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
 msgstr ""
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-msgid "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
+msgid "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
 msgstr ""
 
 #. IDS_SPLASH_GPLTEXT
@@ -5744,7 +5744,7 @@ msgstr ""
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
 msgstr ""
 
 #: Merge.rc:4807
@@ -9368,7 +9368,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -9444,7 +9444,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -9466,7 +9466,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -9483,7 +9483,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -9497,7 +9497,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -9571,7 +9571,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

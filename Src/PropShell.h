@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  PropShell.h
  *
  * @brief Declaration of Shell options dialog class
@@ -41,8 +41,6 @@ protected:
 	afx_msg void OnUnregisterShellExtension();
 	afx_msg void OnRegisterShellExtensionPerUser();
 	afx_msg void OnUnregisterShellExtensionPerUser();
-	afx_msg void OnRegisterWinMergeContextMenu();
-	afx_msg void OnUnregisterWinMergeContextMenu();
 	afx_msg void OnClearAllRecentItems();
 	afx_msg void OnTimer(UINT_PTR nIDEvent);
 

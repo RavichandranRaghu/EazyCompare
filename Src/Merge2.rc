@@ -61,7 +61,6 @@ IDI_PLUGINS             ICON                    "res\\plugins.ico"
 // Image
 //
 
-IDR_LOGO                IMAGE                   "res\\logo.jpg"
 IDR_MARGIN_ICONS_PNG    IMAGE                   "res\\mg_icons.png"
 IDR_EAZY_DARK16_PNG     IMAGE                   "res\\EazyIconsDark16.png"
 IDR_EAZY_DARK20_PNG     IMAGE                   "res\\EazyIconsDark20.png"

@@ -181,6 +181,8 @@ COpenView::COpenView()
 COpenView::~COpenView()
 {
 	TerminateThreadIfRunning();
+	if (m_hLogo != nullptr)
+		DestroyIcon(m_hLogo);
 }
 
 void COpenView::DoDataExchange(CDataExchange* pDX)
@@ -229,19 +231,14 @@ void COpenView::OnInitialUpdate()
 
 	I18n::TranslateDialog(m_hWnd);
 
-	if (!LoadImageFromResource(m_image, MAKEINTRESOURCE(IDR_LOGO), _T("IMAGE")))
-	{
-		// FIXME: LoadImageFromResource() seems to fail when running on Wine 5.0.
-		m_image.Create(1, 1, 24, 0);
-	}
+	const int logoSize = 48 * GetSystemMetrics(SM_CXSMICON) / 16;
+	LoadIconWithScaleDown(AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_MAINFRAME), logoSize, logoSize, &m_hLogo);
+	m_fontTitle.CreatePointFont(20 * 10, _T("Segoe UI Semibold"));
 	if (HWND hSelf = GetSafeHwnd())
 	{
 		DarkMode::setWindowCtlColorSubclass(hSelf);
 		DarkMode::setChildCtrlsSubclassAndThemeEx(hSelf, true, true);
 	}
-
-	if (DarkMode::isExperimentalActive())
-		WinMergeDarkMode::InvertLightness(m_image);
 
 	__super::OnInitialUpdate();
 
@@ -462,13 +459,20 @@ void COpenView::OnPaint()
 	CRect rc;
 	GetClientRect(&rc);
 
-	// Draw the logo image
-	CSize size{ m_image.GetWidth(), m_image.GetHeight() };
-	CRect rcImage(0, 0, size.cx * GetSystemMetrics(SM_CXSMICON) / 16, size.cy * GetSystemMetrics(SM_CYSMICON) / 16);
-	m_image.Draw(dc.m_hDC, rcImage, Gdiplus::InterpolationModeBicubic);
-	// And extend it to the Right boundary
-	if (!DarkMode::isExperimentalActive())
-		dc.PatBlt(rcImage.Width(), 0, rc.Width() - rcImage.Width(), rcImage.Height(), PATCOPY);
+	// Draw the logo and the name above the fields
+	const int unit = GetSystemMetrics(SM_CXSMICON);
+	const bool bDark = DarkMode::isEnabled();
+	CRect rcHeader(0, 0, rc.right, 80 * unit / 16);
+	const COLORREF clrHeader = bDark ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_WINDOW);
+	dc.FillSolidRect(&rcHeader, clrHeader);
+	if (m_hLogo != nullptr)
+		DrawIconEx(dc.m_hDC, unit, unit, m_hLogo, 0, 0, 0, nullptr, DI_NORMAL);
+	CFont* pOldFont = dc.SelectObject(&m_fontTitle);
+	dc.SetBkMode(TRANSPARENT);
+	dc.SetTextColor(bDark ? GetSysColor(COLOR_WINDOWTEXT) : RGB(15, 92, 102));
+	rcHeader.left = 5 * unit;
+	dc.DrawText(_T("Eazy Compare"), -1, &rcHeader, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+	dc.SelectObject(pOldFont);
 
 	// Draw the resize gripper in the Lower Right corner.
 	CRect rcGrip = rc;
@@ -519,22 +523,10 @@ void COpenView::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
 	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
 	{
-		m_image.Destroy();
-		if (!LoadImageFromResource(m_image, MAKEINTRESOURCE(IDR_LOGO), _T("IMAGE")))
-		{
-			// FIXME: LoadImageFromResource() seems to fail when running on Wine 5.0.
-			m_image.Create(1, 1, 24, 0);
-		}
-
 		if (HWND hSelf = GetSafeHwnd())
 		{
 			DarkMode::setWindowCtlColorSubclass(hSelf);
 			DarkMode::setChildCtrlsSubclassAndThemeEx(hSelf, true, true);
-		}
-
-		if (DarkMode::isExperimentalActive())
-		{
-			WinMergeDarkMode::InvertLightness(m_image);
 		}
 
 		RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ERASE | RDW_ALLCHILDREN);

@@ -17,7 +17,7 @@
 
 namespace
 {
-	constexpr const tchar_t* CRASH_INFO_FILENAME = _T("WinMergeCrashInfo.txt");
+	constexpr const tchar_t* CRASH_INFO_FILENAME = _T("EazyCompareCrashInfo.txt");
 	constexpr const tchar_t* CRASH_DUMP_PATTERN = _T("EazyCompare*.dmp");
 
 	static volatile bool g_bCrashLoggingEnabled = false;
@@ -269,12 +269,12 @@ namespace
 
 	String GetAppDataCrashInfoPath(const SYSTEMTIME& st)
 	{
-		return GetTimestampedPath(GetAppDataCrashInfoDir(), _T("WinMergeCrashInfo"), st);
+		return GetTimestampedPath(GetAppDataCrashInfoDir(), _T("EazyCompareCrashInfo"), st);
 	}
 
 	String GetAppDataCrashInfoConfigPath(const SYSTEMTIME& st)
 	{
-		return GetTimestampedPath(GetAppDataCrashInfoDir(), _T("WinMergeConfig"), st);
+		return GetTimestampedPath(GetAppDataCrashInfoDir(), _T("EazyCompareConfig"), st);
 	}
 
 	/**

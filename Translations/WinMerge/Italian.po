@@ -4154,7 +4154,7 @@ msgid ""
 "Some messages can be hidden by the user. Press Reset to make all messages "
 "visible again."
 msgstr ""
-"WinMerge permette di nascondere alcuni messaggi comuni.\n"
+"Eazy Compare permette di nascondere alcuni messaggi comuni.\n"
 "Per rendere di nuovo visibili tutti i messaggi seleziona 'Ripristina'."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
@@ -5473,16 +5473,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Comparazione file\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"Comparazione file WinMerge"
+"EazyCompare.FileCompare\n"
+"Comparazione file Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5492,16 +5492,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Comparazione cartelle\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"Comparazione cartelle WinMerge"
+"EazyCompare.FolderCompare\n"
+"Comparazione cartelle Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5842,12 +5842,12 @@ msgstr "Filtri file (*.flt)|*.flt|Tutti i file (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Impossibile trovare il modello per il filtro file!\n"
 "\n"
-"Copia il file %1 nella cartella WinMerge/Filters:\n"
+"Copia il file %1 nella cartella EazyCompare/Filters:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6369,7 +6369,7 @@ msgid ""
 "\n"
 "Reload?"
 msgstr ""
-"Dopo che WinMerge ha analizzato il file\n"
+"Dopo che Eazy Compare ha analizzato il file\n"
 "%1\n"
 "un'altra applicazione ha aggiornato il file.\n"
 "\n"
@@ -7468,7 +7468,7 @@ msgstr "Codifica lato centrale."
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
 msgstr ""
 "Numero di differenze ignorate nel file.\n"
-"Queste differenze sono ignorate da WinMerge e non possono venire unite."
+"Queste differenze sono ignorate da Eazy Compare e non possono venire unite."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9972,8 +9972,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Gestore schema URL Appunti (cliphcat).\r\nArgomenti: opzioni riga di comando cliphcat."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Opzioni plugin WinMerge CompareMSExcelFiles.sct"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Opzioni plugin Eazy Compare CompareMSExcelFiles.sct"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10053,8 +10053,8 @@ msgid "Compare VBA macros"
 msgstr "Confronta macro VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Opzioni plugin WinMerge CompareMSWordFiles.sct"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Opzioni plugin Eazy Compare CompareMSWordFiles.sct"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10075,8 +10075,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Confronta documenti come file HTML (molto lento)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Opzioni plugin WinMerge CompareMSPowerPointFiles.sct"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Opzioni plugin Eazy Compare CompareMSPowerPointFiles.sct"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10092,8 +10092,8 @@ msgid "Compare texts in notes page"
 msgstr "Confronta testi nella pagina note"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Opzioni plugin WinMerge CompareMSVisioFiles.sct"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Opzioni plugin Eazy Compare CompareMSVisioFiles.sct"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10106,8 +10106,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Confronta pagine come immagini (molto lento)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Opzioni plugin WinMerge PrediffLineFilter.sct"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Opzioni plugin Eazy Compare PrediffLineFilter.sct"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10186,8 +10186,8 @@ msgstr ""
 "che include percorsi assoluti"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Opzioni plugin WinMerge AI.sct"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Opzioni plugin Eazy Compare AI.sct"
 
 #: Strings.rc:324
 msgid "Enter prompt"

@@ -4149,7 +4149,7 @@ msgid ""
 "Some messages can be hidden by the user. Press Reset to "
 "make all messages visible again."
 msgstr ""
-"WinMerge staat toe dat een aantal algemene berichtvensters verborgen worden."
+"Eazy Compare staat toe dat een aantal algemene berichtvensters verborgen worden."
 " Druk op de herstellen-knop om alle berichtvensters terug zichtbaar te "
 "maken."
 
@@ -5469,16 +5469,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Bestandsvergelijking\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.BestandsVergelijking\n"
-"WinMerge bestandsVergelijking"
+"EazyCompare.BestandsVergelijking\n"
+"Eazy Compare bestandsVergelijking"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5488,16 +5488,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Mapvergelijking\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.MapVergelijking\n"
-"WinMerge Mapvergelijking"
+"EazyCompare.MapVergelijking\n"
+"Eazy Compare Mapvergelijking"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5664,7 +5664,7 @@ msgstr "Alle berichtvensters worden terug weergegeven."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Waarde in Tabgrootte-veld is niet binnen het bereik dat WinMerge aanvaardt\n"
+"Waarde in Tabgrootte-veld is niet binnen het bereik dat Eazy Compare aanvaardt\n"
 "\n"
 "Gebruik waarden 1 - %1."
 
@@ -5832,12 +5832,12 @@ msgstr "Bestandsfilters (*.flt)|*.flt|Alle bestanden (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Kan bestandsfilter-sjabloon niet vinden!\n"
 "\n"
-"Kopieer bestand %1 naar map WinMerge/Filters:\n"
+"Kopieer bestand %1 naar map EazyCompare/Filters:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6332,7 +6332,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "Een andere toepassing heeft bestand\n"
 "%1 bijgewerkt\n"
-"sinds WinMerge het de laatste keer scande.\n"
+"sinds Eazy Compare het de laatste keer scande.\n"
 "\n"
 "Wilt u het bestand opnieuw laden?"
 
@@ -7423,7 +7423,7 @@ msgstr "Codering midden."
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
 msgstr ""
 "Aantal genegeerde verschillen in bestand. Deze verschillen worden genegeerd "
-"door WinMerge en kunnen niet samengevoegd worden."
+"door Eazy Compare en kunnen niet samengevoegd worden."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9900,8 +9900,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Opties voor CompareMSExcelFiles.sct WinMerge-plugin"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Opties voor CompareMSExcelFiles.sct Eazy Compare-plugin"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9963,8 +9963,8 @@ msgid ""
 ""
 msgstr ""
 "Kan geen macro's ophalen.\r\n"
-"   Om WinMerge toe te laten om macro's te vergelijken, gebruikt u MS Office om de instellingen in de macrobeveiliging voor de huidige toepassing te wijzigen.\r\n"
-"   De functie 'toegang vertrouwen tot Visual Basic project' moet worden ingeschakeld om deze functie in WinMerge te kunnen gebruiken.\r\n"
+"   Om Eazy Compare toe te laten om macro's te vergelijken, gebruikt u MS Office om de instellingen in de macrobeveiliging voor de huidige toepassing te wijzigen.\r\n"
+"   De functie 'toegang vertrouwen tot Visual Basic project' moet worden ingeschakeld om deze functie in Eazy Compare te kunnen gebruiken.\r\n"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -9982,8 +9982,8 @@ msgid "Compare VBA macros"
 msgstr "VBA-macro's vergelijken"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Opties voor CompareMSWordFiles.sct WinMerge-plugin"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Opties voor CompareMSWordFiles.sct Eazy Compare-plugin"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10004,8 +10004,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Documenten vergelijken als HTML (zeer traag)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Opties voor CompareMSPowerPointFiles.sct WinMerge-plugin"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Opties voor CompareMSPowerPointFiles.sct Eazy Compare-plugin"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10021,8 +10021,8 @@ msgid "Compare texts in notes page"
 msgstr "Tekst in notities-pagina vergelijken"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Opties voor CompareMSVisioFiles.sct WinMerge-plugin"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Opties voor CompareMSVisioFiles.sct Eazy Compare-plugin"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10035,8 +10035,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Pagina's vergelijken als afbeelding (zeer traag)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Opties voor PrediffLineFilter.sct WinMerge-plugin"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Opties voor PrediffLineFilter.sct Eazy Compare-plugin"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10113,8 +10113,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Opties voor AI.sct WinMerge-plugin"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Opties voor AI.sct Eazy Compare-plugin"
 
 #: Strings.rc:324
 msgid "Enter prompt"

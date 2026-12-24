@@ -5427,13 +5427,13 @@ msgstr "\nRefazer (Ctrl+Y)"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-msgid "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
-msgstr "\nComparaçãoDeArquivos\n\n\n\nWinMerge.FileCompare\nComparação de Arquivos do WinMerge"
+msgid "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
+msgstr "\nComparaçãoDeArquivos\n\n\n\nEazyCompare.FileCompare\nComparação de Arquivos do Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-msgid "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
-msgstr "\nComparaçãoDePastas\n\n\n\nWinMerge.FolderCompare\nComparação de Pastas do WinMerge"
+msgid "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
+msgstr "\nComparaçãoDePastas\n\n\n\nEazyCompare.FolderCompare\nComparação de Pastas do Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5753,8 +5753,8 @@ msgstr "Filtros de Arquivo (*.flt)|*.flt|Todos os Arquivos (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Não foi possível encontrar o modelo de filtro!\n\nCopie %1 para a Pasta WinMerge/Filtros:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Não foi possível encontrar o modelo de filtro!\n\nCopie %1 para a Pasta Eazy Compare/Filtros:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -9377,8 +9377,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Manipulador de Esquema de URL da Área de Transferência (cliphcat).\r\nArgumentos: Opções de linha de comando do cliphcat."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge CompareMSExcelFiles.sct"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare CompareMSExcelFiles.sct"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9453,8 +9453,8 @@ msgid "Compare VBA macros"
 msgstr "Comparar macros do VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge CompareMSWordFiles.sct"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare CompareMSWordFiles.sct"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9475,8 +9475,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Comparar documentos como arquivo HTML (muito lento)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge CompareMSPowerPointFiles.sct"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare CompareMSPowerPointFiles.sct"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -9492,8 +9492,8 @@ msgid "Compare texts in notes page"
 msgstr "Comparar textos na página de notas"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge CompareMSVisioFiles.sct"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare CompareMSVisioFiles.sct"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -9506,8 +9506,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Comparar páginas como imagem (muito lento)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge PrediffLineFilter.sct"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare PrediffLineFilter.sct"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -9580,8 +9580,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Não use ‘-p0’ para arquivos de patch com caminhos absolutos"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge AI.sct"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare AI.sct"
 
 #: Strings.rc:324
 msgid "Enter prompt"

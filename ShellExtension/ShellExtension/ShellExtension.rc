@@ -1,3 +1,4 @@
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ 
 // Microsoft Visual C++ generated resource script.
 //
 #include "resource.h"
@@ -69,13 +70,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "https://winmerge.org"
-            VALUE "FileDescription", "WinMerge Shell Integration library"
+            VALUE "CompanyName", "https://github.com/RavichandranRaghu/EazyCompare"
+            VALUE "FileDescription", "Eazy Compare menu for File Explorer"
             VALUE "FileVersion", "1.18.8.0"
-            VALUE "InternalName", "ShellExtension"
-            VALUE "LegalCopyright", "Copyright 2003-2025"
-            VALUE "OriginalFilename", "ShellExtension.DLL"
-            VALUE "ProductName", "WinMerge Shell Integration library"
+            VALUE "InternalName", "EazyCompareMenu"
+            VALUE "LegalCopyright", "Copyright 2003-2026 WinMerge and Eazy Compare contributors"
+            VALUE "OriginalFilename", "EazyCompareMenu.dll"
+            VALUE "ProductName", "Eazy Compare menu for File Explorer"
             VALUE "ProductVersion", "1.18.8.0"
         END
     END
@@ -98,8 +99,8 @@ IDR_WINMERGESHELL       REGISTRY                "WinMergeShell.rgs"
 // Icon
 //
 
-IDI_WINMERGE            ICON                    "..\Resources\WinMerge.ico"
-IDI_WINMERGEDIR         ICON                    "..\Resources\WinMergeDir.ico"
+IDI_WINMERGE            ICON                    "../../Src/res/Merge.ico"
+IDI_WINMERGEDIR         ICON                    "../../Src/res/Merge.ico"
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -109,13 +110,15 @@ IDI_WINMERGEDIR         ICON                    "..\Resources\WinMergeDir.ico"
 STRINGTABLE
 BEGIN
     IDS_PROJNAME            "ShellExtension"
-    IDS_CONTEXT_MENU        "Win&Merge"
+    IDS_CONTEXT_MENU        "Ea&zy Compare"
     IDS_COMPARE_AS          "Compare &As"
     IDS_COMPARE             "&Compare"
-    IDS_COMPARE_ELLIPSIS    "Compare&..."
-    IDS_SELECT_LEFT         "Select &Left"
-    IDS_SELECT_MIDDLE       "Select &Middle"
-    IDS_RESELECT_LEFT       "Re-select &Left"
+    IDS_COMPARE_ELLIPSIS    "&Open in Eazy Compare"
+    IDS_SELECT_LEFT         "Select &Left Side to Compare"
+    IDS_SELECT_MIDDLE       "Select &Middle for 3-Way Compare"
+    IDS_RESELECT_LEFT       "Select &Left Side to Compare"
+    IDS_COMPARE_WITH        "&Compare with ""%s"""
+    IDS_COMPARE_WITH_TWO    "&Compare with ""%s"" and ""%s"""
 END
 
 #endif    // English (United States) resources

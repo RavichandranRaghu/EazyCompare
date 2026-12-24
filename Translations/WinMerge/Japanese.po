@@ -4146,7 +4146,7 @@ msgstr "2/3方向マージにマージ結果ペインを使用(&U)"
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge は、いくつかの共通メッセージボックスを非表示にできます。すべてのメッセージボックスを再び表示させるには、[リセット] ボタンを押してください。"
+msgstr "Eazy Compare は、いくつかの共通メッセージボックスを非表示にできます。すべてのメッセージボックスを再び表示させるには、[リセット] ボタンを押してください。"
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5474,16 +5474,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5493,16 +5493,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5828,12 +5828,12 @@ msgstr "ファイル フィルター (*.flt)|*.flt|すべてのファイル (*.*
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "ファイル フィルターのテンプレート ファイルが見つかりません!\n"
 "\n"
-"ファイル %1 を以下の WinMerge/Filters フォルダーにコピーしてください:\n"
+"ファイル %1 を以下の EazyCompare/Filters フォルダーにコピーしてください:\n"
 "%2"
 
 #: Merge.rc:4807
@@ -7465,7 +7465,7 @@ msgstr "中央の文字コードです。"
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "ファイル内で無視した差異の数です。この差異は WinMerge によって無視され、マージされません。"
+msgstr "ファイル内で無視した差異の数です。この差異は Eazy Compare によって無視され、マージされません。"
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -10085,8 +10085,8 @@ msgstr ""
 "引数: cliphcat コマンドに渡すコマンドライン オプション"
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge プラグインオプション"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare プラグインオプション"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10147,8 +10147,8 @@ msgid ""
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
 msgstr ""
 "マクロを取得できません。\r\n"
-"WinMergeでマクロを比較するには、MS Officeを使用して、現在のアプリケーションのマクロセキュリティの設定を変更してください。\r\n"
-"WinMergeでこの機能を使用するには、「VBA プロジェクトへのアクセスを信頼する」をオンにする必要があります。"
+"Eazy Compareでマクロを比較するには、MS Officeを使用して、現在のアプリケーションのマクロセキュリティの設定を変更してください。\r\n"
+"Eazy Compareでこの機能を使用するには、「VBA プロジェクトへのアクセスを信頼する」をオンにする必要があります。"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -10166,8 +10166,8 @@ msgid "Compare VBA macros"
 msgstr "VBA マクロを比較する"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge プラグインオプション"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare プラグインオプション"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10188,8 +10188,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "ドキュメントをHTMLファイル化して比較する (処理時間増大)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge プラグインオプション"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare プラグインオプション"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10205,8 +10205,8 @@ msgid "Compare texts in notes page"
 msgstr "ノート内のテキストを比較する"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct WinMerge プラグインオプション"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare プラグインオプション"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10219,8 +10219,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "ページを画像化して比較する (処理時間増大)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge プラグインオプション"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare プラグインオプション"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10301,8 +10301,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "絶対パスが含まれているパッチファイルに '-p0' オプションが指定されました。このまま実行するとパッチが一時ファイルではなく、元ファイルに適用されてしまう可能性があるため、中止します。"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct WinMerge プラグイン オプション"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare プラグイン オプション"
 
 #: Strings.rc:324
 msgid "Enter prompt"
@@ -10341,7 +10341,7 @@ msgstr "モデル"
 
 #: Strings.rc:338
 msgid "API key changed. Restart to apply."
-msgstr "APIキーが変更されました。 変更を適用するには、WinMerge を再起動してください。"
+msgstr "APIキーが変更されました。 変更を適用するには、Eazy Compare を再起動してください。"
 
 #: Strings.rc:340
 msgid "Provider"

@@ -4480,7 +4480,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge омогућава скривање неких уобичајених порука. Притисните 'Почетни' да поруке опет буду видљиве."
+msgstr "Eazy Compare омогућава скривање неких уобичајених порука. Притисните 'Почетни' да поруке опет буду видљиве."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5903,16 +5903,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Упореди датотеку\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.Упореди датотеку\n"
-"WinMerge упореди датотеку"
+"EazyCompare.Упореди датотеку\n"
+"Eazy Compare упореди датотеку"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5923,16 +5923,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Упореди фасциклу\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.Упореди фасциклу\n"
-"WinMerge упореди фасциклу"
+"EazyCompare.Упореди фасциклу\n"
+"Eazy Compare упореди фасциклу"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -6292,8 +6292,8 @@ msgstr "Датотека филтера (*.flt)|*.flt|All Files (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Немогуће је пронаћи филтрирану датотеку шаблона!\n\nМолим умножите датотеку %1 у WinMerge/Филтер фасциклу:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Немогуће је пронаћи филтрирану датотеку шаблона!\n\nМолим умножите датотеку %1 у Eazy Compare/Филтер фасциклу:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -6793,7 +6793,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "Други програм је освежио датотеку\n"
 "%1\n"
-"од задњег прегледа WinMerge-а. Желите ли поново учитати датотеку?"
+"од задњег прегледа Eazy Compare-а. Желите ли поново учитати датотеку?"
 
 #. IDS_SAVE_LEFT_AS
 #: Merge.rc:4939
@@ -7962,7 +7962,7 @@ msgstr ""
 #: Merge.rc:5297
 #, c-format
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Број занемарених разлика у датотеци. Ове разлике је занемарио WinMerge и не могу бити обједињене."
+msgstr "Број занемарених разлика у датотеци. Ове разлике је занемарио Eazy Compare и не могу бити обједињене."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -10237,7 +10237,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -10313,7 +10313,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -10335,7 +10335,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -10352,7 +10352,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -10366,7 +10366,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -10440,7 +10440,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

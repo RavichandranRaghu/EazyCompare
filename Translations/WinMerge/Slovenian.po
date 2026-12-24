@@ -4143,7 +4143,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge omogoča skrivanje nekaterih skupnih sporočilnih oken. Pritisnite 'Ponastavi', da bodo postala vsa sporočilna okna spet vidna."
+msgstr "Eazy Compare omogoča skrivanje nekaterih skupnih sporočilnih oken. Pritisnite 'Ponastavi', da bodo postala vsa sporočilna okna spet vidna."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5459,16 +5459,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Primerjava datotek\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.PrimerjavaDatotek\n"
-"WinMerge Primerjava datotek"
+"EazyCompare.PrimerjavaDatotek\n"
+"Eazy Compare Primerjava datotek"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5478,16 +5478,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Primerjava map\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.PrimerjavaMap\n"
-"WinMerge Primerjava map"
+"EazyCompare.PrimerjavaMap\n"
+"Eazy Compare Primerjava map"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5649,7 +5649,7 @@ msgstr "Vsa sporočilna polja so zdaj znova prikazana."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Vrednost v polju 'Velikost zavihka' -polje ni v razponu, ki ga WinMerge sprejema.\n"
+"Vrednost v polju 'Velikost zavihka' -polje ni v razponu, ki ga Eazy Compare sprejema.\n"
 "\n"
 "Prosimo, uporabite vrednosti 1 - %1."
 
@@ -5813,12 +5813,12 @@ msgstr "Datoteke filtrov (*.flt)|*.flt|Vse datoteke (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Ni mogoče najti datoteke predloge filtra!\n"
 "\n"
-"Kopirajte datoteko %1 v mapo \"WinMerge/Filters\\:\n"
+"Kopirajte datoteko %1 v mapo \"EazyCompare/Filters\\:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6308,7 +6308,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "Druga aplikacija je posodobila datoteko\n"
 "%1\n"
-"odkar jo je WinMerge zadnjič pregledal.\n"
+"odkar jo je Eazy Compare zadnjič pregledal.\n"
 "Ali želite znova naložiti datoteko?"
 
 #. IDS_SAVE_LEFT_AS
@@ -7397,7 +7397,7 @@ msgstr "Kodiranje v sredini."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Število prezrtih razlik v datoteki. Te razlike je WinMerge prezrl in jih ni mogoče združiti."
+msgstr "Število prezrtih razlik v datoteki. Te razlike je Eazy Compare prezrl in jih ni mogoče združiti."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9794,8 +9794,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Možnosti vtičnika WinMerge CompareMSExcelFiles.sct"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Možnosti vtičnika Eazy Compare CompareMSExcelFiles.sct"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9857,8 +9857,8 @@ msgid ""
 ""
 msgstr ""
 "Ni mogoče dobiti makrov.\n"
-"    Za omogočanje omogočite primerjavo makrov v WinMerge , uporabite MS Office, da spremenite nastavitve v 'Varnosti makrov' za trenutno aplikacijo.\n"
-"    Za uporabo te funkcije v programu WinMerge mora biti vklopljena funkcija zaupanja vrednega dostopa do projekta Visual Basic.\n"
+"    Za omogočanje omogočite primerjavo makrov v Eazy Compare , uporabite MS Office, da spremenite nastavitve v 'Varnosti makrov' za trenutno aplikacijo.\n"
+"    Za uporabo te funkcije v programu Eazy Compare mora biti vklopljena funkcija zaupanja vrednega dostopa do projekta Visual Basic.\n"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -9876,8 +9876,8 @@ msgid "Compare VBA macros"
 msgstr "Primerjaj makre VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Možnosti WinMerge vtičnika CompareMSWordFiles.sct"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Možnosti Eazy Compare vtičnika CompareMSWordFiles.sct"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9898,8 +9898,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Primerjaj dokumente kot datoteko HTML (zelo počasno)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Možnosti WinMerge vtičnika CompareMSPowerPointFiles.sct"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Možnosti Eazy Compare vtičnika CompareMSPowerPointFiles.sct"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -9915,8 +9915,8 @@ msgid "Compare texts in notes page"
 msgstr "Primerjaj besedila na strani z opombami"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Možnosti WinMerge vtičnika CompareMSVisioFiles.sct"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Možnosti Eazy Compare vtičnika CompareMSVisioFiles.sct"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -9929,8 +9929,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Primerjaj strani kot sliko (zelo počasi)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Možnosti WinMerge vtičnika PrediffLineFilter.sct"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Možnosti Eazy Compare vtičnika PrediffLineFilter.sct"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10007,7 +10007,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Ne podajaj možnosti ukazne vrstice '-p0' za datoteko popravka, ki vključuje absolutne poti"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

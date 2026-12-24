@@ -5425,13 +5425,13 @@ msgstr "\nPakartoti (Ctrl+Y)"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-msgid "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
-msgstr "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge failų lyginimas"
+msgid "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
+msgstr "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare failų lyginimas"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-msgid "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
-msgstr "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge katalogų lyginimas"
+msgid "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
+msgstr "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare katalogų lyginimas"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5751,8 +5751,8 @@ msgstr "Failo filtrai (*.flt)|*.flt|Visi failai (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Nepavyko rasti filtro šablono!\n\nNukopijuokit %1 į WinMerge/Filters katalogą:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Nepavyko rasti filtro šablono!\n\nNukopijuokit %1 į EazyCompare/Filters katalogą:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -7199,7 +7199,7 @@ msgstr "Vidurinės pusės koduotė."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Ignoruotų skirtumų skaičius faile. Šie skirtumai yra „WinMerge“ ignoruoti ir negali būti apjungti."
+msgstr "Ignoruotų skirtumų skaičius faile. Šie skirtumai yra „Eazy Compare“ ignoruoti ir negali būti apjungti."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9374,8 +9374,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Mainų srities URL schemos apdorotojas (cliphcat).\r\nArgumentai: cliphcat command line options."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct „WinMerge“ papildinio nuostatos"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct „Eazy Compare“ papildinio nuostatos"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9450,8 +9450,8 @@ msgid "Compare VBA macros"
 msgstr "Lyginti VBA makrokomandas"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct „WinMerge“ papildinio nuostatos"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct „Eazy Compare“ papildinio nuostatos"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9472,8 +9472,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Lyginti dokumentus kaip HTML failus (labai lėta)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct „WinMerge“ papildinio nuostatos"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct „Eazy Compare“ papildinio nuostatos"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -9489,8 +9489,8 @@ msgid "Compare texts in notes page"
 msgstr "Lyginti pastabų puslapio tekstus"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct „WinMerge“ papildinio nuostatos"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct „Eazy Compare“ papildinio nuostatos"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -9503,8 +9503,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Lyginti puslapius kaip vaizdus (labai lėta)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct „WinMerge“ papildinio nuostatos"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct „Eazy Compare“ papildinio nuostatos"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -9577,8 +9577,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Nenurodykite komandinės eilutės parametro '-p0' pataisos failui, kuriame yra absoliutusis kelio vardas"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct „WinMerge“ papildinio parametrai"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct „Eazy Compare“ papildinio parametrai"
 
 #: Strings.rc:324
 msgid "Enter prompt"

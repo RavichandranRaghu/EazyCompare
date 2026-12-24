@@ -34,7 +34,20 @@ Choose **Use for this comparison only** to leave other comparisons as they are.
 
 ![Compare rules](Images/compare-rules.png)
 
+## Starting from File Explorer
+
+1. Right-click the first file or folder and choose **Select Left Side to Compare**.
+2. Right-click the second one and choose **Compare with "..."**.
+
+- Select two or three items together and choose **Compare** to do it in one step.
+- For three sides, choose **Select Middle for 3-Way Compare** on the second item.
+- In Windows 11, choose **Show more options** first, or press Shift+F10.
+
+The installer adds this menu. With the portable version, use **Tools > Options > Shell Integration**.
+
 ## Sessions and workspaces
+
+The **Sessions** button shows a list with new comparisons, saved sessions, workspaces and the comparisons you opened recently, by day.
 
 - **Session > Save Session...** keeps the paths, rules, filters and converters under a name. Use `\` to put it in a folder, for example `Project\Orders`.
 - **Locked** protects a saved session from being replaced.
@@ -132,4 +145,4 @@ Unsaved text is copied every 20 seconds. If Eazy Compare did not end normally, i
 | Ctrl+I | Compare info |
 | Ctrl+Shift+P | Find a command |
 
-**Help > List of Shortcuts** shows all of them. **Tools > Keyboard Shortcuts > WinMerge Classic** brings back the WinMerge keys.
+**Help > List of Shortcuts** shows all of them. **Tools > Keyboard Shortcuts > Classic** brings back the WinMerge keys.

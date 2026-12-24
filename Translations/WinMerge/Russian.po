@@ -4145,7 +4145,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge позволяет скрывать некоторые сообщения. Нажмите кнопку Сброс, чтобы показывать все сообщения."
+msgstr "Eazy Compare позволяет скрывать некоторые сообщения. Нажмите кнопку Сброс, чтобы показывать все сообщения."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5427,13 +5427,13 @@ msgstr "\nВернуть (Ctrl+Y)"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-msgid "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
-msgstr "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge Сравнение Файлов"
+msgid "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
+msgstr "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare Сравнение Файлов"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-msgid "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
-msgstr "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Сравнение Папок"
+msgid "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
+msgstr "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Сравнение Папок"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5753,7 +5753,7 @@ msgstr "Файлы фильтров (*.flt)|*.flt|Все файлы (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
 msgstr "Не удается найти файл шаблона фильтра!\n\nСкопируйте файл %1 в папку с фильтрами:\n%2."
 
 #: Merge.rc:4807
@@ -6149,7 +6149,7 @@ msgstr "%1\nпомечен как только для чтения. Переза
 #: Merge.rc:4938
 #, c-format
 msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
-msgstr "Другое приложение обновило файл\n%1\nуже проверенный WinMerge.\n\nПерезагрузить файл?"
+msgstr "Другое приложение обновило файл\n%1\nуже проверенный Eazy Compare.\n\nПерезагрузить файл?"
 
 #. IDS_SAVE_LEFT_AS
 #: Merge.rc:4939
@@ -7201,7 +7201,7 @@ msgstr "Кодировка в центре."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Количество проигнорированных отличий в файле. Эти отличия проигнорированы WinMerge и не могут быть обработаны."
+msgstr "Количество проигнорированных отличий в файле. Эти отличия проигнорированы Eazy Compare и не могут быть обработаны."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9376,8 +9376,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Обработчик схемы URL буфера обмена (cliphcat).\r\nАргументы: Параметры командной строки, передаваемые команде cliphcat."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Параметры плагина WinMerge CompareMSExcelFiles.sct"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Параметры плагина Eazy Compare CompareMSExcelFiles.sct"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9434,7 +9434,7 @@ msgstr "Сравнить верхние и нижние колонтитулы"
 
 #: Strings.rc:227 Strings.rc:247 Strings.rc:267 Strings.rc:279
 msgid "Cannot get Macros.\r\nEnable 'Trust access to Visual Basic Project' in MS Office Macro Security."
-msgstr "Не удается получить макрос.\r\n   Чтобы разрешить WinMerge сравнивать макросы, используйте MS Office для изменения настроек в Macro Security для текущего приложения.\r\n   Для использования этой функции в WinMerge необходимо включить функцию Trust access в Visual Basic Project.\r\n"
+msgstr "Не удается получить макрос.\r\n   Чтобы разрешить Eazy Compare сравнивать макросы, используйте MS Office для изменения настроек в Macro Security для текущего приложения.\r\n   Для использования этой функции в Eazy Compare необходимо включить функцию Trust access в Visual Basic Project.\r\n"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -9452,8 +9452,8 @@ msgid "Compare VBA macros"
 msgstr "Сравнить макросы VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Параметры плагина WinMerge CompareMSWordFiles.sct"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Параметры плагина Eazy Compare CompareMSWordFiles.sct"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9474,8 +9474,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Сравнить документы как HTML (очень медленно)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Параметры плагина WinMerge CompareMSPowerPointFiles.sct"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Параметры плагина Eazy Compare CompareMSPowerPointFiles.sct"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -9491,8 +9491,8 @@ msgid "Compare texts in notes page"
 msgstr "Сравнить тексты на странице заметок"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Параметры плагина WinMerge CompareMSVisioFiles.sct"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Параметры плагина Eazy Compare CompareMSVisioFiles.sct"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -9505,8 +9505,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Сравнить страницы как изображение (очень медленно)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Параметры плагина WinMerge PrediffLineFilter.sct"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Параметры плагина Eazy Compare PrediffLineFilter.sct"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -9579,8 +9579,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Не указывайте параметр командной строки '-p0' для файла патча, который включает абсолютные пути"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Параметры плагина AI.sct WinMerge"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Параметры плагина AI.sct Eazy Compare"
 
 #: Strings.rc:324
 msgid "Enter prompt"

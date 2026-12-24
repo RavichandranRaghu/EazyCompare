@@ -4143,7 +4143,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge umožňuje skryť niektoré bežné okienka so správami. Stlačením tlačidla Obnoviť znova zviditeľníte všetky okienka správ."
+msgstr "Eazy Compare umožňuje skryť niektoré bežné okienka so správami. Stlačením tlačidla Obnoviť znova zviditeľníte všetky okienka správ."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5459,16 +5459,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"Porovnanie súborov WinMerge"
+"EazyCompare.FileCompare\n"
+"Porovnanie súborov Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5478,16 +5478,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"Porovnanie priečinkov WinMerge"
+"EazyCompare.FolderCompare\n"
+"Porovnanie priečinkov Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5649,7 +5649,7 @@ msgstr "Znova sa zobrazujú všetky okná so správami."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Hodnota v poli Tab size nie je v rozsahu, ktorý WinMerge akceptuje.\n"
+"Hodnota v poli Tab size nie je v rozsahu, ktorý Eazy Compare akceptuje.\n"
 "\n"
 "Použite hodnoty 1 - %1."
 
@@ -5810,11 +5810,11 @@ msgstr "Filtre súborov (*.flt)|*.flt|Všetky súbory (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
 msgstr ""
 "Nemožno nájsť súbor šablóny filtra súborov!\n"
 "\n"
-"Skopírujte, prosím, súbor %1 do priečinka WinMerge/Filters :\n"
+"Skopírujte, prosím, súbor %1 do priečinka EazyCompare/Filters :\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6305,7 +6305,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "Iná aplikácia zmenila súbor\n"
 "%1\n"
-"odkedy ho WinMerge naposledy načítal.\n"
+"odkedy ho Eazy Compare naposledy načítal.\n"
 "\n"
 "Chcete znovu načítať súbor?"
 
@@ -7391,7 +7391,7 @@ msgstr "Kódovanie stredného."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Počet ignorovaných rozdielov v súbore. Tieto rozdiely WinMerge ignoruje a nemožno ich zlúčiť."
+msgstr "Počet ignorovaných rozdielov v súbore. Tieto rozdiely Eazy Compare ignoruje a nemožno ich zlúčiť."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9751,7 +9751,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -9827,7 +9827,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -9849,7 +9849,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -9866,7 +9866,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -9880,7 +9880,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -9954,7 +9954,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

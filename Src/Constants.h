@@ -17,14 +17,17 @@ inline const tchar_t WinMergeURL[] = _T("https://github.com/RavichandranRaghu/Ea
  */
 inline const tchar_t DocsURL[] = _T("https://manual.winmerge.org/index.html");
 
+/** @brief User guide of Eazy Compare. DocsURL is used for the help of single windows, which is still the WinMerge manual. */
+inline const tchar_t GuideURL[] = _T("https://github.com/RavichandranRaghu/EazyCompare/blob/main/Docs/USER-GUIDE.md");
+
 /** @brief URL to translations page in internet. */
-inline const tchar_t TranslationsUrl[] = _T("https://winmerge.org/translations/");
+inline const tchar_t TranslationsUrl[] = _T("https://github.com/RavichandranRaghu/EazyCompare/tree/main/Translations");
 
 /** @brief URL of the GPL license. */
 inline const tchar_t LicenceUrl[] = _T("http://www.gnu.org/licenses/gpl-2.0.html");
 
 /** @brief Relative (to WinMerge executable ) path to local help file. */
-inline const tchar_t DocsPath[] = _T("Docs/WinMerge%s.chm");
+inline const tchar_t DocsPath[] = _T("Docs/EazyCompare%s.chm");
 
 /** @brief Contributors list. */
 inline const tchar_t ContributorsPath[] = _T("contributors.txt");
@@ -43,7 +46,7 @@ inline const tchar_t WinMergeRegDir[] = _T("Software\\Thingamahoochie\\WinMerge"
 inline const tchar_t WinMergeOriginalUserDataFolder[] = _T("WinMerge");
 
 /** @brief Temp folder name prefix for WinMerge temp folders. */
-inline const tchar_t TempFolderPrefix[] = _T("WinMerge_TEMP_");
+inline const tchar_t TempFolderPrefix[] = _T("EazyCompare_TEMP_");
 
 /** @brief registry dir to WinMerge */
 inline const tchar_t RegDir[] = _T("Software\\EazyCompare");

@@ -36,7 +36,7 @@ msgstr "Liittymälaajennus"
 
 #: ShellExtension.rc:112
 #, c-format
-msgid "Win&Merge"
+msgid "Ea&zy Compare"
 msgstr ""
 
 #: ShellExtension.rc:113

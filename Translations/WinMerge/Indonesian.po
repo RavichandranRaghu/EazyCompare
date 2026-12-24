@@ -5425,13 +5425,13 @@ msgstr "\nUlangi (Ctrl+Y)"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-msgid "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
-msgstr "\nFileCompare\n\n\n\nWinMerge.FileCompare\nPerbandingan File WinMerge"
+msgid "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
+msgstr "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nPerbandingan File Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-msgid "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
-msgstr "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nPerbandingan Folder WinMerge"
+msgid "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
+msgstr "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nPerbandingan Folder Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5751,8 +5751,8 @@ msgstr "Filter File (*.flt)|*.flt|Semua File (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Template filter tidak ditemukan!\n\nSalin %1 ke Folder WinMerge/Filters:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Template filter tidak ditemukan!\n\nSalin %1 ke Folder EazyCompare/Filters:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -9375,8 +9375,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Penangan Skema URL Papan Klip (cliphcat).\r\nArgumen: opsi baris perintah cliphcat."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Opsi Plugin WinMerge CompareMSExcelFiles.sct"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Opsi Plugin Eazy Compare CompareMSExcelFiles.sct"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9451,8 +9451,8 @@ msgid "Compare VBA macros"
 msgstr "Bandingkan makro VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Opsi Plugin WinMerge CompareMSWordFiles.sct"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Opsi Plugin Eazy Compare CompareMSWordFiles.sct"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9473,8 +9473,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Bandingkan dokumen sebagai file HTML (sangat lambat)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Opsi Plugin WinMerge CompareMSPowerPointFiles.sct"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Opsi Plugin Eazy Compare CompareMSPowerPointFiles.sct"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -9490,8 +9490,8 @@ msgid "Compare texts in notes page"
 msgstr "Bandingkan teks di halaman catatan"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Opsi Plugin WinMerge CompareMSVisioFiles.sct"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Opsi Plugin Eazy Compare CompareMSVisioFiles.sct"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -9504,8 +9504,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Bandingkan halaman sebagai gambar (sangat lambat)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Opsi Plugin WinMerge PrediffLineFilter.sct"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Opsi Plugin Eazy Compare PrediffLineFilter.sct"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -9578,8 +9578,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Jangan gunakan '-p0' untuk file patch dengan jalur absolut"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Opsi Plugin WinMerge AI.sct"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Opsi Plugin Eazy Compare AI.sct"
 
 #: Strings.rc:324
 msgid "Enter prompt"

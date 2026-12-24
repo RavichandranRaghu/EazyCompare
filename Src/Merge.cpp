@@ -152,9 +152,13 @@ static COptionsMgr *CreateOptionManager(const MergeCmdLineInfo& cmdInfo)
 		if (paths::CreateIfNeeded(paths::GetParentPath(iniFilePath)))
 			return new CIniOptionsMgr(iniFilePath);
 	}
-	iniFilePath = paths::ConcatPath(env::GetProgPath(), _T("winmerge.ini"));
-	if (paths::DoesPathExist(iniFilePath) == paths::IS_EXISTING_FILE)
-		return new CIniOptionsMgr(iniFilePath);
+	// Portable use: the settings are beside the program
+	for (const tchar_t* name : { _T("EazyCompare.ini"), _T("winmerge.ini") })
+	{
+		iniFilePath = paths::ConcatPath(env::GetProgPath(), name);
+		if (paths::DoesPathExist(iniFilePath) == paths::IS_EXISTING_FILE)
+			return new CIniOptionsMgr(iniFilePath);
+	}
 #ifndef TEST_WINMERGE
 	if (!cmdInfo.m_bNoPrefs)
 		SettingsImport::ImportWinMergeSettingsOnce();
@@ -1295,7 +1299,7 @@ void CMergeApp::ShowHelp(const tchar_t* helpLocation /*= nullptr*/)
 		if (paths::DoesPathExist(sPath) == paths::IS_EXISTING_FILE)
 			::HtmlHelp(nullptr, sPath.c_str(), HH_DISPLAY_TOC, NULL);
 		else
-			shell::Open(DocsURL);
+			shell::Open(GuideURL);
 	}
 	else
 	{

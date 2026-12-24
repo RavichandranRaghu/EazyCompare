@@ -5456,16 +5456,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"Сравняване на файлове с WinMerge"
+"EazyCompare.FileCompare\n"
+"Сравняване на файлове с Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5475,16 +5475,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"Сравняване на папки с WinMerge"
+"EazyCompare.FolderCompare\n"
+"Сравняване на папки с Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5807,12 +5807,12 @@ msgstr "Файлове с филтри (*.flt)|*.flt|Всички файлове
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Шаблонът за филтри не е намерен!\n"
 "\n"
-"Kопирайте файла %1 в папката WinMerge/Filters:\n"
+"Kопирайте файла %1 в папката EazyCompare/Filters:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6318,7 +6318,7 @@ msgid ""
 msgstr ""
 "Друго приложение е променило файла\n"
 "%1\n"
-"след като WinMerge го е проверил за последно.\n"
+"след като Eazy Compare го е проверил за последно.\n"
 "\n"
 "Презареждане?"
 
@@ -7406,7 +7406,7 @@ msgstr "Кодиравка на средната секция."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Брой пропуснати различия във файла. Те са пренебрегнати от WinMerge и не могат да бъдат сливани."
+msgstr "Брой пропуснати различия във файла. Те са пренебрегнати от Eazy Compare и не могат да бъдат сливани."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9788,7 +9788,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -9866,7 +9866,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -9888,7 +9888,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -9905,7 +9905,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -9919,7 +9919,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -9997,7 +9997,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

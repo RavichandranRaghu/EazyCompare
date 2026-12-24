@@ -1,3 +1,4 @@
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ 
 // ShellExtension.idl : IDL source for ShellExtension.dll
 //
 
@@ -8,7 +9,7 @@ import "oaidl.idl";
 import "ocidl.idl";
 	[
 		object,
-		uuid(64200B75-83AE-464A-88C6-262E175BBA92),
+		uuid(D47CBC91-BE58-4936-9F6D-FB6E0F850C15),
 		dual,
 		helpstring("IWinMergeShell Interface"),
 		pointer_default(unique)
@@ -18,9 +19,9 @@ import "ocidl.idl";
 	};
 
 [
-	uuid(06029E17-28B5-456A-B866-4E79D98612FD),
+	uuid(797B68C7-C619-48EF-AB99-B4A6C454AD2E),
 	version(1.0),
-	helpstring("ShellExtension 1.0 Type Library")
+	helpstring("Eazy Compare Menu 1.0 Type Library")
 ]
 library SHELLEXTENSIONLib
 {
@@ -28,8 +29,8 @@ library SHELLEXTENSIONLib
 	importlib("stdole2.tlb");
 
 	[
-		uuid(4E716236-AA30-4C65-B225-D68BBA81E9C2),
-		helpstring("WinMerge_Shell Extension")
+		uuid(8C36846B-208A-406E-8BCE-F2C939884AB9),
+		helpstring("Eazy Compare menu for File Explorer")
 	]
 	coclass WinMergeShell
 	{

@@ -54,6 +54,8 @@ jobs:
       run: |
         $env:PATH = "$PWD;$env:PATH"
         msbuild WinMerge.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
 
     - name: Test
       working-directory: Testing/GoogleTest/UnitTests

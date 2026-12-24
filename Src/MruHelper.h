@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MruHelper.h
  *
  * @brief Helper functions for MRU (Most Recently Used) items in IHeaderBar
@@ -22,11 +22,12 @@ namespace MruHelper
 	{
 		String title;  /**< Display name, e.g. "a.txt - b.txt" */
 		String params; /**< Command line parameters without the program name (paths, flags, options); identifies the entry */
+		long long time = 0; /**< Last opened, FILETIME in 100 ns units, 0 if not known */
 	};
 
 	// Recent comparisons (file or folder pairs/triples), newest first. They come from the Windows jump list where
-	// Windows keeps its history (JumpList::IsRecentDocsTrackingEnabled), otherwise from a list WinMerge keeps in its
-	// own settings. AddRecentCompare stores an entry only in the latter case.
+	// Windows keeps its history (JumpList::IsRecentDocsTrackingEnabled), otherwise from a list Eazy Compare keeps in its
+	// own settings. AddRecentCompare also stores the entry there in the first case, to know when it was last opened.
 	std::vector<RecentCompare> GetRecentCompares(unsigned nMaxItems);
 	void AddRecentCompare(const RecentCompare& item, unsigned nMaxItems);
 	void ClearRecentCompares();

@@ -4144,7 +4144,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "O WinMerge permite ocultar mensagens predefinidas. Prima o botão Repor para visualizar novamente todas as mensagens."
+msgstr "O Eazy Compare permite ocultar mensagens predefinidas. Prima o botão Repor para visualizar novamente todas as mensagens."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5472,16 +5472,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"Comparação de ficheiros do WinMerge"
+"EazyCompare.FileCompare\n"
+"Comparação de ficheiros do Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5491,16 +5491,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"Comparação de pastas WinMerge"
+"EazyCompare.FolderCompare\n"
+"Comparação de pastas Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5664,7 +5664,7 @@ msgstr "Todas as mensagens estão novamente disponíveis."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"O valor no tamanho do separador -campo não está de acordo com os parâmetros do WinMerge. \n"
+"O valor no tamanho do separador -campo não está de acordo com os parâmetros do Eazy Compare. \n"
 "\n"
 "Utilize os valores 1 - %1."
 
@@ -5828,12 +5828,12 @@ msgstr "Filtros de ficheiros (*.ini)|*.ini|Todos os ficheiros (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Não é possível encontrar ficheiro de modelo de filtro de ficheiros!\n"
 "\n"
-"Copie o ficheiro %1 para a pasta WinMerge/Filtros:\n"
+"Copie o ficheiro %1 para a pasta Eazy Compare/Filtros:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6346,7 +6346,7 @@ msgid ""
 msgstr ""
 "Outra aplicação atualizou o ficheiro\n"
 "%1\n"
-"desde que o WinMerge o analisou pela última vez.\n"
+"desde que o Eazy Compare o analisou pela última vez.\n"
 "\n"
 "Deseja recarregar o ficheiro?"
 
@@ -7442,7 +7442,7 @@ msgstr "Codificação do meio."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Número de diferenças ignoradas no ficheiro. Estas diferenças são ignoradas pelo WinMerge e não podem ser fundidas."
+msgstr "Número de diferenças ignoradas no ficheiro. Estas diferenças são ignoradas pelo Eazy Compare e não podem ser fundidas."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9962,8 +9962,8 @@ msgstr ""
 "Argumentos: opções da linha de comandos do cliphcat."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge para CompareMSExcelFiles.sct"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare para CompareMSExcelFiles.sct"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10042,8 +10042,8 @@ msgid "Compare VBA macros"
 msgstr "Comparar macros VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge para CompareMSWordFiles.sct"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare para CompareMSWordFiles.sct"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10064,8 +10064,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Comparar documentos como ficheiro HTML (muito lento)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge para CompareMSPowerPointFiles.sct"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare para CompareMSPowerPointFiles.sct"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10081,8 +10081,8 @@ msgid "Compare texts in notes page"
 msgstr "Comparar textos em anotações"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge para CompareMSVisioFiles.sct"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare para CompareMSVisioFiles.sct"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10095,8 +10095,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Comparar páginas como imagem (muito lento)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Opções do Plugin do WinMerge para PrediffLineFilter.sct"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Opções do Plugin do Eazy Compare para PrediffLineFilter.sct"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10173,8 +10173,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Não use a opção de linha de comandos '-p0' para o ficheiro de correção que inclui caminhos absolutos"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Opções do plugin WinMerge AI.sct"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Opções do plugin Eazy Compare AI.sct"
 
 #: Strings.rc:324
 msgid "Enter prompt"

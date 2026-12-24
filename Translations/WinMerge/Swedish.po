@@ -4146,7 +4146,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge tillåter att vissa dialogrutor döljs. Klicka på knappen Återställ för att göra samtliga dialoger synliga igen."
+msgstr "Eazy Compare tillåter att vissa dialogrutor döljs. Klicka på knappen Återställ för att göra samtliga dialoger synliga igen."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -4555,7 +4555,7 @@ msgid ""
 "Restart required."
 msgstr ""
 "Detektera teckenkodning för: .html, .rc, .xml\n"
-"(Omstart av WinMerge krävs)"
+"(Omstart av Eazy Compare krävs)"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_DETECT_CODEPAGE2
 #: Merge.rc:3027
@@ -4564,7 +4564,7 @@ msgid ""
 "Restart required."
 msgstr ""
 "Detektera teckenkodning för textfiler med mlang.dll\n"
-"(Omstart av WinMerge krävs)"
+"(Omstart av Eazy Compare krävs)"
 
 #. IDS_OPTIONSPG_ARCHIVE
 #: Merge.rc:3035 Merge.rc:4679
@@ -5462,16 +5462,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Filjämförelse\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerges filjämförelse"
+"EazyCompare.FileCompare\n"
+"Eazy Compares filjämförelse"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5481,16 +5481,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Katalogjämförelse\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerges katalogjämförelse"
+"EazyCompare.FolderCompare\n"
+"Eazy Compares katalogjämförelse"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5651,7 +5651,7 @@ msgstr "Alla dialogmeddelanden visas nu igen."
 #: Merge.rc:4721
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
-msgstr "Värdet för tabbstorlek är inte inom det intervall som WinMerge godtar. Vänligen ange värden mellan 1 - %1."
+msgstr "Värdet för tabbstorlek är inte inom det intervall som Eazy Compare godtar. Vänligen ange värden mellan 1 - %1."
 
 #. IDS_PROJECT_OPEN
 #: Merge.rc:4727 Merge.rc:4784
@@ -5813,12 +5813,12 @@ msgstr "Filfilter (*.flt)|*.flt|Alla filer (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Kunde inte hitta filen för mallfilter!\n"
 "\n"
-"Vänligen kopiera filen %1 till WinMerges katalog för mallfilter:\n"
+"Vänligen kopiera filen %1 till Eazy Compares katalog för mallfilter:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6331,7 +6331,7 @@ msgid ""
 msgstr ""
 "Ett annat program har ändrat i filen\n"
 "%1\n"
-"sedan WinMerge sökte igenom den senast.\n"
+"sedan Eazy Compare sökte igenom den senast.\n"
 "\n"
 "Vill du läsa in den på nytt?"
 
@@ -7421,7 +7421,7 @@ msgstr "Filkodning/teckenuppsättning för mitten."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Antalet ignorerade skillnader i filen. Dessa skillnader ignorerades av WinMerge och kan inte sammanfogas."
+msgstr "Antalet ignorerade skillnader i filen. Dessa skillnader ignorerades av Eazy Compare och kan inte sammanfogas."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9889,8 +9889,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge Pluginalternativ"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare Pluginalternativ"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9951,7 +9951,7 @@ msgid ""
 "Enable 'Trust access to Visual Basic Project' in MS Office Macro Security."
 msgstr ""
 "Kan inte hämta Makron.\r\n"
-"För att tillåta WinMerge att jämföra makron Tillåt tillgång till Visual Basic Project' i MS Office Macro Security."
+"För att tillåta Eazy Compare att jämföra makron Tillåt tillgång till Visual Basic Project' i MS Office Macro Security."
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -9969,8 +9969,8 @@ msgid "Compare VBA macros"
 msgstr "Jämför VBA-makron"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge Plugin-alternativ"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare Plugin-alternativ"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9991,8 +9991,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Jämför dokument som HTML-fil (väldigt långsamt)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge Plugin-alternativ"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare Plugin-alternativ"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10008,8 +10008,8 @@ msgid "Compare texts in notes page"
 msgstr "Jämför texter i anteckningssida"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct WinMerge Plugin-alternativ"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare Plugin-alternativ"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10022,8 +10022,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Jämför sidor som bild (väldigt långsamt)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge Plugin-alternativ"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare Plugin-alternativ"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10100,8 +10100,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Specificera inte '-p0' kommandoradsalternativ för patchfilen som inkluderar absoluta sökvägar"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct WinMerge Plugin-alternativ"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare Plugin-alternativ"
 
 #: Strings.rc:324
 msgid "Enter prompt"

@@ -1,3 +1,4 @@
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ 
 //{{NO_DEPENDENCIES}}
 // Microsoft Developer Studio generated include file.
 // Used by ShellExtension.rc
@@ -11,6 +12,8 @@
 #define IDS_SELECT_LEFT                 106
 #define IDS_SELECT_MIDDLE               107
 #define IDS_RESELECT_LEFT               108
+#define IDS_COMPARE_WITH                109
+#define IDS_COMPARE_WITH_TWO            110
 #define IDI_WINMERGE                    208
 #define IDI_WINMERGEDIR                 209
 
@@ -21,6 +24,6 @@
 #define _APS_NEXT_RESOURCE_VALUE        210
 #define _APS_NEXT_COMMAND_VALUE         32768
 #define _APS_NEXT_CONTROL_VALUE         201
-#define _APS_NEXT_SYMED_VALUE           111
+#define _APS_NEXT_SYMED_VALUE           112
 #endif
 #endif

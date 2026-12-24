@@ -4504,7 +4504,7 @@ msgstr "2/3 방식 병합용 결과 창 병합 사용(&U)"
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge를 사용하면 몇 가지 일반 메시지 상자를 숨길 수 있습니다. 모든 메시지 상자를 다시 표시하려면 재설정 버튼을 누릅니다."
+msgstr "Eazy Compare를 사용하면 몇 가지 일반 메시지 상자를 숨길 수 있습니다. 모든 메시지 상자를 다시 표시하려면 재설정 버튼을 누릅니다."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5967,16 +5967,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "파일 비교\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge 파일 비교"
+"EazyCompare.FileCompare\n"
+"Eazy Compare 파일 비교"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5987,16 +5987,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "폴더 비교\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge 폴더 비교"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare 폴더 비교"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -6179,7 +6179,7 @@ msgstr "이제 모든 메시지 박스를 다시 표시합니다."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"탭 크기 값이 WinMerge의 허용 범위에 있지 않습니다.\n"
+"탭 크기 값이 Eazy Compare의 허용 범위에 있지 않습니다.\n"
 "\n"
 "1 - %1의 값을 사용하세요."
 
@@ -6359,12 +6359,12 @@ msgstr "파일 필터 (*.flt)|*.flt|모든 필터 (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "필터 템플릿 파일을 찾을 수 없습니다!\n"
 "\n"
-"%1 파일을 다음 WinMerge/Filters 폴더에 복사하세요:\n"
+"%1 파일을 다음 EazyCompare/Filters 폴더에 복사하세요:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6920,7 +6920,7 @@ msgid ""
 "\n"
 "Reload?"
 msgstr ""
-"WinMerge가 마지막으로 검색한 이후\n"
+"Eazy Compare가 마지막으로 검색한 이후\n"
 "%1\n"
 "파일을 다른 응용 프로그램에서 업데이트했습니다.\n"
 "\n"
@@ -10798,8 +10798,8 @@ msgstr ""
 "인수: cliphcat 명령줄 옵션."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge 플러그인 옵션"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare 플러그인 옵션"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10878,8 +10878,8 @@ msgid "Compare VBA macros"
 msgstr "VBA 매크로 비교"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge 플러그인 옵션"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare 플러그인 옵션"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10900,8 +10900,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "문서를 HTML 파일로 비교 (매우 느림)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge 플러그인 옵션"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare 플러그인 옵션"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10917,8 +10917,8 @@ msgid "Compare texts in notes page"
 msgstr "참조 페이지의 텍스트 비교"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "MSVisioFiles.sct WinMerge 플러그인 옵션 비교"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "MSVisioFiles.sct Eazy Compare 플러그인 옵션 비교"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10931,8 +10931,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "페이지를 이미지로 비교 (매우 느림)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge 플러그인 옵션"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare 플러그인 옵션"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -11009,8 +11009,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "절대 경로가 있는 패치 파일에는 '-p0'을 사용하지 마세요"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct WinMerge 플러그인 옵션"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare 플러그인 옵션"
 
 #: Strings.rc:324
 msgid "Enter prompt"

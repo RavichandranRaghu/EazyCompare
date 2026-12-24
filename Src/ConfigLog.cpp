@@ -324,11 +324,11 @@ bool CConfigLog::DoFile(String &sError)
 
 	String sFileName = paths::ConcatPath(GetOptionsMgr()->GetInt(OPT_USERDATA_LOCATION) == 0 ? env::GetAppDataPath() : env::GetMyDocuments(), WinMergeUserDataFolder);
 	paths::CreateIfNeeded(sFileName);
-	m_sFileName = paths::ConcatPath(sFileName, _T("WinMerge.txt"));
+	m_sFileName = paths::ConcatPath(sFileName, _T("EazyCompare.txt"));
 
 	if (!m_pfile->OpenCreateUtf8(m_sFileName))
 	{
-		m_sFileName = paths::ConcatPath(env::GetTemporaryPath(), _T("WinMerge.txt"));
+		m_sFileName = paths::ConcatPath(env::GetTemporaryPath(), _T("EazyCompare.txt"));
 		if (!m_pfile->OpenCreateUtf8(m_sFileName))
 		{
 			const UniFile::UniError& err = m_pfile->GetLastUniError();
@@ -415,14 +415,14 @@ bool CConfigLog::DoFile(String &sError)
 	FileWriteString(_T("\r\n\r\nCurrent Directory:    "));
 	FileWriteString(maskUserNameInPath(szCurrentDirectory));
 
-	FileWriteString(_T("\r\n\r\nModule Names:         '~' prefix indicates module is loaded into the WinMerge process.\r\n"));
+	FileWriteString(_T("\r\n\r\nModule Names:         '~' prefix indicates module is loaded into the Eazy Compare process.\r\n"));
 	FileWriteString(_T(" Windows:\r\n"));
 	WriteVersionOf1(2, _T("kernel32.dll"));
 	WriteVersionOf1(2, _T("shell32.dll"));
 	WriteVersionOf1(2, _T("shlwapi.dll"));
 	WriteVersionOf1(2, _T("COMCTL32.dll"));
 	WriteVersionOf1(2, _T("msvcrt.dll"));
-	FileWriteString(_T(        " WinMerge:            Path names are relative to the Code File's directory.\r\n"));
+	FileWriteString(_T(        " Eazy Compare:        Path names are relative to the Code File's directory.\r\n"));
 	WriteVersionOf1(2, _T(".\\ShellExtensionU.dll"));
 	WriteVersionOf1(2, _T(".\\ShellExtensionX64.dll"));
 	WriteVersionOf1(2, _T(".\\ShellExtensionARM.dll"));

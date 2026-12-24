@@ -5473,16 +5473,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"Paragone WinMerge di schedariu"
+"EazyCompare.FileCompare\n"
+"Paragone Eazy Compare di schedariu"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5492,16 +5492,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"Paragone WinMerge di cartulare"
+"EazyCompare.FolderCompare\n"
+"Paragone Eazy Compare di cartulare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5827,12 +5827,12 @@ msgstr "Schedarii di filtru (*.flt)|*.flt|Tutti i schedarii (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Ùn si pò truvà u mudellu di filtru !\n"
 "\n"
-"Ci vole à cupià %1 in u cartulare « WinMerge/Filters » :\n"
+"Ci vole à cupià %1 in u cartulare « EazyCompare/Filters » :\n"
 "%2."
 
 #: Merge.rc:4807
@@ -10052,8 +10052,8 @@ msgstr ""
 "Parametri : Ozzioni di linea di a cumanda « cliphcat »."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "Ozzioni di u modulu d’estensione CompareMSExcelFiles.sct di WinMerge"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "Ozzioni di u modulu d’estensione CompareMSExcelFiles.sct di Eazy Compare"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10132,8 +10132,8 @@ msgid "Compare VBA macros"
 msgstr "Paragunà e prucedure VBA"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "Ozzioni di u modulu d’estensione CompareMSWordFiles.sct di WinMerge"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "Ozzioni di u modulu d’estensione CompareMSWordFiles.sct di Eazy Compare"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10154,8 +10154,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Paragunà i ducumenti tale HTML (pianu pianu)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "Ozzioni di u modulu d’estensione CompareMSPowerPointFiles.sct di WinMerge"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "Ozzioni di u modulu d’estensione CompareMSPowerPointFiles.sct di Eazy Compare"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10171,8 +10171,8 @@ msgid "Compare texts in notes page"
 msgstr "Paragunà i testi in e pagine di note"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "Ozzioni di u modulu d’estensione CompareMSVisioFiles.sct di WinMerge"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "Ozzioni di u modulu d’estensione CompareMSVisioFiles.sct di Eazy Compare"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10185,8 +10185,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Paragunà e pagine tale fiure (pianu pianu)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "Ozzioni di u modulu d’estensione PrediffLineFilter.sct di WinMerge"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "Ozzioni di u modulu d’estensione PrediffLineFilter.sct di Eazy Compare"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10263,8 +10263,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Ùn impiegate micca « -p0 » per schedarii di currezzione cù chjassi assuluti"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "Ozzioni di u modulu d’estensione AI.sct di WinMerge"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "Ozzioni di u modulu d’estensione AI.sct di Eazy Compare"
 
 #: Strings.rc:324
 msgid "Enter prompt"

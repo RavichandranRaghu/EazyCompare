@@ -96,6 +96,7 @@
 #include "EazyIcons.h"
 #include "ShortcutKeys.h"
 #include "SessionStore.h"
+#include "SessionListPopup.h"
 #include "RulesPage.h"
 #include "DerivedText.h"
 #include "CommandSearchDlg.h"
@@ -442,8 +443,6 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_HOME_AT_START, OnUpdateReopenTabs)
 	ON_COMMAND(ID_EAZY_LOCK_SESSION, OnLockSession)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_LOCK_SESSION, OnUpdateLockSession)
-	ON_COMMAND_RANGE(ID_EAZY_SESSION_FIRST, ID_EAZY_SESSION_LAST, OnSessionMenu)
-	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_SESSION_FIRST, ID_EAZY_SESSION_LAST, OnUpdateSessionMenu)
 	ON_COMMAND(ID_EAZY_NEW_WINDOW, OnNewWindow)
 	ON_COMMAND(ID_EAZY_CLEAR_SESSION, OnClearSession)
 	ON_COMMAND(ID_EAZY_COMPARE_PARENTS, OnCompareParents)
@@ -3087,7 +3086,7 @@ void CMainFrame::ProcessLog()
 	if (m_logging > 0 && !m_pLogChannel)
 	{
 		Poco::Channel::Ptr pSimpleFileChannel= new Poco::SimpleFileChannel(
-			ucr::toUTF8(paths::ConcatPath(env::GetTemporaryPath(), _T("WinMerge.log"))));
+			ucr::toUTF8(paths::ConcatPath(env::GetTemporaryPath(), _T("EazyCompare.log"))));
 		m_pLogChannel = new Poco::AsyncChannel(pSimpleFileChannel);
 	}
 	
@@ -3923,40 +3922,7 @@ void CMainFrame::ShowToolbarMenu(UINT nID, const CRect& rcButton)
 	const UINT flags = TPM_LEFTALIGN | TPM_RIGHTBUTTON;
 	if (nID == ID_EAZY_SESSIONS)
 	{
-		CMenu menu, menuNew, menuNewText, menuRecent;
-		menu.CreatePopupMenu();
-		VERIFY(menuNew.LoadMenu(IDR_POPUP_NEW));
-		VERIFY(menuRecent.LoadMenu(IDR_POPUP_OPEN));
-		I18n::TranslateMenu(menuNew.m_hMenu);
-		I18n::TranslateMenu(menuRecent.m_hMenu);
-		const HMENU hNew = menuNew.GetSubMenu(0)->GetSafeHmenu();
-		const HMENU hRecent = menuRecent.GetSubMenu(0)->GetSafeHmenu();
-		menuNew.RemoveMenu(0, MF_BYPOSITION);
-		menuRecent.RemoveMenu(0, MF_BYPOSITION);
-		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(hNew), _("&New Session").c_str());
-		menu.AppendMenu(MF_STRING, ID_EAZY_HOME, _("&Open Session...").c_str());
-		menu.AppendMenu(MF_STRING, ID_EAZY_SAVE_SESSION, _("&Save Session...").c_str());
-		menu.AppendMenu(MF_STRING, ID_EAZY_SAVE_WORKSPACE, _("Save &Workspace...").c_str());
-		menu.AppendMenu(MF_SEPARATOR);
-		m_sessionMenu.clear();
-		for (const auto kind : { SessionStore::Kind::Session, SessionStore::Kind::Workspace })
-		{
-			const size_t nBefore = m_sessionMenu.size();
-			for (const auto& entry : SessionStore::List(kind))
-			{
-				const UINT nItem = ID_EAZY_SESSION_FIRST + static_cast<UINT>(m_sessionMenu.size());
-				if (nItem > ID_EAZY_SESSION_LAST)
-					break;
-				String text = entry.name;
-				strutils::replace(text, _T("&"), _T("&&"));
-				menu.AppendMenu(MF_STRING, nItem, text.c_str());
-				m_sessionMenu.push_back(entry.path);
-			}
-			if (m_sessionMenu.size() > nBefore)
-				menu.AppendMenu(MF_SEPARATOR);
-		}
-		menu.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(hRecent), _("&Recent").c_str());
-		menu.TrackPopupMenu(flags, rcButton.left, rcButton.bottom, this);
+		CSessionListPopup::Show(this, rcButton);
 	}
 	else if (nID == ID_EAZY_FORMAT)
 	{
@@ -4754,21 +4720,6 @@ void CMainFrame::OnUpdateLockSession(CCmdUI* pCmdUI)
 	const bool bStored = pFrame != nullptr && !pFrame->GetSessionPath().empty();
 	pCmdUI->Enable(bStored);
 	pCmdUI->SetCheck(bStored && SessionStore::IsLocked(pFrame->GetSessionPath()));
-}
-
-void CMainFrame::OnSessionMenu(UINT nID)
-{
-	const size_t nIndex = nID - ID_EAZY_SESSION_FIRST;
-	if (nIndex < m_sessionMenu.size())
-	{
-		const String path = m_sessionMenu[nIndex];
-		theApp.LoadAndOpenProjectFile(path);
-	}
-}
-
-void CMainFrame::OnUpdateSessionMenu(CCmdUI* pCmdUI)
-{
-	pCmdUI->Enable();
 }
 
 /** @brief Start another window of the program. */

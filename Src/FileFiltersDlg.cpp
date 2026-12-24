@@ -517,7 +517,7 @@ void FileFiltersDlg::OnBnClickedFilterfileNewbutton()
 	if (paths::DoesPathExist(templatePath) != paths::IS_EXISTING_FILE)
 	{
 		String msg = strutils::format_string2(
-			_("Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."),
+			_("Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."),
 			FILE_FILTER_TEMPLATE, templatePath);
 		AfxMessageBox(msg.c_str(), MB_ICONERROR);
 		return;

@@ -532,7 +532,7 @@ BEGIN
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
-            MENUITEM "&WinMerge Classic", ID_EAZY_KEYS_CLASSIC
+            MENUITEM "&Classic", ID_EAZY_KEYS_CLASSIC
         END
         MENUITEM SEPARATOR
         MENUITEM "&Filters...", ID_TOOLS_FILTERS
@@ -752,7 +752,7 @@ BEGIN
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
-            MENUITEM "&WinMerge Classic", ID_EAZY_KEYS_CLASSIC
+            MENUITEM "&Classic", ID_EAZY_KEYS_CLASSIC
         END
         MENUITEM SEPARATOR
         MENUITEM "&Filters...", ID_TOOLS_FILTERS
@@ -1182,7 +1182,7 @@ BEGIN
         POPUP "&Keyboard Shortcuts"
         BEGIN
             MENUITEM "&Eazy Compare", ID_EAZY_KEYS_NEW
-            MENUITEM "&WinMerge Classic", ID_EAZY_KEYS_CLASSIC
+            MENUITEM "&Classic", ID_EAZY_KEYS_CLASSIC
         END
         MENUITEM SEPARATOR
         MENUITEM "&Filters...", ID_TOOLS_FILTERS
@@ -2609,7 +2609,7 @@ IDD_OPEN DIALOGEX 0, 0, 466, 288
 STYLE DS_SETFONT | DS_CENTER | WS_CHILD | WS_BORDER
 FONT 8, FONTNAME, 0, 0, 0x1
 BEGIN
-//	LOGO			res\\logo.jpg :: Height = 80px, Width=336px (extended fully to Right)
+//	Logo and name :: Height = 80px, drawn by COpenView::OnPaint
     GROUPBOX        "&1st File or Folder",IDC_FILES_DIRS_GROUP0,6,54,454,46,0,WS_EX_TRANSPARENT
     CONTROL         "",IDC_PATH0_COMBO,"ComboBoxEx32",CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP,10,66,446,95
     CONTROL         "Re&ad-only",IDC_PATH0_READONLY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,16,84,100,10
@@ -3748,18 +3748,17 @@ STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
 CAPTION "Shell Integration"
 FONT 8, FONTNAME, 0, 0, 0x1
 BEGIN
-    GROUPBOX        "Explorer",IDC_STATIC,7,6,310,156
-    CONTROL         "&Add to context menu",IDC_EXPLORER_CONTEXT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,18,290,10
-    CONTROL         "E&nable advanced menu",IDC_EXPLORER_ADVANCED,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,30,280,10
-    CONTROL         "Enable &Compare As menu",IDC_EXPLORER_COMPARE_AS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,42,280,10
-    PUSHBUTTON      "&Register Shell Extension",IDC_REGISTER_SHELLEXTENSION,17,60,290,14
-    PUSHBUTTON      "&Unregister Shell Extension",IDC_UNREGISTER_SHELLEXTENSION,17,76,290,14
-    PUSHBUTTON      "Register Shell Extension for Current User &Only",IDC_REGISTER_SHELLEXTENSION_PERUSER,17,92,290,14
-    PUSHBUTTON      "Unregister Shell Extension for Current User On&ly",IDC_UNREGISTER_SHELLEXTENSION_PERUSER,17,108,290,14
-    PUSHBUTTON      "Register Shell Extension for &Windows 11",IDC_REGISTER_WINMERGECONTEXTMENU,17,124,290,14
-    PUSHBUTTON      "Unregister Shell Extension for W&indows 11",IDC_UNREGISTER_WINMERGECONTEXTMENU,17,140,290,14
-    GROUPBOX        "Jump List",IDC_STATIC,7,164,310,78
-    CONTROL         "",IDC_JUMP_LIST,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | LVS_NOCOLUMNHEADER | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,17,176,290,40
+    GROUPBOX        "File Explorer right-click menu",IDC_STATIC,7,6,310,146
+    CONTROL         "&Show Eazy Compare in the right-click menu",IDC_EXPLORER_CONTEXT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,18,290,10
+    CONTROL         "Se&lect the left side first, then compare with another file or folder",IDC_EXPLORER_ADVANCED,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,30,290,10
+    CONTROL         "Also show &Compare As",IDC_EXPLORER_COMPARE_AS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,42,290,10
+    PUSHBUTTON      "&Add the Menu for Me",IDC_REGISTER_SHELLEXTENSION_PERUSER,17,60,290,14
+    PUSHBUTTON      "&Remove the Menu for Me",IDC_UNREGISTER_SHELLEXTENSION_PERUSER,17,76,290,14
+    PUSHBUTTON      "Add the Menu for All &Users",IDC_REGISTER_SHELLEXTENSION,17,92,290,14
+    PUSHBUTTON      "Remove the Menu for All Us&ers",IDC_UNREGISTER_SHELLEXTENSION,17,108,290,14
+    LTEXT           "In Windows 11, the menu is under Show more options (Shift+F10).",IDC_STATIC,17,128,290,18
+    GROUPBOX        "Jump List",IDC_STATIC,7,156,310,86
+    CONTROL         "",IDC_JUMP_LIST,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | LVS_NOCOLUMNHEADER | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP,17,168,290,48
     PUSHBUTTON      "Clear all recent items",IDC_CLEAR_ALL_RECENT_ITEMS,17,220,290,14
 END
 
@@ -4783,7 +4782,6 @@ BEGIN
     0, 0, 100, 0,
     0, 0, 100, 0,
     0, 0, 100, 0,
-    0, 0, 100, 0,
     0, 0, 100, 100,
     0, 0, 100, 100,
     0, 100, 100, 0
@@ -5000,8 +4998,8 @@ END
 STRINGTABLE
 BEGIN
     IDR_MAINFRAME           "Eazy Compare"
-    IDR_MERGEDOCTYPE        "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
-    IDR_DIRDOCTYPE          "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
+    IDR_MERGEDOCTYPE        "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
+    IDR_DIRDOCTYPE          "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
 END
 
 // SPLASH SCREEN TEXTS
@@ -5182,7 +5180,7 @@ BEGIN
     IDS_FILEFILTER_SAVENEW  "Select Filename for New Filter"
     IDS_FILEFILTER_FILEMASK "File Filters (*.flt)|*.flt|All Files (*.*)|*.*||"
     IDS_FILEFILTER_TMPL_MISSING 
-                            "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
+                            "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
     IDS_FILEFILTER_TMPL_COPY 
                             "Cannot copy filter template:\n%1\n\nMake sure the folder exists and is writable."
     IDS_FILEFILTER_NO_USERFOLDER 

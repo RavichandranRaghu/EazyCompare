@@ -4147,7 +4147,7 @@ msgid ""
 "Some messages can be hidden by the user. Press Reset to "
 "make all messages visible again."
 msgstr ""
-"WinMerge tillater å skjule noen vanlige meldingsbokser. Trykk tilbakestill-"
+"Eazy Compare tillater å skjule noen vanlige meldingsbokser. Trykk tilbakestill-"
 "knappen for å gjøre alle meldingsboksene synlige igjen."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
@@ -5463,16 +5463,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Filsammenligning\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.Filsammenligning\n"
-"WinMerge Filsammenligning"
+"EazyCompare.Filsammenligning\n"
+"Eazy Compare Filsammenligning"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5482,16 +5482,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Mappesammenligning\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.Mappesammenligning\n"
-"WinMerge Mappesammenligning"
+"EazyCompare.Mappesammenligning\n"
+"Eazy Compare Mappesammenligning"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5656,7 +5656,7 @@ msgstr "Alle meldingsbokser vises nå igjen."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Verdi i Tabulator-størrelsesfeltet er ikke innen område WinMerge "
+"Verdi i Tabulator-størrelsesfeltet er ikke innen område Eazy Compare "
 "aksepterer.\n"
 "\n"
 "Bruk verdiene 1 - %1."
@@ -5822,8 +5822,8 @@ msgstr "Filfiltere (*.flt)|*.flt|Alle filer (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Kan ikke finne filfilter-mal!\n\nKopier filen %1 til WinMerge/Filtermappe:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Kan ikke finne filfilter-mal!\n\nKopier filen %1 til Eazy Compare/Filtermappe:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -6306,7 +6306,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "Et annet program har oppdatert filen\n"
 "%1\n"
-"siden WinMerge skannet den siste gang.\n"
+"siden Eazy Compare skannet den siste gang.\n"
 "\n"
 "Vil du laste inn igjen filen?"
 
@@ -7394,7 +7394,7 @@ msgstr ""
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
 msgstr ""
 "Antall ignorerte forskjeller i filen. Disse forskjeller ignoreres av "
-"WinMerge og kan ikke slås sammen."
+"Eazy Compare og kan ikke slås sammen."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9706,7 +9706,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -9782,7 +9782,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -9804,7 +9804,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -9821,7 +9821,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -9835,7 +9835,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -9909,7 +9909,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

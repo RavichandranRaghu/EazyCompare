@@ -17,4 +17,6 @@ All changes were made from 2026-12-23. The commit history shows every changed fi
 - Compare with Git, command search, team settings, recovery of unsaved text
 - Dark and colour-safe themes with their own icons
 - Folder compare toolbar and columns
+- File Explorer right-click menu with "Select Left Side" and "Compare with"
+- Sessions list with new, saved and recent comparisons
 - Own installer and portable ZIP

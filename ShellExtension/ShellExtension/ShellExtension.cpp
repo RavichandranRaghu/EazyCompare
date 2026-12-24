@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 // ShellExtension.cpp : Implementation of DLL Exports.
 //
 /////////////////////////////////////////////////////////////////////////////
@@ -35,7 +35,7 @@ class CWinMergeShellModule : public ATL::CAtlDllModuleT< CWinMergeShellModule >
 {
 public :
 	DECLARE_LIBID(LIBID_SHELLEXTENSIONLib)
-	DECLARE_REGISTRY_APPID_RESOURCEID(IDR_WINMERGESHELL, "{06029E17-28B5-456A-B866-4E79D98612FD}")
+	DECLARE_REGISTRY_APPID_RESOURCEID(IDR_WINMERGESHELL, "{797B68C7-C619-48EF-AB99-B4A6C454AD2E}")
 };
 
 class CWinMergeShellModule _AtlModule;

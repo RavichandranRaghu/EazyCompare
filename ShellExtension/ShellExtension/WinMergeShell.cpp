@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    License (GPLv2+):
 //    This program is free software; you can redistribute it and/or modify
 //    it under the terms of the GNU General Public License as published by
@@ -18,16 +18,16 @@
 // to Windows Shell programming by Michael Dunn.
 //
 // This extension needs two registry values to be defined:
-//  HKEY_CURRENT_USER\Software\Thingamahoochie\WinMerge\ContextMenuEnabled
+//  HKEY_CURRENT_USER\Software\EazyCompare\ContextMenuEnabled
 //   defines if context menu is shown (extension enabled) and if
 //   we show simple or advanced menu
-//  HKEY_CURRENT_USER\Software\Thingamahoochie\WinMerge\Executable
+//  HKEY_CURRENT_USER\Software\EazyCompare\Executable
 //   contains path to program to run (can be batch file too)
 //
-// HKEY_CURRENT_USER\Software\Thingamahoochie\WinMerge\FirstSelection
+// HKEY_CURRENT_USER\Software\EazyCompare\FirstSelection
 //  is used to store path for first selection in advanced mode
 //
-//  HKEY_CURRENT_USER\Software\Thingamahoochie\WinMerge\PriExecutable
+//  HKEY_CURRENT_USER\Software\EazyCompare\PriExecutable
 //   overwrites 'Executable' if defined. Useful to overwrite
 //   option set from UI when debugging/testing.
 /////////////////////////////////////////////////////////////////////////////
@@ -241,7 +241,7 @@ HRESULT CWinMergeShell::QueryContextMenu(HMENU hmenu, UINT uMenuIndex,
 		mii.fMask = MIIM_DATA;
 		if (GetMenuItemInfo(hmenu, s_uidCmdLastAdded, FALSE, &mii))
 		{
-			if (mii.dwItemData >= IDS_COMPARE && mii.dwItemData <= IDS_RESELECT_LEFT)
+			if (mii.dwItemData >= IDS_COMPARE && mii.dwItemData <= IDS_COMPARE_WITH_TWO)
 				return MAKE_HRESULT(SEVERITY_SUCCESS, FACILITY_NULL, 0);
 		}
 	}

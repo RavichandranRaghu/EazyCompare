@@ -957,6 +957,7 @@
     <ClCompile Include="FileProperties.cpp" />
     <ClCompile Include="DiffListBar.cpp" />
     <ClCompile Include="CommandSearchDlg.cpp" />
+    <ClCompile Include="SessionListPopup.cpp" />
     <ClCompile Include="GitFile.cpp" />
     <ClCompile Include="Recovery.cpp" />
     <ClCompile Include="DerivedText.cpp">
@@ -1613,6 +1614,7 @@
     <ClInclude Include="FileProperties.h" />
     <ClInclude Include="DiffListBar.h" />
     <ClInclude Include="CommandSearchDlg.h" />
+    <ClInclude Include="SessionListPopup.h" />
     <ClInclude Include="GitFile.h" />
     <ClInclude Include="Recovery.h" />
     <ClInclude Include="DerivedText.h" />
@@ -1943,8 +1945,6 @@
     <Image Include="res\LineFilter.ico" />
     <Image Include="res\lmissing.ico" />
     <Image Include="res\lmissingfolder.ico" />
-    <Image Include="res\logo.jpg" />
-    <Image Include="res\logo.png" />
     <Image Include="res\mfile.ico" />
     <Image Include="res\mfolder.ico" />
     <Image Include="res\mg_icons.bmp" />
@@ -2002,7 +2002,6 @@
     <Image Include="res\selected_lines_right_to_middle.bmp" />
     <Image Include="res\select_all.bmp" />
     <Image Include="res\select_font.bmp" />
-    <Image Include="res\splash.jpg" />
     <Image Include="res\SubstitutionFilter.ico" />
     <Image Include="res\toggle_bookmark.bmp" />
     <Image Include="res\ToolbarEnabled.bmp" />
