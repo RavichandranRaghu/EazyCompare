@@ -11,7 +11,7 @@ $output = "$root\Build\EazyCompare"
 $package = "$output\EazyCompare"
 $exe = "$release\EazyCompare.exe"
 if (-not (Test-Path $exe)) { throw "Build the program first: $exe" }
-$version = (Get-Item $exe).VersionInfo.FileVersionRaw.ToString()
+$version = (Get-Item $exe).VersionInfo.ProductVersion.Trim()
 
 if (Test-Path $package) { Remove-Item $package -Recurse -Force }
 New-Item -ItemType Directory -Force $package | Out-Null

@@ -25,7 +25,7 @@ If the problem is also in WinMerge, please tell the [WinMerge project](https://g
 Each package comes with `SHA256.txt`. Compare it with the result of this command:
 
 ```powershell
-Get-FileHash .\EazyCompare-2.16.60.2-x64-Setup.exe
+Get-FileHash .\EazyCompare-1.0.0-x64-Setup.exe
 ```
 
 Download Eazy Compare only from this repository. The packages are not digitally signed yet, so Windows may show a warning.

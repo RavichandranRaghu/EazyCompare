@@ -1,6 +1,10 @@
-# Changes from WinMerge 2.16.60.2
+# Changes
 
-All changes were made from 2026-12-23. The commit history shows every changed file.
+What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
+
+## 1.0.0 (not published yet)
+
+The first version. This is what is different from WinMerge 2.16.60.2. All changes were made from 2026-12-23, and the commit history shows every changed file.
 
 - New name, icon and program file `EazyCompare.exe`
 - Own settings and user data folder, with a one-time copy of WinMerge settings
@@ -24,3 +28,4 @@ All changes were made from 2026-12-23. The commit history shows every changed fi
 - Encoding and saving rules for each text format
 - Folder Sync: update or mirror two folders, with a list to check first
 - Own installer and portable ZIP
+- Project and plugin files with a document type (DOCTYPE) are refused, for safety

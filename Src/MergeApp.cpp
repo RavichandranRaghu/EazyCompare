@@ -152,7 +152,7 @@ AboutInfo::AboutInfo()
 #endif
 
 	copyright = _("Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details.");
-	copyright += _T("\nBased on WinMerge - https://winmerge.org/\n");
+	copyright += _T("\nBased on WinMerge ") _T(STRWINMERGEVER) _T(" - https://winmerge.org/\n");
 	copyright += verinfo.GetLegalCopyright();
 	copyright += _(" - All rights reserved.");
 	copyright += _T("\r\nParts of code by Andrei Stcherbatchenko (Crystal Edit).");

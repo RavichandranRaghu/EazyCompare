@@ -1,6 +1,8 @@
-#define FILEVER        2,16,60,2
-#define PRODUCTVER     2,16,60,2
-#define STRFILEVER     "2.16.60.2"
-#define STRPRODUCTVER  "2.16.60.2"
+// How to choose the number: Docs/VERSIONS.md
+#define FILEVER        1,0,0,0
+#define PRODUCTVER     1,0,0,0
+#define STRFILEVER     "1.0.0"
+#define STRPRODUCTVER  "1.0.0"
 #define STRPRIVATEBUILD ""
-#define STRYEARMONTH   "2026.11"
+#define STRYEARMONTH   "2026.12"
+#define STRWINMERGEVER "2.16.60.2"

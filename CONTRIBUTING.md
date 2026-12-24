@@ -29,6 +29,8 @@ These apply to everybody, including people who use AI tools.
 5. Never delete, skip or weaken a test to make a check pass.
 6. Say what you tested and what you did not.
 
+Do not change the version number. The maintainer sets it for each release, as described in [Docs/VERSIONS.md](Docs/VERSIONS.md).
+
 ### What people see
 
 7. Everything works with the keyboard, and colour is never the only sign of a difference.
