@@ -50,6 +50,8 @@ pwsh Testing/CheckRepoRules.ps1
 
 ## Icons
 
+The logo is drawn in `Artwork/logo.js`. `Src/res/Merge.ico` and `Src/res/LogoImages` are rendered from it.
+
 All new icons are drawn in `Artwork/icons.js`. `node Artwork/icons.js` writes the SVG files. The PNG strips in `Src/res/EazyIcons*.png` are rendered from the same drawings, in the order of `Artwork/icon-order.txt`.
 
 ## Problems
