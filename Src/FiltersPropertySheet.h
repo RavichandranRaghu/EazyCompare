@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file FiltersPropertySheet.h
  * @brief Declaration file for CFiltersPropertySheet
  */
@@ -22,5 +22,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
+	CImageList m_icons;
 	prdlg::CMoveConstraint m_constraint; /**< Resizes dialog controls when dialog resized */
 };

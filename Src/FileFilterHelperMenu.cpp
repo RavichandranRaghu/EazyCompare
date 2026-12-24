@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
 #include "FileFilterHelper.h"
 #include "FileFilterHelperMenu.h"
 #include "FilterConditionDlg.h"
@@ -20,10 +20,6 @@ std::optional<String> CFileFilterHelperMenu::ShowMenu(const String& masks, int x
 		CMenu* pPopup = GetSubMenu(0);
 		if (pPopup)
 		{
-#ifndef _WIN64
-			FilterMenuHelpers::DisableMenuItemRecursive(pPopup, ID_FILTERMENU_ADDITIONAL_PROPS);
-			FilterMenuHelpers::DisableMenuItemRecursive(pPopup, ID_FILTERMENU_DIFF_ADDITIONAL_PROPS);
-#endif
 			CheckTargetSideMenuItems(pPopup, ID_FILTERMENU_CONDITION_ANY, ID_FILTERMENU_CONDITION_RIGHT);
 			CheckDiffSideMenuItems(pPopup, ID_FILTERMENU_CONDITION_DIFF_LEFT_RIGHT, ID_FILTERMENU_CONDITION_DIFF_ALL);
 			FilterMenuHelpers::CheckMenuItemRecursive(pPopup, ID_FILTERMENU_FOLDER_STATS_RECURSIVE, m_recursive);

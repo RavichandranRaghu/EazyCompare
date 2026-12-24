@@ -114,9 +114,10 @@ BEGIN
     IDS_COMPARE_AS          "Compare &As"
     IDS_COMPARE             "&Compare"
     IDS_COMPARE_ELLIPSIS    "&Open in Eazy Compare"
-    IDS_SELECT_LEFT         "Select &Left Side to Compare"
+    IDS_SELECT_LEFT         "Select &Left File to Compare"
     IDS_SELECT_MIDDLE       "Select &Middle for 3-Way Compare"
-    IDS_RESELECT_LEFT       "Select &Left Side to Compare"
+    IDS_RESELECT_LEFT       "Select &Left File to Compare"
+    IDS_SELECT_LEFT_FOLDER  "Select &Left Folder to Compare"
     IDS_COMPARE_WITH        "&Compare with ""%s"""
     IDS_COMPARE_WITH_TWO    "&Compare with ""%s"" and ""%s"""
 END

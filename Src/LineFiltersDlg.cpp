@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  *  @file LineFiltersDlg.cpp
  *
  *  @brief Implementation of Line Filter dialog
@@ -33,8 +33,6 @@ LineFiltersDlg::LineFiltersDlg()
 	m_strCaption = I18n::LoadDialogCaption(m_lpszTemplateName).c_str();
 	m_psp.pszTitle = m_strCaption;
 	m_psp.dwFlags |= PSP_USETITLE;
-	m_psp.hIcon = AfxGetApp()->LoadIcon(IDI_LINEFILTER);
-	m_psp.dwFlags |= PSP_USEHICON;
 }
 
 void LineFiltersDlg::DoDataExchange(CDataExchange* pDX)

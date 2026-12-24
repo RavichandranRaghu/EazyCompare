@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
   <title>Options</title>
-  <path d="M2.5 4.5H13.5M2.5 8.3H13.5M2.5 12H13.5" fill="none" stroke="#3C4A57" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="4.5" r="1.8" fill="#F2A33A" stroke="#9A5F0B" stroke-width="1"/><circle cx="5.5" cy="8.3" r="1.8" fill="#D9F0F1" stroke="#1B7F8C" stroke-width="1"/><circle cx="9.5" cy="12" r="1.8" fill="#F2A33A" stroke="#9A5F0B" stroke-width="1"/>
+  <path d="M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5" fill="none" stroke="#A3B0BA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.4" cy="4" r="1.8" fill="#F4A236"/><circle cx="5.4" cy="8" r="1.8" fill="#17808E"/><circle cx="9.4" cy="12" r="1.8" fill="#F4A236"/>
 </svg>

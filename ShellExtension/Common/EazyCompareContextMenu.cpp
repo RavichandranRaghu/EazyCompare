@@ -361,6 +361,7 @@ std::vector<MenuItem> EazyCompareContextMenu::GetMenuItemList() const
 	bool isdir = m_strPaths.empty() ? false : !!PathIsDirectory(m_strPaths[0].c_str());
 	bool enabled = (m_strPaths.size() <= MaxFileCount);
 	int icon = isdir ? IDI_EAZYCOMPAREDIR : IDI_EAZYCOMPARE;
+	const int selectLeft = isdir ? IDS_SELECT_LEFT_FOLDER : IDS_SELECT_LEFT;
 
 	switch (m_dwMenuState)
 	{
@@ -374,7 +375,7 @@ std::vector<MenuItem> EazyCompareContextMenu::GetMenuItemList() const
 		// No items selected earlier
 		// Select item as first item to compare
 	case MENU_ONESEL_NOPREV:
-		list.push_back({ enabled, icon, CMD_SELECT_LEFT, IDS_SELECT_LEFT, GetResourceString(IDS_SELECT_LEFT) });
+		list.push_back({ enabled, icon, CMD_SELECT_LEFT, selectLeft, GetResourceString(selectLeft) });
 		list.push_back({ enabled, icon, CMD_COMPARE_ELLIPSIS, IDS_COMPARE_ELLIPSIS, GetResourceString(IDS_COMPARE_ELLIPSIS) });
 		break;
 
@@ -385,7 +386,7 @@ std::vector<MenuItem> EazyCompareContextMenu::GetMenuItemList() const
 		if ((m_dwContextMenuEnabled & EXT_COMPARE_AS) != 0 && !isdir)
 			list.push_back({ enabled, icon, CMD_COMPARE_AS, IDS_COMPARE_AS, GetResourceString(IDS_COMPARE_AS) });
 		list.push_back({ enabled, icon, CMD_SELECT_MIDDLE, IDS_SELECT_MIDDLE, GetResourceString(IDS_SELECT_MIDDLE) });
-		list.push_back({ enabled, icon, CMD_RESELECT_LEFT, IDS_RESELECT_LEFT, GetResourceString(IDS_RESELECT_LEFT) });
+		list.push_back({ enabled, icon, CMD_RESELECT_LEFT, selectLeft, GetResourceString(selectLeft) });
 		break;
 
 		// Two items are selected earlier:
@@ -394,7 +395,7 @@ std::vector<MenuItem> EazyCompareContextMenu::GetMenuItemList() const
 		list.push_back({ enabled, icon, CMD_COMPARE, IDS_COMPARE_WITH_TWO, FormatText(IDS_COMPARE_WITH_TWO, { GetDisplayName(m_strPreviousPaths[0], m_strPaths[0]), GetDisplayName(m_strPreviousPaths[1], m_strPaths[0]) }) });
 		if ((m_dwContextMenuEnabled & EXT_COMPARE_AS) != 0 && !isdir)
 			list.push_back({ enabled, icon, CMD_COMPARE_AS, IDS_COMPARE_AS, GetResourceString(IDS_COMPARE_AS) });
-		list.push_back({ enabled, icon, CMD_RESELECT_LEFT, IDS_RESELECT_LEFT, GetResourceString(IDS_RESELECT_LEFT) });
+		list.push_back({ enabled, icon, CMD_RESELECT_LEFT, selectLeft, GetResourceString(selectLeft) });
 		break;
 
 		// Two items selected

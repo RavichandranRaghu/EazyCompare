@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropertySystem.cpp
  *
  * @brief Implementation file for PropertySystem
@@ -6,14 +6,11 @@
 #include "pch.h"
 #include "PropertySystem.h"
 #include "HashCalc.h"
-#ifdef _WIN64
 #include <shobjidl.h>
 #include <propsys.h>
 #include <propvarutil.h>
 #include <strsafe.h>
-#endif
 
-#ifdef _WIN64
 
 #pragma comment(lib, "propsys.lib")
  
@@ -336,82 +333,3 @@ bool PropertySystem::HasHashProperties() const
 	return false;
 }
 
-#else
-
-PropertyValues::PropertyValues()
-{
-}
-
-PropertyValues::~PropertyValues()
-{
-}
-
-int PropertyValues::CompareValues(const PropertyValues& values1, const PropertyValues& values2, unsigned index)
-{
-	return 0;
-}
-
-int64_t PropertyValues::DiffValues(const PropertyValues& values1, const PropertyValues& values2, unsigned index, bool& numeric)
-{
-	return 0;
-}
-
-int PropertyValues::CompareAllValues(const PropertyValues& values1, const PropertyValues& values2)
-{
-	return 0;
-}
-
-bool PropertyValues::IsEmptyValue(size_t index) const
-{
-	return false;
-}
-
-bool PropertyValues::IsHashValue(size_t index) const
-{
-	return false;
-}
-
-std::vector<uint8_t> PropertyValues::GetHashValue(size_t index) const
-{
-	return {};
-}
-
-PropertySystem::PropertySystem(ENUMFILTER filter)
-{
-}
-
-PropertySystem::PropertySystem(const std::vector<String>& canonicalNames)
-{
-}
-
-bool PropertySystem::GetPropertyValues(const String& path, PropertyValues& values)
-{
-	return false;
-}
-
-int PropertySystem::GetPropertyIndex(const String& canonicalName)
-{
-	return -1;
-}
-
-bool PropertySystem::GetPropertyType(unsigned index, VARTYPE& vt) const
-{
-	return false;
-}
-
-String PropertySystem::FormatPropertyValue(const PropertyValues& values, unsigned index)
-{
-	return _T("");
-}
-
-bool PropertySystem::GetDisplayNames(std::vector<String>& names)
-{
-	return false;
-}
-
-bool PropertySystem::HasHashProperties() const
-{
-	return false;
-}
-
-#endif

@@ -21,17 +21,19 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - Compare with Git, command search, team settings, recovery of unsaved text
 - Dark and colour-safe themes with their own icons
 - Folder compare toolbar and columns
-- File Explorer right-click menu with "Select Left Side" and "Compare with"
+- File Explorer right-click menu with "Select Left File" and "Compare with"
 - Sessions list with new, saved and recent comparisons
 - Project files are saved as `.eazy`; `.WinMerge` files still open
 - Small buttons for previous and next beside the text
 - Encoding and saving rules for each text format
 - Folder Sync: update or mirror two folders, with a list to check first
-- Own installer and portable ZIP
+- Own installers and portable ZIPs for x64, ARM64 and 32-bit (x86) Windows
 - Project and plugin files with a document type (DOCTYPE) are refused, for safety
 - One open comparison shows only its title; tabs appear from the second one, and Home closes when a comparison is started from it
 - Name filter in the folder comparison, scroll bars only where they are needed, and a visible edge around every window
 - Thin, light lines between the areas in both themes
-- **Help > Check for Updates...** downloads a newer version from GitHub and checks it before it starts
+- **Help > Check for Updates...** downloads a newer version from GitHub, for the same kind of processor, and checks it before it starts
 - F1 opens the right part of our own user guide
 - Differences are updated while you type
+- The question to reload a file that another program changed comes once for each change
+- All icons are drawn again in one light, rounded style, with light and dark versions; menus use the same sharp pictures as the toolbars

@@ -1,5 +1,15 @@
 # Eazy Compare user guide
 
+## Which download to choose
+
+| Name of the file | For |
+|---|---|
+| `x64` | Most PCs, with 64-bit Windows |
+| `arm64` | Windows 11 on an ARM processor |
+| `x86` | 32-bit Windows 10. The portable ZIP also runs on 64-bit Windows. |
+
+Files that end in `Setup.exe` install the program. The `Portable.zip` files need no installation: unpack one and start `EazyCompare.exe`.
+
 ## First comparison
 
 1. Start Eazy Compare. The **Home** page opens.
@@ -34,6 +44,7 @@ You can also start it with two paths: `EazyCompare.exe "C:\old\file.txt" "C:\new
 - Click the arrow beside a section to copy it to the other side.
 - Hold **Ctrl** and click in the margin to copy one line.
 - **Ctrl+S** saves. Nothing is written to your files before you save.
+- If another program changes an open file, Eazy Compare asks **Reload?** when you come back to its window. If you answer **No**, it asks again only after the next change. **Tools > Options > General > Auto-reload modified files** can turn this off, or ask at once.
 
 ## Rules
 
@@ -44,12 +55,12 @@ Choose **Use for this comparison only** to leave other comparisons as they are.
 
 ## Starting from File Explorer
 
-1. Right-click the first file or folder and choose **Select Left Side to Compare**.
+1. Right-click the first file or folder and choose **Select Left File to Compare** or **Select Left Folder to Compare**.
 2. Right-click the second one and choose **Compare with "..."**.
 
 - Select two or three items together and choose **Compare** to do it in one step.
 - For three sides, choose **Select Middle for 3-Way Compare** on the second item.
-- In Windows 11, choose **Show more options** first, or press Shift+F10.
+- In Windows 11, choose **Show more options** first, or press Shift+F10. Windows shows a program in its first menu only if the installer is signed, and ours is not signed yet. Developers can add it on their own computer, see [BUILDING.md](BUILDING.md#first-right-click-menu-of-windows-11).
 
 The installer adds this menu. With the portable version, use **Tools > Options > Shell Integration**.
 
@@ -193,7 +204,7 @@ Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) d
 
 ## Updates
 
-**Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. If there is one, Eazy Compare can download and start the installer. With the portable version, the download page opens.
+**Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. If there is one, Eazy Compare can download and start the installer for the same kind of processor. With the portable version, the download page opens.
 
 ## Shortcuts
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * @file  CompareStatisticsDlg.cpp
  *
@@ -7,6 +7,8 @@
 
 #include "stdafx.h"
 #include "CompareStatisticsDlg.h"
+#include "EazyIcons.h"
+#include "StateIcons.h"
 #include "CompareStats.h"
 
 #ifdef _DEBUG
@@ -35,6 +37,12 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // SaveClosingDlg message handlers
 
+CompareStatisticsDlg::~CompareStatisticsDlg()
+{
+	for (const HICON hIcon : m_icons)
+		::DestroyIcon(hIcon);
+}
+
 /**
  * @brief Initialize the dialog, set statistics and load icons.
  */
@@ -43,17 +51,7 @@ BOOL CompareStatisticsDlg::OnInitDialog()
 	CTrDialog::OnInitDialog();
 	int totalFiles = 0;
 	int totalFolders = 0;
-	const int iconCX = []() {
-		const int cx = GetSystemMetrics(SM_CXSMICON);
-		if (cx < 24)
-			return 16;
-		if (cx < 32)
-			return 24;
-		if (cx < 48)
-			return 32;
-		return 48;
-	}();
-	const int iconCY = iconCX;
+	const int iconCX = GetSystemMetrics(SM_CXSMICON);
 
 	static const struct { int ctlID; CompareStats::RESULT resultType; bool isDir; } ctlResultTypeMap[] =
 	{
@@ -91,35 +89,35 @@ BOOL CompareStatisticsDlg::OnInitDialog()
 	SetDlgItemInt(IDC_STAT_TOTALFILE, totalFiles);
 
 	// Load small folder icons
-	static const struct { int ctlID; int iconID; } ctlIconMap[] =
+	using StateIcons::Badge;
+	static const struct { int ctlID; int icon; Badge badge; } ctlIconMap[] =
 	{
-		{ IDC_STAT_ILUNIQFOLDER,    IDI_LFOLDER },
-		{ IDC_STAT_IMUNIQFOLDER,    IDI_MFOLDER },
-		{ IDC_STAT_IRUNIQFOLDER,    IDI_RFOLDER },
-		{ IDC_STAT_ILMISSINGFOLDER, IDI_MRFOLDER },
-		{ IDC_STAT_IMMISSINGFOLDER, IDI_LRFOLDER },
-		{ IDC_STAT_IRMISSINGFOLDER, IDI_LMFOLDER },
-		{ IDC_STAT_INOTEQUALFOLDER, IDI_NOTEQUALFOLDER },
-		{ IDC_STAT_INOTEQUAL,       IDI_NOTEQUALFILE },
-		{ IDC_STAT_IDIFFBINFILE,    IDI_BINARYDIFF },
-		{ IDC_STAT_ILUNIQFILE,      IDI_LFILE },
-		{ IDC_STAT_IMUNIQFILE,      IDI_MFILE },
-		{ IDC_STAT_IRUNIQFILE,      IDI_RFILE },
-		{ IDC_STAT_ILMISSINGFILE,   IDI_MRFILE },
-		{ IDC_STAT_IMMISSINGFILE,   IDI_LRFILE },
-		{ IDC_STAT_IRMISSINGFILE,   IDI_LMFILE },
-		{ IDC_STAT_IEQUALFILE,      IDI_EQUALFILE },
-		{ IDC_STAT_IEQUALBINFILE,   IDI_EQUALBINARY },
-		{ IDC_STAT_IIDENTICFOLDER,  IDI_EQUALFOLDER },
+		{ IDC_STAT_ILUNIQFOLDER,    EazyIcons::TypeFolder, Badge::OneSide },
+		{ IDC_STAT_IMUNIQFOLDER,    EazyIcons::TypeFolder, Badge::OneSide },
+		{ IDC_STAT_IRUNIQFOLDER,    EazyIcons::TypeFolder, Badge::OneSide },
+		{ IDC_STAT_ILMISSINGFOLDER, EazyIcons::TypeFolder, Badge::Missing },
+		{ IDC_STAT_IMMISSINGFOLDER, EazyIcons::TypeFolder, Badge::Missing },
+		{ IDC_STAT_IRMISSINGFOLDER, EazyIcons::TypeFolder, Badge::Missing },
+		{ IDC_STAT_INOTEQUALFOLDER, EazyIcons::TypeFolder, Badge::Different },
+		{ IDC_STAT_INOTEQUAL,       EazyIcons::TypeText, Badge::Different },
+		{ IDC_STAT_IDIFFBINFILE,    EazyIcons::TypeHex, Badge::Different },
+		{ IDC_STAT_ILUNIQFILE,      EazyIcons::TypeText, Badge::OneSide },
+		{ IDC_STAT_IMUNIQFILE,      EazyIcons::TypeText, Badge::OneSide },
+		{ IDC_STAT_IRUNIQFILE,      EazyIcons::TypeText, Badge::OneSide },
+		{ IDC_STAT_ILMISSINGFILE,   EazyIcons::TypeText, Badge::Missing },
+		{ IDC_STAT_IMMISSINGFILE,   EazyIcons::TypeText, Badge::Missing },
+		{ IDC_STAT_IRMISSINGFILE,   EazyIcons::TypeText, Badge::Missing },
+		{ IDC_STAT_IEQUALFILE,      EazyIcons::TypeText, Badge::None },
+		{ IDC_STAT_IEQUALBINFILE,   EazyIcons::TypeHex, Badge::None },
+		{ IDC_STAT_IIDENTICFOLDER,  EazyIcons::TypeFolder, Badge::None },
 	};
 	
 	for (auto&& map : ctlIconMap)
 	{
 		if (GetDlgItem(map.ctlID))
 		{
-			HICON hIcon = (HICON)LoadImage(AfxGetInstanceHandle(),
-				MAKEINTRESOURCE(map.iconID), IMAGE_ICON, iconCX, iconCY, LR_SHARED);
-			SendDlgItemMessage(map.ctlID, STM_SETICON, (WPARAM)hIcon, 0L);
+			m_icons.push_back(StateIcons::Create(map.icon, map.badge, iconCX));
+			SendDlgItemMessage(map.ctlID, STM_SETICON, (WPARAM)m_icons.back(), 0L);
 		}
 	}
 

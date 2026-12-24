@@ -35,15 +35,19 @@ static std::unique_ptr<Gdiplus::Bitmap> LoadStrip(int id)
 	return std::unique_ptr<Gdiplus::Bitmap>(pImage->Clone(0, 0, pImage->GetWidth(), pImage->GetHeight(), PixelFormat32bppARGB));
 }
 
-HICON Create(int icon, Badge badge, int size)
+std::unique_ptr<Gdiplus::Bitmap> CreateBitmap(int icon, Badge badge, int size)
 {
-	const std::unique_ptr<Gdiplus::Bitmap> pStrip = LoadStrip(EazyIcons::GetStripResource(size));
+	// The strips live as long as the program, because GDI+ is closed before static objects are destroyed
+	static std::map<int, Gdiplus::Bitmap*> strips;
+	Gdiplus::Bitmap*& pStrip = strips[EazyIcons::GetStripResource(size)];
+	if (pStrip == nullptr)
+		pStrip = LoadStrip(EazyIcons::GetStripResource(size)).release();
 	if (pStrip == nullptr)
 		return nullptr;
 	const int cell = static_cast<int>(pStrip->GetHeight());
-	Gdiplus::Bitmap bitmap(size, size, PixelFormat32bppARGB);
+	auto pBitmap = std::make_unique<Gdiplus::Bitmap>(size, size, PixelFormat32bppARGB);
 	{
-		Gdiplus::Graphics graphics(&bitmap);
+		Gdiplus::Graphics graphics(pBitmap.get());
 		graphics.SetInterpolationMode(Gdiplus::InterpolationModeHighQualityBicubic);
 		graphics.SetPixelOffsetMode(Gdiplus::PixelOffsetModeHalf);
 		graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
@@ -54,7 +58,15 @@ HICON Create(int icon, Badge badge, int size)
 				{ 1, 0, 0, 0, 0 }, { 0, 1, 0, 0, 0 }, { 0, 0, 1, 0, 0 }, { 0, 0, 0, 0.45f, 0 }, { 0, 0, 0, 0, 1 } } };
 			attributes.SetColorMatrix(&matrix);
 		}
-		graphics.DrawImage(pStrip.get(), Gdiplus::Rect(0, 0, size, size), icon * cell, 0, cell, cell, Gdiplus::UnitPixel, &attributes);
+		else if (badge == Badge::Disabled)
+		{
+			// Gray and light
+			const float alpha = EazyIcons::g_bDark ? 0.6f : 0.45f;
+			Gdiplus::ColorMatrix matrix = { {
+				{ 0.3f, 0.3f, 0.3f, 0, 0 }, { 0.59f, 0.59f, 0.59f, 0, 0 }, { 0.11f, 0.11f, 0.11f, 0, 0 }, { 0, 0, 0, alpha, 0 }, { 0, 0, 0, 0, 1 } } };
+			attributes.SetColorMatrix(&matrix);
+		}
+		graphics.DrawImage(pStrip, Gdiplus::Rect(0, 0, size, size), icon * cell, 0, cell, cell, Gdiplus::UnitPixel, &attributes);
 		if (badge == Badge::Different || badge == Badge::OneSide || badge == Badge::Missing)
 		{
 			const Gdiplus::Color color = badge == Badge::Different ? Gdiplus::Color(255, 214, 40, 40) :
@@ -69,8 +81,14 @@ HICON Create(int icon, Badge badge, int size)
 			graphics.FillEllipse(&brush, size - d - ring / 2, size - d - ring / 2, d, d);
 		}
 	}
+	return pBitmap;
+}
+
+HICON Create(int icon, Badge badge, int size)
+{
 	HICON hIcon = nullptr;
-	bitmap.GetHICON(&hIcon);
+	if (const auto pBitmap = CreateBitmap(icon, badge, size))
+		pBitmap->GetHICON(&hIcon);
 	return hIcon;
 }
 

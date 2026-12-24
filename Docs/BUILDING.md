@@ -8,6 +8,7 @@ You need Windows 10 or 11 and about 10 GB of free space.
 - [7-Zip](https://www.7-zip.org/)
 - [Python 3](https://www.python.org/)
 - Visual Studio 2022 or its Build Tools, with **Desktop development with C++**, **C++ MFC** and **C++ ATL** for the v143 tools, and a Windows 10 or 11 SDK
+- Only for the ARM64 version: **MSVC v143 ARM64 build tools**, with **C++ MFC** and **C++ ATL** for ARM64
 
 ## 2. Get the source
 
@@ -30,7 +31,19 @@ msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /p:Configuration=Re
 
 The program is `Build\x64\Release\EazyCompare.exe`. The second command builds the right-click menu for File Explorer, `ShellExtensionx64.dll`; the installer and ZIP contain it as `EazyCompareMenu.dll`.
 
-If a color theme was changed, copy the `ColorSchemes` folder to `Build\x64\Release\` again.
+### Other processors
+
+Use the same two commands with these changes:
+
+| Version | `EazyCompare.sln` | `ShellExtension.vcxproj` | Build folder | File Explorer menu |
+|---|---|---|---|---|
+| x64 | `/p:Platform=x64` | `/p:Platform=x64` | `Build\x64\Release` | `ShellExtensionx64.dll` |
+| ARM64 | `/p:Platform=ARM64` | `/p:Platform=ARM64` | `Build\ARM64\Release` | `ShellExtensionARM64.dll` |
+| x86 (32-bit) | `/p:Platform=x86` | `/p:Platform=Win32` | `Build\x86\Release` | `ShellExtensionU.dll` |
+
+For x86, also add `/p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0` to both commands. Without them the project files choose older tools for Windows XP. GitHub adds them for all three versions.
+
+If a color theme was changed, copy the `ColorSchemes` folder to the build folder again.
 
 ## 4. Run the tests
 
@@ -41,7 +54,9 @@ cd Testing\GoogleTest\UnitTests
 .\UnitTests.exe
 ```
 
-All tests must pass.
+All tests must pass. Each build replaces `UnitTests.exe`, so run it before you build for another processor. The ARM64 tests run only on an ARM computer.
+
+GitHub builds all three versions. It tests x64 and x86 on the build computer. On a real ARM computer it runs the ARM64 tests and starts the program.
 
 To check the notices, the list of pictures and the links in the documents, run this in the source folder with [PowerShell 7](https://github.com/PowerShell/PowerShell):
 
@@ -53,7 +68,16 @@ pwsh Testing/CheckRepoRules.ps1
 
 The logo is drawn in `Artwork/logo.js`. `Src/res/Merge.ico` and `Src/res/LogoImages` are rendered from it.
 
-All new icons are drawn in `Artwork/icons.js`. `node Artwork/icons.js` writes the SVG files. The PNG strips in `Src/res/EazyIcons*.png` are rendered from the same drawings, in the order of `Artwork/icon-order.txt`.
+All other icons are drawn in `Artwork/icons.js`, in one style with light and dark colours. You need [Node.js](https://nodejs.org/) to make the pictures:
+
+| Command | What it makes |
+|---|---|
+| `node Artwork/icons.js` | The SVG files in `Artwork/icons` and the list `Artwork/icon-order.txt` |
+| `node Artwork/render.js` | The same, and the pictures in `Src/res`: `EazyIcons*.png`, `EazyIconsDark*.png`, `mg_icons.png` (the marks beside the lines) and the `.ico` files except `Merge.ico` |
+
+`render.js` draws with the installed Chrome or Edge. If it does not find one, add the path of the browser to the command.
+
+The toolbars and menus use the same pictures. When you add an icon, draw it after the last one in `icons.js` and add its name at the end of the list in `Src/EazyIcons.h`. `Artwork/icon-order.txt` and `Src/EazyIcons.h` must have the same order.
 
 ## Problems
 
@@ -65,18 +89,37 @@ All new icons are drawn in `Artwork/icons.js`. `node Artwork/icons.js` writes th
 
 ## Installer and portable ZIP
 
-Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), build the x64 Release version, then run:
+Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), build the Release version and its File Explorer menu, then run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File Installer\EazyCompare\MakePackage.ps1
+powershell -ExecutionPolicy Bypass -File Installer\EazyCompare\MakePackage.ps1 -Platform x64
 ```
 
-The files are written to `Build\EazyCompare`.
+Use `x64`, `arm64` or `x86`. Without `-Platform` it makes the x64 package. The files are written to `Build\EazyCompare`:
+
+- `EazyCompare-<version>-<x64|arm64|x86>-Setup.exe`
+- `EazyCompare-<version>-<x64|arm64|x86>-Portable.zip`
+- `SHA256.txt` with the checksums of all installers and ZIPs in that folder
+
+The x86 installer runs only on 32-bit Windows, because File Explorer of a 64-bit Windows cannot load the 32-bit menu.
+
+## First right-click menu of Windows 11
+
+Windows 11 shows a program in its first right-click menu only if the program has a signed package. Our installer is not signed yet, so it adds only the menu under **Show more options**. To see the first menu on your own computer:
+
+1. Build `ShellExtension\EazyCompareContextMenu\EazyCompareContextMenu.vcxproj` (x64 or ARM64), or install a version that contains `EazyCompareContextMenu.dll`.
+2. Run the script with the folder of `EazyCompare.exe`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ShellExtension\Windows11Menu.ps1 -Program "$env:LOCALAPPDATA\Programs\Eazy Compare"
+```
+
+The script makes a certificate, signs the package, deletes the private key and asks for administrator rights to trust the certificate on this computer. `-Remove` undoes all of it.
 
 ## Make a release (maintainer)
 
 1. Check that the newest build on `main` passed.
 2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Set it in `Version.h`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
 3. Push a tag with the same number, for example `git tag eazy-v1.0.0` and then `git push origin eazy-v1.0.0`. Tags without `eazy-` belong to WinMerge.
-4. GitHub builds and tests it again and makes a **draft** release with the installer, the ZIP and `SHA256.txt`.
-5. Try the installer, edit the notes, then publish the draft on the Releases page.
+4. GitHub builds and tests it again and makes a **draft** release with three installers, three ZIPs and one `SHA256.txt`.
+5. Try the installers, edit the notes, then publish the draft on the Releases page.

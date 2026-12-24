@@ -96,19 +96,10 @@ private:
 /**
  * @brief Icon for the tab of a comparison: the type of the files, with a red dot if they are different.
  */
-static HICON CreateFrameIcon(int nIconID, bool bDifferent)
+static HICON CreateFrameIcon(int icon, bool bDifferent)
 {
-	int icon = -1;
-	switch (nIconID)
-	{
-	case IDI_EQUALTEXTFILE: case IDI_NOTEQUALTEXTFILE: icon = EazyIcons::TypeText; break;
-	case IDI_EQUALFOLDER: case IDI_NOTEQUALFOLDER: icon = EazyIcons::TypeFolder; break;
-	case IDI_EQUALBINARY: case IDI_BINARYDIFF: icon = EazyIcons::TypeHex; break;
-	case IDI_EQUALIMAGE: case IDI_NOTEQUALIMAGE: icon = EazyIcons::TypePicture; break;
-	case IDI_EQUALWEBPAGE: case IDI_NOTEQUALWEBPAGE: icon = EazyIcons::TypeWebpage; break;
-	}
 	if (icon < 0)
-		return nIconID < 0 ? nullptr : AfxGetApp()->LoadIcon(nIconID);
+		return nullptr;
 	// The windows share the icons, which live as long as the program
 	static std::map<std::tuple<int, bool, bool>, HICON> icons;
 	HICON& hIcon = icons[{ icon, bDifferent, EazyIcons::g_bDark }];
@@ -118,9 +109,9 @@ static HICON CreateFrameIcon(int nIconID, bool bDifferent)
 	return hIcon;
 }
 
-CMergeFrameCommon::CMergeFrameCommon(int nIdenticalIcon, int nDifferentIcon)
-	: m_hIdentical(CreateFrameIcon(nIdenticalIcon, false))
-	, m_hDifferent(CreateFrameIcon(nDifferentIcon, true))
+CMergeFrameCommon::CMergeFrameCommon(int nIcon)
+	: m_hIdentical(CreateFrameIcon(nIcon, false))
+	, m_hDifferent(CreateFrameIcon(nIcon, true))
 	, m_hCurrent((HICON)-1)
 	, m_bActivated(false)
 	, m_nLastSplitPos{0}

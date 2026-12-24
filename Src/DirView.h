@@ -124,6 +124,7 @@ public:
 	int GetFirstSelectedInd();
 	void AddParentFolderItem(bool bEnable);
 	void RefreshOptions();
+	void LoadIcons();
 
 	bool HasNextDiff();
 	bool HasPrevDiff();
@@ -223,6 +224,7 @@ protected:
 	CSortHeaderCtrl m_ctlSortHeader;
 	CImageList m_imageList;
 	CImageList m_imageState;
+	bool m_bDarkIcons = false;
 	CListCtrl* m_pList;
 	std::unique_ptr<IListCtrl> m_pIList;
 	int m_nEscCloses; /**< Cached value for option for ESC closing window */

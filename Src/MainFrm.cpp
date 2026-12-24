@@ -93,7 +93,9 @@
 #include "PluginMenu.h"
 #include "TableProps.h"
 #include "ToolbarButtons.h"
+#include "DiffFileInfo.h"
 #include "EazyIcons.h"
+#include "StateIcons.h"
 #include "ShortcutKeys.h"
 #include "SessionStore.h"
 #include "SessionListPopup.h"
@@ -142,166 +144,181 @@ DocClass * GetMergeDocForDiff(CMultiDocTemplate *pTemplate, IDirDoc *pDirDoc, in
  * @brief A table associating menuitem id, icon and menus to apply.
  */
 const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
-	{ ID_EAZY_NEW_TAB, IDB_EAZY_HOME, CMainFrame::MENU_ALL },
-	{ ID_FILE_SAVEPROJECT, IDB_EAZY_SESSION, CMainFrame::MENU_ALL },
-	{ ID_FILE_OPENPROJECT, IDB_EAZY_SESSIONS, CMainFrame::MENU_ALL },
-	{ ID_EAZY_CLEAR_SESSION, IDB_FILE_NEW, CMainFrame::MENU_ALL },
-	{ ID_SWAPPANES_SWAP12, IDB_EAZY_SWAP, CMainFrame::MENU_ALL },
-	{ ID_RESCAN, IDB_EAZY_RELOAD, CMainFrame::MENU_ALL },
-	{ ID_EAZY_COMPARE_INFO, IDB_EAZY_INFO, CMainFrame::MENU_ALL },
-	{ ID_EAZY_OPEN_FILE, IDB_FILE_OPEN, CMainFrame::MENU_ALL },
-	{ ID_EAZY_SAVE_AS, IDB_EAZY_SAVEAS, CMainFrame::MENU_ALL },
-	{ ID_FILE_SHELLMENU, IDB_EAZY_EXPLORER, CMainFrame::MENU_ALL },
-	{ ID_FILE_OPEN_WITH, IDB_EAZY_OPENWITH, CMainFrame::MENU_ALL },
-	{ ID_EAZY_ALIGN, IDB_EAZY_ALIGN, CMainFrame::MENU_ALL },
-	{ ID_EAZY_COPY_SIDE, IDB_L2R, CMainFrame::MENU_ALL },
-	{ ID_EAZY_COPY_LINE, IDB_EAZY_LINERIGHT, CMainFrame::MENU_ALL },
-	{ ID_EAZY_INDENT_MORE, IDB_EAZY_INDENTMORE, CMainFrame::MENU_ALL },
-	{ ID_EAZY_INDENT_LESS, IDB_EAZY_INDENTLESS, CMainFrame::MENU_ALL },
-	{ ID_EDIT_DELETE, IDB_MERGE_DELETE, CMainFrame::MENU_ALL },
-	{ ID_EAZY_RULES, IDB_EAZY_RULES, CMainFrame::MENU_ALL },
-	{ ID_EAZY_SHOW_ALL, IDB_EAZY_SHOWALL, CMainFrame::MENU_ALL },
-	{ ID_EAZY_SHOW_DIFFS, IDB_MERGE_COMPARE, CMainFrame::MENU_ALL },
-	{ ID_EAZY_SHOW_SAME, IDB_EAZY_SHOWSAME, CMainFrame::MENU_ALL },
-	{ ID_EAZY_SHOW_CONTEXT, IDB_EAZY_CONTEXT, CMainFrame::MENU_ALL },
-	{ ID_EAZY_SHOW_MINOR, IDB_EAZY_MINOR, CMainFrame::MENU_ALL },
-	{ ID_FILE_OPENCONFLICT,			IDB_FILE_OPENCONFLICT,			CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW,					IDB_FILE_NEW,					CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW_TABLE,			IDB_FILE_NEW_TABLE,				CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW_HEX,				IDB_FILE_NEW_HEX,				CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW_IMAGE,			IDB_FILE_NEW_IMAGE,				CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW_WEBPAGE,			IDB_FILE_NEW_WEBPAGE,			CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW_FOLDER,			IDB_FILE_NEW_FOLDER,			CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW3,					IDB_FILE_NEW3,					CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW3_TABLE,			IDB_FILE_NEW3_TABLE,			CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW3_HEX,				IDB_FILE_NEW3_HEX,				CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW3_IMAGE,			IDB_FILE_NEW3_IMAGE,			CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW3_WEBPAGE,			IDB_FILE_NEW3_WEBPAGE,			CMainFrame::MENU_ALL },
-	{ ID_FILE_NEW3_FOLDER,			IDB_FILE_NEW_FOLDER,			CMainFrame::MENU_ALL },
-	{ ID_FILE_OPEN,					IDB_FILE_OPEN,					CMainFrame::MENU_ALL },
-	{ ID_FILE_SAVE,					IDB_FILE_SAVE,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_COPY,					IDB_EDIT_COPY,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_CUT,					IDB_EDIT_CUT,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_PASTE,				IDB_EDIT_PASTE,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_UNDO,					IDB_EDIT_UNDO,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_REDO,					IDB_EDIT_REDO,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_FIND,					IDB_EDIT_SEARCH,				CMainFrame::MENU_ALL },
-	{ ID_WINDOW_CASCADE,			IDB_WINDOW_CASCADE,				CMainFrame::MENU_ALL },
-	{ ID_WINDOW_TILE_HORZ,			IDB_WINDOW_HORIZONTAL,			CMainFrame::MENU_ALL },
-	{ ID_WINDOW_TILE_VERT,			IDB_WINDOW_VERTICAL,			CMainFrame::MENU_ALL },
-	{ ID_FILE_CLOSE,				IDB_WINDOW_CLOSE,				CMainFrame::MENU_ALL },
-	{ ID_NEXT_PANE,					IDB_WINDOW_CHANGEPANE,			CMainFrame::MENU_ALL },
-	{ ID_EDIT_WMGOTO,				IDB_EDIT_GOTO,					CMainFrame::MENU_ALL },
-	{ ID_EDIT_REPLACE,				IDB_EDIT_REPLACE,				CMainFrame::MENU_ALL },
-	{ ID_VIEW_SELECTFONT,			IDB_VIEW_SELECTFONT,			CMainFrame::MENU_ALL },
-	{ ID_APP_EXIT,					IDB_FILE_EXIT,					CMainFrame::MENU_ALL },
-	{ ID_HELP_CONTENTS,				IDB_HELP_CONTENTS,				CMainFrame::MENU_ALL },
-	{ ID_EDIT_SELECT_ALL,			IDB_EDIT_SELECTALL,				CMainFrame::MENU_ALL },
-	{ ID_TOOLS_FILTERS,				IDB_TOOLS_FILTERS,				CMainFrame::MENU_ALL },
-	{ ID_TOOLS_CUSTOMIZECOLUMNS,	IDB_TOOLS_COLUMNS,				CMainFrame::MENU_ALL },
-	{ ID_TOOLS_GENERATEPATCH,		IDB_TOOLS_GENERATEPATCH,		CMainFrame::MENU_ALL },
-	{ ID_PLUGINS_LIST,				IDB_PLUGINS_LIST,				CMainFrame::MENU_ALL },
-	{ ID_SELECTLINEDIFF,			IDB_SELECTLINEDIFF,				CMainFrame::MENU_ALL },
-	{ ID_CURDIFF,					IDB_CURDIFF,					CMainFrame::MENU_ALL },
-	{ ID_FIRSTDIFF,					IDB_FIRSTDIFF,					CMainFrame::MENU_ALL },
-	{ ID_LASTDIFF,					IDB_LASTTDIFF,					CMainFrame::MENU_ALL },
-	{ ID_NEXTDIFF,					IDB_NEXTDIFF,					CMainFrame::MENU_ALL },
-	{ ID_PREVDIFF,					IDB_PREVDIFF,					CMainFrame::MENU_ALL },
-	{ ID_NEXTCONFLICT,				IDB_NEXTCONFLICT,				CMainFrame::MENU_ALL },
-	{ ID_PREVCONFLICT,				IDB_PREVCONFLICT,				CMainFrame::MENU_ALL },
-	{ ID_L2R,						IDB_L2R,						CMainFrame::MENU_ALL },
-	{ ID_R2L,						IDB_R2L,						CMainFrame::MENU_ALL },
-	{ ID_L2RNEXT,					IDB_L2RNEXT,					CMainFrame::MENU_ALL },
-	{ ID_R2LNEXT,					IDB_R2LNEXT,					CMainFrame::MENU_ALL },
-	{ ID_ALL_LEFT,					IDB_ALL_LEFT,					CMainFrame::MENU_ALL },
-	{ ID_ALL_RIGHT,					IDB_ALL_RIGHT,					CMainFrame::MENU_ALL },
-	{ ID_AUTO_MERGE,				IDB_AUTO_MERGE,					CMainFrame::MENU_ALL },
-	{ ID_OPTIONS,					IDB_OPTIONS,					CMainFrame::MENU_ALL },
-	{ ID_REFRESH,					IDB_REFRESH,					CMainFrame::MENU_ALL },
-	{ ID_FILE_PRINT,				IDB_FILE_PRINT,					CMainFrame::MENU_FILECMP },
-	{ ID_TOOLS_GENERATEREPORT,		IDB_TOOLS_GENERATEREPORT,		CMainFrame::MENU_FILECMP },
-	{ ID_TOOLS_GENERATEARCHIVE,		IDB_TOOLS_GENERATEARCHIVE,		CMainFrame::MENU_FILECMP },
-	{ ID_EDIT_TOGGLE_BOOKMARK,		IDB_EDIT_TOGGLE_BOOKMARK,		CMainFrame::MENU_FILECMP },
-	{ ID_EDIT_GOTO_NEXT_BOOKMARK,	IDB_EDIT_GOTO_NEXT_BOOKMARK,	CMainFrame::MENU_FILECMP },
-	{ ID_EDIT_GOTO_PREV_BOOKMARK,	IDB_EDIT_GOTO_PREV_BOOKMARK,	CMainFrame::MENU_FILECMP },
-	{ ID_EDIT_CLEAR_ALL_BOOKMARKS,	IDB_EDIT_CLEAR_ALL_BOOKMARKS,	CMainFrame::MENU_FILECMP },
-	{ ID_VIEW_ZOOMIN,				IDB_VIEW_ZOOMIN,				CMainFrame::MENU_FILECMP },
-	{ ID_VIEW_ZOOMOUT,				IDB_VIEW_ZOOMOUT,				CMainFrame::MENU_FILECMP },
-	{ ID_COPY_TO_LEFT_M,			IDB_COPY_MIDDLE_TO_LEFT,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_TO_LEFT_R,			IDB_COPY_RIGHT_TO_LEFT,			CMainFrame::MENU_FILECMP },
-	{ ID_COPY_TO_MIDDLE_L,			IDB_COPY_LEFT_TO_MIDDLE,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_TO_MIDDLE_R,			IDB_COPY_RIGHT_TO_MIDDLE,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_TO_RIGHT_L,			IDB_COPY_LEFT_TO_RIGHT,			CMainFrame::MENU_FILECMP },
-	{ ID_COPY_TO_RIGHT_M,			IDB_COPY_MIDDLE_TO_RIGHT,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_LEFT_R,			IDB_COPY_LEFT_TO_RIGHT,			CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_LEFT_M,			IDB_COPY_LEFT_TO_MIDDLE,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_MIDDLE_L,		IDB_COPY_MIDDLE_TO_LEFT,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_MIDDLE_R,		IDB_COPY_MIDDLE_TO_RIGHT,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_RIGHT_L,			IDB_COPY_RIGHT_TO_LEFT,			CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_RIGHT_M,			IDB_COPY_RIGHT_TO_MIDDLE,		CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_LEFT,			IDB_COPY_FROM_LEFT,				CMainFrame::MENU_FILECMP },
-	{ ID_COPY_FROM_RIGHT,			IDB_COPY_FROM_RIGHT,			CMainFrame::MENU_FILECMP },
-	{ ID_LINES_R2L,					IDB_COPY_SELECTED_LINES_RIGHT_TO_LEFT,	CMainFrame::MENU_FILECMP },
-	{ ID_LINES_L2R,					IDB_COPY_SELECTED_LINES_LEFT_TO_RIGHT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_LEFT,		IDB_COPY_SELECTED_LINES_FROM_LEFT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_RIGHT,		IDB_COPY_SELECTED_LINES_FROM_RIGHT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_TO_LEFT_M,		IDB_COPY_SELECTED_LINES_MIDDLE_TO_LEFT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_TO_LEFT_R,		IDB_COPY_SELECTED_LINES_RIGHT_TO_LEFT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_TO_MIDDLE_L,	IDB_COPY_SELECTED_LINES_LEFT_TO_MIDDLE,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_TO_MIDDLE_R,	IDB_COPY_SELECTED_LINES_RIGHT_TO_MIDDLE,CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_TO_RIGHT_L,		IDB_COPY_SELECTED_LINES_LEFT_TO_RIGHT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_TO_RIGHT_M,		IDB_COPY_SELECTED_LINES_MIDDLE_TO_RIGHT,CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_LEFT_R,	IDB_COPY_SELECTED_LINES_LEFT_TO_RIGHT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_LEFT_M,	IDB_COPY_SELECTED_LINES_LEFT_TO_MIDDLE,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_MIDDLE_L,	IDB_COPY_SELECTED_LINES_MIDDLE_TO_LEFT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_MIDDLE_R,	IDB_COPY_SELECTED_LINES_MIDDLE_TO_RIGHT,CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_RIGHT_L,	IDB_COPY_SELECTED_LINES_RIGHT_TO_LEFT,	CMainFrame::MENU_FILECMP },
-	{ ID_COPY_LINES_FROM_RIGHT_M,	IDB_COPY_SELECTED_LINES_RIGHT_TO_MIDDLE,CMainFrame::MENU_FILECMP },
-	{ ID_MERGE_COMPARE,				IDB_MERGE_COMPARE,				CMainFrame::MENU_FOLDERCMP },
-	{ ID_MERGE_COMPARE_LEFT1_LEFT2,		IDB_MERGE_COMPARE_LEFT1_LEFT2,	CMainFrame::MENU_FOLDERCMP },
-	{ ID_MERGE_COMPARE_RIGHT1_RIGHT2,	IDB_MERGE_COMPARE_RIGHT1_RIGHT2,CMainFrame::MENU_FOLDERCMP },
-	{ ID_MERGE_COMPARE_LEFT1_RIGHT2,	IDB_MERGE_COMPARE_LEFT1_RIGHT2,	CMainFrame::MENU_FOLDERCMP },
-	{ ID_MERGE_COMPARE_LEFT2_RIGHT1,	IDB_MERGE_COMPARE_LEFT2_RIGHT1,	CMainFrame::MENU_FOLDERCMP },
-	{ ID_MERGE_DELETE,				IDB_MERGE_DELETE,				CMainFrame::MENU_FOLDERCMP },
-	{ ID_TOOLS_GENERATEREPORT,		IDB_TOOLS_GENERATEREPORT,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_LEFT_TO_RIGHT,	IDB_COPY_LEFT_TO_RIGHT,			CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_LEFT_TO_MIDDLE,	IDB_COPY_LEFT_TO_MIDDLE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_RIGHT_TO_LEFT,	IDB_COPY_RIGHT_TO_LEFT,			CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_RIGHT_TO_MIDDLE,	IDB_COPY_RIGHT_TO_MIDDLE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_MIDDLE_TO_LEFT,	IDB_COPY_MIDDLE_TO_LEFT,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_MIDDLE_TO_RIGHT,	IDB_COPY_MIDDLE_TO_RIGHT,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_LEFT_TO_BROWSE,	IDB_COPY_LEFT_TO_BROWSE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_MIDDLE_TO_BROWSE,	IDB_COPY_MIDDLE_TO_BROWSE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_RIGHT_TO_BROWSE,	IDB_COPY_RIGHT_TO_BROWSE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_LEFT_TO_RIGHT,	IDB_MOVE_LEFT_TO_RIGHT,			CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_LEFT_TO_MIDDLE,	IDB_MOVE_LEFT_TO_MIDDLE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_RIGHT_TO_LEFT,	IDB_MOVE_RIGHT_TO_LEFT,			CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_RIGHT_TO_MIDDLE,	IDB_MOVE_RIGHT_TO_MIDDLE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_MIDDLE_TO_LEFT,	IDB_MOVE_MIDDLE_TO_LEFT,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_MIDDLE_TO_RIGHT,	IDB_MOVE_MIDDLE_TO_RIGHT,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_LEFT_TO_BROWSE,	IDB_MOVE_LEFT_TO_BROWSE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_MIDDLE_TO_BROWSE,	IDB_MOVE_MIDDLE_TO_BROWSE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_MOVE_RIGHT_TO_BROWSE,	IDB_MOVE_RIGHT_TO_BROWSE,		CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_DEL_LEFT,				IDB_LEFT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_DEL_MIDDLE,			IDB_MIDDLE,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_DEL_RIGHT,				IDB_RIGHT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_DEL_BOTH,				IDB_BOTH,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_DEL_ALL,				IDB_ALL,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_PATHNAMES_LEFT,	IDB_LEFT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_PATHNAMES_MIDDLE,	IDB_MIDDLE,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_PATHNAMES_RIGHT,	IDB_RIGHT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_PATHNAMES_BOTH,	IDB_BOTH,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_PATHNAMES_ALL,	IDB_ALL,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_LEFT_TO_CLIPBOARD, IDB_LEFT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_MIDDLE_TO_CLIPBOARD, IDB_MIDDLE,					CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_RIGHT_TO_CLIPBOARD, IDB_RIGHT,					CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_BOTH_TO_CLIPBOARD, IDB_BOTH,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_COPY_ALL_TO_CLIPBOARD, IDB_ALL,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_ZIP_LEFT,				IDB_LEFT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_ZIP_MIDDLE,			IDB_MIDDLE,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_ZIP_RIGHT,				IDB_RIGHT,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_ZIP_BOTH,				IDB_BOTH,						CMainFrame::MENU_FOLDERCMP },
-	{ ID_DIR_ZIP_ALL,				IDB_ALL,						CMainFrame::MENU_FOLDERCMP }
+	{ ID_EAZY_NEW_TAB, EazyIcons::Home, CMainFrame::MENU_ALL },
+	{ ID_FILE_SAVEPROJECT, EazyIcons::SessionSave, CMainFrame::MENU_ALL },
+	{ ID_FILE_OPENPROJECT, EazyIcons::Sessions, CMainFrame::MENU_ALL },
+	{ ID_ADD_TO_SUBSTITUTION_FILTERS, EazyIcons::TextFilter, CMainFrame::MENU_ALL },
+	{ ID_EAZY_CLEAR_SESSION, EazyIcons::New, CMainFrame::MENU_ALL },
+	{ ID_SWAPPANES_SWAP12, EazyIcons::Swap, CMainFrame::MENU_ALL },
+	{ ID_RESCAN, EazyIcons::Reload, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COMPARE_INFO, EazyIcons::Info, CMainFrame::MENU_ALL },
+	{ ID_EAZY_OPEN_FILE, EazyIcons::Open, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SAVE_AS, EazyIcons::SaveAs, CMainFrame::MENU_ALL },
+	{ ID_FILE_SHELLMENU, EazyIcons::Explorer, CMainFrame::MENU_ALL },
+	{ ID_FILE_OPEN_WITH, EazyIcons::OpenWith, CMainFrame::MENU_ALL },
+	{ ID_EAZY_ALIGN, EazyIcons::Align, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COPY_SIDE, EazyIcons::CopyRight, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COPY_LINE, EazyIcons::LineRight, CMainFrame::MENU_ALL },
+	{ ID_EAZY_INDENT_MORE, EazyIcons::IndentMore, CMainFrame::MENU_ALL },
+	{ ID_EAZY_INDENT_LESS, EazyIcons::IndentLess, CMainFrame::MENU_ALL },
+	{ ID_EDIT_DELETE, EazyIcons::Delete, CMainFrame::MENU_ALL },
+	{ ID_EAZY_RULES, EazyIcons::Rules, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_ALL, EazyIcons::ShowAll, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_DIFFS, EazyIcons::Diffs, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_SAME, EazyIcons::Same, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_CONTEXT, EazyIcons::Context, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SHOW_MINOR, EazyIcons::Minor, CMainFrame::MENU_ALL },
+	{ ID_FILE_OPENCONFLICT,			EazyIcons::Merge,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW,					EazyIcons::TypeText,					CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW_TABLE,			EazyIcons::TypeTable,				CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW_HEX,				EazyIcons::TypeHex,				CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW_IMAGE,			EazyIcons::TypePicture,				CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW_WEBPAGE,			EazyIcons::TypeWebpage,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW_FOLDER,			EazyIcons::TypeFolder,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW3,					EazyIcons::Merge,					CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW3_TABLE,			EazyIcons::TypeTable,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW3_HEX,				EazyIcons::TypeHex,				CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW3_IMAGE,			EazyIcons::TypePicture,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW3_WEBPAGE,			EazyIcons::TypeWebpage,			CMainFrame::MENU_ALL },
+	{ ID_FILE_NEW3_FOLDER,			EazyIcons::TypeFolder,			CMainFrame::MENU_ALL },
+	{ ID_FILE_OPEN,					EazyIcons::Open,					CMainFrame::MENU_ALL },
+	{ ID_FILE_SAVE,					EazyIcons::Save,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_COPY,					EazyIcons::CopyText,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_CUT,					EazyIcons::Cut,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_PASTE,				EazyIcons::Paste,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_UNDO,					EazyIcons::Undo,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_REDO,					EazyIcons::Redo,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_FIND,					EazyIcons::Find,				CMainFrame::MENU_ALL },
+	{ ID_WINDOW_CASCADE,			EazyIcons::Cascade,				CMainFrame::MENU_ALL },
+	{ ID_WINDOW_TILE_HORZ,			EazyIcons::TileHorizontal,			CMainFrame::MENU_ALL },
+	{ ID_WINDOW_TILE_VERT,			EazyIcons::TileVertical,			CMainFrame::MENU_ALL },
+	{ ID_FILE_CLOSE,				EazyIcons::Close,				CMainFrame::MENU_ALL },
+	{ ID_NEXT_PANE,					EazyIcons::NextPane,			CMainFrame::MENU_ALL },
+	{ ID_EDIT_WMGOTO,				EazyIcons::Goto,					CMainFrame::MENU_ALL },
+	{ ID_EDIT_REPLACE,				EazyIcons::Replace,				CMainFrame::MENU_ALL },
+	{ ID_VIEW_SELECTFONT,			EazyIcons::Font,			CMainFrame::MENU_ALL },
+	{ ID_APP_EXIT,					EazyIcons::Exit,					CMainFrame::MENU_ALL },
+	{ ID_HELP_CONTENTS,				EazyIcons::Help,				CMainFrame::MENU_ALL },
+	{ ID_EDIT_SELECT_ALL,			EazyIcons::SelectAll,				CMainFrame::MENU_ALL },
+	{ ID_TOOLS_FILTERS,				EazyIcons::Filters,				CMainFrame::MENU_ALL },
+	{ ID_TOOLS_CUSTOMIZECOLUMNS,	EazyIcons::Columns,				CMainFrame::MENU_ALL },
+	{ ID_TOOLS_GENERATEPATCH,		EazyIcons::Patch,		CMainFrame::MENU_ALL },
+	{ ID_PLUGINS_LIST,				EazyIcons::Plugins,				CMainFrame::MENU_ALL },
+	{ ID_SELECTLINEDIFF,			EazyIcons::SelectDiff,				CMainFrame::MENU_ALL },
+	{ ID_CURDIFF,					EazyIcons::CurrentSection,					CMainFrame::MENU_ALL },
+	{ ID_FIRSTDIFF,					EazyIcons::FirstSection,					CMainFrame::MENU_ALL },
+	{ ID_LASTDIFF,					EazyIcons::LastSection,					CMainFrame::MENU_ALL },
+	{ ID_NEXTDIFF,					EazyIcons::NextSection,					CMainFrame::MENU_ALL },
+	{ ID_PREVDIFF,					EazyIcons::PrevSection,					CMainFrame::MENU_ALL },
+	{ ID_NEXTCONFLICT,				EazyIcons::NextConflict,				CMainFrame::MENU_ALL },
+	{ ID_PREVCONFLICT,				EazyIcons::PrevConflict,				CMainFrame::MENU_ALL },
+	{ ID_L2R,						EazyIcons::CopyRight,						CMainFrame::MENU_ALL },
+	{ ID_R2L,						EazyIcons::CopyLeft,						CMainFrame::MENU_ALL },
+	{ ID_L2RNEXT,					EazyIcons::CopyRightNext,					CMainFrame::MENU_ALL },
+	{ ID_R2LNEXT,					EazyIcons::CopyLeftNext,					CMainFrame::MENU_ALL },
+	{ ID_ALL_LEFT,					EazyIcons::AllLeft,					CMainFrame::MENU_ALL },
+	{ ID_ALL_RIGHT,					EazyIcons::AllRight,					CMainFrame::MENU_ALL },
+	{ ID_AUTO_MERGE,				EazyIcons::AutoMerge,					CMainFrame::MENU_ALL },
+	{ ID_OPTIONS,					EazyIcons::Options,					CMainFrame::MENU_ALL },
+	{ ID_REFRESH,					EazyIcons::Recompare,					CMainFrame::MENU_ALL },
+	{ ID_FILE_PRINT,				EazyIcons::Print,					CMainFrame::MENU_FILECMP },
+	{ ID_TOOLS_GENERATEREPORT,		EazyIcons::Report,		CMainFrame::MENU_FILECMP },
+	{ ID_TOOLS_GENERATEARCHIVE,		EazyIcons::TypeArchive,		CMainFrame::MENU_FILECMP },
+	{ ID_EDIT_TOGGLE_BOOKMARK,		EazyIcons::Bookmark,		CMainFrame::MENU_FILECMP },
+	{ ID_EDIT_GOTO_NEXT_BOOKMARK,	EazyIcons::NextBookmark,	CMainFrame::MENU_FILECMP },
+	{ ID_EDIT_GOTO_PREV_BOOKMARK,	EazyIcons::PrevBookmark,	CMainFrame::MENU_FILECMP },
+	{ ID_EDIT_CLEAR_ALL_BOOKMARKS,	EazyIcons::ClearBookmarks,	CMainFrame::MENU_FILECMP },
+	{ ID_VIEW_ZOOMIN,				EazyIcons::ZoomIn,				CMainFrame::MENU_FILECMP },
+	{ ID_VIEW_ZOOMOUT,				EazyIcons::ZoomOut,				CMainFrame::MENU_FILECMP },
+	{ ID_COPY_TO_LEFT_M,			EazyIcons::CopyLeft,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_TO_LEFT_R,			EazyIcons::CopyLeft,			CMainFrame::MENU_FILECMP },
+	{ ID_COPY_TO_MIDDLE_L,			EazyIcons::CopyRight,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_TO_MIDDLE_R,			EazyIcons::CopyLeft,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_TO_RIGHT_L,			EazyIcons::CopyRight,			CMainFrame::MENU_FILECMP },
+	{ ID_COPY_TO_RIGHT_M,			EazyIcons::CopyRight,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_LEFT_R,			EazyIcons::CopyRight,			CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_LEFT_M,			EazyIcons::CopyRight,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_MIDDLE_L,		EazyIcons::CopyLeft,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_MIDDLE_R,		EazyIcons::CopyRight,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_RIGHT_L,			EazyIcons::CopyLeft,			CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_RIGHT_M,			EazyIcons::CopyLeft,		CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_LEFT,			EazyIcons::CopyRight,				CMainFrame::MENU_FILECMP },
+	{ ID_COPY_FROM_RIGHT,			EazyIcons::CopyLeft,			CMainFrame::MENU_FILECMP },
+	{ ID_LINES_R2L,					EazyIcons::LineLeft,	CMainFrame::MENU_FILECMP },
+	{ ID_LINES_L2R,					EazyIcons::LineRight,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_LEFT,		EazyIcons::LineRight,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_RIGHT,		EazyIcons::LineLeft,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_TO_LEFT_M,		EazyIcons::LineLeft,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_TO_LEFT_R,		EazyIcons::LineLeft,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_TO_MIDDLE_L,	EazyIcons::LineRight,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_TO_MIDDLE_R,	EazyIcons::LineLeft,CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_TO_RIGHT_L,		EazyIcons::LineRight,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_TO_RIGHT_M,		EazyIcons::LineRight,CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_LEFT_R,	EazyIcons::LineRight,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_LEFT_M,	EazyIcons::LineRight,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_MIDDLE_L,	EazyIcons::LineLeft,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_MIDDLE_R,	EazyIcons::LineRight,CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_RIGHT_L,	EazyIcons::LineLeft,	CMainFrame::MENU_FILECMP },
+	{ ID_COPY_LINES_FROM_RIGHT_M,	EazyIcons::LineLeft,CMainFrame::MENU_FILECMP },
+	{ ID_MERGE_COMPARE,				EazyIcons::Diffs,				CMainFrame::MENU_FOLDERCMP },
+	{ ID_MERGE_COMPARE_LEFT1_LEFT2,		EazyIcons::CompareLeft,	CMainFrame::MENU_FOLDERCMP },
+	{ ID_MERGE_COMPARE_RIGHT1_RIGHT2,	EazyIcons::CompareRight,CMainFrame::MENU_FOLDERCMP },
+	{ ID_MERGE_COMPARE_LEFT1_RIGHT2,	EazyIcons::CompareDown,	CMainFrame::MENU_FOLDERCMP },
+	{ ID_MERGE_COMPARE_LEFT2_RIGHT1,	EazyIcons::CompareUp,	CMainFrame::MENU_FOLDERCMP },
+	{ ID_MERGE_DELETE,				EazyIcons::Delete,				CMainFrame::MENU_FOLDERCMP },
+	{ ID_TOOLS_GENERATEREPORT,		EazyIcons::Report,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_LEFT_TO_RIGHT,	EazyIcons::CopyRight,			CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_LEFT_TO_MIDDLE,	EazyIcons::CopyRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_RIGHT_TO_LEFT,	EazyIcons::CopyLeft,			CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_RIGHT_TO_MIDDLE,	EazyIcons::CopyLeft,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_MIDDLE_TO_LEFT,	EazyIcons::CopyLeft,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_MIDDLE_TO_RIGHT,	EazyIcons::CopyRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_LEFT_TO_BROWSE,	EazyIcons::CopyRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_MIDDLE_TO_BROWSE,	EazyIcons::CopyRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_RIGHT_TO_BROWSE,	EazyIcons::CopyLeft,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_LEFT_TO_RIGHT,	EazyIcons::MoveRight,			CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_LEFT_TO_MIDDLE,	EazyIcons::MoveRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_RIGHT_TO_LEFT,	EazyIcons::MoveLeft,			CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_RIGHT_TO_MIDDLE,	EazyIcons::MoveLeft,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_MIDDLE_TO_LEFT,	EazyIcons::MoveLeft,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_MIDDLE_TO_RIGHT,	EazyIcons::MoveRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_LEFT_TO_BROWSE,	EazyIcons::MoveRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_MIDDLE_TO_BROWSE,	EazyIcons::MoveRight,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_MOVE_RIGHT_TO_BROWSE,	EazyIcons::MoveLeft,		CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_DEL_LEFT,				EazyIcons::Choose1,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_DEL_MIDDLE,			EazyIcons::Choose2,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_DEL_RIGHT,				EazyIcons::Choose3,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_DEL_BOTH,				EazyIcons::ChooseBoth,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_DEL_ALL,				EazyIcons::ChooseAll,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_PATHNAMES_LEFT,	EazyIcons::Choose1,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_PATHNAMES_MIDDLE,	EazyIcons::Choose2,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_PATHNAMES_RIGHT,	EazyIcons::Choose3,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_PATHNAMES_BOTH,	EazyIcons::ChooseBoth,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_PATHNAMES_ALL,	EazyIcons::ChooseAll,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_LEFT_TO_CLIPBOARD, EazyIcons::Choose1,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_MIDDLE_TO_CLIPBOARD, EazyIcons::Choose2,					CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_RIGHT_TO_CLIPBOARD, EazyIcons::Choose3,					CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_BOTH_TO_CLIPBOARD, EazyIcons::ChooseBoth,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_COPY_ALL_TO_CLIPBOARD, EazyIcons::ChooseAll,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_ZIP_LEFT,				EazyIcons::Choose1,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_ZIP_MIDDLE,			EazyIcons::Choose2,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_ZIP_RIGHT,				EazyIcons::Choose3,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_ZIP_BOTH,				EazyIcons::ChooseBoth,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_DIR_ZIP_ALL,				EazyIcons::ChooseAll,						CMainFrame::MENU_FOLDERCMP },
+	{ ID_EAZY_NEW_FOLDER_SYNC, EazyIcons::FolderSync, CMainFrame::MENU_ALL },
+	{ ID_EAZY_CHECK_UPDATES, EazyIcons::Update, CMainFrame::MENU_ALL },
+	{ ID_EAZY_FORMATS, EazyIcons::Format, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COMMAND_SEARCH, EazyIcons::Find, CMainFrame::MENU_ALL },
+	{ ID_EAZY_COMPARE_REGISTRY, EazyIcons::TypeRegistry, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SAVE_SESSION, EazyIcons::SessionSave, CMainFrame::MENU_ALL },
+	{ ID_FILE_OPENCLIPBOARD, EazyIcons::Paste, CMainFrame::MENU_ALL },
+	{ ID_EAZY_SAVE_WORKSPACE, EazyIcons::Workspace, CMainFrame::MENU_ALL },
+	{ ID_EAZY_HOME, EazyIcons::Sessions, CMainFrame::MENU_ALL },
+	{ ID_EAZY_FIND, EazyIcons::Find, CMainFrame::MENU_ALL },
+	{ ID_EAZY_REPLACE, EazyIcons::Replace, CMainFrame::MENU_ALL },
+	{ ID_EAZY_ISOLATE, EazyIcons::Isolate, CMainFrame::MENU_ALL },
+	{ ID_MERGE_START_SESSION, EazyIcons::Merge, CMainFrame::MENU_ALL },
+	{ ID_APP_ABOUT, EazyIcons::Info, CMainFrame::MENU_ALL },
 };
 
 
@@ -807,7 +824,7 @@ HMENU CMainFrame::NewMenu(int view, int ID)
 	for (auto& menu_icon: m_MenuIcons)
 	{
 		if (menu_view == (menu_icon.menusToApply & menu_view))
-			pMenu->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.iconResID);
+			pMenu->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.icon);
 	}
 
 	I18n::TranslateMenu(pMenu->m_hMenu);
@@ -3084,8 +3101,33 @@ LRESULT CMainFrame::OnUser1(WPARAM wParam, LPARAM lParam)
 	UNREFERENCED_PARAMETER(wParam);
 	UNREFERENCED_PARAMETER(lParam);
 	IMergeDoc* pMergeDoc = GetActiveIMergeDoc();
-	if (pMergeDoc)
+	// More of these messages arrive while the question is open
+	static bool bAsking = false;
+	if (pMergeDoc == nullptr || bAsking)
+		return 0;
+	bAsking = true;
+	// Do not ask again for a change that the user did not want to load
+	const auto getState = [pMergeDoc]() {
+		std::vector<std::pair<int64_t, int64_t>> state;
+		for (int pane = 0; pane < pMergeDoc->GetFileCount(); ++pane)
+		{
+			DiffFileInfo fileInfo;
+			const bool bExists = fileInfo.Update(pMergeDoc->GetPath(pane));
+			state.emplace_back(bExists ? fileInfo.mtime.epochMicroseconds() : 0, bExists ? static_cast<int64_t>(fileInfo.size) : -1);
+		}
+		return state;
+	};
+	static std::map<IMergeDoc*, std::vector<std::pair<int64_t, int64_t>>> answered;
+	const auto state = getState();
+	const auto it = answered.find(pMergeDoc);
+	if (it == answered.end() || it->second != state)
+	{
 		pMergeDoc->CheckFileChanged();
+		// The window can be closed while the question is open
+		if (GetActiveIMergeDoc() == pMergeDoc)
+			answered[pMergeDoc] = state;
+	}
+	bAsking = false;
 	return 0;
 }
 
@@ -3352,6 +3394,10 @@ BOOL CMainFrame::CreateToolbar()
 	if (SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof ncm, &ncm, 0) && m_fontToolbar.CreateFontIndirect(&ncm.lfMenuFont))
 		m_wndToolBar.SetFont(&m_fontToolbar);
 
+	BCMenu::SetIconSize(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
+	BCMenu::SetIconSource([](int icon, int size, bool disabled) {
+		return StateIcons::CreateBitmap(icon, disabled ? StateIcons::Badge::Disabled : StateIcons::Badge::None, size);
+	});
 	EazyIcons::g_bDark = EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE)) == DarkMode::DarkModeType::dark;
 	LoadToolbarImages();
 	UpdateToolbar();
@@ -4891,7 +4937,7 @@ void CMainFrame::SetMenuIcons(BCMenu* pMenu, bool bFolders /*= false*/)
 	for (auto& menu_icon : m_MenuIcons)
 	{
 		if ((menu_icon.menusToApply & (bFolders ? MENU_FOLDERCMP : MENU_FILECMP)) != 0)
-			pMenu->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.iconResID);
+			pMenu->ModifyODMenu(nullptr, menu_icon.menuitemID, menu_icon.icon);
 	}
 }
 
@@ -5334,7 +5380,7 @@ void CMainFrame::OnUpdatePluginName(CCmdUI* pCmdUI)
 		if (m_wndStatusBar.GetPaneIcon(SBP_PLUGIN) == nullptr)
 		{
 			if (!m_hIconPlugin)
-				m_hIconPlugin = ::LoadIcon(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDI_PLUGINS));
+				m_hIconPlugin = StateIcons::Create(EazyIcons::Plugins, StateIcons::Badge::None, GetSystemMetrics(SM_CXSMICON));
 			m_wndStatusBar.SetPaneIcon(SBP_PLUGIN, m_hIconPlugin);
 		}
 		buttons.push_back({ strutils::strip_hot_key(_("Unpac&ker")) });
@@ -5873,6 +5919,14 @@ void CMainFrame::ReloadTheme()
 	AfxGetMainWnd()->SendMessage(WM_SYSCOLORCHANGE);
 	RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ERASE | RDW_ALLCHILDREN);
 	LoadToolbarImages();
+	// The status bar gets new icons when it is updated the next time
+	for (const auto [pane, pIcon] : { std::pair(SBP_DIFFNUM, &m_hIconDiff), std::pair(SBP_DIFFNUM, &m_hIconSame), std::pair(SBP_PLUGIN, &m_hIconPlugin) })
+	{
+		m_wndStatusBar.SetPaneIcon(pane, nullptr);
+		if (*pIcon != nullptr)
+			DestroyIcon(*pIcon);
+		*pIcon = nullptr;
+	}
 	// Scroll bars and dialog bars of windows that are already open
 	EnumChildWindows(m_hWnd, [](HWND hWnd, LPARAM) -> BOOL {
 		const CWnd* pWnd = CWnd::FromHandlePermanent(hWnd);

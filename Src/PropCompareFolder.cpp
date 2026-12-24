@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropCompareFolder.cpp
  *
  * @brief Implementation of PropCompareFolder propertysheet
@@ -64,9 +64,6 @@ public:
 		CMenu* pPopup = GetSubMenu(0);
 		if (pPopup)
 		{
-#ifndef _WIN64
-			pPopup->EnableMenuItem(ID_ADDCMPMENU_PROPS, MF_GRAYED);
-#endif
 			// Build menu dynamically
 			if (menuid == IDR_POPUP_RENAMEMOVE_MENU)
 			{

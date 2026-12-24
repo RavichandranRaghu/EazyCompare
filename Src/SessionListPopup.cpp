@@ -156,7 +156,7 @@ void CSessionListPopup::Fill()
 	const struct { UINT command; int icon; String text; } newItems[] = {
 		{ ID_FILE_NEW_FOLDER, EazyIcons::TypeFolder, _("Folder Compare") },
 		{ ID_FILE_NEW3_FOLDER, EazyIcons::Merge, _("Folder Merge (3 sides)") },
-		{ ID_EAZY_NEW_FOLDER_SYNC, EazyIcons::Swap, _("Folder Sync") },
+		{ ID_EAZY_NEW_FOLDER_SYNC, EazyIcons::FolderSync, _("Folder Sync") },
 		{ ID_FILE_NEW, EazyIcons::TypeText, _("Text Compare") },
 		{ ID_FILE_NEW3, EazyIcons::Merge, _("Text Merge (3 sides)") },
 		{ ID_FILE_NEW_HEX, EazyIcons::TypeHex, _("Hex Compare") },

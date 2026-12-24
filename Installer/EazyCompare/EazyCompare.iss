@@ -26,8 +26,16 @@ DefaultGroupName=Eazy Compare
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
+#if Platform == "x86"
+; File Explorer of a 64-bit Windows cannot load the 32-bit menu, so this installer is for 32-bit Windows only
+ArchitecturesAllowed=x86os
+#elif Platform == "arm64"
+ArchitecturesAllowed=arm64
+ArchitecturesInstallIn64BitMode=arm64
+#else
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+#endif
 MinVersion=10.0
 LicenseFile={#PackageDir}\LICENSE.md
 SetupIconFile=..\..\Src\res\Merge.ico
@@ -40,7 +48,7 @@ CloseApplications=yes
 ; File Explorer keeps the menu loaded. It is not closed; see MoveMenuAway.
 CloseApplicationsFilter=*.exe
 OutputDir={#OutputDir}
-OutputBaseFilename=EazyCompare-{#AppVersion}-x64-Setup
+OutputBaseFilename=EazyCompare-{#AppVersion}-{#Platform}-Setup
 
 [Tasks]
 Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
@@ -76,14 +84,20 @@ Filename: "{app}\EazyCompare.exe"; Description: "{cm:LaunchProgram,Eazy Compare}
 
 [Code]
 // A loaded DLL cannot be replaced or deleted, but it can be moved. The old menu goes to the folder for temporary files.
-procedure MoveMenuAway;
+procedure MoveAway(Name: String);
 var
   Menu: String;
 begin
-  Menu := ExpandConstant('{app}\EazyCompareMenu.dll');
+  Menu := ExpandConstant('{app}\') + Name;
   if FileExists(Menu) and not DeleteFile(Menu) then
     if not RenameFile(Menu, GenerateUniqueName(ExpandConstant('{%TEMP}'), '.eazymenu')) then
       RenameFile(Menu, GenerateUniqueName(ExpandConstant('{app}'), '.old'));
+end;
+
+procedure MoveMenuAway;
+begin
+  MoveAway('EazyCompareMenu.dll');
+  MoveAway('EazyCompareContextMenu.dll');
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

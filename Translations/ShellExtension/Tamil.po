@@ -24,53 +24,64 @@ msgstr ""
 "X-Generator: Poedit 3.3.1\n"
 
 #. AFX_TARG_*
-#: ShellExtension.rc:19
+#: ShellExtension.rc:20
 #, c-format
 msgid "AFX_TARG_ENU"
 msgstr "AFX_TARG_TAM"
 
 #. LANGUAGE, SUBLANGUAGE
-#: ShellExtension.rc:20
+#: ShellExtension.rc:21
 #, c-format
 msgid "LANG_ENGLISH, SUBLANG_ENGLISH_US"
 msgstr "LANG_TAMIL, SUBLANG_TAMIL"
 
-#: ShellExtension.rc:111
+#: ShellExtension.rc:112
 #, c-format
 msgid "ShellExtension"
 msgstr "ஒடுநீட்டிப்பு"
 
-#: ShellExtension.rc:112
+#: ShellExtension.rc:113
 #, c-format
 msgid "Ea&zy Compare"
 msgstr "Eazy Compare"
 
-#: ShellExtension.rc:113
+#: ShellExtension.rc:114
 #, c-format
 msgid "Compare &As"
 msgstr "என ஒப்பிடு"
 
-#: ShellExtension.rc:114
+#: ShellExtension.rc:115
 #, c-format
 msgid "&Compare"
 msgstr "ஒப்பிடு"
 
-#: ShellExtension.rc:115
-#, c-format
-msgid "Compare&..."
-msgstr "ஒப்பிடு..."
-
 #: ShellExtension.rc:116
 #, c-format
-msgid "Select &Left"
-msgstr "இடது தேர்ந்தெடு"
+msgid "&Open in Eazy Compare"
+msgstr ""
 
 #: ShellExtension.rc:117
+#: ShellExtension.rc:119
 #, c-format
-msgid "Select &Middle"
-msgstr "நடுவை தேர்ந்தெடு"
+msgid "Select &Left File to Compare"
+msgstr ""
 
 #: ShellExtension.rc:118
 #, c-format
-msgid "Re-select &Left"
-msgstr "இடது மறு-தேர்வு"
+msgid "Select &Middle for 3-Way Compare"
+msgstr ""
+
+#: ShellExtension.rc:120
+#, c-format
+msgid "Select &Left Folder to Compare"
+msgstr ""
+
+#: ShellExtension.rc:121
+#, c-format
+msgid "&Compare with \"%s\""
+msgstr ""
+
+#: ShellExtension.rc:122
+#, c-format
+msgid "&Compare with \"%s\" and \"%s\""
+msgstr ""

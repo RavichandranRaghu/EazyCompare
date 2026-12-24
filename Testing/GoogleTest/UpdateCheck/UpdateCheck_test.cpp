@@ -33,7 +33,12 @@ TEST(UpdateCheckRules, Release)
 TEST(UpdateCheckRules, Checksums)
 {
 	const std::string a(64, 'a'), B(64, 'B');
-	const std::string sums = a + "  EazyCompare-1.0.1-x64-Portable.zip\r\n" + B + "  EazyCompare-1.0.1-x64-Setup.exe\r\n";
+	std::string sums = a + "  EazyCompare-1.0.1-x64-Portable.zip\r\n";
+	for (const std::string platform : { "arm64", "x64", "x86" })
+	{
+		const std::string name = "EazyCompare-1.0.1-" + platform + "-Setup.exe";
+		sums += (name == GetInstallerName({ 1, 0, 1 }) ? B : a) + "  " + name + "\r\n";
+	}
 	EXPECT_EQ(std::string(64, 'b'), FindHash(sums, GetInstallerName({ 1, 0, 1 })));
 	EXPECT_EQ("", FindHash(sums, GetInstallerName({ 1, 0, 2 })));
 	EXPECT_EQ("", FindHash("abc  x.exe\n", "x.exe"));
