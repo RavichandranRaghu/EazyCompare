@@ -35,8 +35,8 @@ msgstr "הרחבת מעטפת"
 
 #: ShellExtension.rc:112
 #, c-format
-msgid "Win&Merge"
-msgstr "WinMerge"
+msgid "Ea&zy Compare"
+msgstr "Eazy Compare"
 
 #: ShellExtension.rc:113
 #, c-format

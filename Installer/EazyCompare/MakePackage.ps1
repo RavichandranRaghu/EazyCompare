@@ -19,6 +19,9 @@ Copy-Item $exe, "$release\EazyCompare.VisualElementsManifest.xml" $package
 foreach ($folder in 'Commands', 'Filters', 'Languages', 'LogoImages', 'Merge7z', 'MergePlugins', 'TreeSitterGrammars', 'WinIMerge', 'WinWebDiff', 'darkmodelib', 'frhed') {
 	if (Test-Path "$release\$folder") { Copy-Item "$release\$folder" $package -Recurse } else { Write-Warning "Not found: $folder" }
 }
+$menu = "$release\ShellExtensionx64.dll"
+if (-not (Test-Path $menu)) { throw "Build the File Explorer menu first: $menu" }
+Copy-Item $menu "$package\EazyCompareMenu.dll"
 Copy-Item "$root\ColorSchemes" $package -Recurse
 Get-ChildItem $package -Recurse -Include *.pdb, *.map, *.lib, *.exp | Remove-Item
 Copy-Item ('LICENSE', 'NOTICE', 'ATTRIBUTION', 'README', 'CONTRIBUTING', 'CODE_OF_CONDUCT', 'SECURITY', 'SUPPORT', 'ROADMAP' | ForEach-Object { "$root\$_.md" }) $package
@@ -29,7 +32,7 @@ Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILD
 Copy-Item "$root\Docs\Images\*" "$package\Docs\Images"
 Copy-Item "$root\Docs\Users\Contributors.txt" "$package\Docs\Users"
 # With this file the program keeps its settings in its own folder
-Set-Content "$package\winmerge.ini" '[WinMerge]' -Encoding Ascii
+Set-Content "$package\EazyCompare.ini" '[WinMerge]' -Encoding Ascii
 
 $zip = "$output\EazyCompare-$version-x64-Portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }

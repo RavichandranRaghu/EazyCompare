@@ -4147,7 +4147,7 @@ msgstr ""
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
 msgstr ""
-"يقوم WinMerge بإخفاء بعض الرسائل العامة. إضغط على زر إعادة التعيين لجعل كافة "
+"يقوم Eazy Compare بإخفاء بعض الرسائل العامة. إضغط على زر إعادة التعيين لجعل كافة "
 "الرسائل ظاهرة مجددا."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
@@ -5460,16 +5460,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "مقارنة الملف\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"مقارنة الملف عبر WinMerge"
+"EazyCompare.FileCompare\n"
+"مقارنة الملف عبر Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5479,16 +5479,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "مقارنة المجلد\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"مقارنة المجلد عبر WinMerge"
+"EazyCompare.FolderCompare\n"
+"مقارنة المجلد عبر Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5653,7 +5653,7 @@ msgstr "سيتم عرض كل مربعات الرسائل مجددا."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"القيمة في خانة الحجم للتبويب ليست في نطاق مقبول من WinMerge.\n"
+"القيمة في خانة الحجم للتبويب ليست في نطاق مقبول من Eazy Compare.\n"
 "\n"
 "يرجى استخدام قيم في نطاق 1 - %1."
 
@@ -5818,8 +5818,8 @@ msgstr "مرشحات الملفات (*.flt)|*.flt|كل الملفات All Files 
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "لا يمكن إيجاد قالب ملف المرشح!\n\nيرجى نسخ الملف %1 إلى WinMerge/Filters folder:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "لا يمكن إيجاد قالب ملف المرشح!\n\nيرجى نسخ الملف %1 إلى EazyCompare/Filters folder:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -6299,7 +6299,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "قام برنامج آخر بإجراء تغييرات على الملف\n"
 "%1\n"
-"منذ قيام WinMerge بفحصه آخر مرة.\n"
+"منذ قيام Eazy Compare بفحصه آخر مرة.\n"
 "\n"
 "هل ترغب في إعادة تحميل الملف؟"
 
@@ -7388,7 +7388,7 @@ msgstr "ترميز الملف في الجزء الأوسط."
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
 msgstr ""
 "عدد الاختلافات التي تم تجاهلها في الملف. هذه الاختلافات تم تجاهلها من قبل "
-"WinMerge ولا يمكن دمجها."
+"Eazy Compare ولا يمكن دمجها."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -9649,7 +9649,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -9725,7 +9725,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -9747,7 +9747,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -9764,7 +9764,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -9778,7 +9778,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -9852,7 +9852,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

@@ -964,7 +964,7 @@ msgstr "&H راهنما "
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
 #, c-format
 msgid "Ea&zy Compare Help\tF1"
-msgstr "&W راهنماي وينمرج \tF1"
+msgstr "&W راهنماي Eazy Compare \tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -994,7 +994,7 @@ msgstr "&G  مجوز عمومي کلي جي ان يو "
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
 #, c-format
 msgid "&About Eazy Compare..."
-msgstr "&A درباره وينمرج ... "
+msgstr "&A درباره Eazy Compare ... "
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -3544,12 +3544,12 @@ msgstr ""
 #: Merge.rc:2291
 #, c-format
 msgid "About Eazy Compare"
-msgstr " درباره وينمرج "
+msgstr " درباره Eazy Compare "
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
 msgid "Visit the Eazy Compare Homepage!"
-msgstr " بازديد صفحه خانگي وينمرج ! "
+msgstr " بازديد صفحه خانگي Eazy Compare ! "
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4499,7 +4499,7 @@ msgstr ""
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
 msgstr ""
-" وينمرج به شما اجازه مي دهد تا بعضي از جعبه پيام معمولي را پنهان نماييد. "
+" Eazy Compare به شما اجازه مي دهد تا بعضي از جعبه پيام معمولي را پنهان نماييد. "
 "کليد بازنشاني / ريست را بفشاريد تا تمام جعبه پيام دوباره آشکار شوند "
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
@@ -4934,7 +4934,7 @@ msgstr " صفحه کد سيستم "
 #: Merge.rc:3022
 #, c-format
 msgid "According to Eazy Compare User Interface"
-msgstr " مطابق با رابط کاربر وينمرج "
+msgstr " مطابق با رابط کاربر Eazy Compare "
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5927,16 +5927,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 " همسنجي پرونده \n"
 "\n"
 "\n"
 "\n"
-" وينمرج.مقايسه پرونده\n"
-" مقايسه پرونده وينمرج"
+" Eazy Compare.مقايسه پرونده\n"
+" مقايسه پرونده Eazy Compare"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5947,23 +5947,23 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 " همسنجي پوشه \n"
 "\n"
 "\n"
 "\n"
-" وينمرج.مقايسه پوشه\n"
-" مقايسه پوشه وينمرج"
+" Eazy Compare.مقايسه پوشه\n"
+" مقايسه پوشه Eazy Compare"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
 #, c-format
 msgid "Eazy Compare comes with ABSOLUTELY NO WARRANTY. It is free software and can be redistributed under the conditions of the GNU General Public License - see the Help menu for details."
 msgstr ""
-" وينمرج بکلي بدون هيچ ضمانتي عرضه مي شود. اين يک نرم افزار رايگان است و شما "
+" Eazy Compare بکلي بدون هيچ ضمانتي عرضه مي شود. اين يک نرم افزار رايگان است و شما "
 "تحت برخي شرايط صاحب اختيار در نشر آن هستيد. براي جزئيات مجوز عمومي کلي   جي "
 "ان يو   را در گزينگان / فهرست راهنما ببينيد "
 
@@ -6142,7 +6142,7 @@ msgstr " هم اکنون تمام جعبه هاي پيام دوباره نماي
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-" عدد موجود در بخش  اندازه جهش  در گستره اي که براي وينمرج قابل قبول باشد، "
+" عدد موجود در بخش  اندازه جهش  در گستره اي که براي Eazy Compare قابل قبول باشد، "
 "نيست \n"
 " 1 - %1 لطفا مقادير روبرو استفاده شود : "
 
@@ -6168,7 +6168,7 @@ msgstr " همه پرونده ها  (*.*)|*.*||"
 #: Merge.rc:4730
 #, c-format
 msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
-msgstr " پرونده هاي پروژه وينمرج  (*.WinMerge)|*.WinMerge||"
+msgstr " پرونده هاي پروژه Eazy Compare  (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -6324,11 +6324,11 @@ msgstr " پرونده صافيها  (*.flt)|*.flt|همه پرونده ها  (*.*
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
 msgstr ""
 " نمي توان پرونده قالب صافي را يافت ! \n"
 "\n"
-" لطفا پرونده روبرو به پوشه صافيهاي وينمرج (زير) رونوشت برداري شود : %1 \n"
+" لطفا پرونده روبرو به پوشه صافيهاي Eazy Compare (زير) رونوشت برداري شود : %1 \n"
 "%2"
 
 #: Merge.rc:4807
@@ -6821,7 +6821,7 @@ msgid ""
 msgstr ""
 " برنامه کاربردي ديگري پرونده  \n"
 "%1\n"
-" را از آخرين وقتي که وينمرج آن را بارگيري است، بهنگام درآورده است.\n"
+" را از آخرين وقتي که Eazy Compare آن را بارگيري است، بهنگام درآورده است.\n"
 "\n"
 "  پرونده تغيير يافته دوباره نويسي شود؟"
 
@@ -6843,7 +6843,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 " برنامه کاربردي ديگري پرونده  \n"
 "%1\n"
-" را از آخرين وقتي که وينمرج آن را پوييده است، بهنگام درآورده است.\n"
+" را از آخرين وقتي که Eazy Compare آن را پوييده است، بهنگام درآورده است.\n"
 "\n"
 " آيا مايل هستيد که پرونده دوباره بارگيري شود؟"
 
@@ -8012,7 +8012,7 @@ msgstr ""
 #, c-format
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
 msgstr ""
-" شماره تفاوتهاي چشم پوشي شده در پرونده. اين تفاوتها توسط وينمرج چشم پوشي شده "
+" شماره تفاوتهاي چشم پوشي شده در پرونده. اين تفاوتها توسط Eazy Compare چشم پوشي شده "
 "است و قابل پيوند زدن نيست "
 
 #. IDS_COLDESC_NSDIFFS
@@ -10305,7 +10305,7 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:214
@@ -10381,7 +10381,7 @@ msgid "Compare VBA macros"
 msgstr ""
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:238
@@ -10403,7 +10403,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr ""
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:255
@@ -10420,7 +10420,7 @@ msgid "Compare texts in notes page"
 msgstr ""
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -10434,7 +10434,7 @@ msgid "Compare pages as image (very slow)"
 msgstr ""
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -10508,7 +10508,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr ""
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr ""
 
 #: Strings.rc:324

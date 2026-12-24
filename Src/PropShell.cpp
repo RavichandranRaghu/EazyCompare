@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropShell.cpp
  *
  * @brief Implementation file for Shell Options dialog.
@@ -47,7 +47,7 @@ static bool IsShellExtensionRegistered(bool peruser)
 	auto Is64BitWindows = []() { BOOL f64 = FALSE; return IsWow64Process(GetCurrentProcess(), &f64) && f64; };
 	DWORD ulOptions = KEY_QUERY_VALUE | (Is64BitWindows() ? KEY_WOW64_64KEY : 0);
 #endif
-	if (ERROR_SUCCESS == RegOpenKeyEx(peruser ? HKEY_CURRENT_USER : HKEY_LOCAL_MACHINE, _T("Software\\Classes\\CLSID\\{4E716236-AA30-4C65-B225-D68BBA81E9C2}"), 0, ulOptions, &hKey))
+	if (ERROR_SUCCESS == RegOpenKeyEx(peruser ? HKEY_CURRENT_USER : HKEY_LOCAL_MACHINE, _T("Software\\Classes\\CLSID\\{8C36846B-208A-406E-8BCE-F2C939884AB9}"), 0, ulOptions, &hKey))
 	{
 		RegCloseKey(hKey);
 		return true;
@@ -55,42 +55,10 @@ static bool IsShellExtensionRegistered(bool peruser)
 	return false;
 }
 
-static bool IsWinMergeContextMenuRegistered()
-{
-#ifdef _WIN64
-	DWORD ulOptions = KEY_READ;
-#else
-	auto Is64BitWindows = []() { BOOL f64 = FALSE; return IsWow64Process(GetCurrentProcess(), &f64) && f64; };
-	DWORD ulOptions = KEY_READ | (Is64BitWindows() ? KEY_WOW64_64KEY : 0);
-#endif
-	HKEY hBaseKey;
-	bool found = false;
-	if (RegOpenKeyEx(HKEY_CURRENT_USER, _T("Software\\Microsoft\\Windows\\CurrentVersion\\AppHost\\IndexedDB"), 0, ulOptions, &hBaseKey) == ERROR_SUCCESS)
-	{
-		DWORD index = 0;
-		while (true)
-		{
-			TCHAR name[256];
-			DWORD nameLen = _countof(name);
-			if (RegEnumKeyEx(hBaseKey, index++, name, &nameLen, nullptr, nullptr, nullptr, nullptr) != ERROR_SUCCESS)
-				break;
-			if (tc::tcsncmp(name, _T("WinMerge_"), 9) == 0)
-			{
-				found = true;
-				break;
-			}
-		}
-		RegCloseKey(hBaseKey);
-	}
-	return found;
-}
-
 static bool RegisterShellExtension(bool unregister, bool peruser)
 {
 	tchar_t szSystem32[260] = { 0 };
-	tchar_t szSysWow64[260] = { 0 };
 	GetSystemDirectory(szSystem32, sizeof(szSystem32) / sizeof(szSystem32[0]));
-	GetSystemWow64Directory(szSysWow64, sizeof(szSysWow64) / sizeof(szSysWow64[0]));
 
 	String progpath = env::GetProgPath();
 	String regsvr32 = paths::ConcatPath(szSystem32, _T("regsvr32.exe"));
@@ -100,63 +68,10 @@ static bool RegisterShellExtension(bool unregister, bool peruser)
 	SHELLEXECUTEINFO sei = { sizeof(sei) };
 	if (!peruser)
 		sei.lpVerb = _T("runas");
-	if (szSysWow64[0])
-	{
-#if defined _M_ARM64
-		args = options + _T(" \"") + paths::ConcatPath(progpath, _T("ShellExtensionARM64.dll")) + _T("\"");
-
-		sei.lpFile = regsvr32.c_str();
-		sei.lpParameters = args.c_str();
-		return !!ShellExecuteEx(&sei);
-#else
-		args = options + _T(" \"") + paths::ConcatPath(progpath, _T("ShellExtensionX64.dll")) + _T("\"");
-
-		sei.lpFile = regsvr32.c_str();
-		sei.lpParameters = args.c_str();
-		ShellExecuteEx(&sei);
-
-		regsvr32 = paths::ConcatPath(szSysWow64, _T("regsvr32.exe"));
-		args = options + _T(" \"") + paths::ConcatPath(progpath, _T("ShellExtensionU.dll")) + _T("\"");
-		sei.lpFile = regsvr32.c_str();
-		sei.lpParameters = args.c_str();
-		return !!ShellExecuteEx(&sei);
-#endif
-	}
-	else
-	{
-#if defined _M_ARM
-		args = options + _T(" \"") + paths::ConcatPath(progpath, _T("ShellExtensionARM.dll")) + _T("\"");
-#else
-		args = options + _T(" \"") + paths::ConcatPath(progpath, _T("ShellExtensionU.dll")) + _T("\"");
-#endif
-		sei.lpFile = regsvr32.c_str();
-		sei.lpParameters = args.c_str();
-		return !!ShellExecuteEx(&sei);
-	}
-}
-
-static bool RegisterWinMergeContextMenu(bool unregister)
-{
-	String cmd;
-	String progpath = env::GetProgPath();
-	String packagepath = paths::ConcatPath(progpath, _T("WinMergeContextMenuPackage.msix"));
-	if (!unregister)
-		cmd = strutils::format(_T("powershell -c \"Add-AppxPackage \\\"%s\\\" -ExternalLocation \\\"%s\\\"; if (!$?) { pause }\""), packagepath, progpath);
-	else
-		cmd = _T("powershell -c \"Get-AppxPackage -name WinMerge | Remove-AppxPackage; if (!$?) { pause }\"");
-
-	STARTUPINFO stInfo = { sizeof(STARTUPINFO) };
-	stInfo.dwFlags = STARTF_USESHOWWINDOW;
-	stInfo.wShowWindow = SW_SHOW;
-	PROCESS_INFORMATION processInfo;
-	bool retVal = !!CreateProcess(nullptr, (tchar_t*)cmd.c_str(),
-		nullptr, nullptr, FALSE, CREATE_DEFAULT_ERROR_MODE, nullptr, nullptr,
-		&stInfo, &processInfo);
-	if (!retVal)
-		return false;
-	CloseHandle(processInfo.hThread);
-	CloseHandle(processInfo.hProcess);
-	return true;
+	args = options + _T(" \"") + paths::ConcatPath(progpath, _T("EazyCompareMenu.dll")) + _T("\"");
+	sei.lpFile = regsvr32.c_str();
+	sei.lpParameters = args.c_str();
+	return !!ShellExecuteEx(&sei);
 }
 
 static void LoadListView(CListCtrl& list)
@@ -254,8 +169,6 @@ BEGIN_MESSAGE_MAP(PropShell, OptionsPanel)
 	ON_BN_CLICKED(IDC_UNREGISTER_SHELLEXTENSION, OnUnregisterShellExtension)
 	ON_BN_CLICKED(IDC_REGISTER_SHELLEXTENSION_PERUSER, OnRegisterShellExtensionPerUser)
 	ON_BN_CLICKED(IDC_UNREGISTER_SHELLEXTENSION_PERUSER, OnUnregisterShellExtensionPerUser)
-	ON_BN_CLICKED(IDC_REGISTER_WINMERGECONTEXTMENU, OnRegisterWinMergeContextMenu)
-	ON_BN_CLICKED(IDC_UNREGISTER_WINMERGECONTEXTMENU, OnUnregisterWinMergeContextMenu)
 	ON_BN_CLICKED(IDC_CLEAR_ALL_RECENT_ITEMS, OnClearAllRecentItems)
 	ON_WM_TIMER()
 	//}}AFX_MSG_MAP
@@ -276,8 +189,7 @@ void PropShell::WriteOptions()
 {
 	bool registered = IsShellExtensionRegistered(false);
 	bool registeredPerUser = IsShellExtensionRegistered(true);
-	bool registeredWinMergeContextMenu = IsWinMergeContextMenuRegistered();
-	if (registered || registeredPerUser || registeredWinMergeContextMenu)
+	if (registered || registeredPerUser)
 		SaveMergePath(); // saves context menu settings as well
 	if (m_list.m_hWnd)
 		SaveListView(m_list);
@@ -298,7 +210,7 @@ void PropShell::GetContextRegValues()
 	}
 
 	// Read bitmask for shell extension settings
-	DWORD dwContextEnabled = reg.ReadDword(f_RegValueEnabled, 0);
+	DWORD dwContextEnabled = reg.ReadDword(f_RegValueEnabled, CONTEXT_F_ENABLED | CONTEXT_F_ADVANCED);
 
 	if (dwContextEnabled & CONTEXT_F_ENABLED)
 		m_bContextAdded = true;
@@ -350,7 +262,7 @@ void PropShell::SaveMergePath()
 	}
 
 	// Determine bitmask for shell extension
-	DWORD dwContextEnabled = reg.ReadDword(f_RegValueEnabled, 0);
+	DWORD dwContextEnabled = reg.ReadDword(f_RegValueEnabled, CONTEXT_F_ENABLED | CONTEXT_F_ADVANCED);
 	if (m_bContextAdded)
 		dwContextEnabled |= CONTEXT_F_ENABLED;
 	else
@@ -399,20 +311,16 @@ void PropShell::UpdateButtons()
 {
 	bool registered = IsShellExtensionRegistered(false);
 	bool registeredPerUser = IsShellExtensionRegistered(true);
-	bool registerdWinMergeContextMenu = IsWinMergeContextMenuRegistered();
-	bool win11 = IsWin11_OrGreater();
 	bool win7 = IsWin7_OrGreater();
-	EnableDlgItem(IDC_EXPLORER_CONTEXT, registered || registeredPerUser || registerdWinMergeContextMenu);
+	EnableDlgItem(IDC_EXPLORER_CONTEXT, registered || registeredPerUser);
 	EnableDlgItem(IDC_REGISTER_SHELLEXTENSION, !registered);
 	EnableDlgItem(IDC_UNREGISTER_SHELLEXTENSION, registered);
 	EnableDlgItem(IDC_REGISTER_SHELLEXTENSION_PERUSER, !registeredPerUser);
 	EnableDlgItem(IDC_UNREGISTER_SHELLEXTENSION_PERUSER, registeredPerUser);
-	EnableDlgItem(IDC_REGISTER_WINMERGECONTEXTMENU, !registerdWinMergeContextMenu && win11);
-	EnableDlgItem(IDC_UNREGISTER_WINMERGECONTEXTMENU, registerdWinMergeContextMenu && win11);
 	EnableDlgItem(IDC_EXPLORER_ADVANCED, 
-		(registered || registeredPerUser || registerdWinMergeContextMenu) && IsDlgButtonChecked(IDC_EXPLORER_CONTEXT));
+		(registered || registeredPerUser) && IsDlgButtonChecked(IDC_EXPLORER_CONTEXT));
 	EnableDlgItem(IDC_EXPLORER_COMPARE_AS,
-		(registered || registeredPerUser || registerdWinMergeContextMenu) && IsDlgButtonChecked(IDC_EXPLORER_ADVANCED));
+		(registered || registeredPerUser) && IsDlgButtonChecked(IDC_EXPLORER_ADVANCED));
 	EnableDlgItem(IDC_JUMP_LIST, win7);
 	EnableDlgItem(IDC_CLEAR_ALL_RECENT_ITEMS, win7);
 }
@@ -435,16 +343,6 @@ void PropShell::OnRegisterShellExtensionPerUser()
 void PropShell::OnUnregisterShellExtensionPerUser()
 {
 	RegisterShellExtension(true, true);
-}
-
-void PropShell::OnRegisterWinMergeContextMenu()
-{
-	RegisterWinMergeContextMenu(false);
-}
-
-void PropShell::OnUnregisterWinMergeContextMenu()
-{
-	RegisterWinMergeContextMenu(true);
 }
 
 void PropShell::OnClearAllRecentItems()

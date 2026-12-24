@@ -4155,7 +4155,7 @@ msgid ""
 "Some messages can be hidden by the user. Press Reset to make all messages "
 "visible again."
 msgstr ""
-"WinMerge 部分訊息可由使用者隱藏。　按下「重置」按鈕可使全部訊息再次可見。"
+"Eazy Compare 部分訊息可由使用者隱藏。　按下「重置」按鈕可使全部訊息再次可見。"
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5483,16 +5483,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge 檔案比對"
+"EazyCompare.FileCompare\n"
+"Eazy Compare 檔案比對"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5502,16 +5502,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge 資料夾比對"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare 資料夾比對"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5850,12 +5850,12 @@ msgstr "檔案篩選器（*.flt）|*.flt|全部檔案（*.*）|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "未能找到篩選範本！\n"
 "\n"
-"將 %1 複製到 WinMerge/Filters 資料夾中\n"
+"將 %1 複製到 EazyCompare/Filters 資料夾中\n"
 "%2。"
 
 #: Merge.rc:4807
@@ -6378,7 +6378,7 @@ msgid ""
 "\n"
 "Reload?"
 msgstr ""
-"WinMerge上次掃描過檔案\n"
+"Eazy Compare上次掃描過檔案\n"
 "%1\n"
 "後，另一程式又再更新它。\n"
 "\n"
@@ -10120,8 +10120,8 @@ msgstr ""
 "引數：cliphcat 命令列選項。"
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge 擴充功能選項"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare 擴充功能選項"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10200,8 +10200,8 @@ msgid "Compare VBA macros"
 msgstr "比對 VBA 巨集"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge 擴充功能選項"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare 擴充功能選項"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10222,8 +10222,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "當作 HTML 檔案來比對文件（非常慢）"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge 擴充功能選項"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare 擴充功能選項"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10239,8 +10239,8 @@ msgid "Compare texts in notes page"
 msgstr "比對備註頁面內文字"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct WinMerge 擴充功能選項"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare 擴充功能選項"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10253,8 +10253,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "當作圖片來比對頁面（非常慢）"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge 擴充功能選項"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare 擴充功能選項"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10331,8 +10331,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "包含絕對路徑的修補檔請勿使用 '-p0'"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct WinMerge 擴充功能選項"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare 擴充功能選項"
 
 #: Strings.rc:324
 msgid "Enter prompt"
@@ -10372,7 +10372,7 @@ msgstr "模型"
 
 #: Strings.rc:338
 msgid "API key changed. Restart to apply."
-msgstr "API 金鑰已變更。請重新啟動 WinMerge 以應用變更。"
+msgstr "API 金鑰已變更。請重新啟動 Eazy Compare 以應用變更。"
 
 #: Strings.rc:340
 msgid "Provider"

@@ -514,8 +514,6 @@ protected:
 	afx_msg void OnUpdateReopenTabs(CCmdUI* pCmdUI);
 	afx_msg void OnLockSession();
 	afx_msg void OnUpdateLockSession(CCmdUI* pCmdUI);
-	afx_msg void OnSessionMenu(UINT nID);
-	afx_msg void OnUpdateSessionMenu(CCmdUI* pCmdUI);
 	afx_msg void OnNewWindow();
 	afx_msg void OnClearSession();
 	afx_msg void OnCompareParents();
@@ -601,7 +599,6 @@ private:
 	HICON m_hIconPlugin;
 	std::vector<UINT> m_toolbarButtons;
 	CFont m_fontToolbar;
-	std::vector<String> m_sessionMenu;
 	HICON m_hIconDiff = nullptr;
 	HICON m_hIconSame = nullptr;
 	UINT GetCopySideCommand();

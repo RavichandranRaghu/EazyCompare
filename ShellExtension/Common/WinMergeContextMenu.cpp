@@ -1,4 +1,4 @@
-#include "WinMergeContextMenu.h"
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "WinMergeContextMenu.h"
 #include "RegKey.h"
 #include "LanguageSelect.h"
 #include "../ShellExtension/Resource.h"
@@ -12,7 +12,7 @@
 static const int MaxFileCount = 3;
 
 /// Registry path to WinMerge
-#define REGDIR _T("Software\\Thingamahoochie\\WinMerge")
+#define REGDIR _T("Software\\EazyCompare")
 static const TCHAR f_RegDir[] = REGDIR;
 static const TCHAR f_RegLocaleDir[] = REGDIR _T("\\Locale");
 static const TCHAR f_RegSettingsDir[] = REGDIR _T("\\Settings");
@@ -37,10 +37,40 @@ static const TCHAR f_LanguageId[] = _T("LanguageId");
 static const TCHAR f_Recurse[] = _T("Recurse");
 /*@}*/
 
+/** The menu is shown, with "Select Left Side", until the user turns it off in the options */
+static const DWORD f_DefaultEnabled = WinMergeContextMenu::EXT_ENABLED | WinMergeContextMenu::EXT_ADVANCED;
+
+/** @brief Short name of a file or folder for a menu text, with its folder if the clicked item has the same name. */
+static std::wstring GetDisplayName(const std::wstring& path, const std::wstring& clicked)
+{
+	std::wstring name = path;
+	while (name.length() > 3 && name.back() == '\\')
+		name.pop_back();
+	const std::wstring full = name;
+	name = PathFindFileName(full.c_str());
+	if (_wcsicmp(name.c_str(), PathFindFileName(clicked.c_str())) == 0 && full.length() > name.length() + 1)
+		name = PathFindFileName(full.substr(0, full.length() - name.length() - 1).c_str()) + (L"\\" + name);
+	if (name.length() > 40)
+		name = name.substr(0, 24) + L"..." + name.substr(name.length() - 13);
+	for (size_t i = 0; (i = name.find('&', i)) != std::wstring::npos; i += 2)
+		name.insert(i, 1, '&'); // not a hot key
+	return name;
+}
+
 
 /// Reads WinMerge path from registry
 static BOOL GetWinMergeDir(String &strDir)
 {
+	// The program is normally in the same folder as this menu
+	HMODULE hModule = nullptr;
+	TCHAR szProgram[MAX_PATH] = { 0 };
+	if (GetModuleHandleEx(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast<LPCTSTR>(&GetWinMergeDir), &hModule) &&
+		GetModuleFileName(hModule, szProgram, MAX_PATH) != 0 && PathRemoveFileSpec(szProgram) && PathAppend(szProgram, _T("EazyCompare.exe")) && PathFileExists(szProgram))
+	{
+		strDir = szProgram;
+		return TRUE;
+	}
+
 	CRegKeyEx reg;
 	if (!reg.QueryRegUser(f_RegDir))
 		return FALSE;
@@ -227,13 +257,13 @@ static BOOL LaunchWinMerge(DWORD verb, const String &winmergePath,
 WinMergeContextMenu::WinMergeContextMenu(HINSTANCE hInstance)
 	: m_hInstance(hInstance)
 	, m_dwMenuState(MENU_HIDDEN)
-	, m_dwContextMenuEnabled(0)
+	, m_dwContextMenuEnabled(f_DefaultEnabled)
 	, m_langID(0)
 	, m_pSite(nullptr)
 {
 	CRegKeyEx reg;
 	if (reg.Open(HKEY_CURRENT_USER, f_RegDir) == ERROR_SUCCESS)
-		m_dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, 0);
+		m_dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, f_DefaultEnabled);
 }
 
 bool WinMergeContextMenu::UpdateMenuState(const std::vector<std::wstring>& paths)
@@ -248,9 +278,17 @@ bool WinMergeContextMenu::UpdateMenuState(const std::vector<std::wstring>& paths
 		return false;
 	}
 
-	DWORD dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, 0);
+	DWORD dwContextMenuEnabled = reg.ReadDword(f_RegValueEnabled, f_DefaultEnabled);
 	m_strPreviousPaths[0] = reg.ReadString(f_FirstSelection, _T("")).c_str();
 	m_strPreviousPaths[1] = reg.ReadString(f_SecondSelection, _T("")).c_str();
+	// Forget a left side that was deleted or moved, or that is the clicked item itself
+	if (!m_strPreviousPaths[1].empty() && (!PathFileExists(m_strPreviousPaths[1].c_str()) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[1].c_str(), paths[0].c_str()) == 0)))
+		m_strPreviousPaths[1].clear();
+	if (!m_strPreviousPaths[0].empty() && (!PathFileExists(m_strPreviousPaths[0].c_str()) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[0].c_str(), paths[0].c_str()) == 0)))
+	{
+		m_strPreviousPaths[0].clear();
+		m_strPreviousPaths[1].clear();
+	}
 
 	if (dwContextMenuEnabled & EXT_ENABLED) // Context menu enabled
 	{
@@ -280,6 +318,21 @@ bool WinMergeContextMenu::UpdateMenuState(const std::vector<std::wstring>& paths
 	return true;
 }
 
+/** @brief Text from the resources, with each %s replaced by a name. */
+std::wstring WinMergeContextMenu::FormatText(UINT id, const std::vector<std::wstring>& names) const
+{
+	std::wstring text = GetResourceString(id);
+	size_t pos = 0;
+	for (const auto& name : names)
+	{
+		if ((pos = text.find(L"%s", pos)) == std::wstring::npos)
+			break;
+		text.replace(pos, 2, name);
+		pos += name.length();
+	}
+	return text;
+}
+
 std::vector<MenuItem> WinMergeContextMenu::GetMenuItemList() const
 {
 	std::vector<MenuItem> list;
@@ -307,7 +360,7 @@ std::vector<MenuItem> WinMergeContextMenu::GetMenuItemList() const
 		// One item selected earlier:
 		// Allow re-selecting first item or selecting second item
 	case MENU_ONESEL_PREV:
-		list.push_back({ enabled, icon, CMD_COMPARE, IDS_COMPARE, GetResourceString(IDS_COMPARE) });
+		list.push_back({ enabled, icon, CMD_COMPARE, IDS_COMPARE_WITH, FormatText(IDS_COMPARE_WITH, { GetDisplayName(m_strPreviousPaths[0], m_strPaths[0]) }) });
 		if ((m_dwContextMenuEnabled & EXT_COMPARE_AS) != 0 && !isdir)
 			list.push_back({ enabled, icon, CMD_COMPARE_AS, IDS_COMPARE_AS, GetResourceString(IDS_COMPARE_AS) });
 		list.push_back({ enabled, icon, CMD_SELECT_MIDDLE, IDS_SELECT_MIDDLE, GetResourceString(IDS_SELECT_MIDDLE) });
@@ -317,7 +370,7 @@ std::vector<MenuItem> WinMergeContextMenu::GetMenuItemList() const
 		// Two items are selected earlier:
 		// Allow re-selecting first item or selecting second item
 	case MENU_ONESEL_TWO_PREV:
-		list.push_back({ enabled, icon, CMD_COMPARE, IDS_COMPARE, GetResourceString(IDS_COMPARE) });
+		list.push_back({ enabled, icon, CMD_COMPARE, IDS_COMPARE_WITH_TWO, FormatText(IDS_COMPARE_WITH_TWO, { GetDisplayName(m_strPreviousPaths[0], m_strPaths[0]), GetDisplayName(m_strPreviousPaths[1], m_strPaths[0]) }) });
 		if ((m_dwContextMenuEnabled & EXT_COMPARE_AS) != 0 && !isdir)
 			list.push_back({ enabled, icon, CMD_COMPARE_AS, IDS_COMPARE_AS, GetResourceString(IDS_COMPARE_AS) });
 		list.push_back({ enabled, icon, CMD_RESELECT_LEFT, IDS_RESELECT_LEFT, GetResourceString(IDS_RESELECT_LEFT) });

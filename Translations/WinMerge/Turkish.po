@@ -4144,7 +4144,7 @@ msgstr "2/3 yönlü birleştirme için birleştirme sonucu panosunu &kullan"
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge sık karşılaşılan iletilerin gizlenmesine izin verir. Tüm iletileri yeniden görünür yapmak için Sıfırla düğmesine tıklayın."
+msgstr "Eazy Compare sık karşılaşılan iletilerin gizlenmesine izin verir. Tüm iletileri yeniden görünür yapmak için Sıfırla düğmesine tıklayın."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5017,7 +5017,7 @@ msgstr "Sağ tık menüsü"
 #. IDD_PROPPAGE_SHELL, IDC_STATIC
 #: Merge.rc:3371
 msgid "Explorer"
-msgstr "WinMerge sağ tık menüsünde görüntülensin"
+msgstr "Eazy Compare sağ tık menüsünde görüntülensin"
 
 #. IDD_PROPPAGE_SHELL, IDC_EXPLORER_CONTEXT
 #: Merge.rc:3372
@@ -5472,16 +5472,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "DosyaKarşılaştır\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.DosyaKarşılaştır\n"
-"WinMerge Dosya Karşılaştır"
+"EazyCompare.DosyaKarşılaştır\n"
+"Eazy Compare Dosya Karşılaştır"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5491,16 +5491,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "KlasörKarşılaştır\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.KlasörKarşılaştır\n"
-"WinMerge Klasör Karşılaştır"
+"EazyCompare.KlasörKarşılaştır\n"
+"Eazy Compare Klasör Karşılaştır"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5662,7 +5662,7 @@ msgstr "Tüm iletiler yeniden görünür oldu."
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"Sekme genişliği WinMerge tarafından kabul edilen aralıkta değil.\n"
+"Sekme genişliği Eazy Compare tarafından kabul edilen aralıkta değil.\n"
 "\n"
 "Lütfen 1 - %1 arasında bir değer yazın."
 
@@ -5826,12 +5826,12 @@ msgstr "Dosya filtreleri (*.flt)|*.flt|Tüm dosyalar (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "Dosya filtresi kalıp dosyası bulunamadı!\n"
 "\n"
-"Lütfen %1 dosyasını, WinMerge/Filters klasörüne kopyalayın:\n"
+"Lütfen %1 dosyasını, EazyCompare/Filters klasörüne kopyalayın:\n"
 "%2."
 
 #: Merge.rc:4807
@@ -6358,7 +6358,7 @@ msgid ""
 "\n"
 "Reload?"
 msgstr ""
-"WinMerge tarafından tarandıktan sonra\n"
+"Eazy Compare tarafından tarandıktan sonra\n"
 "%1\n"
 "dosyası başka bir uygulama tarafından değiştirilmiş.\n"
 "\n"
@@ -7466,7 +7466,7 @@ msgstr "Ortadaki dosyanın kodlaması."
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Dosyada yok sayılan farkların sayısı. Bu farklar WinMerge tarafından yok sayılır ve birleştirilemez."
+msgstr "Dosyada yok sayılan farkların sayısı. Bu farklar Eazy Compare tarafından yok sayılır ve birleştirilemez."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -10082,8 +10082,8 @@ msgstr ""
 "Değişkenler: cliphcat komut satırı seçenekleri."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge eklentisi ayarları"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare eklentisi ayarları"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10162,8 +10162,8 @@ msgid "Compare VBA macros"
 msgstr "VBA makroları karşılaştırılsın"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge eklentisi ayarları"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare eklentisi ayarları"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10184,8 +10184,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Belgeler HTML dosyası olarak karşılaştırılsın (çok yavaş)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge eklentisi ayarları"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare eklentisi ayarları"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10201,8 +10201,8 @@ msgid "Compare texts in notes page"
 msgstr "Notlar sayfasındaki metinler karşılaştırılsın"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct WinMerge eklentisi ayarları"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare eklentisi ayarları"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10215,8 +10215,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Sayfalar görsel olarak karşılaştırılsın (çok yavaş)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge eklentisi ayarları"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare eklentisi ayarları"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10293,8 +10293,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Mutlak yol içeren yama dosyaları için '-p0' komut satırı seçeneğini kullanmayın"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct WinMerge Eklenti Seçenekleri"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare Eklenti Seçenekleri"
 
 #: Strings.rc:324
 msgid "Enter prompt"

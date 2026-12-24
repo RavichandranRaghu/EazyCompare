@@ -1,4 +1,4 @@
-#pragma once
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #pragma once
 
 #include <Windows.h>
 #include <vector>
@@ -61,6 +61,7 @@ public:
 	std::vector<MenuItem> GetMenuItemList() const;
 	HRESULT InvokeCommand(DWORD verb);
 	std::wstring GetResourceString(UINT id) const;
+	std::wstring FormatText(UINT id, const std::vector<std::wstring>& names) const;
 	DWORD GetMenuState() const { return m_dwMenuState; }
 	DWORD GetContextMenuEnabled() const { return m_dwContextMenuEnabled; }
 	void SetSite(IUnknown* pUnknown) { m_pSite = pUnknown; };

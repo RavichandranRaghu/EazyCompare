@@ -1768,8 +1768,6 @@
 #define ID_EAZY_ISOLATE                 38986
 #define ID_EAZY_FORMATS                 38987
 #define ID_EAZY_HOME_AT_START           38988
-#define ID_EAZY_SESSION_FIRST           39100
-#define ID_EAZY_SESSION_LAST            39149
 #define IDD_EAZY_RULES                  293
 #define IDD_EAZY_FORMATS                294
 #define IDC_RULE_WHITESPACE             1720

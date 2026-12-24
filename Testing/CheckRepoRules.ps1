@@ -16,7 +16,7 @@ function Get-ChangedFile([string[]]$patterns) {
 }
 
 # Rule 16: changed and new source files carry a notice
-$sources = @(Get-ChangedFile 'Src/*.cpp', 'Src/*.h', 'Src/*.rc', 'Externals/crystaledit/*.cpp', 'Externals/crystaledit/*.h')
+$sources = @(Get-ChangedFile 'Src/*.cpp', 'Src/*.h', 'Src/*.rc', 'ShellExtension/*.cpp', 'ShellExtension/*.h', 'ShellExtension/*.rc', 'Externals/crystaledit/*.cpp', 'Externals/crystaledit/*.h')
 foreach ($file in $sources) {
 	if ((Get-Content -LiteralPath $file -TotalCount 6) -join "`n" -notmatch 'Eazy Compare') {
 		$problems.Add("${file}: no Eazy Compare notice in the first lines (rule 16)")

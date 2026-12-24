@@ -1985,12 +1985,6 @@
     <Image Include="res\lmissingfolder.ico">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\logo.jpg">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="res\logo.png">
-      <Filter>Resource Files</Filter>
-    </Image>
     <Image Include="res\mfile.ico">
       <Filter>Resource Files</Filter>
     </Image>
@@ -2142,9 +2136,6 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="res\selected_lines_right_to_middle.bmp">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="res\splash.jpg">
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="res\SubstitutionFilter.ico">

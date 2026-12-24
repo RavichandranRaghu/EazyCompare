@@ -900,7 +900,7 @@ msgstr "உதவி"
 #. IDR_MERGEDOCTYPE, ID_HELP_CONTENTS
 #: Merge.rc:498 Merge.rc:675 Merge.rc:1020
 msgid "Ea&zy Compare Help\tF1"
-msgstr "சாளரஒன்றிணை உதவி\tF1"
+msgstr "Eazy Compare உதவி\tF1"
 
 #. IDR_MERGEDOCTYPE, ID_HELP_RELEASENOTES
 #: Merge.rc:500 Merge.rc:677 Merge.rc:1022
@@ -925,7 +925,7 @@ msgstr "குனு பொது பொதுமக்கள் உரிமம
 #. IDR_MERGEDOCTYPE, ID_APP_ABOUT
 #: Merge.rc:505 Merge.rc:682 Merge.rc:1027
 msgid "&About Eazy Compare..."
-msgstr "சாளரஒன்றிணை பற்றி..."
+msgstr "Eazy Compare பற்றி..."
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:538 Merge.rc:735
@@ -2197,7 +2197,7 @@ msgstr "${DST_URL_SUFFIX} - இலக்கு முகவரி பின்�
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
 #: Merge.rc:1429
 msgid "${WINMERGE_HOME} - Eazy Compare Home Directory"
-msgstr "${WINMERGE_HOME} - சாளரஒன்றிணை வீடு கோப்புறை"
+msgstr "${WINMERGE_HOME} - Eazy Compare வீடு கோப்புறை"
 
 #. IDR_POPUP_PLUGIN_COMMAND_LINE_MENU, ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
 #: Merge.rc:1430
@@ -3315,12 +3315,12 @@ msgstr ""
 #. IDD_ABOUTBOX
 #: Merge.rc:2291
 msgid "About Eazy Compare"
-msgstr "சாளரஒன்றிணை பற்றி"
+msgstr "Eazy Compare பற்றி"
 
 #. IDD_ABOUTBOX, IDC_WWW
 #: Merge.rc:2295
 msgid "Visit the Eazy Compare Homepage!"
-msgstr "சாளரஒன்றிணை முகப்புப் பக்கத்தைப் பார்!"
+msgstr "Eazy Compare முகப்புப் பக்கத்தைப் பார்!"
 
 #. IDD_PLUGINS_EDITPLUGIN, IDOK
 #: Merge.rc:2297 Merge.rc:2452 Merge.rc:2808 Merge.rc:2832 Merge.rc:2846
@@ -4560,7 +4560,7 @@ msgstr "கணினி குறியீட்டு பக்கம்"
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_UI
 #: Merge.rc:3022
 msgid "According to Eazy Compare User Interface"
-msgstr "சாளரஒன்றிணை பயனர் இடைமுகத்தின் படி"
+msgstr "Eazy Compare பயனர் இடைமுகத்தின் படி"
 
 #. IDD_PROPPAGE_CODEPAGE, IDC_CP_CUSTOM
 #: Merge.rc:3023
@@ -5483,16 +5483,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "கோப்புஒப்பிடு\n"
 "\n"
 "\n"
 "\n"
-"சாளரஒன்றிணை.கோப்புஒப்பிடு\n"
-"சாளரஒன்றிணை கோப்பு ஒப்பிடு"
+"Eazy Compare.கோப்புஒப்பிடு\n"
+"Eazy Compare கோப்பு ஒப்பிடு"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5502,16 +5502,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "கோப்புறைஒப்பிடு\n"
 "\n"
 "\n"
 "\n"
-"சாளரஒன்றிணைவகோப்புறைஒப்பிடு\n"
-"சாளரஒன்றிணை கோப்புறை ஒப்பிடு"
+"Eazy Compareவகோப்புறைஒப்பிடு\n"
+"Eazy Compare கோப்புறை ஒப்பிடு"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5520,7 +5520,7 @@ msgid ""
 "redistributed under the conditions of the GNU General Public License - see "
 "the Help menu for details."
 msgstr ""
-"சாளரஒன்றிணை முற்றிலும் எந்த உத்தரவாதமும் இல்லை. இது இலவச மென்பொருள் மற்றும் சில"
+"Eazy Compare முற்றிலும் எந்த உத்தரவாதமும் இல்லை. இது இலவச மென்பொருள் மற்றும் சில"
 " சூழ்நிலைகளில் இதை மறுவிநியோகம் செய்ய உங்களை வரவேற்கிறோம்; விவரங்களுக்கு "
 "உதவி பட்டியல்வில் உள்ள GNU பொது பொது உரிமத்தைப் பார்க்கவும்."
 
@@ -5704,7 +5704,7 @@ msgstr "அனைத்து கோப்புகளும் (*.*)|*.*||"
 #. IDS_PROJECTFILES
 #: Merge.rc:4730
 msgid "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
-msgstr "சாளரஒன்றிணை திட்ட கோப்புகள் (*.WinMerge)|*.WinMerge||"
+msgstr "Eazy Compare திட்ட கோப்புகள் (*.WinMerge)|*.WinMerge||"
 
 #. IDS_INIFILES
 #: Merge.rc:4732
@@ -5851,12 +5851,12 @@ msgstr "கோப்பு வடிகட்டிகள் (*.flt)|*.flt|அ�
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "கோப்பு வடிகட்டி டெம்ப்ளேட் கோப்பைக் கண்டுபிடிக்க முடியவில்லை!\n"
 "\n"
-"% 1 கோப்பை சாளரஒன்றிணை/Filters கோப்புறைக்கு நகலெடு:\n"
+"% 1 கோப்பை Eazy Compare/Filters கோப்புறைக்கு நகலெடு:\n"
 "% 2."
 
 #: Merge.rc:4807
@@ -6351,7 +6351,7 @@ msgid ""
 msgstr ""
 "மற்றொரு பயன்பாடு கோப்பு புதுப்பிக்கப்பட்டது\n"
 "% 1\n"
-"சாளரஒன்றிணை அதை ஏற்றியதால்.\n"
+"Eazy Compare அதை ஏற்றியதால்.\n"
 "\n"
 "மாற்றப்பட்ட கோப்பை மேலெழுதவா?"
 
@@ -9958,8 +9958,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr ""
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct சாளரஒன்றிணை சொருகி விருப்பங்கள்"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare சொருகி விருப்பங்கள்"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10038,8 +10038,8 @@ msgid "Compare VBA macros"
 msgstr "காஅத பெருக்களை ஒப்பிடுக"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct சாளரஒன்றிணை சொருகி விருப்பங்கள்"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare சொருகி விருப்பங்கள்"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10060,8 +10060,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "ஆவணங்களை உஉகுமொ கோப்பாக ஒப்பிடுக (மிக மெதுவாக)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct சாளரஒன்றிணை சொருகி விருப்பங்கள்"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare சொருகி விருப்பங்கள்"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10077,8 +10077,8 @@ msgid "Compare texts in notes page"
 msgstr "குறிப்புகள் பக்கத்தில் உரையை ஒப்பிடுக"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct சாளரஒன்றிணை சொருகி விருப்பங்கள்"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare சொருகி விருப்பங்கள்"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10091,8 +10091,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "பக்கங்களை படமாக ஒப்பிடுக (மிக மெதுவாக)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct சாளரஒன்றிணை சொருகி விருப்பங்கள்"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare சொருகி விருப்பங்கள்"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10170,8 +10170,8 @@ msgstr ""
 "முழுமையான பாதைகளைக் கொண்ட ஒட்டு கோப்புகளுக்கு '-p0' ஐப் பயன்படுத்த வேண்டாம்"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct சாளரஒன்றிணை சொருகி விருப்பங்கள்"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare சொருகி விருப்பங்கள்"
 
 #: Strings.rc:324
 msgid "Enter prompt"

@@ -4497,7 +4497,7 @@ msgstr ""
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "A WinMerge lehetővé teszi általános üzenetablakok elrejtését. A Visszaállítás gombbal minden üzenetablak újra láthatóvá tehető."
+msgstr "A Eazy Compare lehetővé teszi általános üzenetablakok elrejtését. A Visszaállítás gombbal minden üzenetablak újra láthatóvá tehető."
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5948,16 +5948,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "Fájl összehasonlító\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.Fájl összehasonlító\n"
-"WinMerge Fájl összehasonlító"
+"EazyCompare.Fájl összehasonlító\n"
+"Eazy Compare Fájl összehasonlító"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5968,16 +5968,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "Mappa összehasonlító\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.Mappa összehasonlító\n"
-"WinMerge Mappa összehasonlító"
+"EazyCompare.Mappa összehasonlító\n"
+"Eazy Compare Mappa összehasonlító"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -6333,8 +6333,8 @@ msgstr "Fájlszűrők (*.flt)|*.flt|Minden fájl (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Nem található a fájlszűrő sablonfájl!\n\nMásold a(z) %1 fájlt a WinMerge/Filters mappába:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Nem található a fájlszűrő sablonfájl!\n\nMásold a(z) %1 fájlt a EazyCompare/Filters mappába:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -6843,7 +6843,7 @@ msgid "Another application updated\n%1\nsince last scan.\n\nReload?"
 msgstr ""
 "Egy másik alkalmazás módosította a(z)\n"
 "%1 fájlt,\n"
-"a WinMerge utoljára vizsgálta.\n"
+"a Eazy Compare utoljára vizsgálta.\n"
 "\n"
 "Szeretnéd újra betölteni a fájlt?"
 
@@ -8012,7 +8012,7 @@ msgstr "Középső kódolása."
 #: Merge.rc:5297
 #, c-format
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "Mellőzött különbségek száma a fájlban. Ezeket a különbségeket a WinMerge mellőzte és nem is egyesíthetőek."
+msgstr "Mellőzött különbségek száma a fájlban. Ezeket a különbségeket a Eazy Compare mellőzte és nem is egyesíthetőek."
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -10358,8 +10358,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Vágólap URL-séma kezelő (cliphcat).\r\nArgumentumok: cliphcat parancssori opciók."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge beépülő opciói"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare beépülő opciói"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -10416,7 +10416,7 @@ msgstr "Fejlécek és láblécek összehasonlítása"
 
 #: Strings.rc:227 Strings.rc:247 Strings.rc:267 Strings.rc:279
 msgid "Cannot get Macros.\r\nEnable 'Trust access to Visual Basic Project' in MS Office Macro Security."
-msgstr "Nem lehet makrókat elérni.\r\n    Ahhoz, hogy a WinMerge összehasonlíthassa a makrókat, az MS Office segítségével módosítsd a Macro biztonsági beállításait az aktuális alkalmazáshoz.\r\n   A Visual Basic Project megbízható hozzáférése funkciót be kell kapcsolni ehhez a WinMerge funkcióhoz.\r\n"
+msgstr "Nem lehet makrókat elérni.\r\n    Ahhoz, hogy a Eazy Compare összehasonlíthassa a makrókat, az MS Office segítségével módosítsd a Macro biztonsági beállításait az aktuális alkalmazáshoz.\r\n   A Visual Basic Project megbízható hozzáférése funkciót be kell kapcsolni ehhez a Eazy Compare funkcióhoz.\r\n"
 
 #. IDS_PLUGIN_COMPAREMSEXCELFILES_STR14
 #: Strings.rc:228
@@ -10434,8 +10434,8 @@ msgid "Compare VBA macros"
 msgstr "VBA makrók összehasonlítása"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge beépülő opciói"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare beépülő opciói"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -10456,8 +10456,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Dokumentumok összehasonlítása HTML fájlként"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge beépülő opciói"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare beépülő opciói"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -10473,8 +10473,8 @@ msgid "Compare texts in notes page"
 msgstr "Jegyzetoldalon található szövegek összehasonlítása"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct WinMerge beépülő opciói"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare beépülő opciói"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -10487,8 +10487,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Oldalak összehasonlítása képként (nagyon lassú)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge beépülő opciói"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare beépülő opciói"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -10561,8 +10561,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Ne használd a '-p0' parancssori paramétert az abszolút elérési utakat tartalmazó patchfájlhoz"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct szerkesztő WinMerge bővítmény opciók"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct szerkesztő Eazy Compare bővítmény opciók"
 
 #: Strings.rc:324
 msgid "Enter prompt"

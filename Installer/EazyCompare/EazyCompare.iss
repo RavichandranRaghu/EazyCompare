@@ -37,14 +37,35 @@ Compression=lzma2/max
 SolidCompression=yes
 ChangesAssociations=yes
 CloseApplications=yes
+; File Explorer keeps the menu loaded. It is not closed; see MoveMenuAway.
+CloseApplicationsFilter=*.exe
 OutputDir={#OutputDir}
 OutputBaseFilename=EazyCompare-{#AppVersion}-x64-Setup
 
 [Tasks]
 Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+Name: explorermenu; Description: "Add Eazy Compare to the right-click menu of files and folders"
 
 [Files]
-Source: "{#PackageDir}\*"; DestDir: "{app}"; Excludes: "winmerge.ini"; Flags: recursesubdirs ignoreversion
+Source: "{#PackageDir}\*"; DestDir: "{app}"; Excludes: "EazyCompare.ini"; Flags: recursesubdirs ignoreversion
+
+[Registry]
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; ValueType: string; ValueData: "Eazy Compare menu"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}\InprocServer32"; ValueType: string; ValueData: "{app}\EazyCompareMenu.dll"; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}\InprocServer32"; ValueType: string; ValueName: "ThreadingModel"; ValueData: "Apartment"; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\DragDropHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\DragDropHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\DragDropHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\DragDropHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
 
 [Icons]
 Name: "{autoprograms}\Eazy Compare"; Filename: "{app}\EazyCompare.exe"
@@ -52,3 +73,27 @@ Name: "{autodesktop}\Eazy Compare"; Filename: "{app}\EazyCompare.exe"; Tasks: de
 
 [Run]
 Filename: "{app}\EazyCompare.exe"; Description: "{cm:LaunchProgram,Eazy Compare}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// A loaded DLL cannot be replaced or deleted, but it can be moved. The old menu goes to the folder for temporary files.
+procedure MoveMenuAway;
+var
+  Menu: String;
+begin
+  Menu := ExpandConstant('{app}\EazyCompareMenu.dll');
+  if FileExists(Menu) and not DeleteFile(Menu) then
+    if not RenameFile(Menu, GenerateUniqueName(ExpandConstant('{%TEMP}'), '.eazymenu')) then
+      RenameFile(Menu, GenerateUniqueName(ExpandConstant('{app}'), '.old'));
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssInstall then
+    MoveMenuAway;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    MoveMenuAway;
+end;

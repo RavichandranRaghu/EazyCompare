@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MruHelper.cpp
  *
  * @brief Implementation of MRU (Most Recently Used) helper functions
@@ -145,7 +145,7 @@ namespace MruHelper
 			if (nTab2 == String::npos || nTab2 + 1 >= value.length())
 				continue;
 			list.push_back({ tc::tcstoll(value.c_str(), nullptr, 10), name,
-				{ value.substr(nTab1 + 1, nTab2 - nTab1 - 1), value.substr(nTab2 + 1) } });
+				{ value.substr(nTab1 + 1, nTab2 - nTab1 - 1), value.substr(nTab2 + 1), tc::tcstoll(value.c_str(), nullptr, 10) } });
 		}
 		std::sort(list.begin(), list.end(), [](const StoredRecentCompare& a, const StoredRecentCompare& b)
 			{ return a.time != b.time ? a.time > b.time : a.valueName < b.valueName; });
@@ -168,25 +168,27 @@ namespace MruHelper
 			}
 			return list;
 		}
+		// The jump list does not tell when a comparison was opened
+		const auto stored = LoadRecentCompares();
 		for (const auto& doc : JumpList::GetRecentDocs(nMaxItems))
-			list.push_back({ doc.title, doc.params });
+		{
+			const auto it = std::find_if(stored.begin(), stored.end(), [&](const auto& entry) { return strutils::trim_ws(entry.item.params) == strutils::trim_ws(doc.params); });
+			list.push_back({ doc.title, doc.params, it != stored.end() ? it->time : 0 });
+		}
 		return list;
 	}
 
 	/**
 	 * @brief Add a comparison to WinMerge's own recent comparison list, or move it to the top when it is already there,
 	 * then remove the entries beyond nMaxItems (the oldest ones).
-	 * Nothing is stored where Windows keeps the jump list history, which already has the comparison.
+	 * Where Windows keeps the jump list history, the comparison is added there too.
 	 */
 	void AddRecentCompare(const RecentCompare& item, unsigned nMaxItems)
 	{
 		if (item.params.empty())
 			return;
 		if (JumpList::IsRecentDocsTrackingEnabled())
-		{
 			JumpList::AddToRecentDocs(_T(""), item.params, item.title, item.params, _T(""), 0);
-			return;
-		}
 		FILETIME ft;
 		GetSystemTimeAsFileTime(&ft);
 		const long long time = (static_cast<long long>(ft.dwHighDateTime) << 32) | ft.dwLowDateTime;

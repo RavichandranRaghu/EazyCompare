@@ -4148,7 +4148,7 @@ msgstr "二路/三路合并使用合并结果窗格(&U)"
 #. IDD_PROPPAGE_MESSAGEBOXES, IDC_STATIC
 #: Merge.rc:2776
 msgid "Some messages can be hidden by the user. Press Reset to make all messages visible again."
-msgstr "WinMerge 允许隐藏一些常见的提示框。点“重置”按钮可以恢复显示隐藏的消息框。"
+msgstr "Eazy Compare 允许隐藏一些常见的提示框。点“重置”按钮可以恢复显示隐藏的消息框。"
 
 #. IDD_SELECT_FILES_OR_FOLDERS, IDC_RESET
 #: Merge.rc:2777 Merge.rc:3520
@@ -5476,16 +5476,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge File Compare"
+"EazyCompare.FileCompare\n"
+"Eazy Compare File Compare"
 msgstr ""
 "\n"
 "FileCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FileCompare\n"
-"WinMerge 文件比较"
+"EazyCompare.FileCompare\n"
+"Eazy Compare 文件比较"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
@@ -5495,16 +5495,16 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge Folder Compare"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare Folder Compare"
 msgstr ""
 "\n"
 "FolderCompare\n"
 "\n"
 "\n"
 "\n"
-"WinMerge.FolderCompare\n"
-"WinMerge 文件夹比较"
+"EazyCompare.FolderCompare\n"
+"Eazy Compare 文件夹比较"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5666,7 +5666,7 @@ msgstr "所有提示信息已经重设为显示。"
 #, c-format
 msgid "Tab size value is out of range. Please use 1 - %1."
 msgstr ""
-"制表符宽度超出 WinMerge 的允许范围。\n"
+"制表符宽度超出 Eazy Compare 的允许范围。\n"
 "\n"
 "请使用 1 - %1 之间的值。"
 
@@ -5830,12 +5830,12 @@ msgstr "过滤器文件 (*.flt)|*.flt|所有文件 (*.*)|*.*||"
 msgid ""
 "Cannot find filter template!\n"
 "\n"
-"Copy %1 to WinMerge/Filters Folder:\n"
+"Copy %1 to EazyCompare/Filters Folder:\n"
 "%2."
 msgstr ""
 "无法找到文件过滤器模板！\n"
 "\n"
-"请将文件 %1 复制到 WinMerge/Filters 文件夹下。"
+"请将文件 %1 复制到 EazyCompare/Filters 文件夹下。"
 
 #: Merge.rc:4807
 #, c-format
@@ -6361,7 +6361,7 @@ msgid ""
 "\n"
 "Reload?"
 msgstr ""
-"在 WinMerge 上次扫描后，其他应用程序更新了下述文件：\n"
+"在 Eazy Compare 上次扫描后，其他应用程序更新了下述文件：\n"
 "%1\n"
 "\n"
 "是否重新加载该文件？"
@@ -7469,7 +7469,7 @@ msgstr "中间文件的字符编码。"
 #. IDS_COLDESC_NIDIFFS
 #: Merge.rc:5297
 msgid "Number of ignored differences in file. Ignored and cannot be merged."
-msgstr "文件中已忽略的差异数。这些差异已被 WinMerge 忽略，无法合并它们。"
+msgstr "文件中已忽略的差异数。这些差异已被 Eazy Compare 忽略，无法合并它们。"
 
 #. IDS_COLDESC_NSDIFFS
 #: Merge.rc:5298
@@ -10085,7 +10085,7 @@ msgstr ""
 "参数：cliphcat 的命令行选项。"
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
 msgstr "CompareMSExcelFiles 插件选项"
 
 #: Strings.rc:214
@@ -10165,7 +10165,7 @@ msgid "Compare VBA macros"
 msgstr "比较 VBA 宏"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
 msgstr "CompareMSWordFiles 插件选项"
 
 #: Strings.rc:238
@@ -10187,7 +10187,7 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "以 HTML 文件形式比较文档（非常慢）"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
 msgstr "CompareMSPowerPointFiles 插件选项"
 
 #: Strings.rc:255
@@ -10204,7 +10204,7 @@ msgid "Compare texts in notes page"
 msgstr "比较备注页的文本"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
 msgstr "CompareMSVisioFiles 插件选项"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
@@ -10218,7 +10218,7 @@ msgid "Compare pages as image (very slow)"
 msgstr "以图像形式比较页面（非常慢）"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
 msgstr "PrediffLineFilter 插件选项"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
@@ -10296,7 +10296,7 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "不需要为包含了绝对路径的 补丁文件指定 '-p0' 命令行选项"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
+msgid "AI.sct Eazy Compare Plugin Options"
 msgstr "AI 插件选项"
 
 #: Strings.rc:324

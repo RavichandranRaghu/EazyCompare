@@ -25,9 +25,10 @@ Open **Developer PowerShell for VS 2022** in the source folder and run:
 
 ```bat
 msbuild WinMerge.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m
+msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /p:Configuration=Release /p:Platform=x64
 ```
 
-The program is `Build\x64\Release\EazyCompare.exe`.
+The program is `Build\x64\Release\EazyCompare.exe`. The second command builds the right-click menu for File Explorer, `ShellExtensionx64.dll`; the installer and ZIP contain it as `EazyCompareMenu.dll`.
 
 If a color theme was changed, copy the `ColorSchemes` folder to `Build\x64\Release\` again.
 

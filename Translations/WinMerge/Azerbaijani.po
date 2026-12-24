@@ -5421,13 +5421,13 @@ msgstr "\nYenidən et (Ctrl+Y)"
 
 #. IDR_MERGEDOCTYPE
 #: Merge.rc:4623
-msgid "\nFileCompare\n\n\n\nWinMerge.FileCompare\nWinMerge File Compare"
-msgstr "\nFayl müqayisəsi\n\n\n\nWinMerge.FileCompare\nWinMerge fayl müqayisəsi"
+msgid "\nFileCompare\n\n\n\nEazyCompare.FileCompare\nEazy Compare File Compare"
+msgstr "\nFayl müqayisəsi\n\n\n\nEazyCompare.FileCompare\nEazy Compare fayl müqayisəsi"
 
 #. IDR_DIRDOCTYPE
 #: Merge.rc:4624
-msgid "\nFolderCompare\n\n\n\nWinMerge.FolderCompare\nWinMerge Folder Compare"
-msgstr "\nQovluq müqayisəsi\n\n\n\nWinMerge.FolderCompare\nWinMerge qovluq müqayisəsi"
+msgid "\nFolderCompare\n\n\n\nEazyCompare.FolderCompare\nEazy Compare Folder Compare"
+msgstr "\nQovluq müqayisəsi\n\n\n\nEazyCompare.FolderCompare\nEazy Compare qovluq müqayisəsi"
 
 #. IDS_SPLASH_GPLTEXT
 #: Merge.rc:4630
@@ -5747,8 +5747,8 @@ msgstr "Fayl süzgəcləri (*.flt)|*.flt|Bütün fayllar (*.*)|*.*||"
 
 #: Merge.rc:4805
 #, c-format
-msgid "Cannot find filter template!\n\nCopy %1 to WinMerge/Filters Folder:\n%2."
-msgstr "Süzgəc şablonu tapılmadı!\n\n%1 faylını WinMerge/Filters qovluğuna köçürün:\n%2."
+msgid "Cannot find filter template!\n\nCopy %1 to EazyCompare/Filters Folder:\n%2."
+msgstr "Süzgəc şablonu tapılmadı!\n\n%1 faylını EazyCompare/Filters qovluğuna köçürün:\n%2."
 
 #: Merge.rc:4807
 #, c-format
@@ -9371,8 +9371,8 @@ msgid "Clipboard URL Scheme Handler (cliphcat).\r\nArguments: cliphcat command l
 msgstr "Mübadilə buferi URL sxemi emalçısı (cliphcat).\r\nArqumentlər: cliphcat əmr sətri seçimləri."
 
 #: Strings.rc:212
-msgid "CompareMSExcelFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSExcelFiles.sct WinMerge qoşmasının seçimləri"
+msgid "CompareMSExcelFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSExcelFiles.sct Eazy Compare qoşmasının seçimləri"
 
 #: Strings.rc:214
 msgid "Extract workbook data to multiple files"
@@ -9447,8 +9447,8 @@ msgid "Compare VBA macros"
 msgstr "VBA makroslarını müqayisə et"
 
 #: Strings.rc:236
-msgid "CompareMSWordFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSWordFiles.sct WinMerge qoşmasının seçimləri"
+msgid "CompareMSWordFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSWordFiles.sct Eazy Compare qoşmasının seçimləri"
 
 #: Strings.rc:238
 msgid "Extract document data to multiple files"
@@ -9469,8 +9469,8 @@ msgid "Compare documents as HTML file (very slow)"
 msgstr "Sənədləri HTML faylı kimi müqayisə et (çox yavaş)"
 
 #: Strings.rc:253
-msgid "CompareMSPowerPointFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSPowerPointFiles.sct WinMerge qoşmasının seçimləri"
+msgid "CompareMSPowerPointFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSPowerPointFiles.sct Eazy Compare qoşmasının seçimləri"
 
 #: Strings.rc:255
 msgid "Extract slide data to multiple files"
@@ -9486,8 +9486,8 @@ msgid "Compare texts in notes page"
 msgstr "Qeyd səhifəsindəki mətnləri müqayisə et"
 
 #: Strings.rc:273
-msgid "CompareMSVisioFiles.sct WinMerge Plugin Options"
-msgstr "CompareMSVisioFiles.sct WinMerge qoşmasının seçimləri"
+msgid "CompareMSVisioFiles.sct Eazy Compare Plugin Options"
+msgstr "CompareMSVisioFiles.sct Eazy Compare qoşmasının seçimləri"
 
 #. IDS_PLUGIN_COMPAREMSVISIOFILES_STR2
 #: Strings.rc:274
@@ -9500,8 +9500,8 @@ msgid "Compare pages as image (very slow)"
 msgstr "Səhifələri şəkil kimi müqayisə et (çox yavaş)"
 
 #: Strings.rc:285
-msgid "PrediffLineFilter.sct WinMerge Plugin Options"
-msgstr "PrediffLineFilter.sct WinMerge qoşmasının seçimləri"
+msgid "PrediffLineFilter.sct Eazy Compare Plugin Options"
+msgstr "PrediffLineFilter.sct Eazy Compare qoşmasının seçimləri"
 
 #. IDS_PLUGIN_PREDIFFLINEFILTER_STR3
 #: Strings.rc:287
@@ -9574,8 +9574,8 @@ msgid "Do not use '-p0' for patch files with absolute paths"
 msgstr "Mütləq yolları olan yamaq faylları üçün '-p0' istifadə etməyin"
 
 #: Strings.rc:322
-msgid "AI.sct WinMerge Plugin Options"
-msgstr "AI.sct WinMerge qoşmasının seçimləri"
+msgid "AI.sct Eazy Compare Plugin Options"
+msgstr "AI.sct Eazy Compare qoşmasının seçimləri"
 
 #: Strings.rc:324
 msgid "Enter prompt"

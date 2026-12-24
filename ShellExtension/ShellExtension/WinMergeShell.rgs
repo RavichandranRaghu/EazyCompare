@@ -1,26 +1,26 @@
 HKCR
 {
-	ShellExtension.WinMergeShell.1 = s 'WinMergeShell Class'
+	EazyCompare.ExplorerMenu.1 = s 'Eazy Compare menu'
 	{
-		CLSID = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+		CLSID = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 	}
-	ShellExtension.WinMergeShell = s 'WinMergeShell Class'
+	EazyCompare.ExplorerMenu = s 'Eazy Compare menu'
 	{
-		CLSID = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
-		CurVer = s 'ShellExtension.WinMergeShell.1'
+		CLSID = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
+		CurVer = s 'EazyCompare.ExplorerMenu.1'
 	}
 	NoRemove CLSID
 	{
-		ForceRemove {4E716236-AA30-4C65-B225-D68BBA81E9C2} = s 'WinMergeShell Class'
+		ForceRemove {8C36846B-208A-406E-8BCE-F2C939884AB9} = s 'Eazy Compare menu'
 		{
-			ProgID = s 'ShellExtension.WinMergeShell.1'
-			VersionIndependentProgID = s 'ShellExtension.WinMergeShell'
+			ProgID = s 'EazyCompare.ExplorerMenu.1'
+			VersionIndependentProgID = s 'EazyCompare.ExplorerMenu'
 			ForceRemove 'Programmable'
 			InprocServer32 = s '%MODULE%'
 			{
 				val ThreadingModel = s 'Apartment'
 			}
-			'TypeLib' = s '{06029E17-28B5-456A-B866-4E79D98612FD}'
+			'TypeLib' = s '{797B68C7-C619-48EF-AB99-B4A6C454AD2E}'
 		}
 	}
 	NoRemove *
@@ -29,7 +29,7 @@ HKCR
 		{
 			NoRemove ContextMenuHandlers
 			{
-				ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+				ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 			}
 		}
 	}
@@ -40,11 +40,11 @@ HKCR
 		{
 			NoRemove ContextMenuHandlers
 			{
-				ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+				ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 			}
 			NoRemove DragDropHandlers
 			{
-				ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+				ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 			}
 		}
 	}
@@ -57,11 +57,11 @@ HKCR
 			{
 				NoRemove ContextMenuHandlers
 				{
-					ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+					ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 				}
 				NoRemove DragDropHandlers
 				{
-					ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+					ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 				}
 			}
 		}
@@ -73,11 +73,11 @@ HKCR
 		{
 			NoRemove ContextMenuHandlers
 			{
-				ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+				ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 			}
 			NoRemove DragDropHandlers
 			{
-				ForceRemove WinMerge = s '{4E716236-AA30-4C65-B225-D68BBA81E9C2}'
+				ForceRemove EazyCompare = s '{8C36846B-208A-406E-8BCE-F2C939884AB9}'
 			}
 		}
 	}
