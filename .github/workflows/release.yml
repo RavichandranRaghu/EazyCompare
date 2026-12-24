@@ -1,10 +1,10 @@
-# Pushing a tag such as v2.16.60.2 builds, tests and packages that version, then makes a DRAFT release.
+# Pushing a tag such as eazy-2.16.60.2 builds, tests and packages that version, then makes a DRAFT release.
 # Nobody else sees the draft until the maintainer publishes it on GitHub.
 name: Release
 
 on:
   push:
-    tags: [ 'v*' ]
+    tags: [ 'eazy-*' ]
 
 permissions:
   contents: read
@@ -29,4 +29,4 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
         TAG: ${{ github.ref_name }}
-      run: gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare ${TAG#v}" --generate-notes
+      run: gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare ${TAG#eazy-}" --generate-notes
