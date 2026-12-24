@@ -1,40 +1,43 @@
-name: CodeQL Analysis
+name: Security scan
 
 on:
   workflow_dispatch:
   pull_request:
+    branches: [ main ]
+    paths: [ 'Src/**', 'Externals/**', '.github/workflows/codeql-analysis.yml' ]
+  schedule:
+    - cron: '20 3 1 * *'
+
+permissions:
+  contents: read
+  security-events: write
 
 jobs:
   analyze:
     name: Analyze
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Configure Git for long paths
         run: git config --global core.longpaths true
 
-      - name: Checkout repository
-        id: checkout_repo
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: 'recursive'
 
-      - name: Initialize CodeQL
-        id: init_codeql
-        uses: github/codeql-action/init@v4
+      - uses: microsoft/setup-msbuild@v3
+
+      - name: Get helper programs
+        run: .\DownloadDeps.cmd
+
+      - uses: github/codeql-action/init@v4
         with:
           languages: cpp
-          queries: security-and-quality
+          build-mode: manual
           config-file: ./.github/codeql/codeql-config.yml
 
-      - name: Build project
-        id: build_project
-        shell: pwsh
+      - name: Build
         run: |
-          .\DownloadDeps.cmd
-          .\BuildAll.cmd x64 -ci
+          $env:PATH = "$PWD;$env:PATH"
+          msbuild WinMerge.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
 
-      - name: Perform CodeQL Analysis
-        id: analyze_codeql
-        uses: github/codeql-action/analyze@v4
-
-# Built with ❤ by [Pipeline Foundation](https://pipeline.foundation)
+      - uses: github/codeql-action/analyze@v4

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/RavichandranRaghu/EazyCompare/security/advisories/new
+    about: Privately. Please do not open a public issue.
+  - name: User guide
+    url: https://github.com/RavichandranRaghu/EazyCompare/blob/main/Docs/USER-GUIDE.md
+    about: The answer may already be here.

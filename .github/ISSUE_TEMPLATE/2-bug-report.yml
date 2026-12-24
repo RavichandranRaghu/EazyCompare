@@ -37,19 +37,18 @@ body:
     id: version
     attributes:
       label: Eazy Compare version
-      placeholder: "e.g. 2.16.54 or 2.16.55.0 (2026.03)"
+      placeholder: "Help > About, for example 2.16.60.2"
     validations:
       required: true
 
   - type: dropdown
     id: platform
     attributes:
-      label: Platform
+      label: Windows version
       options:
-        - Windows x64
-        - Windows x86
-        - Windows ARM64
-        - Other / Unknown
+        - Windows 11
+        - Windows 10
+        - Other
     validations:
       required: false
 

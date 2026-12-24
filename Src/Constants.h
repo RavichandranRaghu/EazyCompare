@@ -9,7 +9,7 @@
 #include "utils/ctchar.h"
 
 /** @brief URL for hyperlink in About-dialog. */
-inline const tchar_t WinMergeURL[] = _T("https://github.com/RavichandranRaghu/winmerge");
+inline const tchar_t WinMergeURL[] = _T("https://github.com/RavichandranRaghu/EazyCompare");
 
 /**
  * @brief URL to help index in internet.

@@ -21,7 +21,9 @@ foreach ($folder in 'Commands', 'Filters', 'Languages', 'LogoImages', 'Merge7z',
 }
 Copy-Item "$root\ColorSchemes" $package -Recurse
 Get-ChildItem $package -Recurse -Include *.pdb, *.map, *.lib, *.exp | Remove-Item
-Copy-Item "$root\LICENSE.md", "$root\ATTRIBUTION.md", "$root\README.md" $package
+Copy-Item ('LICENSE', 'NOTICE', 'ATTRIBUTION', 'README', 'CONTRIBUTING', 'CODE_OF_CONDUCT', 'SECURITY', 'SUPPORT', 'ROADMAP' | ForEach-Object { "$root\$_.md" }) $package
+# GNU patch is distributed under the GPL v3, which must go with it
+Copy-Item "$root\Externals\patch\src\COPYING" "$package\Commands\msys2\COPYING-patch.txt"
 New-Item -ItemType Directory "$package\Docs\Images", "$package\Docs\Users" | Out-Null
 Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILDING.md", "$root\Docs\WinMerge-README.md" "$package\Docs"
 Copy-Item "$root\Docs\Images\*" "$package\Docs\Images"

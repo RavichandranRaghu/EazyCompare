@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  OptionsDirColors.cpp
  *
  * @brief Implementation for OptionsDirColors class.

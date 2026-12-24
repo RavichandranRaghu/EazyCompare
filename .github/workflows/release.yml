@@ -1,0 +1,32 @@
+# Pushing a tag such as v2.16.60.2 builds, tests and packages that version, then makes a DRAFT release.
+# Nobody else sees the draft until the maintainer publishes it on GitHub.
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/main.yml
+
+  draft:
+    name: Make the draft release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: EazyCompare-x64
+        path: packages
+    - name: Create the draft
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        TAG: ${{ github.ref_name }}
+      run: gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare ${TAG#v}" --generate-notes
