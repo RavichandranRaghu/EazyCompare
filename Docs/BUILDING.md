@@ -76,6 +76,7 @@ The files are written to `Build\EazyCompare`.
 ## Make a release (maintainer)
 
 1. Check that the newest build on `main` passed.
-2. Push a version tag that starts with `eazy-`, for example `git tag eazy-2.16.60.2` and then `git push origin eazy-2.16.60.2`. Tags that start with `v` belong to WinMerge.
-3. GitHub builds and tests it again and makes a **draft** release with the installer, the ZIP and `SHA256.txt`.
-4. Try the installer, edit the notes, then publish the draft on the Releases page.
+2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Set it in `Version.h` and `SetVersion.cmd`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
+3. Push a tag with the same number, for example `git tag eazy-v1.0.0` and then `git push origin eazy-v1.0.0`. Tags without `eazy-` belong to WinMerge.
+4. GitHub builds and tests it again and makes a **draft** release with the installer, the ZIP and `SHA256.txt`.
+5. Try the installer, edit the notes, then publish the draft on the Releases page.

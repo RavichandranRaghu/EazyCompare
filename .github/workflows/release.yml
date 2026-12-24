@@ -1,10 +1,10 @@
-# Pushing a tag such as eazy-2.16.60.2 builds, tests and packages that version, then makes a DRAFT release.
+# Pushing a tag such as eazy-v1.0.0 builds, tests and packages that version, then makes a DRAFT release.
 # Nobody else sees the draft until the maintainer publishes it on GitHub.
 name: Release
 
 on:
   push:
-    tags: [ 'eazy-*' ]
+    tags: [ 'eazy-v*' ]
 
 permissions:
   contents: read
@@ -29,4 +29,11 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
         TAG: ${{ github.ref_name }}
-      run: gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare ${TAG#eazy-}" --generate-notes
+      run: |
+        version="${TAG#eazy-v}"
+        if [ ! -f "packages/EazyCompare-$version-x64-Setup.exe" ]; then
+          echo "::error::The tag $TAG does not match the version in Version.h"
+          ls packages
+          exit 1
+        fi
+        gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare $version" --generate-notes
