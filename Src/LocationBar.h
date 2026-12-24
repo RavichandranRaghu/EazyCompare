@@ -35,7 +35,9 @@ public:
 	/** @brief Use the bar as a narrow strip without a caption. */
 	void SetStrip();
 	virtual bool HasGripper() const override { return !m_bStrip && TViewBarBase::HasGripper(); }
+	virtual void LoadState(LPCTSTR lpszProfileName) override;
 protected:
+	virtual void NcCalcClient(LPRECT pRc, UINT nDockBarID) override;
 // Overrides
 	// ClassWizard generated virtual function overrides
 	//{{AFX_VIRTUAL(CLocationBar)

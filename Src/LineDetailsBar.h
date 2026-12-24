@@ -75,6 +75,7 @@ private:
 	CMergeDoc* m_pDoc = nullptr;
 	std::vector<Row> m_rows;
 	int m_nLine = -1;
+	uint64_t m_nState = 0; /**< Changes with the text of the files */
 	int m_nActivePane = 0;
 	int m_nCursorChar = 0;
 	int m_nTabSize = 4;

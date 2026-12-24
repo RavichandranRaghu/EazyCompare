@@ -12,6 +12,7 @@
 #include "EazyIcons.h"
 #include "MainFrm.h"
 #include "Merge.h"
+#include "MergeCmdLineInfo.h"
 #include "OptionsDef.h"
 #include "OptionsMgr.h"
 #include "cecolor.h"
@@ -86,9 +87,15 @@ BEGIN_MESSAGE_MAP(CHomeFrame, CMergeFrameCommon)
 	ON_WM_MDIACTIVATE()
 	ON_WM_CONTEXTMENU()
 	ON_WM_TIMER()
+	ON_WM_VSCROLL()
+	ON_WM_MOUSEWHEEL()
 	ON_CONTROL_RANGE(BN_CLICKED, HOME_TILE, HOME_TILE + 8, OnTile)
+	ON_CONTROL_RANGE(BN_SETFOCUS, HOME_TILE, HOME_TILE + 8, OnTileFocus)
 	ON_EN_CHANGE(HOME_FILTER, OnFilterChanged)
+	ON_EN_SETFOCUS(HOME_FILTER, OnFilterFocus)
 	ON_NOTIFY(LVN_ITEMACTIVATE, HOME_LIST, OnListActivate)
+	ON_NOTIFY(LVN_GETEMPTYMARKUP, HOME_LIST, OnGetEmptyMarkup)
+	ON_NOTIFY(NM_SETFOCUS, HOME_LIST, OnListFocus)
 END_MESSAGE_MAP()
 
 static std::vector<CHomeFrame*> GetHomeFrames(CWnd* pMainFrame)
@@ -147,7 +154,7 @@ bool CHomeFrame::CreateControls()
 	const CRect rc(0, 0, 10, 10);
 	for (int i = 0; i < static_cast<int>(std::size(m_tiles)); ++i)
 	{
-		if (!m_tiles[i].Create(GetTileText(i).c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW, rc, this, HOME_TILE + i))
+		if (!m_tiles[i].Create(GetTileText(i).c_str(), WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW | BS_NOTIFY, rc, this, HOME_TILE + i))
 			return false;
 		m_tiles[i].SetFont(&m_font);
 	}
@@ -181,6 +188,7 @@ void CHomeFrame::UpdateColors()
 	m_smallIcons.Attach(smallIcons.Detach());
 	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
 	SetWindowTheme(m_list.m_hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr);
+	SetWindowTheme(m_hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr); // scroll bar
 	m_list.SetBkColor(GetSysColor(COLOR_WINDOW));
 	m_list.SetTextBkColor(GetSysColor(COLOR_WINDOW));
 	m_list.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
@@ -209,12 +217,18 @@ void CHomeFrame::FillList()
 	auto matches = [&](const String& name, const String& location) {
 		return search.empty() || strutils::makelower(name).find(search) != String::npos || strutils::makelower(location).find(search) != String::npos;
 	};
+	enum { GroupPinned, GroupSessions, GroupWorkspaces, GroupRecent, GroupCount };
+	UINT collapsed[GroupCount]{};
+	for (int i = 0; i < GroupCount; ++i)
+		collapsed[i] = static_cast<UINT>(m_list.SendMessage(LVM_GETGROUPSTATE, i, LVGS_COLLAPSED)) & LVGS_COLLAPSED;
+	const int nSelected = GetSelectedItem();
+	const String selected = nSelected >= 0 ? m_rows[m_list.GetItemData(nSelected)].key : String();
+	int nSelect = -1;
 	m_list.SetRedraw(FALSE);
 	m_list.DeleteAllItems();
 	m_list.RemoveAllGroups();
 	m_rows.clear();
 	m_list.EnableGroupView(TRUE);
-	enum { GroupPinned, GroupSessions, GroupWorkspaces, GroupRecent, GroupCount };
 	const String titles[GroupCount] = { _("Pinned"), _("Saved Sessions"), _("Workspaces"), _("Recent") };
 	bool used[GroupCount]{};
 	auto add = [&](int nGroup, int icon, const String& name, const String& location, const String& time, Row row) {
@@ -224,7 +238,8 @@ void CHomeFrame::FillList()
 			LVGROUP group{ sizeof group, LVGF_HEADER | LVGF_GROUPID | LVGF_STATE };
 			group.pszHeader = const_cast<LPWSTR>(titles[nGroup].c_str());
 			group.iGroupId = nGroup;
-			group.state = group.stateMask = LVGS_COLLAPSIBLE;
+			group.stateMask = LVGS_COLLAPSIBLE | LVGS_COLLAPSED;
+			group.state = LVGS_COLLAPSIBLE | collapsed[nGroup];
 			m_list.InsertGroup(nGroup, &group);
 		}
 		LVITEM item{};
@@ -237,6 +252,8 @@ void CHomeFrame::FillList()
 		const int nItem = m_list.InsertItem(&item);
 		m_list.SetItemText(nItem, 1, location.c_str());
 		m_list.SetItemText(nItem, 2, time.c_str());
+		if (!selected.empty() && row.key == selected)
+			nSelect = nItem;
 		m_rows.push_back(row);
 	};
 	for (const bool bPinned : { true, false })
@@ -249,21 +266,22 @@ void CHomeFrame::FillList()
 			const bool bWorkspace = entry.kind == SessionStore::Kind::Workspace;
 			add(bPinned ? GroupPinned : bWorkspace ? GroupWorkspaces : GroupSessions,
 				entry.bLocked ? EazyIcons::Lock : bWorkspace ? EazyIcons::Workspace : entry.bFolder ? EazyIcons::TypeFolder : EazyIcons::TypeText,
-				entry.name, entry.location, FormatTime(entry.time), Row{ i, -1 });
+				entry.name, entry.location, FormatTime(entry.time), Row{ i, -1, entry.path });
 		}
 	}
 	for (int i = 0; i < static_cast<int>(m_recent.size()); ++i)
 	{
 		if (matches(m_recent[i].title, m_recent[i].params))
 		{
-			// Show the paths without the quotes of the command line
-			String location = m_recent[i].params;
-			strutils::replace(location, _T("\" \""), _T("  |  "));
-			strutils::replace(location, _T("\""), _T(""));
-			const String name = strutils::trim_ws(m_recent[i].title);
-			const bool bFolder = name.find('.') == String::npos;
-			add(GroupRecent, bFolder ? EazyIcons::TypeFolder : EazyIcons::TypeText, m_recent[i].title, location, _T(""), Row{ -1, i });
+			bool bFolder = false;
+			const String location = MruHelper::GetLocation(m_recent[i].params, bFolder);
+			add(GroupRecent, bFolder ? EazyIcons::TypeFolder : EazyIcons::TypeText, m_recent[i].title, location, _T(""), Row{ -1, i, m_recent[i].params });
 		}
+	}
+	if (nSelect >= 0)
+	{
+		m_list.SetItemState(nSelect, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
+		m_list.EnsureVisible(nSelect, FALSE);
 	}
 	m_list.SetRedraw(TRUE);
 	m_list.Invalidate();
@@ -271,27 +289,86 @@ void CHomeFrame::FillList()
 
 void CHomeFrame::Layout()
 {
-	if (m_list.m_hWnd == nullptr)
+	if (m_list.m_hWnd == nullptr || m_bInLayout || IsIconic())
 		return;
+	m_bInLayout = true;
 	CRect rc;
-	GetClientRect(&rc);
 	const int margin = Scale(24), gap = Scale(8);
 	const int tileWidth = Scale(132), tileHeight = Scale(78);
-	const int width = (std::max)(static_cast<int>(rc.Width()) - 2 * margin, tileWidth);
-	const int columns = std::clamp((width + gap) / (tileWidth + gap), 1, static_cast<int>(std::size(m_tiles)));
-	const int top = Scale(48);
+	const int minListHeight = Scale(160);
+	int width = 0, columns = 1;
+	// The scroll bar changes the width, so the second pass uses the final width
+	for (int pass = 0; pass < 2; ++pass)
+	{
+		GetClientRect(&rc);
+		width = (std::max)(static_cast<int>(rc.Width()) - 2 * margin, tileWidth);
+		columns = std::clamp((width + gap) / (tileWidth + gap), 1, static_cast<int>(std::size(m_tiles)));
+		const int rows = (static_cast<int>(std::size(m_tiles)) + columns - 1) / columns;
+		m_yListTitle = Scale(48) + rows * (tileHeight + gap) + Scale(12);
+		SCROLLINFO si{ sizeof si, SIF_RANGE | SIF_PAGE | SIF_POS };
+		si.nMax = m_yListTitle + Scale(34) + minListHeight + Scale(16) - 1;
+		si.nPage = static_cast<UINT>(rc.Height());
+		si.nPos = m_yScroll;
+		SetScrollInfo(SB_VERT, &si);
+	}
+	m_yScroll = GetScrollPos(SB_VERT);
+	const int top = Scale(48) - m_yScroll;
 	for (int i = 0; i < static_cast<int>(std::size(m_tiles)); ++i)
 		m_tiles[i].MoveWindow(margin + (i % columns) * (tileWidth + gap), top + (i / columns) * (tileHeight + gap), tileWidth, tileHeight);
-	const int rows = (static_cast<int>(std::size(m_tiles)) + columns - 1) / columns;
-	m_yListTitle = top + rows * (tileHeight + gap) + Scale(12);
 	const int filterWidth = (std::min)(Scale(260), width / 2);
-	m_filter.MoveWindow(margin + width - filterWidth, m_yListTitle, filterWidth, Scale(24));
-	const int yList = m_yListTitle + Scale(34);
-	m_list.MoveWindow(margin, yList, width, (std::max)(static_cast<int>(rc.bottom) - yList - Scale(16), Scale(60)));
+	m_filter.MoveWindow(margin + width - filterWidth, m_yListTitle - m_yScroll, filterWidth, Scale(24));
+	const int yList = m_yListTitle + Scale(34) - m_yScroll;
+	m_list.MoveWindow(margin, yList, width, (std::max)(static_cast<int>(rc.bottom) - yList - Scale(16), minListHeight));
 	m_list.SetColumnWidth(0, (std::max)(width / 4, Scale(160)));
 	m_list.SetColumnWidth(2, Scale(140));
 	m_list.SetColumnWidth(1, (std::max)(width - m_list.GetColumnWidth(0) - Scale(140) - GetSystemMetrics(SM_CXVSCROLL) - Scale(4), Scale(120)));
 	Invalidate();
+	m_bInLayout = false;
+}
+
+void CHomeFrame::ScrollTo(int y)
+{
+	if ((GetStyle() & WS_VSCROLL) == 0)
+		return;
+	m_yScroll = y;
+	Layout();
+}
+
+/** @brief Set the focus to a control and scroll to it. */
+void CHomeFrame::FocusControl(CWnd* pWnd)
+{
+	pWnd->SetFocus();
+	CRect rc, rcClient;
+	GetClientRect(&rcClient);
+	pWnd->GetWindowRect(&rc);
+	ScreenToClient(&rc);
+	if (rc.top < 0)
+		ScrollTo(m_yScroll + rc.top - Scale(8));
+	else if (rc.bottom > rcClient.bottom)
+		ScrollTo(m_yScroll + static_cast<int>((std::min)(rc.bottom - rcClient.bottom, rc.top)) + Scale(8));
+}
+
+void CHomeFrame::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+{
+	CRect rc;
+	GetClientRect(&rc);
+	switch (nSBCode)
+	{
+	case SB_LINEUP: ScrollTo(m_yScroll - Scale(32)); break;
+	case SB_LINEDOWN: ScrollTo(m_yScroll + Scale(32)); break;
+	case SB_PAGEUP: ScrollTo(m_yScroll - rc.Height()); break;
+	case SB_PAGEDOWN: ScrollTo(m_yScroll + rc.Height()); break;
+	case SB_TOP: ScrollTo(0); break;
+	case SB_BOTTOM: ScrollTo(GetScrollLimit(SB_VERT)); break;
+	case SB_THUMBTRACK:
+	case SB_THUMBPOSITION: ScrollTo(static_cast<int>(nPos)); break;
+	}
+}
+
+BOOL CHomeFrame::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
+{
+	ScrollTo(m_yScroll - MulDiv(zDelta, Scale(96), WHEEL_DELTA));
+	return TRUE;
 }
 
 void CHomeFrame::OnSize(UINT nType, int cx, int cy)
@@ -315,8 +392,8 @@ void CHomeFrame::OnPaint()
 	dc.SetBkMode(TRANSPARENT);
 	dc.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
 	const String titleNew = _("New Comparison"), titleOpen = _("Open");
-	dc.TextOut(Scale(24), Scale(14), titleNew.c_str(), static_cast<int>(titleNew.length()));
-	dc.TextOut(Scale(24), m_yListTitle, titleOpen.c_str(), static_cast<int>(titleOpen.length()));
+	dc.TextOut(Scale(24), Scale(14) - m_yScroll, titleNew.c_str(), static_cast<int>(titleNew.length()));
+	dc.TextOut(Scale(24), m_yListTitle - m_yScroll, titleOpen.c_str(), static_cast<int>(titleOpen.length()));
 	dc.SelectObject(pOldFont);
 }
 
@@ -377,8 +454,26 @@ void CHomeFrame::OnTimer(UINT_PTR nIDEvent)
 
 void CHomeFrame::OnSetFocus(CWnd* pOldWnd)
 {
-	if (m_list.m_hWnd != nullptr)
-		m_tiles[0].SetFocus();
+	if (m_list.m_hWnd == nullptr)
+		return;
+	CWnd* pLast = m_nFocusID != 0 ? GetDlgItem(m_nFocusID) : nullptr;
+	FocusControl(pLast != nullptr ? pLast : &m_tiles[0]);
+}
+
+void CHomeFrame::OnTileFocus(UINT nID)
+{
+	m_nFocusID = nID;
+}
+
+void CHomeFrame::OnFilterFocus()
+{
+	m_nFocusID = HOME_FILTER;
+}
+
+void CHomeFrame::OnListFocus(NMHDR* pNMHDR, LRESULT* pResult)
+{
+	*pResult = 0;
+	m_nFocusID = HOME_LIST;
 }
 
 void CHomeFrame::OnTile(UINT nID)
@@ -391,27 +486,29 @@ void CHomeFrame::OnFilterChanged()
 	FillList();
 }
 
-void CHomeFrame::OpenRow(int nItem)
+/** @brief Open a session or a recent comparison. The row is a copy, because the list can be read again meanwhile. */
+void CHomeFrame::OpenRow(Row row)
 {
-	if (nItem < 0)
-		return;
-	const Row row = m_rows[m_list.GetItemData(nItem)];
 	if (row.entry >= 0)
-	{
-		const String path = m_entries[row.entry].path;
-		theApp.LoadAndOpenProjectFile(path);
-	}
+		theApp.LoadAndOpenProjectFile(row.key);
 	else
-	{
-		const String params = m_recent[row.recent].params;
-		GetMainFrame()->OpenRecentCompare(params);
-	}
+		GetMainFrame()->OpenRecentCompare(row.key);
 }
 
 void CHomeFrame::OnListActivate(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	*pResult = 0;
-	OpenRow(reinterpret_cast<NMITEMACTIVATE*>(pNMHDR)->iItem);
+	const int nItem = reinterpret_cast<NMITEMACTIVATE*>(pNMHDR)->iItem;
+	if (nItem >= 0)
+		OpenRow(m_rows[m_list.GetItemData(nItem)]);
+}
+
+void CHomeFrame::OnGetEmptyMarkup(NMHDR* pNMHDR, LRESULT* pResult)
+{
+	auto* pMarkup = reinterpret_cast<NMLVEMPTYMARKUP*>(pNMHDR);
+	pMarkup->dwFlags = EMF_CENTERED;
+	_tcsncpy_s(pMarkup->szMarkup, _("No comparisons were found.").c_str(), _TRUNCATE);
+	*pResult = TRUE;
 }
 
 void CHomeFrame::RenameEntry(const SessionStore::Entry& entry)
@@ -451,13 +548,14 @@ void CHomeFrame::OnContextMenu(CWnd* pWnd, CPoint point)
 		point = CPoint(rc.left, rc.bottom);
 	}
 	enum { CmdOpen = 1, CmdPin, CmdLock, CmdRename, CmdDelete, CmdClearRecent };
+	// Copies, because the list can be read again while the menu is open
 	const Row row = m_rows[m_list.GetItemData(nItem)];
+	const SessionStore::Entry entry = row.entry >= 0 ? m_entries[row.entry] : SessionStore::Entry{};
 	CMenu menu;
 	menu.CreatePopupMenu();
 	menu.AppendMenu(MF_STRING, CmdOpen, _("&Open").c_str());
 	if (row.entry >= 0)
 	{
-		const auto& entry = m_entries[row.entry];
 		menu.AppendMenu(MF_SEPARATOR);
 		menu.AppendMenu(MF_STRING | (entry.bPinned ? MF_CHECKED : 0), CmdPin, _("&Pinned").c_str());
 		menu.AppendMenu(MF_STRING | (entry.bLocked ? MF_CHECKED : 0), CmdLock, _("&Locked").c_str());
@@ -474,7 +572,7 @@ void CHomeFrame::OnContextMenu(CWnd* pWnd, CPoint point)
 	const int nCommand = menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_NONOTIFY | TPM_RETURNCMD, point.x, point.y, this);
 	if (nCommand == CmdOpen)
 	{
-		OpenRow(nItem);
+		OpenRow(row);
 		return;
 	}
 	if (nCommand == CmdClearRecent)
@@ -486,7 +584,6 @@ void CHomeFrame::OnContextMenu(CWnd* pWnd, CPoint point)
 	}
 	if (row.entry < 0 || nCommand == 0)
 		return;
-	const SessionStore::Entry entry = m_entries[row.entry];
 	switch (nCommand)
 	{
 	case CmdPin:
@@ -514,12 +611,12 @@ BOOL CHomeFrame::PreTranslateMessage(MSG* pMsg)
 		if (pMsg->wParam == VK_TAB && !bControl)
 		{
 			if (CWnd* pNext = GetNextDlgTabItem(GetFocus(), bShift))
-				pNext->SetFocus();
+				FocusControl(pNext);
 			return TRUE;
 		}
 		if (pMsg->wParam == 'F' && bControl && !bShift)
 		{
-			m_filter.SetFocus();
+			FocusControl(&m_filter);
 			m_filter.SetSel(0, -1);
 			return TRUE;
 		}
@@ -540,7 +637,7 @@ BOOL CHomeFrame::PreTranslateMessage(MSG* pMsg)
 			{
 				if (m_list.GetItemCount() > 0)
 				{
-					m_list.SetFocus();
+					FocusControl(&m_list);
 					m_list.SetItemState(0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
 				}
 				return TRUE;
@@ -556,6 +653,10 @@ BOOL CHomeFrame::PreTranslateMessage(MSG* pMsg)
 				case 'Z': nMessage = WM_UNDO; break;
 				}
 			}
+			if (bShift && !bControl && pMsg->wParam == VK_INSERT)
+				nMessage = WM_PASTE;
+			if (bShift && !bControl && pMsg->wParam == VK_DELETE)
+				nMessage = WM_CUT;
 			if (nMessage != 0)
 			{
 				m_filter.SendMessage(nMessage);
@@ -574,7 +675,7 @@ BOOL CHomeFrame::PreTranslateMessage(MSG* pMsg)
 			if (pMsg->wParam == VK_LEFT || pMsg->wParam == VK_RIGHT)
 			{
 				if (CWnd* pNext = GetNextDlgTabItem(&tile, pMsg->wParam == VK_LEFT))
-					pNext->SetFocus();
+					FocusControl(pNext);
 				return TRUE;
 			}
 		}

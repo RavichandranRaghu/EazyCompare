@@ -9,6 +9,7 @@
 #pragma once
 
 #include "UnicodeString.h"
+#include "FindTextHelper.h"
 #include <vector>
 
 class CMergeDoc;
@@ -41,6 +42,7 @@ protected:
 	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnTimer(UINT_PTR nIDEvent);
+	afx_msg void OnDestroy();
 	afx_msg void OnTextChanged();
 	afx_msg void OnTextSelected();
 	afx_msg void OnOption();
@@ -57,13 +59,15 @@ private:
 	int Scale(int n) const { return MulDiv(n, m_dpi, 96); }
 	unsigned GetFlags() const;
 	void Search();
-	void SearchLine(int pane, int line, int from, int to);
+	void SearchLine(int pane, int line, int from, int to, unsigned nFlags, RxNode* pNode);
 	void ShowMatch(int nMatch);
 	void ShowCount();
+	int GetTextWidth(CDC& dc, const CWnd& wnd) const;
+	int GetOneRowWidth(int nWidth);
 	void Layout();
 	void SaveHistory();
 	void SetMarker();
-	bool ReplaceMatch(const Match& match, CString& error);
+	bool ReplaceMatch(const Match& match, CString& error, int& nEndLine, int& nEndChar);
 	bool IsActiveControlEdit() const;
 
 	CMergeDoc* m_pDoc = nullptr;
@@ -80,8 +84,11 @@ private:
 	int m_dpi = 96;
 	bool m_bReplace = false;
 	bool m_bTooMany = false;
-	bool m_bError = false;
+	bool m_bError = false; /**< The text beside the arrows is red */
+	bool m_bInvalid = false; /**< The regular expression has a mistake */
+	bool m_bWrapOptions = false; /**< The options are in a row of their own */
 	CPoint m_selStart{ 0, 0 }, m_selEnd{ 0, 0 };
 	int m_selPane = -1;
 	uint64_t m_nRevision = 0;
+	uint64_t m_nWaitingRevision = 0;
 };

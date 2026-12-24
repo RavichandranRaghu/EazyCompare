@@ -97,6 +97,7 @@
 #include "ShortcutKeys.h"
 #include "SessionStore.h"
 #include "SessionListPopup.h"
+#include "WindowBorder.h"
 #include "RulesPage.h"
 #include "DerivedText.h"
 #include "CommandSearchDlg.h"
@@ -639,12 +640,12 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	const int lpx = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
 	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
-	m_wndStatusBar.SetPaneInfo(SBP_DIFFNUM, ID_STATUS_DIFFNUM, 0, pointToPixel(150));
-	m_wndStatusBar.SetPaneInfo(SBP_LINE, ID_EAZY_STATUS_LINE, 0, pointToPixel(120));
+	m_wndStatusBar.SetPaneInfo(SBP_DIFFNUM, ID_STATUS_DIFFNUM, 0, pointToPixel(140));
+	m_wndStatusBar.SetPaneInfo(SBP_LINE, ID_EAZY_STATUS_LINE, 0, pointToPixel(100));
 	m_wndStatusBar.SetPaneInfo(SBP_INSERT, ID_EAZY_STATUS_INSERT, 0, pointToPixel(54));
 	m_wndStatusBar.SetPaneInfo(SBP_TIME, ID_EAZY_STATUS_TIME, 0, pointToPixel(135));
 	m_wndStatusBar.SetPaneInfo(SBP_MESSAGE, 0, SBPS_STRETCH | SBPS_NOBORDERS, 0);
-	m_wndStatusBar.SetPaneInfo(SBP_PLUGIN, ID_STATUS_PLUGIN, SBPS_CLICKABLE, pointToPixel(140));
+	m_wndStatusBar.SetPaneInfo(SBP_PLUGIN, ID_STATUS_PLUGIN, SBPS_CLICKABLE, pointToPixel(90));
 	m_wndStatusBar.SetPaneInfo(SBP_MERGINGMODE, ID_STATUS_MERGINGMODE, SBPS_CLICKABLE, pointToPixel(15));
 
 	if (!GetOptionsMgr()->GetBool(OPT_SHOW_STATUSBAR))
@@ -4541,10 +4542,15 @@ void CMainFrame::OfferRecovery()
 			auto tempFile = std::make_shared<TempFile>();
 			const String copy = tempFile->Create(_T("lost_"), paths::FindExtension(entry.original));
 			m_tempFiles.push_back(tempFile);
-			CopyFile(entry.copy.c_str(), copy.c_str(), FALSE);
+			if (!CopyFile(entry.copy.c_str(), copy.c_str(), FALSE))
+			{
+				AfxMessageBox(strutils::format_string1(_("The kept text cannot be read. It is still in this file:\n%1"), entry.copy).c_str(), MB_ICONWARNING);
+				continue;
+			}
 			PathContext files;
 			files.SetPath(0, copy, false);
-			files.SetPath(1, entry.original, false);
+			// A file that is gone is shown as empty
+			files.SetPath(1, paths::DoesPathExist(entry.original) == paths::IS_EXISTING_FILE ? entry.original : String(paths::NATIVE_NULL_DEVICE_NAME), false);
 			const fileopenflags_t dwFlags[3] = { FFILEOPEN_READONLY | FFILEOPEN_NOMRU, FFILEOPEN_NOMRU };
 			const String descriptions[3] = { _("Recovered text") };
 			DoFileOrFolderOpen(&files, dwFlags, descriptions);
@@ -4647,7 +4653,7 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item)
 	return true;
 }
 
-bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive)
+bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing /*= nullptr*/)
 {
 	ProjectFile project;
 	if (bOnlyActive)
@@ -4666,6 +4672,8 @@ bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive)
 				project.Items().push_back(item);
 		}
 	}
+	if (pbNothing != nullptr)
+		*pbNothing = project.Items().empty();
 	if (project.Items().empty())
 		return false;
 	paths::CreateIfNeeded(paths::GetParentPath(path));
@@ -4705,9 +4713,12 @@ void CMainFrame::OnSaveSession()
 	const String path = SessionStore::GetPath(SessionStore::Kind::Session, name);
 	if (!CanWriteSession(path, name))
 		return;
-	if (!SaveTabs(path, true))
+	bool bNothing = false;
+	if (!SaveTabs(path, true, &bNothing))
 	{
-		AfxMessageBox(_("This comparison has no files yet, or its text was never saved. Save the files first.").c_str(), MB_ICONINFORMATION);
+		// An error while writing was already shown
+		if (bNothing)
+			AfxMessageBox(_("This comparison has no files yet, or its text was never saved. Save the files first.").c_str(), MB_ICONINFORMATION);
 		return;
 	}
 	pFrame->SetSessionPath(path);
@@ -4730,9 +4741,11 @@ void CMainFrame::OnSaveWorkspace()
 	const String path = SessionStore::GetPath(SessionStore::Kind::Workspace, name);
 	if (!CanWriteSession(path, name))
 		return;
-	if (!SaveTabs(path, false))
+	bool bNothing = false;
+	if (!SaveTabs(path, false, &bNothing))
 	{
-		AfxMessageBox(_("There are no open comparisons to save.").c_str(), MB_ICONINFORMATION);
+		if (bNothing)
+			AfxMessageBox(_("There are no open comparisons to save.").c_str(), MB_ICONINFORMATION);
 		return;
 	}
 	SetMessageText(strutils::format_string1(_("Workspace saved: %1"), name).c_str());
@@ -4866,6 +4879,8 @@ void CMainFrame::OnShortcutList()
 	const String path = paths::ConcatPath(env::GetTemporaryPath(), _T("Shortcuts.html"));
 	if (hMenu != nullptr && ShortcutKeys::WriteList(hMenu, path))
 		ShellExecute(m_hWnd, _T("open"), path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+	else
+		AfxMessageBox(_("The list of shortcuts cannot be written.").c_str(), MB_ICONWARNING);
 }
 
 void CMainFrame::OnDiffWhitespace(UINT nID)
@@ -5665,6 +5680,7 @@ void CMainFrame::ReloadTheme()
 	const DarkMode::DarkModeType dmTypeNew =
 		EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
 	EazyIcons::g_bDark = dmTypeNew == DarkMode::DarkModeType::dark;
+	WindowBorder::Update(m_hWnd);
 	const String path = ColorSchemes::GetColorSchemePath(dmTypeNew == DarkMode::DarkModeType::dark ?
 		GetOptionsMgr()->GetString(OPT_COLOR_SCHEME_DARK) : GetOptionsMgr()->GetString(OPT_COLOR_SCHEME));
 	SysColorHook::Unhook(AfxGetInstanceHandle());
@@ -5695,8 +5711,13 @@ void CMainFrame::ReloadTheme()
 	AfxGetMainWnd()->SendMessage(WM_SYSCOLORCHANGE);
 	RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ERASE | RDW_ALLCHILDREN);
 	LoadToolbarImages();
-	// Scroll bars of windows that are already open
+	// Scroll bars and dialog bars of windows that are already open
 	EnumChildWindows(m_hWnd, [](HWND hWnd, LPARAM) -> BOOL {
+		if (dynamic_cast<CTrDialogBar*>(CWnd::FromHandlePermanent(hWnd)) != nullptr)
+		{
+			DarkMode::setWindowCtlColorSubclass(hWnd);
+			DarkMode::setChildCtrlsSubclassAndThemeEx(hWnd, true, true);
+		}
 		tchar_t name[32]{};
 		::GetClassName(hWnd, name, 32);
 		if (_tcsicmp(name, _T("ScrollBar")) == 0 || (::GetWindowLong(hWnd, GWL_STYLE) & (WS_HSCROLL | WS_VSCROLL)) != 0)

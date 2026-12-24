@@ -32,6 +32,7 @@
 #include "PreferencesDlg.h"
 #include "SelectPluginDlg.h"
 #include "MainFrm.h"
+#include "MergeFrameCommon.h"
 #include "MergeEditFrm.h"
 #include "DirFrame.h"
 #include "MergeDoc.h"
@@ -73,6 +74,7 @@
 #include "Win_VersionHelper.h"
 #include "BCMenu.h"
 #include "MouseHook.h"
+#include "WindowBorder.h"
 #include "SysColorHook.h"
 #include "Logger.h"
 #include "ColorSchemes.h"
@@ -150,7 +152,11 @@ static COptionsMgr *CreateOptionManager(const MergeCmdLineInfo& cmdInfo)
 	{
 		iniFilePath = paths::GetLongPath(iniFilePath);
 		if (paths::CreateIfNeeded(paths::GetParentPath(iniFilePath)))
+		{
+			// A settings file of its own also gets its own history on the taskbar
+			JumpList::SetCurrentProcessExplicitAppUserModelID(strutils::format(L"EazyCompare.EazyCompare.%zx", std::hash<String>{}(strutils::makelower(iniFilePath))));
 			return new CIniOptionsMgr(iniFilePath);
+		}
 	}
 	// Portable use: the settings are beside the program
 	for (const tchar_t* name : { _T("EazyCompare.ini"), _T("winmerge.ini") })
@@ -482,6 +488,7 @@ BOOL CMergeApp::InitInstance()
 
 	if (GetOptionsMgr()->GetBool(OPT_MOUSE_HOOK_ENABLED))
 		CMouseHook::SetMouseHook();
+	WindowBorder::Install();
 
 	m_lfDiff = Options::Font::Load(GetOptionsMgr(), OPT_FONT_FILECMP);
 	m_lfDir = Options::Font::Load(GetOptionsMgr(), OPT_FONT_DIRCMP);
@@ -688,6 +695,7 @@ int CMergeApp::ExitInstance()
 #endif
 
 	CMouseHook::UnhookMouseHook();
+	WindowBorder::Uninstall();
 
 	charsets_cleanup();
 
@@ -815,6 +823,8 @@ BOOL CMergeApp::OnIdle(LONG lCount)
 		s_bCrashChecked = true;
 		CrashLogger::CheckAndReportPreviousCrash();
 	}
+
+	CMergeFrameCommon::CloseUsedHome();
 
 	// If anyone has requested notification when next idle occurs, send it
 	if (m_bNeedIdleTimer)

@@ -10,6 +10,7 @@
 #include "SafeXMLReader.h"
 #include <stack>
 #include <string>
+#include <Poco/File.h>
 #include <Poco/FileStream.h>
 #include <Poco/XML/XMLWriter.h>
 #include <Poco/SAX/ContentHandler.h>
@@ -403,7 +404,9 @@ bool ProjectFile::Read(const String& path)
  */
 bool ProjectFile::Save(const String& path) const
 {
-	FileStream out(toUTF8(path), FileStream::out | FileStream::trunc);
+	// The old file stays until the new one is complete
+	const std::string newPath = toUTF8(path) + ".new";
+	FileStream out(newPath, FileStream::out | FileStream::trunc);
 	XMLWriter writer(out, XMLWriter::WRITE_XML_DECLARATION | XMLWriter::PRETTY_PRINT);
 	writer.startDocument();
 	writer.startElement("", "", Root_element_name);
@@ -474,5 +477,21 @@ bool ProjectFile::Save(const String& path) const
 	}
 	writer.endElement("", "", Root_element_name);
 	writer.endDocument();
+	out.close();
+	Poco::File newFile(newPath);
+	if (!out.good())
+	{
+		newFile.remove();
+		throw Poco::WriteFileException(toUTF8(path));
+	}
+	try
+	{
+		newFile.renameTo(toUTF8(path));
+	}
+	catch (Poco::Exception&)
+	{
+		newFile.remove();
+		throw;
+	}
 	return true;
 }

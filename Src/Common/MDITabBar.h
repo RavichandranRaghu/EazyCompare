@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MDITabBar.h
  *
  * @brief Declaration file for MDITabBar
@@ -10,7 +10,7 @@
 
 class CMyTabCtrl : public CTabCtrl
 {
-	enum { MDITABBAR_MINTITLELENGTH = 8, MDITABBAR_MAXTITLELENGTH = 64 };
+	enum { MDITABBAR_MINTITLELENGTH = 16, MDITABBAR_MAXTITLELENGTH = 56 };
 
 	DECLARE_DYNAMIC(CMyTabCtrl)
 public:
@@ -31,6 +31,8 @@ protected:
 	bool  m_bAutoMaxWidth;
 	bool m_bMouseTracking;
 	bool m_bCloseButtonDown;
+	bool m_bCloseButtonHot = false;
+	bool m_bWasTitleOnly = true;
 	bool m_bOnTitleBar;
 	bool m_bActive;
 	CRect m_rcCurrentCloseButtom;
@@ -64,6 +66,7 @@ protected:
 
 	//{{AFX_MSG(CMyTabCtrl)
 	afx_msg void OnPaint();
+	afx_msg LRESULT OnNcHitTest(CPoint point);
 	afx_msg BOOL OnEraseBkgnd(CDC *pDC);
 	afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
 	afx_msg void OnMButtonDown(UINT nFlags, CPoint point);
@@ -79,6 +82,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 	CRect GetCloseButtonRect(int nItem);
+	bool IsTitleOnly() const { return GetItemCount() <= 1; }
+	void DrawCloseButton(CDC& dc, const CRect& rc, bool bHot, bool bPushed);
 	int GetItemIndexFromPoint(CPoint pt) const;
 	void SwapTabs(int nIndexA, int nIndexB);
 	int GetMaxTitleLength() const;

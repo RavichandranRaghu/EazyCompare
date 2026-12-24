@@ -89,12 +89,12 @@ void CSplitterWndEx::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar *pScrollBar)
   // scroll bar)
   if (pScrollBar == nullptr)
     return;
-	// maintain original synchronization functionality (all panes above the scrollbar)
-	CSplitterWnd::OnHScroll(nSBCode, nPos, pScrollBar);
-
-	// only sync if shared horizontal bars
+	// only sync if shared horizontal bars, and do not scroll with a hidden one
 	if((GetScrollStyle()&WS_HSCROLL) == 0)
 		return;
+
+	// maintain original synchronization functionality (all panes above the scrollbar)
+	CSplitterWnd::OnHScroll(nSBCode, nPos, pScrollBar);
 
 	// enhance with proportional horizontal scroll synchronization
 	ASSERT(pScrollBar != nullptr);
@@ -414,8 +414,23 @@ void CSplitterWndEx::LayoutFooter()
 	if (m_pFooter == nullptr || m_pFooter->GetSafeHwnd() == nullptr)
 		return;
 	CWnd* pBar = GetDlgItem(AFX_IDW_VSCROLL_FIRST + m_nRows - 1);
+	if (m_bOnlyFooter)
+	{
+		CRect rcColumn;
+		for (int row = 0; row < m_nRows; ++row)
+		{
+			CRect rcBar;
+			if (CWnd* pRowBar = GetDlgItem(AFX_IDW_VSCROLL_FIRST + row))
+				pRowBar->GetWindowRect(&rcBar);
+			rcColumn |= rcBar;
+		}
+		ScreenToClient(&rcColumn);
+		m_pFooter->MoveWindow(&rcColumn);
+		m_pFooter->ShowWindow(SW_SHOWNA);
+		return;
+	}
 	CRect rc;
-	if (pBar != nullptr && pBar->IsWindowVisible())
+	if (pBar != nullptr && (pBar->GetStyle() & WS_VISIBLE) != 0)
 	{
 		pBar->GetWindowRect(&rc);
 		ScreenToClient(&rc);
@@ -427,6 +442,22 @@ void CSplitterWndEx::LayoutFooter()
 		m_pFooter->MoveWindow(rc.left, rc.bottom - m_nFooterHeight, rc.Width(), m_nFooterHeight);
 	}
 	m_pFooter->ShowWindow(bShow ? SW_SHOWNA : SW_HIDE);
+}
+
+void CSplitterWndEx::ShowScrollBars(bool bHorz, bool bVert, bool bKeepFooter)
+{
+	m_bScrollBarsOnDemand = true;
+	const bool bOnlyFooter = !bVert && bKeepFooter && m_pFooter != nullptr;
+	const DWORD dwStyle = (bHorz ? WS_HSCROLL : 0) | (bVert || bOnlyFooter ? WS_VSCROLL : 0);
+	if (dwStyle == GetScrollStyle() && bOnlyFooter == m_bOnlyFooter)
+		return;
+	m_bOnlyFooter = bOnlyFooter;
+	SetScrollStyle(dwStyle);
+	for (int row = 0; row < m_nRows; ++row)
+		if (CWnd* pBar = GetDlgItem(AFX_IDW_VSCROLL_FIRST + row))
+			pBar->ShowWindow(bVert ? SW_SHOWNA : SW_HIDE);
+	RecalcLayout();
+	ResizePanes();
 }
 
 void CSplitterWndEx::TrackRowSize(int y, int row)
@@ -472,7 +503,11 @@ CWnd* CSplitterWndEx::GetActivePane(int* pRow, int* pCol)
 void CSplitterWndEx::OnSize(UINT nType, int cx, int cy) 
 {
 	CSplitterWnd::OnSize(nType, cx, cy);
+	ResizePanes();
+}
 
+void CSplitterWndEx::ResizePanes()
+{
 	// and resize the panes 
 	if (m_bResizePanes)
 	{
@@ -504,6 +539,12 @@ void CSplitterWndEx::FlipSplit()
 
 	bool bHasVScroll = !!m_bHasHScroll;
 	bool bHasHScroll = !!m_bHasVScroll;
+	if (m_bScrollBarsOnDemand)
+	{
+		// All bars must exist, and those that are not needed are hidden again
+		bHasVScroll = bHasHScroll = true;
+		m_bOnlyFooter = false;
+	}
 
 	CScrollBar *pBar;
 	int pane;

@@ -13,6 +13,7 @@
 #include "DiffItem.h"
 #include "DirDoc.h"
 #include "EazyIcons.h"
+#include "Environment.h"
 #include "paths.h"
 #include "resource.h"
 #include "utils/hqbitmap.h"
@@ -84,13 +85,17 @@ CFolderSyncDlg::~CFolderSyncDlg()
 
 String CFolderSyncDlg::GetProblem(const CDirDoc& doc)
 {
-	if (!doc.HasDiffs() || doc.IsCurrentScanAbortable())
+	if (!doc.HasDiffs() || doc.m_diffThread.GetThreadState() != CDiffThread::THREAD_COMPLETED)
 		return _("Wait until the folders are compared.");
+	if (doc.m_diffThread.IsAborting())
+		return _("The comparison was stopped before it was complete. Compare the folders again.");
 	if (doc.m_nDirs != 2)
 		return _("Only two folders can be synchronized.");
-	if (doc.IsArchiveFolders())
-		return _("The contents of archives cannot be synchronized.");
 	const CDiffContext& ctxt = doc.GetDiffContext();
+	// A folder from an archive can also be open in its own tab. The files are temporary and would be lost.
+	const String temp = env::GetTemporaryPath();
+	if (doc.IsArchiveFolders() || (!temp.empty() && (IsInside(ctxt.GetPath(0), temp) || IsInside(ctxt.GetPath(1), temp))))
+		return _("The contents of archives cannot be synchronized.");
 	if (Overlap(ctxt.GetPath(0), ctxt.GetPath(1)))
 		return _("One folder is inside the other, or both are the same folder.");
 	return String();
@@ -104,7 +109,8 @@ void CFolderSyncDlg::ReadPlan(const CDirDoc& doc)
 	m_right = ctxt.GetPath(1);
 	m_bReadOnly[0] = doc.GetReadOnly(0);
 	m_bReadOnly[1] = doc.GetReadOnly(1);
-	String linkFolder; // the contents of links are not touched
+	String blockedFolder; // the contents of links and other blocked folders are not touched
+	Reason blockedReason = Reason::NotCompared;
 	for (DIFFITEM* pos = ctxt.GetFirstDiffPosition(); pos != nullptr; )
 	{
 		const DIFFITEM& di = ctxt.GetNextDiffPosition(pos);
@@ -119,20 +125,23 @@ void CFolderSyncDlg::ReadPlan(const CDirDoc& doc)
 		const bool bFolder = di.diffcode.isDirectory(), bBoth = bLeft && bRight;
 		entry.bSame = bBoth && (bFolder || di.diffcode.isResultSame());
 
-		const bool bInLink = !linkFolder.empty() && strutils::makelower(entry.path).compare(0, linkFolder.length(), linkFolder) == 0;
-		if (entry.left.bLink || entry.right.bLink || bInLink)
+		const bool bInBlocked = !blockedFolder.empty() && strutils::makelower(entry.path).compare(0, blockedFolder.length(), blockedFolder) == 0;
+		if (bInBlocked)
+		{
+			entry.bBlocked = true;
+			entry.reason = blockedReason;
+		}
+		else if (entry.left.bLink || entry.right.bLink)
 		{
 			entry.bBlocked = true;
 			entry.reason = Reason::Link;
-			if (bFolder && !bInLink)
-				linkFolder = strutils::makelower(entry.path) + _T("\\");
 		}
 		else if ((di.customFlags & ViewCustomFlags::HIDDEN) != 0)
 		{
 			entry.bBlocked = true;
 			entry.reason = Reason::Hidden;
 		}
-		else if (entry.left.bExists != bLeft || entry.right.bExists != bRight ||
+		else if (entry.left.bUnknown || entry.right.bUnknown || entry.left.bExists != bLeft || entry.right.bExists != bRight ||
 			(bBoth && strutils::compare_nocase(getPath(0), getPath(1)) != 0) ||
 			(bLeft && !IsSameAsCompared(di.diffFileInfo[0], entry.left)) || (bRight && !IsSameAsCompared(di.diffFileInfo[1], entry.right)) ||
 			(bFolder && (!ctxt.m_bRecursive || (!bBoth && !ctxt.m_bWalkUniques))) ||
@@ -140,6 +149,11 @@ void CFolderSyncDlg::ReadPlan(const CDirDoc& doc)
 		{
 			entry.bBlocked = true;
 			entry.reason = Reason::NotCompared;
+		}
+		if (bFolder && entry.bBlocked && !bInBlocked)
+		{
+			blockedFolder = strutils::makelower(entry.path) + _T("\\");
+			blockedReason = entry.reason;
 		}
 		m_entries.push_back(std::move(entry));
 	}
@@ -193,6 +207,9 @@ BOOL CFolderSyncDlg::OnInitDialog()
 	pList->SetTextBkColor(GetSysColor(COLOR_WINDOW));
 	pList->SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
 	GetDlgItem(IDC_SYNC_PROGRESS)->ShowWindow(SW_HIDE);
+	// The Enter key goes to OnOK, not to the Close button
+	SetDefID(IDOK);
+	SendDlgItemMessage(IDCANCEL, BM_SETSTYLE, BS_PUSHBUTTON, TRUE);
 	SetIcon(AfxGetApp()->LoadIcon(IDR_MAINFRAME), FALSE);
 	ApplyMode();
 	GetDlgItem(IDC_SYNC_MODE)->SetFocus();
@@ -224,6 +241,8 @@ void CFolderSyncDlg::UpdateList()
 		if (bSame || m_entries[i].action != Action::None || m_entries[i].reason != Reason::Same)
 			m_shown.push_back(i);
 	auto* pList = static_cast<CListCtrl*>(GetDlgItem(IDC_SYNC_LIST));
+	// The selection is kept by row, and the rows now show other files
+	pList->SetItemState(-1, 0, LVIS_SELECTED);
 	pList->SetItemCountEx(static_cast<int>(m_shown.size()), LVSICF_NOSCROLL);
 	pList->Invalidate();
 }
@@ -436,7 +455,9 @@ void CFolderSyncDlg::OnSync()
 		});
 		if (SUCCEEDED(hr))
 			CoUninitialize();
-		::PostMessage(hWnd, MSG_FINISHED, 0, 0);
+		// The message queue can be full
+		while (!::PostMessage(hWnd, MSG_FINISHED, 0, 0) && ::IsWindow(hWnd))
+			Sleep(50);
 	});
 }
 
@@ -459,6 +480,8 @@ LRESULT CFolderSyncDlg::OnFinished(WPARAM, LPARAM)
 	m_worker.join();
 	m_bRunning = false;
 	m_bFinished = true;
+	// Messages about single files can be lost when the message queue is full
+	m_entries.swap(m_work);
 	int nDone = 0, nFailed = 0, nKept = 0, nLeft = 0;
 	for (const Entry& entry : m_entries)
 	{
@@ -466,6 +489,7 @@ LRESULT CFolderSyncDlg::OnFinished(WPARAM, LPARAM)
 			continue;
 		++(entry.result == Result::Done ? nDone : entry.result == Result::Failed ? nFailed : entry.result == Result::Kept ? nKept : nLeft);
 	}
+	m_bChanged = m_bChanged || nDone > 0;
 	String text = strutils::format_string1(_("Done: %1"), strutils::to_str(nDone));
 	if (nFailed > 0)
 		text += _T("     ") + strutils::format_string1(_("Not done, see the list: %1"), strutils::to_str(nFailed));
@@ -478,7 +502,7 @@ LRESULT CFolderSyncDlg::OnFinished(WPARAM, LPARAM)
 	EnableDlgItem(IDC_SYNC_RUN, false);
 	EnableDlgItem(IDC_SYNC_SHOWSAME, true);
 	EnableDlgItem(IDCANCEL, true);
-	GetDlgItem(IDCANCEL)->SetFocus();
+	GotoDlgCtrl(GetDlgItem(IDCANCEL));
 	GetDlgItem(IDC_SYNC_PROGRESS)->ShowWindow(SW_HIDE);
 	GetDlgItem(IDC_SYNC_LIST)->Invalidate();
 	return 0;

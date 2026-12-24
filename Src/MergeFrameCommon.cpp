@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MergeFrameCommon.cpp
  *
  * @brief Implementation file for CMergeFrameCommon
@@ -19,6 +19,14 @@
 #include "IAsyncTask.h"
 #include "EditorFilePathBar.h"
 #include "ShellContextMenu.h"
+#include "EazyIcons.h"
+#include "StateIcons.h"
+#include "HomeFrame.h"
+#include "OpenFrm.h"
+#include "MainFrm.h"
+#include <utility>
+#include <map>
+#include <tuple>
 #include <../src/mfc/afximpl.h>
 
 IMPLEMENT_DYNCREATE(CMergeFrameCommon, CMDIChildWnd)
@@ -85,9 +93,34 @@ private:
 	PathContext m_paths;
 };
 
+/**
+ * @brief Icon for the tab of a comparison: the type of the files, with a red dot if they are different.
+ */
+static HICON CreateFrameIcon(int nIconID, bool bDifferent)
+{
+	int icon = -1;
+	switch (nIconID)
+	{
+	case IDI_EQUALTEXTFILE: case IDI_NOTEQUALTEXTFILE: icon = EazyIcons::TypeText; break;
+	case IDI_EQUALFOLDER: case IDI_NOTEQUALFOLDER: icon = EazyIcons::TypeFolder; break;
+	case IDI_EQUALBINARY: case IDI_BINARYDIFF: icon = EazyIcons::TypeHex; break;
+	case IDI_EQUALIMAGE: case IDI_NOTEQUALIMAGE: icon = EazyIcons::TypePicture; break;
+	case IDI_EQUALWEBPAGE: case IDI_NOTEQUALWEBPAGE: icon = EazyIcons::TypeWebpage; break;
+	}
+	if (icon < 0)
+		return nIconID < 0 ? nullptr : AfxGetApp()->LoadIcon(nIconID);
+	// The windows share the icons, which live as long as the program
+	static std::map<std::tuple<int, bool, bool>, HICON> icons;
+	HICON& hIcon = icons[{ icon, bDifferent, EazyIcons::g_bDark }];
+	if (hIcon != nullptr)
+		return hIcon;
+	hIcon = StateIcons::Create(icon, bDifferent ? StateIcons::Badge::Different : StateIcons::Badge::None, GetSystemMetrics(SM_CXSMICON));
+	return hIcon;
+}
+
 CMergeFrameCommon::CMergeFrameCommon(int nIdenticalIcon, int nDifferentIcon)
-	: m_hIdentical(nIdenticalIcon < 0 ? nullptr : AfxGetApp()->LoadIcon(nIdenticalIcon))
-	, m_hDifferent(nDifferentIcon < 0 ? nullptr : AfxGetApp()->LoadIcon(nDifferentIcon))
+	: m_hIdentical(CreateFrameIcon(nIdenticalIcon, false))
+	, m_hDifferent(CreateFrameIcon(nDifferentIcon, true))
 	, m_hCurrent((HICON)-1)
 	, m_bActivated(false)
 	, m_nLastSplitPos{0}
@@ -97,6 +130,8 @@ CMergeFrameCommon::CMergeFrameCommon(int nIdenticalIcon, int nDifferentIcon)
 CMergeFrameCommon::~CMergeFrameCommon()
 {
 }
+
+static HWND s_hUsedHome = nullptr;
 
 void CMergeFrameCommon::ActivateFrame(int nCmdShow)
 {
@@ -114,9 +149,30 @@ void CMergeFrameCommon::ActivateFrame(int nCmdShow)
 			nCmdShow = SW_SHOWMAXIMIZED;
 		else
 			nCmdShow = SW_SHOWNORMAL;
+
+		// The comparison takes the place of the home page it was started from
+		if (!IsKindOf(RUNTIME_CLASS(CHomeFrame)) && !IsKindOf(RUNTIME_CLASS(COpenFrame)) && oldActiveFrame != nullptr)
+		{
+			if (oldActiveFrame->IsKindOf(RUNTIME_CLASS(CHomeFrame)))
+				s_hUsedHome = oldActiveFrame->m_hWnd;
+			else if (oldActiveFrame->IsKindOf(RUNTIME_CLASS(COpenFrame)))
+				for (CWnd* pWnd = oldActiveFrame->GetParent()->GetTopWindow(); pWnd != nullptr; pWnd = pWnd->GetNextWindow())
+					if (pWnd->IsKindOf(RUNTIME_CLASS(CHomeFrame)))
+						s_hUsedHome = pWnd->m_hWnd;
+		}
 	}
 
 	__super::ActivateFrame(nCmdShow);
+}
+
+void CMergeFrameCommon::CloseUsedHome()
+{
+	const HWND hWnd = std::exchange(s_hUsedHome, nullptr);
+	if (hWnd == nullptr || !::IsWindow(hWnd))
+		return;
+	const CMDIChildWnd* pActive = GetMainFrame()->MDIGetActive();
+	if (pActive != nullptr && pActive->m_hWnd != hWnd)
+		::SendMessage(hWnd, WM_CLOSE, 0, 0);
 }
 
 void CMergeFrameCommon::SaveWindowState()

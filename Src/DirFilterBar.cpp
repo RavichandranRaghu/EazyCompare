@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DirFilterBar.cpp
  *
  * @brief Implementation of CDirFilterBar dialog bar
@@ -75,7 +75,7 @@ BOOL CDirFilterBar::Create(CWnd* pParentWnd)
 		};
 	m_ctlFilterEdit.Validate();
 	m_ctlFilterEdit.SetCueBanner(
-		strutils::format_string1(_("e.g. %1"), _T("*.txt|fe:Size > 100KB")).c_str());
+		_("Show only these names, for example *.java;*.xml").c_str());
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	              // EXCEPTION: OCX Property Pages should return FALSE

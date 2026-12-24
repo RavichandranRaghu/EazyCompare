@@ -30,10 +30,24 @@ constexpr size_t BatchSize = 50;
 /** @brief Times on some drives are kept in steps of two seconds. */
 constexpr long long TimeTolerance = 2LL * 10000000;
 
-/** @brief Path that can be longer than 260 characters. */
+/** @brief Does a name end with a dot or a space? Without the long form of the path, Windows uses the file "a" for "a.". */
+bool HasTrailingDotOrSpace(const String& path)
+{
+	for (size_t start = 0; start < path.length(); )
+	{
+		const size_t end = (std::min)(path.find_first_of(_T("\\/"), start), path.length());
+		const String name = path.substr(start, end - start);
+		if (!name.empty() && (name.back() == '.' || name.back() == ' ') && name != _T(".") && name != _T(".."))
+			return true;
+		start = end + 1;
+	}
+	return false;
+}
+
+/** @brief Path that can be longer than 260 characters, or have names that end with a dot or a space. */
 String LongPath(const String& path)
 {
-	if (path.length() < 240 || path.compare(0, 4, _T("\\\\?\\")) == 0)
+	if (path.compare(0, 4, _T("\\\\?\\")) == 0 || (path.length() < 240 && !HasTrailingDotOrSpace(path)))
 		return path;
 	return path.compare(0, 2, _T("\\\\")) == 0 ? _T("\\\\?\\UNC") + path.substr(1) : _T("\\\\?\\") + path;
 }
@@ -50,7 +64,7 @@ String GetErrorText(DWORD error)
 
 bool IsUnchanged(const Item& before, const Item& now)
 {
-	return before.bExists == now.bExists && (!now.bExists || (before.bFolder == now.bFolder &&
+	return !before.bUnknown && !now.bUnknown && before.bExists == now.bExists && (!now.bExists || (before.bFolder == now.bFolder && before.bLink == now.bLink &&
 		(now.bFolder || (before.size == now.size && before.time == now.time))));
 }
 
@@ -84,14 +98,15 @@ std::vector<String> RecycleFiles(const std::vector<String>& files)
 {
 	ComPtr<IFileOperation> operation;
 	if (SUCCEEDED(CoCreateInstance(CLSID_FileOperation, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&operation))) &&
-		SUCCEEDED(operation->SetOperationFlags(FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI | FOF_ALLOWUNDO | FOFX_RECYCLEONDELETE)))
+		SUCCEEDED(operation->SetOperationFlags(FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI | FOF_ALLOWUNDO | FOF_NO_CONNECTED_ELEMENTS | FOFX_RECYCLEONDELETE)))
 	{
 		const auto sink = Microsoft::WRL::Make<RecycleOnlySink>();
 		int nCount = 0;
 		for (const String& file : files)
 		{
 			ComPtr<IShellItem> item;
-			if (SUCCEEDED(SHCreateItemFromParsingName(file.c_str(), nullptr, IID_PPV_ARGS(&item))) && SUCCEEDED(operation->DeleteItem(item.Get(), sink.Get())))
+			// The shell would take the file "a" for "a."
+			if (!HasTrailingDotOrSpace(file) && SUCCEEDED(SHCreateItemFromParsingName(file.c_str(), nullptr, IID_PPV_ARGS(&item))) && SUCCEEDED(operation->DeleteItem(item.Get(), sink.Get())))
 				++nCount;
 		}
 		if (nCount > 0)
@@ -100,15 +115,19 @@ std::vector<String> RecycleFiles(const std::vector<String>& files)
 	// What counts is whether the files are gone. The sink stops everything that would not go to the Recycle Bin.
 	std::vector<String> errors;
 	for (const String& file : files)
-		errors.push_back(ReadItem(file).bExists ? _("It cannot be put in the Recycle Bin, so nothing was changed.") : String());
+	{
+		const Item item = ReadItem(file);
+		errors.push_back(item.bExists || item.bUnknown ? _("It cannot be put in the Recycle Bin, so nothing was changed.") : String());
+	}
 	return errors;
 }
 
 String CreateFolder(const String& path)
 {
-	const Item item = ReadItem(path);
-	if (item.bExists)
-		return item.bFolder ? String() : _("There is a file with the name of the folder.");
+	// ReadItem does not find the root of a drive
+	const DWORD attributes = GetFileAttributes(LongPath(path).c_str());
+	if (attributes != INVALID_FILE_ATTRIBUTES)
+		return (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0 ? String() : _("There is a file with the name of the folder.");
 	const String parent = paths::GetParentPath(path);
 	if (!parent.empty() && parent.length() < path.length())
 	{
@@ -143,6 +162,9 @@ String PrepareCopy(const String& from, const String& to, const Item& source, con
 	const String error = CreateFolder(paths::GetParentPath(to));
 	if (!error.empty())
 		return error;
+	// It can be the only copy of the new file, so it is never removed here
+	if (ReadItem(GetTempName(to)).bExists)
+		return strutils::format_string1(_("Left from an earlier synchronization. Check this file, then delete it: %1"), GetTempName(to));
 	if (!CopyFileEx(LongPath(from).c_str(), LongPath(GetTempName(to)).c_str(), OnCopyProgress, &bCancel, nullptr, COPY_FILE_FAIL_IF_EXISTS))
 	{
 		const DWORD code = GetLastError();
@@ -176,6 +198,34 @@ void SetFailed(Entry& entry, const String& error)
 
 bool IsDelete(Action action) { return action == Action::DeleteLeft || action == Action::DeleteRight; }
 bool IsCopy(Action action) { return action == Action::CopyLeft || action == Action::CopyRight; }
+
+/** @brief Can the folder be reached? False after a drive or network connection is lost. */
+bool IsFolder(const String& path)
+{
+	const DWORD attributes = GetFileAttributes(LongPath(path).c_str());
+	return attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+}
+
+/** @brief The real folder in lower case, also if the path goes through a link or a mapped name. */
+String GetRealPath(const String& path)
+{
+	tchar_t buffer[4096]{};
+	String full = path;
+	const DWORD length = GetFullPathName(path.c_str(), static_cast<DWORD>(std::size(buffer)), buffer, nullptr);
+	if (length > 0 && length < std::size(buffer))
+		full = buffer;
+	const HANDLE h = CreateFile(LongPath(full).c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
+	if (h != INVALID_HANDLE_VALUE)
+	{
+		const DWORD final = GetFinalPathNameByHandle(h, buffer, static_cast<DWORD>(std::size(buffer)), 0);
+		if (final > 0 && final < std::size(buffer))
+			full = buffer;
+		CloseHandle(h);
+	}
+	while (!full.empty() && (full.back() == '\\' || full.back() == '/'))
+		full.pop_back();
+	return strutils::makelower(full) + _T("\\");
+}
 }
 
 Item ReadItem(const String& path)
@@ -184,7 +234,12 @@ Item ReadItem(const String& path)
 	WIN32_FIND_DATA data{};
 	const HANDLE h = FindFirstFile(LongPath(path).c_str(), &data);
 	if (h == INVALID_HANDLE_VALUE)
+	{
+		// For example access denied, or the network is gone
+		const DWORD error = GetLastError();
+		item.bUnknown = error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND;
 		return item;
+	}
 	FindClose(h);
 	item.bExists = true;
 	item.bFolder = (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
@@ -288,27 +343,14 @@ Summary Summarize(const std::vector<Entry>& entries)
 
 bool Overlap(const String& left, const String& right)
 {
-	auto normalize = [](const String& path) {
-		tchar_t buffer[4096]{};
-		String full = path;
-		const DWORD length = GetFullPathName(path.c_str(), static_cast<DWORD>(std::size(buffer)), buffer, nullptr);
-		if (length > 0 && length < std::size(buffer))
-			full = buffer;
-		const HANDLE h = CreateFile(LongPath(full).c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
-		if (h != INVALID_HANDLE_VALUE)
-		{
-			// The real folder, also if the path goes through a link or a mapped name
-			const DWORD final = GetFinalPathNameByHandle(h, buffer, static_cast<DWORD>(std::size(buffer)), 0);
-			if (final > 0 && final < std::size(buffer))
-				full = buffer;
-			CloseHandle(h);
-		}
-		while (!full.empty() && (full.back() == '\\' || full.back() == '/'))
-			full.pop_back();
-		return strutils::makelower(full) + _T("\\");
-	};
-	const String a = normalize(left), b = normalize(right);
+	const String a = GetRealPath(left), b = GetRealPath(right);
 	return a.compare(0, b.length(), b) == 0 || b.compare(0, a.length(), a) == 0;
+}
+
+bool IsInside(const String& path, const String& folder)
+{
+	const String real = GetRealPath(folder);
+	return GetRealPath(path).compare(0, real.length(), real) == 0;
 }
 
 bool Run(const String& left, const String& right, std::vector<Entry>& entries, const Options& options,
@@ -368,11 +410,22 @@ bool Run(const String& left, const String& right, std::vector<Entry>& entries, c
 		const Item& target = bToRight ? entry.right : entry.left;
 		const String error = PrepareCopy(from, to, bToRight ? entry.left : entry.right, target, bCancel);
 		if (!error.empty())
+		{
 			finish(i, error);
+		}
+		else if (target.bExists && !options.bRecycleBin && !IsUnchanged(target, ReadItem(to)))
+		{
+			RemoveTemp(to);
+			finish(i, _("The file was changed after the comparison. Compare again."));
+		}
 		else if (!target.bExists || !options.bRecycleBin)
+		{
 			finish(i, FinishCopy(to, target.bExists, false));
+		}
 		else
+		{
 			waiting.emplace_back(i, to);
+		}
 		if (waiting.size() >= BatchSize)
 			replaceWaiting();
 	}
@@ -399,11 +452,11 @@ bool Run(const String& left, const String& right, std::vector<Entry>& entries, c
 	};
 	for (size_t i : deletes)
 	{
+		if (bCancel)
+			break;
 		// The folders come after all files
 		if (files.size() >= BatchSize || (!files.empty() && entries[i].IsFolder()))
 			deleteFiles();
-		if (bCancel)
-			break;
 		Entry& entry = entries[i];
 		if (!bCopied)
 		{
@@ -414,7 +467,10 @@ bool Run(const String& left, const String& right, std::vector<Entry>& entries, c
 		const String path = paths::ConcatPath(bLeft ? left : right, entry.path);
 		const Item& before = bLeft ? entry.left : entry.right;
 		const Item now = ReadItem(path);
-		if (now.bLink || !IsUnchanged(before, now))
+		// A file is only deleted while the other side is still as it was compared. A folder that cannot be read is not empty.
+		const String otherRoot = bLeft ? right : left;
+		if (now.bLink || !IsUnchanged(before, now) ||
+			!IsFolder(otherRoot) || !IsUnchanged(bLeft ? entry.right : entry.left, ReadItem(paths::ConcatPath(otherRoot, entry.path))))
 		{
 			finish(i, _("The file was changed after the comparison. Compare again."));
 		}

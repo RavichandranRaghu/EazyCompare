@@ -42,6 +42,12 @@ public:
 	CScrollBar* GetScrollBarCtrl(CWnd* pWnd, int nBar) const;
 	/** @brief Show a small window below the last vertical scroll bar. */
 	void SetScrollBarFooter(CWnd* pFooter, int nHeight);
+	/**
+	 * @brief Show only the scroll bars that are needed.
+	 * @param [in] bKeepFooter Keep the window below the vertical scroll bar when the bar is hidden.
+	 */
+	void ShowScrollBars(bool bHorz, bool bVert, bool bKeepFooter);
+	bool IsVertScrollBarShown() const { return m_bHasVScroll && !m_bOnlyFooter; }
 
 private:
 	bool m_bBarLocked;
@@ -50,7 +56,10 @@ private:
 	bool m_bHideBorders;
 	CWnd* m_pFooter = nullptr;
 	int m_nFooterHeight = 0;
+	bool m_bScrollBarsOnDemand = false;
+	bool m_bOnlyFooter = false; /**< The footer has the place of the hidden vertical scroll bar */
 	void LayoutFooter();
+	void ResizePanes();
 	std::vector<int> m_rowRatios;
 	std::vector<int> m_colRatios;
 

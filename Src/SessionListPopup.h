@@ -25,6 +25,7 @@ private:
 	{
 		UINT command = 0;  /**< Menu command of a new comparison */
 		String session;    /**< Project file of a saved session */
+		String location;
 		String recent;     /**< Parameters of a recent comparison */
 	};
 

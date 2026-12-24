@@ -232,7 +232,7 @@ public:
 	/** @brief Show the filters, or the compare rules with the text filters. */
 	void ShowFilters(bool bRules);
 	/** @brief Save the open comparisons in a project file. */
-	bool SaveTabs(const String& path, bool bOnlyActive);
+	bool SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing = nullptr);
 	void SelectFilter();
 	void StartFlashing();
 	bool AskCloseConfirmation();
@@ -314,6 +314,11 @@ protected:
 				}
 				break;
 			}
+			case WM_STYLECHANGING:
+				// MFC gives a sunken edge to pages without an edge of their own
+				if (wParam == static_cast<WPARAM>(GWL_EXSTYLE))
+					reinterpret_cast<STYLESTRUCT*>(lParam)->styleNew &= ~WS_EX_CLIENTEDGE;
+				break;
 			case WM_MDICREATE:
 			case WM_MDIACTIVATE:
 			{

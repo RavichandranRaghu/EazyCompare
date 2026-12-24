@@ -116,6 +116,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_SHOW_SELECT_FILES_AT_STARTUP, false);
 	pOptions->InitOption(OPT_DIRVIEW_EXPAND_SUBDIRS, 0, 0, 3);
 	pOptions->InitOption(OPT_DIRVIEW_COLUMN_ORDERS, _T(""));
+	pOptions->InitOption(OPT_DIRVIEW_FILTER_BAR, true);
 	pOptions->InitOption(OPT_DIRVIEW_COLUMN_WIDTHS, _T(""));
 	pOptions->InitOption(OPT_DIRVIEW3_COLUMN_ORDERS, _T(""));
 	pOptions->InitOption(OPT_DIRVIEW3_COLUMN_WIDTHS, _T(""));
@@ -273,7 +274,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_ACTIVE_PANE, 0, 0, 2);
 	pOptions->InitOption(OPT_LOCBAR_MOVECURSOR_ONCLICK, true);
 
-	pOptions->InitOption(OPT_MRU_MAX, 15, 0, 128);
+	pOptions->InitOption(OPT_MRU_MAX, 50, 0, 128);
 	pOptions->InitOption(OPT_SHOW_RECENT_COMPARES, false);
 
 	pOptions->InitOption(OPT_COLOR_MODE, 0, 0, 2);

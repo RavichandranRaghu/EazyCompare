@@ -25,10 +25,16 @@ namespace MruHelper
 		long long time = 0; /**< Last opened, FILETIME in 100 ns units, 0 if not known */
 	};
 
-	// Recent comparisons (file or folder pairs/triples), newest first. They come from the Windows jump list where
-	// Windows keeps its history (JumpList::IsRecentDocsTrackingEnabled), otherwise from a list Eazy Compare keeps in its
-	// own settings. AddRecentCompare also stores the entry there in the first case, to know when it was last opened.
+	// Recent comparisons (file or folder pairs/triples), newest first, from a list Eazy Compare keeps in its own settings.
+	// AddRecentCompare also adds the entry to the Windows jump list where Windows keeps its history.
 	std::vector<RecentCompare> GetRecentCompares(unsigned nMaxItems);
 	void AddRecentCompare(const RecentCompare& item, unsigned nMaxItems);
 	void ClearRecentCompares();
+
+	/**
+	 * @brief Paths of a recent comparison for a list. The files are not accessed, because a network drive can be missing.
+	 * @param [in] params Command line parameters of the entry.
+	 * @param [out] bFolder Is it a folder comparison?
+	 */
+	String GetLocation(const String& params, bool& bFolder);
 }

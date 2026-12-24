@@ -10,6 +10,7 @@
 #include "SessionListPopup.h"
 #include "SessionStore.h"
 #include "MruHelper.h"
+#include "Common/ShortenTitle.h"
 #include "MainFrm.h"
 #include "Merge.h"
 #include "EazyIcons.h"
@@ -86,7 +87,7 @@ bool CSessionListPopup::CreateAt(const CRect& rcButton)
 	const tchar_t* wndClass = AfxRegisterWndClass(CS_DROPSHADOW, ::LoadCursor(nullptr, IDC_ARROW), GetSysColorBrush(COLOR_WINDOW));
 	if (!CreateEx(WS_EX_TOOLWINDOW, wndClass, _("Sessions").c_str(), WS_POPUP | WS_BORDER | WS_CLIPCHILDREN, CRect(0, 0, 10, 10), m_pMainFrame, 0))
 		return false;
-	if (!m_tree.Create(WS_CHILD | WS_VISIBLE | WS_TABSTOP | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_SHOWSELALWAYS | TVS_FULLROWSELECT | TVS_TRACKSELECT | TVS_INFOTIP,
+	if (!m_tree.Create(WS_CHILD | WS_VISIBLE | WS_TABSTOP | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_SHOWSELALWAYS | TVS_FULLROWSELECT | TVS_TRACKSELECT | TVS_INFOTIP | TVS_NOHSCROLL,
 		CRect(0, 0, 10, 10), this, TREE_ID))
 	{
 		DestroyWindow();
@@ -106,14 +107,15 @@ bool CSessionListPopup::CreateAt(const CRect& rcButton)
 	m_tree.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
 	Fill();
 
-	// As high as the items, but inside the screen
+	// As high as the items, but not too high and inside the screen. The other items can be scrolled to.
 	MONITORINFO mi{ sizeof mi };
 	GetMonitorInfo(MonitorFromRect(&rcButton, MONITOR_DEFAULTTONEAREST), &mi);
 	int rows = 0;
 	for (HTREEITEM h = m_tree.GetRootItem(); h != nullptr; h = m_tree.GetNextVisibleItem(h))
 		++rows;
 	const int width = Scale(460);
-	const int height = (std::min)({ rows * Scale(20) + Scale(6), Scale(560), static_cast<int>(mi.rcWork.bottom) - static_cast<int>(rcButton.bottom) - Scale(8) });
+	const int itemHeight = m_tree.GetItemHeight();
+	const int height = (std::min)({ rows * itemHeight + Scale(6), 20 * itemHeight + itemHeight / 2, static_cast<int>(mi.rcWork.bottom) - static_cast<int>(rcButton.bottom) - Scale(8) });
 	const int x = (std::max)(static_cast<int>(mi.rcWork.left), (std::min)(static_cast<int>(rcButton.left), static_cast<int>(mi.rcWork.right) - width));
 	SetWindowPos(&wndTop, x, rcButton.bottom, width, height, SWP_NOACTIVATE);
 	CRect rc;
@@ -198,7 +200,9 @@ void CSessionListPopup::Fill()
 		}
 		Item item;
 		item.recent = recent.params;
-		Add(hAge, strutils::trim_ws(recent.title).find('.') == String::npos ? EazyIcons::TypeFolder : EazyIcons::TypeText, GetRecentName(recent.title), item);
+		bool bFolder = false;
+		item.location = MruHelper::GetLocation(recent.params, bFolder);
+		Add(hAge, bFolder ? EazyIcons::TypeFolder : EazyIcons::TypeText, ShortenTitle(GetRecentName(recent.title).c_str(), 60).GetString(), item);
 	}
 	for (const HTREEITEM hGroup : groups)
 		m_tree.Expand(hGroup, TVE_EXPAND);
@@ -272,7 +276,7 @@ void CSessionListPopup::OnTreeInfoTip(NMHDR* pNMHDR, LRESULT* pResult)
 	*pResult = 0;
 	auto* pTip = reinterpret_cast<NMTVGETINFOTIP*>(pNMHDR);
 	const Item& item = m_items[m_tree.GetItemData(pTip->hItem)];
-	const String& text = !item.session.empty() ? item.session : item.recent;
+	const String& text = !item.session.empty() ? item.session : item.location;
 	if (!text.empty())
 		StringCchCopy(pTip->pszText, pTip->cchTextMax, text.c_str());
 }

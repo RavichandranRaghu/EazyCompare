@@ -1569,6 +1569,7 @@ void CMergeDoc::OnFileReadOnlyLeft()
 {
 	bool bReadOnly = m_ptBuf[0]->GetReadOnly();
 	m_ptBuf[0]->SetReadOnly(!bReadOnly);
+	ForEachView([](auto& pView) { pView->Invalidate(FALSE); });
 }
 
 /**
@@ -1590,6 +1591,7 @@ void CMergeDoc::OnFileReadOnlyMiddle()
 	{
 		bool bReadOnly = m_ptBuf[1]->GetReadOnly();
 		m_ptBuf[1]->SetReadOnly(!bReadOnly);
+		ForEachView([](auto& pView) { pView->Invalidate(FALSE); });
 	}
 }
 
@@ -1617,6 +1619,7 @@ void CMergeDoc::OnFileReadOnlyRight()
 {
 	bool bReadOnly = m_ptBuf[m_nBuffers - 1]->GetReadOnly();
 	m_ptBuf[m_nBuffers - 1]->SetReadOnly(!bReadOnly);
+	ForEachView([](auto& pView) { pView->Invalidate(FALSE); });
 }
 
 /**

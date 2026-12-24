@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -894,7 +894,6 @@ void CDirDoc::SetTitle(LPCTSTR lpszTitle)
 	}
 	else
 	{
-		String sTitle;
 		String sDirName[3];
 		for (int index = 0; index < m_nDirs; index++)
 		{
@@ -903,11 +902,7 @@ void CDirDoc::SetTitle(LPCTSTR lpszTitle)
 			const String& desc = m_strDesc[index];
 			sDirName[index] = desc.empty() ? paths::FindFileName(strPath) : desc;
 		}
-		if (std::count(&sDirName[0], &sDirName[0] + m_nDirs, sDirName[0]) == m_nDirs)
-			sTitle = sDirName[0] + strutils::format(_T(" x %d"), m_nDirs);
- 		else
-			sTitle = strutils::join(&sDirName[0], &sDirName[0] + m_nDirs, _T(" - "));
- 		CDocument::SetTitle(sTitle.c_str());
+		CDocument::SetTitle(MergeTextFormatter::JoinNames(sDirName, m_nDirs).c_str());
 	}	
 }
 
@@ -916,7 +911,14 @@ void CDirDoc::SetTitle(LPCTSTR lpszTitle)
  */
 CString CDirDoc::GetTooltipString() const
 {
-	return MergeTextFormatter::GetTooltipString(m_pCtxt->GetNormalizedPaths(), m_strDesc, nullptr, nullptr).c_str();
+	PathContext paths;
+	for (int i = 0; i < m_nDirs; ++i)
+	{
+		String path = m_pCtxt->GetNormalizedPath(i);
+		const_cast<CDirDoc*>(this)->ApplyDisplayRoot(i, path);
+		paths.SetPath(i, path, false);
+	}
+	return MergeTextFormatter::GetTooltipString(paths, m_strDesc, nullptr, nullptr).c_str();
 }
 
 /**

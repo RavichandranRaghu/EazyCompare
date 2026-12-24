@@ -30,6 +30,8 @@ public:
 	static void ChangeMergeMenuText(int srcPane, int dstPane, CCmdUI* pCmdUI);
 	static std::pair<int, int> MenuIDtoXY(UINT nID, int nActivePane, int nBuffers);
 	void SaveWindowState();
+	/** @brief Close the home page that a comparison was started from. Called when the program is idle. */
+	static void CloseUsedHome();
 	void SetSharedMenu(HMENU hMenu) { m_hMenuShared = hMenu; }
 	/** @brief Saved session that this window belongs to, empty if none. */
 	const String& GetSessionPath() const { return m_sSessionPath; }

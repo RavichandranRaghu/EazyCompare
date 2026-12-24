@@ -35,6 +35,12 @@ protected:
 	afx_msg void OnTile(UINT nID);
 	afx_msg void OnFilterChanged();
 	afx_msg void OnListActivate(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnGetEmptyMarkup(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnTileFocus(UINT nID);
+	afx_msg void OnFilterFocus();
+	afx_msg void OnListFocus(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+	afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
 	afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
 	afx_msg void OnTimer(UINT_PTR nIDEvent);
 	virtual ~CHomeFrame() {}
@@ -45,6 +51,7 @@ private:
 	{
 		int entry = -1;  /**< Index in m_entries */
 		int recent = -1; /**< Index in m_recent */
+		String key;      /**< Path of the session, or parameters of the recent comparison */
 	};
 	int Scale(int n) const { return MulDiv(n, m_dpi, 96); }
 	bool CreateControls();
@@ -52,7 +59,9 @@ private:
 	void Layout();
 	void ReadLists();
 	void FillList();
-	void OpenRow(int nItem);
+	void OpenRow(Row row);
+	void ScrollTo(int y);
+	void FocusControl(CWnd* pWnd);
 	void RenameEntry(const SessionStore::Entry& entry);
 	void DeleteEntry(const SessionStore::Entry& entry);
 	int GetSelectedItem() const { return m_list.GetNextItem(-1, LVNI_SELECTED); }
@@ -68,4 +77,7 @@ private:
 	std::vector<Row> m_rows;
 	int m_dpi = 96;
 	int m_yListTitle = 0;
+	int m_yScroll = 0;          /**< Height of the part above the window */
+	bool m_bInLayout = false;
+	UINT m_nFocusID = 0;        /**< Control that had the focus last */
 };

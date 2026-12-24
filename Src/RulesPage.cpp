@@ -75,6 +75,7 @@ void CRulesPage::DoDataExchange(CDataExchange* pDX)
 
 void CRulesPage::OnDefaults()
 {
+	UpdateData(TRUE); // keeps the chosen scope
 	const bool bHideMinor = m_options.bCompletelyBlankOutIgnoredChanges;
 	m_options = DIFFOPTIONS{};
 	m_options.bIndentHeuristic = true;

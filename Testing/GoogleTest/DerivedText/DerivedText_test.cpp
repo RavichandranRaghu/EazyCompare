@@ -43,6 +43,8 @@ TEST(DerivedText, SortXml)
 	EXPECT_TRUE(SortXml(_T("<r a='1' b=\"2\">\n  <x>\n t </x>\n  <y></y>\n</r>\n"), b));
 	EXPECT_EQ(a, b);
 	EXPECT_EQ(String(_T("<r a=\"1\" b=\"2\">\n  <x>t</x>\n  <y/>\n</r>\n")), a);
+	EXPECT_TRUE(SortXml(_T("<!DOCTYPE r [\n<!ENTITY e \"v\">\n]>\n<r a='1' b='2'><x>t</x><y/></r>"), b));
+	EXPECT_EQ(a, b);
 	for (const tchar_t* bad : { _T(""), _T("<r>"), _T("<r></q>"), _T("<r a=1/>"), _T("text"), _T("<r/>x"), _T("<r a='1"), _T("<!-- ") })
 		EXPECT_FALSE(SortXml(bad, a));
 }
@@ -88,4 +90,5 @@ TEST(DerivedText, HideSecrets)
 	EXPECT_EQ(String(_T("token=\"******\" secret=\"******")), HideSecrets(_T("token=\"a\" secret=\"password=1\"")));
 	EXPECT_EQ(String(_T("the password policy")), HideSecrets(_T("the password policy")));
 	EXPECT_EQ(String(_T("password=")), HideSecrets(_T("password=")));
+	EXPECT_EQ(String(_T("\"password\": \"******\", \"n\": 1")), HideSecrets(_T("\"password\": \"ab\\\"cd\", \"n\": 1")));
 }

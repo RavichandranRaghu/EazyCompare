@@ -92,6 +92,11 @@ private:
 	*/
 	unsigned fTimerWaitingForIdle;
 	COLORSETTINGS m_cachedColors;
+	int m_nLoadCount = 0;
+	int m_nLongestLine = 0; /**< Columns of the longest line */
+	uint64_t m_nLongestLineState = UINT64_MAX; /**< State of the text when it was measured */
+	int GetLongestLine();
+	int GetNeededWidth();
 	bool m_bTintColors = false; /**< Painting a pane that is not active */
 	CEColor TintColor(CEColor color) const;
 	virtual int GetMarginIconLeft() const override;
@@ -169,6 +174,10 @@ public:
 	using CCrystalTextView::GetTabSize;
 	using CCrystalTextView::GetText;
 	void GoToChar(int nLine, int nChar);
+	/** @brief Changes each time the files are read. */
+	int GetLoadCount() const { return m_nLoadCount; }
+	/** @brief Show or hide the scroll bars of all sides together. */
+	void UpdateScrollBars();
 	int GetTopSubLine() const { return m_nTopSubLine; }
 	using CCrystalTextView::GetSubLines;
 	using CCrystalTextView::GetSubLineCount;

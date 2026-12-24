@@ -79,7 +79,7 @@ protected:
 
 protected:
 	CMergeDoc* GetDocument();
-	void DrawRect(CDC* pDC, const CRect& r, COLORREF cr, bool bSelected = false);
+	void DrawRect(CDC* pDC, const CRect& r, COLORREF cr);
 	bool GotoLocation(const CPoint& point, bool bRealLine = true, bool bMoveAnchor = true);
 	int GetLineFromYPos(int nYCoord, int bar, bool bRealLine = true);
 	int IsInsideBar(const CRect& rc, const POINT& pt);
@@ -98,6 +98,7 @@ private:
 	double m_pixInLines; //*< How many pixels is one line in bars */
 	double m_lineInPix; //*< How many lines is one pixel?
 	CRect m_bar[3]; //*< Left/middle/riggt bar */
+	int m_nTopOffset = 0; //*< Empty space above and below the bars in pixels */
 	int m_visibleTop; //*< Top visible line for visible area indicator */
 	int m_visibleBottom; //*< Bottom visible line for visible area indicator */
 	int m_nCursorLine = -1; //*< Line of the marker beside the bars */

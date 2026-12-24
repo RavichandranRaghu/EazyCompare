@@ -998,6 +998,8 @@ void CMergeEditView::DrawGutterMarks(CDC& dc, const CRect& rcClient)
 		s_bDark = EazyIcons::g_bDark;
 	}
 	const bool bLastPane = m_nThisPane == pDoc->m_nBuffers - 1;
+	const int nTarget = bLastPane ? m_nThisPane - 1 : m_nThisPane + 1;
+	const bool bCanCopy = nTarget >= 0 && !IsReadOnly(nTarget);
 	const COLORREF clrBracket = CEColor::GetIntermediateColor(GetColor(COLORINDEX_NORMALTEXT), GetColor(COLORINDEX_SELMARGIN), 0.5f);
 	const int nCenter = 2 + nIconSize / 2;
 	ForEachShownLine(rcClient, [&](int nLine, const CRect& rc) {
@@ -1007,7 +1009,7 @@ void CMergeEditView::DrawGutterMarks(CDC& dc, const CRect& rcClient)
 			return;
 		if (nLine == cd.dbegin)
 		{
-			if (s_icons.GetSafeHandle())
+			if (bCanCopy && s_icons.GetSafeHandle())
 				s_icons.Draw(&dc, bLastPane ? EazyIcons::CopyLeft : EazyIcons::CopyRight,
 					CPoint(2, rc.top + (GetLineHeight() - nIconSize) / 2), ILD_TRANSPARENT);
 			return;
@@ -1042,11 +1044,16 @@ bool CMergeEditView::OnGutterClick(CPoint point)
 	const bool bLine = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
 	if (!bLine && nClicked != cd.dbegin)
 		return false;
+	const bool bLastPane = m_nThisPane == pDoc->m_nBuffers - 1;
+	const int nTarget = bLastPane ? m_nThisPane - 1 : m_nThisPane + 1;
+	if (nTarget < 0 || IsReadOnly(nTarget))
+		return false;
 	SetFocus();
 	GoToChar(nClicked, 0);
-	const bool bLastPane = m_nThisPane == pDoc->m_nBuffers - 1;
 	if (bLine)
 	{
+		// Another difference can still be selected
+		pDoc->SetCurrentDiff(nDiff);
 		SendMessage(WM_COMMAND, bLastPane ? ID_LINES_R2L : ID_LINES_L2R);
 	}
 	else
@@ -1090,13 +1097,14 @@ void CMergeEditView::ConvertLines(Function func)
 			m_pTextBuffer->InsertText(this, nLine, 0, newText.c_str(), newText.length(), nEndLine, nEndChar, CE_ACTION_REPLACE);
 		bChanged = true;
 	}
-	m_pTextBuffer->FlushUndoGroup(this);
-	if (bChanged)
-	{
-		GetDocument()->UpdateHeaderPath(m_nThisPane);
-		GetDocument()->FlushAndRescan(true);
-	}
+	// Without a change the last edit before this one would be handled again
+	m_pTextBuffer->FlushUndoGroup(bChanged ? this : nullptr);
+	if (!bChanged)
+		return;
+	// Before the lines are aligned again, because that can move the line
 	GoToChar((std::min)(static_cast<int>(ptCursor.y), GetLineCount() - 1), ptCursor.x);
+	GetDocument()->UpdateHeaderPath(m_nThisPane);
+	GetDocument()->FlushAndRescan(true);
 }
 
 /** @brief Indent the selected lines, or the line with the cursor. */
@@ -1109,6 +1117,8 @@ void CMergeEditView::Indent(bool bMore)
 		return;
 	const int nTabSize = (std::max)(GetTabSize(), 1);
 	const String indent = m_pTextBuffer->GetInsertTabs() ? String(_T("\t")) : String(nTabSize, ' ');
+	bool bChanged = false;
+	int nCursorMove = 0;
 	m_pTextBuffer->BeginUndoGroup();
 	for (int nLine = ptStart.y; nLine <= nLastLine; ++nLine)
 	{
@@ -1119,6 +1129,9 @@ void CMergeEditView::Indent(bool bMore)
 		{
 			int nEndLine, nEndChar;
 			m_pTextBuffer->InsertText(this, nLine, 0, indent.c_str(), indent.length(), nEndLine, nEndChar, CE_ACTION_INDENT);
+			bChanged = true;
+			if (nLine == ptCursor.y)
+				nCursorMove = static_cast<int>(indent.length());
 			continue;
 		}
 		const tchar_t* pszChars = GetLineChars(nLine);
@@ -1129,12 +1142,17 @@ void CMergeEditView::Indent(bool bMore)
 			while (nRemove < nLength && nRemove < nTabSize && pszChars[nRemove] == ' ')
 				++nRemove;
 		if (nRemove > 0)
+		{
 			m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nRemove, CE_ACTION_INDENT);
+			bChanged = true;
+			if (nLine == ptCursor.y)
+				nCursorMove = -nRemove;
+		}
 	}
-	m_pTextBuffer->FlushUndoGroup(this);
+	m_pTextBuffer->FlushUndoGroup(bChanged ? this : nullptr);
 	if (ptStart.y == nLastLine)
 	{
-		GoToChar(ptCursor.y, ptCursor.x);
+		GoToChar(ptCursor.y, ptCursor.x + nCursorMove);
 	}
 	else
 	{
@@ -1143,6 +1161,111 @@ void CMergeEditView::Indent(bool bMore)
 		SetAnchor(ptFirst);
 		SetSelection(ptFirst, ptLast);
 	}
+}
+
+/** @brief Columns of the longest line in the whole file. */
+int CMergeEditView::GetLongestLine()
+{
+	CMergeDoc* pDoc = GetDocument();
+	const int nTabSize = (std::max)(GetTabSize(), 1);
+	const uint64_t nState = ((static_cast<uint64_t>(m_nLoadCount) * 1000003 + pDoc->m_ptBuf[m_nThisPane]->m_dwCurrentRevisionNumber) * 1000003 + GetSubLineCount()) * 131 + nTabSize;
+	if (nState == m_nLongestLineState)
+		return m_nLongestLine;
+	if (pDoc->IsEditedAfterRescan() && m_nLongestLineState != UINT64_MAX)
+	{
+		// While typing only the lines on the screen are measured
+		m_nLongestLine = (std::max)(m_nLongestLine, GetMaxLineLength(m_nTopLine, GetScreenLines()));
+		return m_nLongestLine;
+	}
+	int nLongest = 0;
+	const int nMaxCells = (std::max)(nTabSize, 6);
+	const int nLineCount = GetLineCount();
+	for (int nLine = 0; nLine < nLineCount; ++nLine)
+	{
+		const int nLength = GetLineLength(nLine);
+		if (static_cast<int64_t>(nLength) * nMaxCells <= nLongest || (GetLineFlags(nLine) & (LF_GHOST | LF_INVISIBLE)) != 0)
+			continue;
+		const tchar_t* pszChars = GetLineChars(nLine);
+		int nColumn = 0;
+		for (int i = 0; i < nLength; ++i)
+		{
+			if (pszChars[i] == '\t')
+				nColumn += nTabSize - nColumn % nTabSize;
+			else if (!IS_LOW_SURROGATE(pszChars[i]))
+				nColumn += GetCharCellCountFromChar(pszChars + i);
+		}
+		nLongest = (std::max)(nLongest, nColumn);
+	}
+	m_nLongestLine = nLongest;
+	m_nLongestLineState = nState;
+	return m_nLongestLine;
+}
+
+/** @brief Width in pixels that shows every line without scrolling. */
+int CMergeEditView::GetNeededWidth()
+{
+	const TextLayoutMode layoutMode = GetTextLayoutMode();
+	if (layoutMode == TEXTLAYOUT_WORDWRAP)
+		return 0;
+	int nColumns;
+	if (layoutMode == TEXTLAYOUT_TABLE_NOWORDWRAP || layoutMode == TEXTLAYOUT_TABLE_WORDWRAP)
+	{
+		nColumns = 0;
+		for (const int nWidth : m_pTextBuffer->GetColumnWidths())
+			nColumns += nWidth;
+		nColumns = (std::max)(nColumns, GetMaxLineLength(m_nTopLine, GetScreenLines()));
+	}
+	else
+	{
+		nColumns = GetLongestLine();
+	}
+	// One more for the cursor or the line ending
+	return GetMarginWidth() + (nColumns + 1) * GetCharWidth();
+}
+
+void CMergeEditView::UpdateScrollBars()
+{
+	CMergeDoc* pDoc = GetDocument();
+	auto* pSplitter = dynamic_cast<CSplitterWndEx*>(GetParentSplitter(this, false));
+	if (pSplitter == nullptr || m_bDetailView || ::GetCapture() != nullptr)
+		return;
+	const int nBuffers = pDoc->m_nBuffers;
+	CSize size[3], needed[3];
+	for (int pane = 0; pane < nBuffers; ++pane)
+	{
+		CMergeEditView* pView = pDoc->GetView(m_nThisGroup, pane);
+		if (pView == nullptr || !pView->IsTextBufferInitialized() || pView->GetLineCount() <= 0)
+			return;
+		CRect rc;
+		pView->GetClientRect(&rc);
+		if (rc.IsRectEmpty())
+			return;
+		size[pane] = rc.Size();
+		needed[pane].cx = pView->GetNeededWidth();
+		needed[pane].cy = pView->GetTopMarginHeight() + pView->GetSubLineCount() * pView->GetLineHeight();
+	}
+	const bool bColumnNow = (pSplitter->GetScrollStyle() & WS_VSCROLL) != 0;
+	const bool bHorzNow = (pSplitter->GetScrollStyle() & WS_HSCROLL) != 0;
+	const int cxBar = GetSystemMetrics(SM_CXVSCROLL), cyBar = GetSystemMetrics(SM_CYHSCROLL);
+	const bool bKeepButtons = pDoc->m_diffList.GetSignificantDiffs() > 0;
+	// A bar that is shown needs some more room before it is hidden. So it
+	// cannot come and go when the sides are not divided exactly as expected.
+	const int cxSpare = bHorzNow ? cxBar / 2 + 4 : 0;
+	const int cySpare = pSplitter->IsVertScrollBarShown() ? cyBar / 2 + 4 : 0;
+	const int nCols = pSplitter->GetColumnCount(), nRows = pSplitter->GetRowCount();
+	auto isWide = [&](bool bColumn) {
+		const int nMore = ((bColumnNow ? cxBar : 0) - (bColumn ? cxBar : 0)) / nCols;
+		return std::any_of(size, size + nBuffers, [&](const CSize& sz) { return needed[&sz - size].cx > sz.cx + nMore - cxSpare; });
+	};
+	auto isHigh = [&](bool bHorz) {
+		const int nMore = ((bHorzNow ? cyBar : 0) - (bHorz ? cyBar : 0)) / nRows;
+		return std::any_of(size, size + nBuffers, [&](const CSize& sz) { return needed[&sz - size].cy > sz.cy + nMore - cySpare; });
+	};
+	// Each bar takes room from the other one
+	bool bHorz = isWide(bKeepButtons);
+	const bool bVert = isHigh(bHorz);
+	bHorz = bHorz || isWide(bVert || bKeepButtons);
+	pSplitter->ShowScrollBars(bHorz, bVert, bKeepButtons);
 }
 
 /** @brief Go to the next or previous group of lines edited since the file was opened. */
@@ -1249,14 +1372,23 @@ void CMergeEditView::OnEazyCommand(UINT nID)
 		break;
 	}
 	case ID_EAZY_TABS_TO_SPACES:
-		ConvertLines([nTabSize](const String& text) {
+		ConvertLines([this, nTabSize](const String& text) {
 			String result;
-			for (tchar_t ch : text)
+			int nColumn = 0; // wide characters use two columns
+			for (size_t i = 0; i < text.length(); ++i)
 			{
-				if (ch == '\t')
-					result.append(nTabSize - result.length() % nTabSize, ' ');
+				if (text[i] == '\t')
+				{
+					const int nSpaces = nTabSize - nColumn % nTabSize;
+					result.append(nSpaces, ' ');
+					nColumn += nSpaces;
+				}
 				else
-					result += ch;
+				{
+					result += text[i];
+					if (!IS_LOW_SURROGATE(text[i]))
+						nColumn += GetCharCellCountFromChar(text.c_str() + i);
+				}
 			}
 			return result;
 		});
@@ -1327,7 +1459,10 @@ String CMergeEditView::GetTextKindAtCursor(CEPoint pt)
 	if (pt.y < 0 || pt.y >= GetLineCount() || (GetLineFlags(pt.y) & LF_GHOST) != 0)
 		return _T("");
 	int nColorIndex = COLORINDEX_NORMALTEXT;
-	for (const auto& block : CCrystalTextView::GetTextBlocks(pt.y))
+	// Without the colors of differences and search results
+	auto blocks = ParseLine(pt.y);
+	AdjustSyntaxBlocks(pt.y, blocks);
+	for (const auto& block : blocks)
 	{
 		const int nIndex = block.m_nColorIndex & ~COLORINDEX_MASK;
 		if (block.m_nCharPos > pt.x)
@@ -4703,6 +4838,7 @@ void CMergeEditView::OnHelp()
  */
 void CMergeEditView::DocumentsLoaded()
 {
+	++m_nLoadCount;
 	if (GetDocument()->m_ptBuf[m_nThisPane]->GetTableEditing())
 	{
 		SetTopMargin(GetOptionsMgr()->GetBool(OPT_VIEW_TOPMARGIN_TABLE));
@@ -5235,6 +5371,7 @@ void CMergeEditView::OnStatusBarClick(NMHDR* pNMHDR, LRESULT* pResult)
 		break;
 	case 3:
 		pDoc->m_ptBuf[pane]->SetReadOnly(!GetDocument()->m_ptBuf[pane]->GetReadOnly());
+		pDoc->ForEachView([](auto& pView) { pView->Invalidate(FALSE); });
 		break;
 	default:
 		break;

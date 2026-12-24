@@ -201,6 +201,13 @@ void PropShell::GetContextRegValues()
 	CRegKeyEx reg;
 	LONG retVal = 0;
 	retVal = reg.OpenNoCreateWithAccess(HKEY_CURRENT_USER, RegDir, KEY_READ);
+	if (retVal == ERROR_FILE_NOT_FOUND)
+	{
+		// Same as the menu uses without settings
+		m_bContextAdded = true;
+		m_bContextAdvanced = true;
+		return;
+	}
 	if (retVal != ERROR_SUCCESS)
 	{
 		String msg = strutils::format(_T("Failed to open registry key HKCU/%s:\n\t%d : %s"),

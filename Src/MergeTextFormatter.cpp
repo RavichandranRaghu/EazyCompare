@@ -52,22 +52,34 @@ String MergeTextFormatter::GetTitleStringFlags(const IMergeDoc& mergeDoc)
 	return (flags.empty() ? _T("") : (_T("(") + flags + _T(") ")));
 }
 
+/**
+ * @brief Names of the compared files or folders for a title. If all sides have the same name, it is shown once.
+ */
+String MergeTextFormatter::JoinNames(const String names[], int count)
+{
+	String cleaned[3];
+	for (int i = 0; i < count; ++i)
+	{
+		cleaned[i] = names[i];
+		// The top folder of a drive keeps it, such as C:/
+		if (cleaned[i].length() > 1 && paths::EndsWithSlash(cleaned[i]) && cleaned[i][cleaned[i].length() - 2] != ':')
+			cleaned[i].pop_back();
+	}
+	if (std::count(&cleaned[0], &cleaned[0] + count, cleaned[0]) == count)
+		return cleaned[0];
+	return strutils::join(&cleaned[0], &cleaned[0] + count, _T(" - "));
+}
+
 String MergeTextFormatter::GetTitleString(const IMergeDoc& mergeDoc)
 {
-	PathContext paths;
 	const int nBuffers = mergeDoc.GetFileCount();
 	String sFileName[3];
-	String sTitle;
 	for (int nBuffer = 0; nBuffer < nBuffers; nBuffer++)
 	{
 		const String desc = mergeDoc.GetDescription(nBuffer);
 		sFileName[nBuffer] = !desc.empty() ? desc : paths::FindFileName(mergeDoc.GetPath(nBuffer));
 	}
-	if (std::count(&sFileName[0], &sFileName[0] + nBuffers, sFileName[0]) == nBuffers)
-		sTitle = sFileName[0] + strutils::format(_T(" x %d"), nBuffers);
-	else
-		sTitle = strutils::join(&sFileName[0], &sFileName[0] + nBuffers, _T(" - "));
-	return GetTitleStringFlags(mergeDoc) + sTitle;
+	return GetTitleStringFlags(mergeDoc) + JoinNames(sFileName, nBuffers);
 }
 
 String MergeTextFormatter::GetReportTitleString(const IMergeDoc& mergeDoc, int pane)
@@ -90,7 +102,11 @@ String MergeTextFormatter::GetTooltipString(const IMergeDoc& mergeDoc)
 	for (int i = 0; i < nBuffers; ++i)
 	{
 		desc[i] = mergeDoc.GetDescription(i);
-		paths.SetPath(i, mergeDoc.GetPath(i), false);
+		String path = mergeDoc.GetPath(i);
+		// Show the archive instead of the temporary folder it was unpacked to
+		if (IDirDoc* pDirDoc = mergeDoc.GetDirDoc())
+			pDirDoc->ApplyDisplayRoot(i, path);
+		paths.SetPath(i, path, false);
 	}
 	return GetTooltipString(paths, desc, mergeDoc.GetUnpacker(), mergeDoc.GetPrediffer(), mergeDoc.GetTrivialCount() > 0);
 }
@@ -101,7 +117,13 @@ String MergeTextFormatter::GetTooltipString(const PathContext& paths, const Stri
 	String sTitle;
 	for (int nBuffer = 0; nBuffer < paths.GetSize(); nBuffer++)
 	{
-		sTitle += strutils::format(_T("%d: "), nBuffer + 1);
+		if (nBuffer == 0)
+			sTitle += _("Left");
+		else if (nBuffer == 1 && paths.GetSize() > 2)
+			sTitle += _("Middle");
+		else
+			sTitle += _("Right");
+		sTitle += _T(": ");
 		if (!desc[nBuffer].empty())
 		{
 			sTitle += desc[nBuffer];
@@ -112,13 +134,6 @@ String MergeTextFormatter::GetTooltipString(const PathContext& paths, const Stri
 		{
 			sTitle += paths[nBuffer];
 		}
-		sTitle += _T(" - ");
-		if (nBuffer == 0)
-			sTitle += _("Left");
-		else if (nBuffer == 1 && paths.GetSize() > 2)
-			sTitle += _("Middle");
-		else
-			sTitle += _("Right");
 		sTitle += _T("\n");
 	}
 	if (pInfoUnpacker && !pInfoUnpacker->GetPluginPipeline().empty())
@@ -127,6 +142,8 @@ String MergeTextFormatter::GetTooltipString(const PathContext& paths, const Stri
 		sTitle += strutils::format(_T("%s: %s\n"), _("Prediffer"), pInfoPrediffer->GetPluginPipeline());
 	if (hasTrivialDiffs)
 		sTitle += _("Filter applied") + _T("\n");
+	if (!sTitle.empty())
+		sTitle.pop_back();
 	return sTitle;
 }
 

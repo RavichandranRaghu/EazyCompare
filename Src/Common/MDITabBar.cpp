@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MDITabBar.cpp
  *
  * @brief Implementation of the MDITabBar class
@@ -6,6 +6,7 @@
 
 #include "StdAfx.h"
 #include "MDITabBar.h"
+#include "ShortenTitle.h"
 #include "IMDITab.h"
 #include "cecolor.h"
 #include "RoundedRectWithShadow.h"
@@ -27,6 +28,7 @@ IMPLEMENT_DYNAMIC(CMyTabCtrl, CTabCtrl)
 BEGIN_MESSAGE_MAP(CMyTabCtrl, CTabCtrl)
 	//{{AFX_MSG_MAP(CMyTabCtrl)
 	ON_WM_MBUTTONDOWN()
+	ON_WM_NCHITTEST()
 	ON_WM_CONTEXTMENU()
 	ON_WM_PAINT()
 	ON_WM_ERASEBKGND()
@@ -150,14 +152,30 @@ void CMyTabCtrl::OnPaint()
 	GetClientRect(&rcClient);
 
 	const int nCount = GetItemCount();
-	if (nCount == 0)
+	// One window needs no tab, only its title
+	if (IsTitleOnly())
 	{
 		const COLORREF winTitleTextColor = m_bOnTitleBar ?
 			CTitleBarHelper::GetTextColor(m_bActive) : getTextColor();
 		dc.SetTextColor(winTitleTextColor);
-		TCHAR szBuf[256];
-		AfxGetMainWnd()->GetWindowText(szBuf, sizeof(szBuf) / sizeof(szBuf[0]));
-		dc.DrawText(szBuf, -1, &rcClient, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+		CString title;
+		TC_ITEM tci{};
+		tci.mask = TCIF_PARAM;
+		if (nCount == 1 && GetItem(0, &tci) && ::IsWindow(reinterpret_cast<HWND>(tci.lParam)))
+		{
+			CFrameWnd* pFrame = static_cast<CFrameWnd*>(FromHandle(reinterpret_cast<HWND>(tci.lParam)));
+			if (CDocument* pDoc = pFrame->GetActiveDocument())
+				title = pDoc->GetTitle();
+			else
+				pFrame->GetWindowText(title);
+			title += _T(" - Eazy Compare");
+		}
+		else
+		{
+			AfxGetMainWnd()->GetWindowText(title);
+		}
+		dc.DrawText(title, -1, &rcClient, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
+		return;
 	}
 
 	int nCurSel = GetCurSel();
@@ -170,6 +188,12 @@ void CMyTabCtrl::OnPaint()
 		dis.itemState = (i != nCurSel) ? 0 : ODS_SELECTED;
 		DrawItem(&dis);
 	}
+}
+
+/** @brief The window can be dragged by a title without tabs. */
+LRESULT CMyTabCtrl::OnNcHitTest(CPoint point)
+{
+	return IsTitleOnly() ? HTTRANSPARENT : CTabCtrl::OnNcHitTest(point);
 }
 
 BOOL CMyTabCtrl::OnEraseBkgnd(CDC* pDC)
@@ -211,26 +235,18 @@ void CMyTabCtrl::OnContextMenu(CWnd *pWnd, CPoint point)
 	GetItem(index, &tci);
 	CWnd* pMDIChild = FromHandle((HWND)tci.lParam);
 	m_pMainFrame->MDIActivate(pMDIChild);
-	CMenu* pPopup = pMDIChild->GetSystemMenu(FALSE);
-	if (pPopup == nullptr) return;
-	MENUITEMINFO mii = { sizeof MENUITEMINFO };
-	if (!pPopup->GetMenuItemInfo(ID_CLOSE_OTHER_TABS, &mii, FALSE))
-	{
-		pPopup->AppendMenu(MF_SEPARATOR, 0, _T(""));
-		pPopup->AppendMenu(MF_STRING, ID_TABBAR_AUTO_MAXWIDTH, _T(""));
-		pPopup->AppendMenu(MF_SEPARATOR, 0, _T(""));
-		pPopup->AppendMenu(MF_STRING, ID_CLOSE_OTHER_TABS, _T(""));
-		pPopup->AppendMenu(MF_STRING, ID_CLOSE_RIGHT_TABS, _T(""));
-		pPopup->AppendMenu(MF_STRING, ID_CLOSE_LEFT_TABS, _T(""));
-	}
-	pPopup->ModifyMenu(ID_TABBAR_AUTO_MAXWIDTH, MF_BYCOMMAND, ID_TABBAR_AUTO_MAXWIDTH, _("Enable &Auto Max Width").c_str());
-	pPopup->ModifyMenu(ID_CLOSE_OTHER_TABS, MF_BYCOMMAND, ID_CLOSE_OTHER_TABS, _("Close &Other Tabs").c_str());
-	pPopup->ModifyMenu(ID_CLOSE_RIGHT_TABS, MF_BYCOMMAND, ID_CLOSE_RIGHT_TABS, _("Close R&ight Tabs").c_str());
-	pPopup->ModifyMenu(ID_CLOSE_LEFT_TABS, MF_BYCOMMAND, ID_CLOSE_LEFT_TABS, _("Close &Left Tabs").c_str());
-
-	pPopup->CheckMenuItem(ID_TABBAR_AUTO_MAXWIDTH, m_bAutoMaxWidth ? MF_CHECKED : MF_UNCHECKED);
+	CMenu popup;
+	popup.CreatePopupMenu();
+	popup.AppendMenu(MF_STRING, ID_EAZY_NEW_TAB, _("&New Tab").c_str());
+	popup.AppendMenu(MF_SEPARATOR);
+	popup.AppendMenu(MF_STRING, SC_CLOSE, _("&Close Tab").c_str());
+	popup.AppendMenu(MF_STRING, ID_CLOSE_OTHER_TABS, _("Close &Other Tabs").c_str());
+	popup.AppendMenu(MF_STRING | (index > 0 ? 0 : MF_GRAYED), ID_CLOSE_LEFT_TABS, _("Close &Left Tabs").c_str());
+	popup.AppendMenu(MF_STRING | (index < GetItemCount() - 1 ? 0 : MF_GRAYED), ID_CLOSE_RIGHT_TABS, _("Close R&ight Tabs").c_str());
+	popup.AppendMenu(MF_SEPARATOR);
+	popup.AppendMenu(MF_STRING | (m_bAutoMaxWidth ? MF_CHECKED : 0), ID_TABBAR_AUTO_MAXWIDTH, _("&Shorten Names When Many Tabs Are Open").c_str());
 	// invoke context menu
-	int command = pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD, point.x, point.y,
+	int command = popup.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD, point.x, point.y,
 		this);
 	switch (command)
 	{
@@ -257,8 +273,12 @@ void CMyTabCtrl::OnContextMenu(CWnd *pWnd, CPoint point)
 		m_bAutoMaxWidth = !m_bAutoMaxWidth;
 		UpdateTabs();
 		break;
-	default:
-		pMDIChild->SendMessage(WM_SYSCOMMAND, command);
+	case ID_EAZY_NEW_TAB:
+		m_pMainFrame->PostMessage(WM_COMMAND, ID_EAZY_NEW_TAB);
+		break;
+	case SC_CLOSE:
+		pMDIChild->PostMessage(WM_SYSCOMMAND, SC_CLOSE);
+		break;
 	}
 }
 
@@ -315,8 +335,7 @@ void CMyTabCtrl::UpdateTabs()
 		else
 			FromHandle(hFrameWnd)->GetWindowText(strTitle);
 
-		if (strTitle.GetLength() > nMaxTitleLength)
-			strTitle = strTitle.Left(nMaxTitleLength - 3) + _T("...");
+		strTitle = ShortenTitle(strTitle, nMaxTitleLength);
 
 		// Escape the '&' to prevent it from being removed and underlining the next character in the string.
 		strTitle.Replace(_T("&"), _T("&&"));
@@ -329,8 +348,8 @@ void CMyTabCtrl::UpdateTabs()
 			InsertItem(GetItemCount(), &tci);
 			if (GetItemCount() == 1)
 				m_pMainFrame->RecalcLayout();
-			if (!m_bInSelchange && hWndMDIActive == (HWND)tci.lParam)
-				SetCurSel(item);
+			if (!m_bInSelchange && hWndMDIActive == hFrameWnd)
+				SetCurSel(GetItemCount() - 1);
 		}
 		else
 		{
@@ -363,6 +382,14 @@ void CMyTabCtrl::UpdateTabs()
 	}
 
 	m_nTooltipTabItemIndex = -1;
+
+	// The bar below the title bar is only there with two or more tabs
+	const bool bTitleOnly = IsTitleOnly();
+	if (bTitleOnly != m_bWasTitleOnly)
+	{
+		m_bWasTitleOnly = bTitleOnly;
+		m_pMainFrame->RecalcLayout();
+	}
 }
 
 /**
@@ -405,7 +432,7 @@ void CMyTabCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 		const COLORREF clrShadow = CEColor::GetIntermediateColor(GetSysColor(COLOR_3DSHADOW), GetBackColor(), 0.5f);
 		if (IsHighContrastEnabled())
 		{
-			DrawRoundedRectWithShadow(lpDraw->hDC, rc.left + sw, rc.top + sw - 1, rc.Width() - sw * 2, rc.Height() - rc.top - sw * 2 + 2, r, sw,
+			DrawRoundedRectWithShadow(lpDraw->hDC, rc.left + sw, rc.top + sw - 1, rc.Width() - sw * 2, rc.Height() - sw * 2 + 2, r, sw,
 				GetSysColor(COLOR_HIGHLIGHT), clrShadow, GetBackColor());
 			SetTextColor(lpDraw->hDC, GetSysColor(COLOR_HIGHLIGHTTEXT));
 		}
@@ -435,32 +462,58 @@ void CMyTabCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 			DrawIconEx(lpDraw->hDC, rc.left - iconsize.cx, rc.top + (rc.Height() - iconsize.cy) / 2, hIcon, iconsize.cx, iconsize.cy, 0, nullptr, DI_NORMAL);
 	}
 	rc.left += pd;
-	rc.right -= pd;
-	DrawText(lpDraw->hDC, szBuf, -1, &rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+	const CRect rcClose = GetCloseButtonRect(lpDraw->itemID);
+	rc.right = rcClose.left - pd / 2;
+	DrawText(lpDraw->hDC, szBuf, -1, &rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
 
-	int nItem = GetItemIndexFromPoint(m_rcCurrentCloseButtom.CenterPoint());
-	if (static_cast<UINT>(nItem) == lpDraw->itemID)
+	// The selected tab always shows its close button, the others when the mouse is on them
+	const bool bMouseOnTab = !m_rcCurrentCloseButtom.IsRectEmpty() &&
+		static_cast<UINT>(GetItemIndexFromPoint(m_rcCurrentCloseButtom.CenterPoint())) == lpDraw->itemID;
+	if (bMouseOnTab || (lpDraw->itemState & ODS_SELECTED))
+		DrawCloseButton(*CDC::FromHandle(lpDraw->hDC), rcClose, bMouseOnTab && m_bCloseButtonHot, bMouseOnTab && m_bCloseButtonHot && m_bCloseButtonDown);
+}
+
+/**
+ * @brief Draw a small cross in the text color of the tab, on a rounded background while the mouse is on it.
+ */
+void CMyTabCtrl::DrawCloseButton(CDC& dc, const CRect& rc, bool bHot, bool bPushed)
+{
+	const COLORREF clrText = dc.GetTextColor();
+	auto toColor = [clrText](int alpha) { return Gdiplus::Color(static_cast<BYTE>(alpha), GetRValue(clrText), GetGValue(clrText), GetBValue(clrText)); };
+	Gdiplus::Graphics graphics(dc.m_hDC);
+	graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+	const float size = static_cast<float>(rc.Width());
+	if (bHot)
 	{
-		CPoint pt;
-		GetCursorPos(&pt);
-		ScreenToClient(&pt);
-		CRect rc1 = GetCloseButtonRect(nItem);
-		DrawFrameControl(lpDraw->hDC, &rc1, DFC_CAPTION, 
-			DFCS_CAPTIONCLOSE | DFCS_FLAT | (rc1.PtInRect(pt) ? DFCS_HOT : 0) |
-			((m_bCloseButtonDown && rc1.PtInRect(pt)) ? DFCS_PUSHED : 0));
+		const float d = size / 3;
+		const float x = static_cast<float>(rc.left), y = static_cast<float>(rc.top);
+		Gdiplus::GraphicsPath path;
+		path.AddArc(x, y, d, d, 180, 90);
+		path.AddArc(x + size - d, y, d, d, 270, 90);
+		path.AddArc(x + size - d, y + size - d, d, d, 0, 90);
+		path.AddArc(x, y + size - d, d, d, 90, 90);
+		path.CloseFigure();
+		Gdiplus::SolidBrush brush(toColor(bPushed ? 90 : 45));
+		graphics.FillPath(&brush, &path);
 	}
+	Gdiplus::Pen pen(toColor(bHot ? 255 : 170), size / 12);
+	const float m = size * 0.31f;
+	graphics.DrawLine(&pen, rc.left + m, rc.top + m, rc.left + size - m, rc.top + size - m);
+	graphics.DrawLine(&pen, rc.left + size - m, rc.top + m, rc.left + m, rc.top + size - m);
 }
 
 void CMyTabCtrl::OnMouseMove(UINT nFlags, CPoint point)
 {
 	int nTabItemIndex = GetItemIndexFromPoint(point);
 	CRect rc = GetCloseButtonRect(nTabItemIndex);
-	if (rc != m_rcCurrentCloseButtom)
+	const bool bHot = nTabItemIndex >= 0 && rc.PtInRect(point);
+	if (rc != m_rcCurrentCloseButtom || bHot != m_bCloseButtonHot)
 	{
 		InvalidateRect(&rc);
 		InvalidateRect(&m_rcCurrentCloseButtom);
 	}
 	m_rcCurrentCloseButtom = rc;
+	m_bCloseButtonHot = bHot;
 	if (!m_bMouseTracking)
 	{
 		TRACKMOUSEEVENT tme = { sizeof TRACKMOUSEEVENT };
@@ -497,7 +550,9 @@ void CMyTabCtrl::OnMouseLeave()
 	m_bMouseTracking = false;
 	InvalidateRect(&m_rcCurrentCloseButtom);
 	m_rcCurrentCloseButtom = CRect();
+	m_bCloseButtonHot = false;
 	m_bCloseButtonDown = false;
+	m_nTooltipTabItemIndex = -1;
 }
 
 void CMyTabCtrl::OnLButtonDown(UINT nFlags, CPoint point)
@@ -602,7 +657,8 @@ CRect CMyTabCtrl::GetCloseButtonRect(int nItem)
 	CRect rc, rcClient;
 	CSize size(determineIconSize(), determineIconSize());
 	GetClientRect(&rcClient);
-	GetItemRect(nItem, &rc);
+	if (!GetItemRect(nItem, &rc))
+		return CRect();
 	rc.left = rc.right - size.cx - sw - pd;
 	rc.right = rc.left + size.cx;
 	int y = (rcClient.top + rcClient.bottom) / 2;
@@ -664,7 +720,12 @@ void CMyTabCtrl::UpdateToolTips(int nTabItemIndex)
 {
 	TC_ITEM tci;
 	tci.mask = TCIF_PARAM;
-	GetItem(nTabItemIndex, &tci);
+	if (nTabItemIndex < 0 || !GetItem(nTabItemIndex, &tci))
+	{
+		m_tooltips.UpdateTipText(_T(""), this);
+		m_nTooltipTabItemIndex = -1;
+		return;
+	}
 
 	if (!m_pMainFrame)
 		return;
@@ -750,7 +811,8 @@ BOOL CMDITabBar::Create(CMDIFrameWnd* pMainFrame)
 	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
 	const int pd = pointToPixel(RR_PADDING);
 	const int sw = pointToPixel(RR_SHADOWWIDTH);
-	m_tabCtrl.SetPadding(CSize(sw + pd * 2 + determineIconSize() / 2, sw + pd));
+	// Room for the icon on the left and the close button on the right of the text
+	m_tabCtrl.SetPadding(CSize(sw + pd * 2 + determineIconSize(), sw + pd));
 
 	NONCLIENTMETRICS ncm = { sizeof NONCLIENTMETRICS };
 	SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof NONCLIENTMETRICS, &ncm, 0);
@@ -768,6 +830,8 @@ int CMDITabBar::GetItemIndexFromPoint(CPoint point, bool bRelatively) const
 	if (bRelatively)
 	{
 		CRect rcTabCtrl;
+		if (m_tabCtrl.GetItemCount() <= 1)
+			return -1;
 		m_tabCtrl.GetClientRect(&rcTabCtrl);
 
 		m_tabCtrl.ScreenToClient(&point);
@@ -821,7 +885,7 @@ bool CMDITabBar::ForwardMouseEventToTabCtrlIfNeeded(CPoint& point, UINT message)
  */
 CSize CMDITabBar::CalcFixedLayout(BOOL bStretch, BOOL bHorz)
 {
-	if (!m_bOnTitleBar && m_tabCtrl.GetItemCount() == 0)
+	if (!m_bOnTitleBar && m_tabCtrl.GetItemCount() <= 1)
 		return CSize(SHRT_MAX, 0);
 	
 	TEXTMETRIC tm;

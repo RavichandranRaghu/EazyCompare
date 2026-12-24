@@ -149,6 +149,18 @@ String CheckName(const String& name)
 	if (name.find_first_of(_T("/:*?\"<>|")) != String::npos || name.find(_T("..")) != String::npos ||
 		name.find(_T("\\\\")) != String::npos || name.front() == '\\' || name.back() == '\\' || name.back() == '.')
 		return _("The name cannot contain / : * ? \" < > | or two dots. Use \\ to put it in a folder.");
+	// Windows sends files with these names to a device, so nothing would be saved
+	for (const auto& item : strutils::split(name, '\\'))
+	{
+		const String part = strutils::trim_ws(String(item.data(), item.length()));
+		const String stem = strutils::trim_ws(part.substr(0, part.find('.')));
+		for (const tchar_t* device : { _T("CON"), _T("PRN"), _T("AUX"), _T("NUL") })
+			if (strutils::compare_nocase(stem, device) == 0)
+				return _("Windows does not allow this name. Choose another name.");
+		if (stem.length() == 4 && stem[3] >= '1' && stem[3] <= '9' &&
+			(strutils::compare_nocase(stem.substr(0, 3), _T("COM")) == 0 || strutils::compare_nocase(stem.substr(0, 3), _T("LPT")) == 0))
+			return _("Windows does not allow this name. Choose another name.");
+	}
 	return _T("");
 }
 
@@ -160,7 +172,8 @@ std::vector<Entry> List(Kind kind)
 	std::filesystem::recursive_directory_iterator it(GetFolder(kind), std::filesystem::directory_options::skip_permission_denied, ec), end;
 	for (; !ec && it != end; it.increment(ec))
 	{
-		if (!it->is_regular_file(ec) || !ProjectFile::IsProjectExtension(it->path().extension().wstring()))
+		std::error_code ecFile; // one bad file does not hide the others
+		if (!it->is_regular_file(ecFile) || !ProjectFile::IsProjectExtension(it->path().extension().wstring()))
 			continue;
 		Entry entry;
 		entry.kind = kind;
