@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  AboutDlg.cpp
  *
@@ -14,30 +14,16 @@
 #include "resource.h" // IDD_ABOUTBOX
 #include "DarkModeLib.h"
 
- // https://www.gnu.org/graphics/gnu-ascii.html
- // Copyright (c) 2001 Free Software Foundation, Inc.
- // Converted with https://tomeko.net/online_tools/cpp_text_escape.php
-static const char gnu_ascii[] =
-"  ,           ,\n"
-" /             \\\n"
-"((__-^^-,-^^-__))\n"
-" `-_---' `---_-'\n"
-"  `--|o` 'o|--'\n"
-"     \\  `  /\n"
-"      ): :(\n"
-"      :o_o:\n"
-"       \"-\"";
-
 /** 
  * @brief About-dialog class.
  * 
- * Shows About-dialog bitmap and draws version number and other
- * texts into it.
+ * Shows the logo, the version number and the other texts.
  */
 class CAboutDlg::Impl : public CTrDialog
 {
 public:
 	explicit Impl(CAboutDlg *p, CWnd* pParent = nullptr);
+	~Impl() { if (m_hLogo) DestroyIcon(m_hLogo); }
 
 // Dialog Data
 	//{{AFX_DATA(CAboutDlg::Impl)
@@ -64,9 +50,8 @@ public:
 
 private:
 	CAboutDlg *const m_p;
-	ATL::CImage m_image;
-	CFont m_font;
-	CFont m_font_gnu_ascii;
+	HICON m_hLogo = nullptr;
+	CFont m_fontTitle;
 };
 
 BEGIN_MESSAGE_MAP(CAboutDlg::Impl, CTrDialog)
@@ -82,12 +67,6 @@ CAboutDlg::Impl::Impl(CAboutDlg *p, CWnd* pParent /*= nullptr*/)
 	: CTrDialog(CAboutDlg::Impl::IDD)
 	, m_p(p)
 {
-	m_font.CreatePointFont(9 * 10, _T("Tahoma"));
-	LOGFONT lf = { 0 };
-	lf.lfHeight = 14 * 10;
-	lf.lfWeight = FW_BOLD;
-	_tcscpy_s(lf.lfFaceName, _T("Courier New"));
-	m_font_gnu_ascii.CreatePointFontIndirect(&lf);
 }
 
 void CAboutDlg::Impl::DoDataExchange(CDataExchange* pDX)
@@ -106,15 +85,11 @@ BOOL CAboutDlg::Impl::OnInitDialog()
 {
 	CTrDialog::OnInitDialog();
 
-	HRESULT hr = m_image.Load(paths::ConcatPath(env::GetProgPath(), _T("Resources\\splash.png")).c_str());
-	if (FAILED(hr))
-	{
-		// FIXME: LoadImageFromResource() seems to fail when running on Wine 5.0.
-	}
+	const int logoSize = MulDiv(64, CClientDC(this).GetDeviceCaps(LOGPIXELSX), 96);
+	LoadIconWithScaleDown(AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_MAINFRAME), logoSize, logoSize, &m_hLogo);
 
-	GetDlgItem(IDC_VERSION)->SetFont(&m_font);
-	GetDlgItem(IDC_GNU_ASCII)->SetFont(&m_font_gnu_ascii);
-	::SetDlgItemTextA(m_hWnd, IDC_GNU_ASCII, gnu_ascii);
+	m_fontTitle.CreatePointFont(20 * 10, _T("Segoe UI Semibold"));
+	GetDlgItem(IDC_ABOUT_TITLE)->SetFont(&m_fontTitle);
 
 	String link;
 	GetDlgItemText(IDC_WWW, link);
@@ -123,16 +98,12 @@ BOOL CAboutDlg::Impl::OnInitDialog()
 
 	UpdateData(FALSE);
 
-	if (DarkMode::isExperimentalActive())
-		WinMergeDarkMode::InvertLightness(m_image);
-
 	if (HWND hLink = GetDlgItem(IDC_WWW)->GetSafeHwnd())
 		DarkMode::enableSysLinkCtrlCtlColor(hLink);
 
 	if (HWND hSelf = m_hWnd)
 	{
 		DarkMode::removeWindowEraseBgSubclass(hSelf);
-		WinMergeDarkMode::SetAsciiArtSubclass(hSelf);
 	}
 	return TRUE;  // return TRUE unless you set the focus to a control
 	              // EXCEPTION: OCX Property Pages should return FALSE
@@ -143,19 +114,11 @@ HBRUSH CAboutDlg::Impl::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 	if (nCtlColor == CTLCOLOR_STATIC)
 	{
 		const int ctrlId = pWnd->GetDlgCtrlID();
-		if (ctrlId == IDC_GNU_ASCII)
+		if (ctrlId == IDC_ABOUT_TITLE || ctrlId == IDC_COMPANY || ctrlId == IDC_VERSION)
 		{
-			pDC->SetTextColor(RGB(128, 128, 128));
-			pDC->SetBkMode(TRANSPARENT);
-			return (HBRUSH)GetStockObject(NULL_BRUSH);
-		}
-		else if (ctrlId == IDC_COMPANY)
-		{
-			return (HBRUSH)GetStockObject(NULL_BRUSH);
-		}
-		else if (ctrlId == IDC_VERSION)
-		{
-			return (HBRUSH)GetStockObject(WHITE_BRUSH);
+			pDC->SetTextColor(ctrlId == IDC_ABOUT_TITLE ? RGB(15, 92, 102) : GetSysColor(COLOR_WINDOWTEXT));
+			pDC->SetBkColor(GetSysColor(COLOR_WINDOW));
+			return GetSysColorBrush(COLOR_WINDOW);
 		}
 	}
 	return CTrDialog::OnCtlColor(pDC, pWnd, nCtlColor);
@@ -163,17 +126,19 @@ HBRUSH CAboutDlg::Impl::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 
 BOOL CAboutDlg::Impl::OnEraseBkgnd(CDC* pDC)
 {
-	if (!m_image)
-		return FALSE;
-	CRect rc, rcCompany;
+	const bool dark = DarkMode::isEnabled();
+	CRect rc, rcFooter(0, 142, 0, 142), rcLogo(14, 14, 0, 0);
 	GetClientRect(&rc);
-	GetDlgItem(IDC_COMPANY)->GetWindowRect(&rcCompany);
-	ScreenToClient(&rcCompany);
-	rc.top = rcCompany.bottom;
-	pDC->FillSolidRect(&rc, DarkMode::isEnabled() ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_BTNFACE));
-	rc.bottom = rc.top;
-	rc.top = 0;
-	m_image.Draw(pDC->m_hDC, rc, Gdiplus::InterpolationModeBicubic);
+	MapDialogRect(&rcFooter);
+	MapDialogRect(&rcLogo);
+	const int bottom = rc.bottom;
+	rc.bottom = rcFooter.top;
+	pDC->FillSolidRect(&rc, dark ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_WINDOW));
+	rc.top = rc.bottom;
+	rc.bottom = bottom;
+	pDC->FillSolidRect(&rc, dark ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_BTNFACE));
+	if (m_hLogo)
+		DrawIconEx(pDC->m_hDC, rcLogo.left, rcLogo.top, m_hLogo, 0, 0, 0, nullptr, DI_NORMAL);
 	return TRUE;
 }
 

@@ -16,7 +16,7 @@ $version = (Get-Item $exe).VersionInfo.FileVersionRaw.ToString()
 if (Test-Path $package) { Remove-Item $package -Recurse -Force }
 New-Item -ItemType Directory -Force $package | Out-Null
 Copy-Item $exe, "$release\EazyCompare.VisualElementsManifest.xml" $package
-foreach ($folder in 'Commands', 'Filters', 'Languages', 'LogoImages', 'Merge7z', 'MergePlugins', 'Resources', 'TreeSitterGrammars', 'WinIMerge', 'WinWebDiff', 'darkmodelib', 'frhed') {
+foreach ($folder in 'Commands', 'Filters', 'Languages', 'LogoImages', 'Merge7z', 'MergePlugins', 'TreeSitterGrammars', 'WinIMerge', 'WinWebDiff', 'darkmodelib', 'frhed') {
 	if (Test-Path "$release\$folder") { Copy-Item "$release\$folder" $package -Recurse } else { Write-Warning "Not found: $folder" }
 }
 Copy-Item "$root\ColorSchemes" $package -Recurse

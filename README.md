@@ -1,4 +1,4 @@
-<p align="center"><img src="Src/res/LogoImages/WinMergeLogo.png" width="96" alt="Eazy Compare icon"></p>
+<p align="center"><img src="Artwork/logo.svg" width="96" height="96" alt="Eazy Compare logo"></p>
 
 <h1 align="center">Eazy Compare</h1>
 
