@@ -99,7 +99,11 @@ private:
 	void DrawGutterMarks(CDC& dc, const CRect& rcClient);
 	template <typename Function> void ForEachShownLine(const CRect& rcClient, Function func);
 	bool OnGutterClick(CPoint point);
-	String GetTextKindAtCursor();
+	String GetTextKindAtCursor(CEPoint pt);
+	bool GetShownCursorPos(CEPoint& pt);
+public:
+	void ApplySaveFormat(const String& path);
+private:
 	template <typename Function> void ConvertLines(Function func);
 	void Indent(bool bMore);
 	void GotoEdit(bool bNext); /**< Cached color settings */
@@ -182,7 +186,7 @@ public:
 	virtual void SetWordWrapping( bool bWordWrap ) override;
 	void UpdateStatusbar();
 	CMergeEditView *GetGroupView(int nPane) const;
-	int GetActiveGroup() const;
+	int GetActiveGroup();
 
 	virtual void OnDisplayDiff(int nDiff=0);
 

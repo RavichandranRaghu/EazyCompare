@@ -340,12 +340,14 @@ CMergeEditView *CMergeEditView::GetGroupView(int nBuffer) const
 	return GetDocument()->GetView(m_nThisGroup, nBuffer);
 }
 
-int CMergeEditView::GetActiveGroup() const
+int CMergeEditView::GetActiveGroup()
 {
 	CMergeEditView* pView = dynamic_cast<CMergeEditView*>(GetFocus());
 	if (pView)
 		return pView->m_nThisGroup;
-	return -1;
+	// The keyboard is somewhere else, for example in the search bar
+	pView = GetDocument()->GetActiveMergeView();
+	return pView != nullptr ? pView->m_nThisGroup : -1;
 }
 
 void CMergeEditView::PrimeListWithFile()
@@ -1320,9 +1322,8 @@ void CMergeEditView::OnUpdateEazyCommand(CCmdUI* pCmdUI)
 }
 
 /** @brief Kind of text at the cursor, such as a comment. */
-String CMergeEditView::GetTextKindAtCursor()
+String CMergeEditView::GetTextKindAtCursor(CEPoint pt)
 {
-	const CEPoint pt = GetCursorPos();
 	if (pt.y < 0 || pt.y >= GetLineCount() || (GetLineFlags(pt.y) & LF_GHOST) != 0)
 		return _T("");
 	int nColorIndex = COLORINDEX_NORMALTEXT;
@@ -1728,6 +1729,9 @@ void CMergeEditView::SelectDiff(int nDiff, bool bScroll /*= true*/, bool bSelect
 	// notify either side, as it will notify the other one
 	pd->ForEachView ([&](auto& pView) { if (pView->m_bDetailView) pView->OnDisplayDiff(nDiff); });
 	pd->OnResultPaneCurrentDiffChanged(nDiff);
+
+	// Show the new position, even if another program is in front
+	OnUpdateCaret();
 }
 
 void CMergeEditView::DeselectDiffIfCursorNotInCurrentDiff()
@@ -3212,7 +3216,8 @@ void CMergeEditView::OnUpdateCaret()
 	if (m_nThisGroup != GetActiveGroup() && m_piMergeEditStatus->HasLineInfo())
 		return;
 
-	CEPoint cursorPos = GetCursorPos();
+	CEPoint cursorPos;
+	GetShownCursorPos(cursorPos);
 	int nScreenLine = cursorPos.y;
 	const int nRealLine = ComputeRealLine(nScreenLine);
 	CString sLine;
@@ -3258,8 +3263,49 @@ void CMergeEditView::OnUpdateCaret()
 		m_bCurrentLineIsDiff = true;
 	else
 		m_bCurrentLineIsDiff = false;
-	m_piMergeEditStatus->SetTextKind(GetTextKindAtCursor());
+	m_piMergeEditStatus->SetTextKind(GetTextKindAtCursor(cursorPos));
+
+	// The other sides show the same line, and the overview marks it
+	CMergeDoc* pDoc = GetDocument();
+	if (!m_bDetailView && pDoc->GetLastActivePane() == m_nThisPane)
+	{
+		for (int pane = 0; pane < pDoc->m_nBuffers; ++pane)
+			if (CMergeEditView* pView = pane == m_nThisPane ? nullptr : pDoc->GetView(m_nThisGroup, pane))
+				pView->OnUpdateCaret();
+		CLocationView* pLocationView = pDoc->GetLocationView();
+		if (pLocationView != nullptr && IsWindow(pLocationView->GetSafeHwnd()))
+			pLocationView->UpdateCursorPos();
+	}
 }
+
+/** @brief Change spaces as the text format of the file asks for when it is saved. */
+void CMergeEditView::ApplySaveFormat(const String& path)
+{
+	const auto settings = TextFormats::LoadForFile(path);
+	if (settings.bLeadingTabsOnSave)
+		OnEazyCommand(ID_EAZY_SPACES_TO_TABS);
+	if (settings.bTrimOnSave)
+		OnEazyCommand(ID_EAZY_TRIM_SPACES);
+}
+
+/** @brief Position for the display: the line of the active side, so that all sides show the same line. */
+bool CMergeEditView::GetShownCursorPos(CEPoint& pt)
+{
+	pt = GetCursorPos();
+	CMergeDoc* pDoc = GetDocument();
+	const int nActive = pDoc->GetLastActivePane();
+	if (m_bDetailView || nActive == m_nThisPane || nActive < 0 || nActive >= pDoc->m_nBuffers)
+		return false;
+	CMergeEditView* pActive = pDoc->GetView(m_nThisGroup, nActive);
+	if (pActive == nullptr || !pActive->IsTextBufferInitialized())
+		return false;
+	const CEPoint ptActive = pActive->GetCursorPos();
+	if (ptActive.y < 0 || ptActive.y >= GetLineCount())
+		return false;
+	pt = CEPoint((std::min)(static_cast<int>(ptActive.x), GetLineLength(ptActive.y)), ptActive.y);
+	return true;
+}
+
 /**
  * @brief Select linedifference in the current line.
  *

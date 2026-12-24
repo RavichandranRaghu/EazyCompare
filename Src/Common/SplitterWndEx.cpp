@@ -260,6 +260,7 @@ void CSplitterWndEx::EqualizeRows()
 		}
 		SetRowInfo(i, remain, hmin);
 		CSplitterWnd::RecalcLayout();
+		LayoutFooter();
 	}
 }
 
@@ -294,6 +295,7 @@ void CSplitterWndEx::EqualizeCols()
 		}
 		SetColumnInfo(i, remain, hmin);
 		CSplitterWnd::RecalcLayout();
+		LayoutFooter();
 	}
 }
 
@@ -397,6 +399,34 @@ void CSplitterWndEx::RecalcLayout()
 	}
 
 	CSplitterWnd::RecalcLayout();
+	LayoutFooter();
+}
+
+void CSplitterWndEx::SetScrollBarFooter(CWnd* pFooter, int nHeight)
+{
+	m_pFooter = pFooter;
+	m_nFooterHeight = nHeight;
+	LayoutFooter();
+}
+
+void CSplitterWndEx::LayoutFooter()
+{
+	if (m_pFooter == nullptr || m_pFooter->GetSafeHwnd() == nullptr)
+		return;
+	CWnd* pBar = GetDlgItem(AFX_IDW_VSCROLL_FIRST + m_nRows - 1);
+	CRect rc;
+	if (pBar != nullptr && pBar->IsWindowVisible())
+	{
+		pBar->GetWindowRect(&rc);
+		ScreenToClient(&rc);
+	}
+	const bool bShow = rc.Height() > 3 * m_nFooterHeight;
+	if (bShow)
+	{
+		pBar->MoveWindow(rc.left, rc.top, rc.Width(), rc.Height() - m_nFooterHeight);
+		m_pFooter->MoveWindow(rc.left, rc.bottom - m_nFooterHeight, rc.Width(), m_nFooterHeight);
+	}
+	m_pFooter->ShowWindow(bShow ? SW_SHOWNA : SW_HIDE);
 }
 
 void CSplitterWndEx::TrackRowSize(int y, int row)

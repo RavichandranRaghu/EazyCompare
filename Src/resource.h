@@ -1797,6 +1797,9 @@
 #define IDC_FORMAT_IMPORT               1749
 #define IDC_FORMAT_EXPORT               1750
 #define IDC_FORMAT_CONVERTERS           1751
+#define IDC_FORMAT_CODEPAGE             1752
+#define IDC_FORMAT_TRIM                 1753
+#define IDC_FORMAT_LEADINGTABS          1754
 #define ID_EAZY_VIEW_PROPERTIES         39150
 #define ID_EAZY_VIEW_SORTED             39151
 #define ID_EAZY_VIEW_JAVA               39152

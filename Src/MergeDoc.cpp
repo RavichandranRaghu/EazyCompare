@@ -47,6 +47,7 @@
 #include "FileFilterHelper.h"
 #include "TempFile.h"
 #include "codepage_detect.h"
+#include "TextFormats.h"
 #include "SelectPluginDlg.h"
 #include "EncodingErrorBar.h"
 #include "MergeCmdLineInfo.h"
@@ -1038,6 +1039,8 @@ bool CMergeDoc::TrySaveAs(String &strPath, int &nSaveResult, String & sError,
 		{
 			CDiffTextBuffer *pBuffer = m_ptBuf[nBuffer].get();
 			strSavePath = std::move(s);
+			if (CMergeEditView* pView = GetActiveMergeGroupView(nBuffer))
+				pView->ApplySaveFormat(strSavePath);
 			nSaveResult = pBuffer->SaveToFile(strSavePath, false, sError,
 				infoTempUnpacker);
 
@@ -1120,6 +1123,9 @@ bool CMergeDoc::DoSave(const tchar_t* szPath, bool &bSaveSuccess, int nBuffer)
 
 	if (!CMergeApp::CreateBackup(false, strSavePath))
 		return false;
+
+	if (CMergeEditView* pView = GetActiveMergeGroupView(nBuffer))
+		pView->ApplySaveFormat(strSavePath);
 
 	// false as long as the user is not satisfied
 	// true if saving succeeds, even with another filename, or if the user cancels
@@ -3018,7 +3024,7 @@ bool CMergeDoc::ChangeFile(int nBuffer, const String& path, const String& descri
 
 	strDesc[nBuffer] = description;
 	fileloc[nBuffer].setPath(path);
-	fileloc[nBuffer].encoding = codepage_detect::Guess(path, GetOptionsMgr()->GetInt(OPT_CP_DETECT));
+	fileloc[nBuffer].encoding = TextFormats::GuessEncoding(path, GetOptionsMgr()->GetInt(OPT_CP_DETECT));
 
 	bool filenameChanged = path != m_filePaths[nBuffer];
 	auto columnWidths = m_ptBuf[nBuffer]->GetColumnWidths();
@@ -3347,7 +3353,7 @@ void CMergeDoc::OnFileReload()
 		if (IsFileChangedOnDisk(m_filePaths[pane].c_str(), fileInfo, false, pane)
 			== FileChange::Changed)
 		{
-			fileloc[pane].encoding = codepage_detect::Guess(m_filePaths[pane], GetOptionsMgr()->GetInt(OPT_CP_DETECT));
+			fileloc[pane].encoding = TextFormats::GuessEncoding(m_filePaths[pane], GetOptionsMgr()->GetInt(OPT_CP_DETECT));
 		}
 		else
 		{

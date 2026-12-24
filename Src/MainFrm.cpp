@@ -1013,7 +1013,7 @@ void CMainFrame::OnFileOpen()
 static void
 FileLocationGuessEncodings(FileLocation & fileloc, int iGuessEncoding)
 {
-	fileloc.encoding = codepage_detect::Guess(fileloc.filepath, iGuessEncoding);
+	fileloc.encoding = TextFormats::GuessEncoding(fileloc.filepath, iGuessEncoding);
 }
 
 static int DetectWindowTypeFromURL(const String& url)

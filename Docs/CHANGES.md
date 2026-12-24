@@ -20,4 +20,6 @@ All changes were made from 2026-12-23. The commit history shows every changed fi
 - File Explorer right-click menu with "Select Left Side" and "Compare with"
 - Sessions list with new, saved and recent comparisons
 - Project files are saved as `.eazy`; `.WinMerge` files still open
+- Small buttons for previous and next beside the text
+- Encoding and saving rules for each text format
 - Own installer and portable ZIP
