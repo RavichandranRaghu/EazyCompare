@@ -9,8 +9,8 @@
 # * bovirus <bovirus at gmail.com>
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge Shell Extension (08.03.2024)\n"
-"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues\n"
+"Project-Id-Version: Eazy Compare Shell Extension (08.03.2024)\n"
+"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\n"
 "POT-Creation-Date: 2019-07-09 07:44+0000\n"
 "PO-Revision-Date: 2024-03-09 11:02+0100\n"
 "Last-Translator: bovirus <bovirus@gmail.com>\n"

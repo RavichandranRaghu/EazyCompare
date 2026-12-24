@@ -1,16 +1,13 @@
 # Documents
 
-## Eazy Compare
-
 - [User guide](USER-GUIDE.md)
+- [Changes in each version](CHANGES.md)
 - [How to build and test](BUILDING.md)
-- [Changes from WinMerge](CHANGES.md)
+- [Version numbers](VERSIONS.md)
 - [How to contribute](../CONTRIBUTING.md)
+- [Notes for developers](Developers/README.md)
 
-## From WinMerge
+Eazy Compare is based on WinMerge. These files are kept as credits:
 
-These older documents describe WinMerge itself. They are kept for its history and credits.
-
-- [Original README](WinMerge-README.md)
-- [User documents](Users/README.md), with the [change log](Users/ChangeLog.md), [release notes](Users/ReleaseNotes.md) and [contributors](Users/Contributors.txt)
-- [Developer documents](Developers/README.md)
+- [Contributors of WinMerge](Users/Contributors.txt)
+- [Original README of WinMerge](WinMerge-README.md)

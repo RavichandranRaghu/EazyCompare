@@ -61,7 +61,7 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "https://winmerge.org"
+            VALUE "CompanyName", "https://github.com/RavichandranRaghu/EazyCompare"
             VALUE "FileDescription", "EazyCompare Shell Integration library"
             VALUE "FileVersion", "1.0.7.0"
             VALUE "InternalName", "EazyCompareContextMenu"

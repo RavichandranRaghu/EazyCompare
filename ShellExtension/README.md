@@ -1,13 +1,11 @@
-# Shell Extension
+# File Explorer menu
 
-Source code from the Windows Explorer shell integration.
+The right-click menu of Eazy Compare for File Explorer. [BUILDING.md](../Docs/BUILDING.md) tells how to build it.
 
-## Testing
+## Test another build
 
-WinMerge sets executable path (`WinMergeU.exe`) which ShellExtension starts every time when options-dialog is closed. This can cause problems when testing several versions of WinMerge. There is registry value to overwrite path to WinMerge executable:
+Eazy Compare stores the path of the program that the menu starts each time the options are closed. To always use one build, create the text value `PriExecutable` with the full path of its `EazyCompare.exe` in this registry key:
 
 ```
-HKEY_CURRENT_USER\Software\Thingamahoochie\WinMerge\PriExecutable
+HKEY_CURRENT_USER\Software\EazyCompare
 ```
-
-It does not exist by default, so create `PriExecutable` as string value and type path of `WinMergeU.exe` you mainly use as its value. If this value exists ShellExtension does not care about another path value.

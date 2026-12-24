@@ -8,12 +8,12 @@ set MESSAGE='CFR Java Decompiler is not installed. Do you want to download it fr
 set TITLE='CFR Java Decompiler Plugin'
 set CFR_SHA256=f686e8f3ded377d7bc87d216a90e9e9512df4156e75b06c655a16648ae8765b2
 
-cd /d "%APPDATA%\WinMerge"
+cd /d "%APPDATA%\EazyCompare"
 if not exist %CFR_PATH% (
   cd /d "%~dp0..\.."
   if not exist %CFR_PATH% (
-    mkdir "%APPDATA%\WinMerge" 2> NUL
-    cd /d "%APPDATA%\WinMerge"
+    mkdir "%APPDATA%\EazyCompare" 2> NUL
+    cd /d "%APPDATA%\EazyCompare"
     for %%i in (%CFR_PATH%) do mkdir %%~pi 2> NUL
     powershell "if ((New-Object -com WScript.Shell).Popup(%MESSAGE%,0,%TITLE%,1) -ne 1) { throw }" > NUL
     if errorlevel 1 (

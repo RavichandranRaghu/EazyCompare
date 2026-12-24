@@ -98,6 +98,9 @@
 #include "SessionStore.h"
 #include "SessionListPopup.h"
 #include "WindowBorder.h"
+#include "UpdateCheck.h"
+#include "VersionInfo.h"
+#include <thread>
 #include "RulesPage.h"
 #include "DerivedText.h"
 #include "CommandSearchDlg.h"
@@ -307,6 +310,8 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 
 IMPLEMENT_DYNAMIC(CMainFrame, CMDIFrameWnd)
 
+constexpr UINT MSG_UPDATE_CHECKED = WM_APP + 41, MSG_UPDATE_DOWNLOADED = WM_APP + 42, MSG_UPDATE_NOT_CLOSED = WM_APP + 43;
+
 BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	//{{AFX_MSG_MAP(CMainFrame)
 	ON_WM_MENUCHAR()
@@ -458,6 +463,14 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND_RANGE(ID_EAZY_KEYS_NEW, ID_EAZY_KEYS_CLASSIC, OnShortcutSet)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_KEYS_NEW, ID_EAZY_KEYS_CLASSIC, OnUpdateShortcutSet)
 	ON_COMMAND(ID_EAZY_SHORTCUT_LIST, OnShortcutList)
+	ON_COMMAND(ID_EAZY_CHECK_UPDATES, OnCheckUpdates)
+	ON_COMMAND_RANGE(ID_EAZY_FIND, ID_EAZY_FIND, OnFindElsewhere)
+	ON_COMMAND_RANGE(ID_EAZY_REPLACE, ID_EAZY_REPLACE, OnFindElsewhere)
+	ON_COMMAND_RANGE(ID_EAZY_FIND_NEXT, ID_EAZY_FIND_NEXT, OnFindElsewhere)
+	ON_COMMAND_RANGE(ID_EAZY_FIND_PREV, ID_EAZY_FIND_PREV, OnFindElsewhere)
+	ON_MESSAGE(MSG_UPDATE_CHECKED, OnUpdateChecked)
+	ON_MESSAGE(MSG_UPDATE_DOWNLOADED, OnUpdateDownloaded)
+	ON_MESSAGE(MSG_UPDATE_NOT_CLOSED, OnUpdateNotClosed)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_SIDE, OnUpdateCopySide)
 	ON_COMMAND_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnDiffWhitespace)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnUpdateDiffWhitespace)
@@ -3663,15 +3676,11 @@ bool CMainFrame::AskCloseConfirmation()
 }
 
 /**
- * @brief Shows the release notes for user.
- * This function opens release notes HTML document into browser.
+ * @brief Show the changes of each version in the browser.
  */
 void CMainFrame::OnHelpReleasenotes()
 {
-	String sPath = paths::ConcatPath(env::GetProgPath(),strutils::format(RelNotes, I18n::GetLangName()));
-	if (paths::DoesPathExist(sPath) != paths::IS_EXISTING_FILE)
-		sPath = paths::ConcatPath(env::GetProgPath(), strutils::format(RelNotes, _T("")));
-	shell::Open(sPath.c_str());
+	shell::Open(ChangesURL);
 }
 
 /**
@@ -4907,6 +4916,124 @@ void CMainFrame::OnUpdateShortcutSet(CCmdUI* pCmdUI)
 }
 
 /** @brief Show all shortcuts of the current menu in the browser. */
+/** @brief Result of a download that runs in another thread. */
+struct DownloadedUpdate
+{
+	String path, error;
+};
+
+static bool s_bUpdateRunning = false;
+
+/** @brief The search shortcuts in windows without a search bar: the name filter of folders, or the search of the window. */
+void CMainFrame::OnFindElsewhere(UINT nID)
+{
+	const bool bFolder = dynamic_cast<CDirFrame*>(GetActiveFrame()) != nullptr;
+	if (bFolder && nID == ID_EAZY_FIND)
+		SendMessage(WM_COMMAND, ID_VIEW_DISPLAY_FILTER_BAR);
+	else if (!bFolder)
+		SendMessage(WM_COMMAND, nID == ID_EAZY_FIND ? ID_EDIT_FIND : nID == ID_EAZY_REPLACE ? ID_EDIT_REPLACE : ID_EDIT_REPEAT);
+}
+
+/** @brief Look for a newer version. Only done when the user asks for it. */
+void CMainFrame::OnCheckUpdates()
+{
+	if (s_bUpdateRunning)
+		return;
+	s_bUpdateRunning = true;
+	SetMessageText(_("Looking for a newer version...").c_str());
+	std::thread([hWnd = m_hWnd]() {
+		auto* pResult = new UpdateCheck::Result(UpdateCheck::FindNewest());
+		if (!::PostMessage(hWnd, MSG_UPDATE_CHECKED, 0, reinterpret_cast<LPARAM>(pResult)))
+			delete pResult;
+	}).detach();
+}
+
+LRESULT CMainFrame::OnUpdateChecked(WPARAM, LPARAM lParam)
+{
+	const std::unique_ptr<UpdateCheck::Result> pResult(reinterpret_cast<UpdateCheck::Result*>(lParam));
+	s_bUpdateRunning = false;
+	SetMessageText(AFX_IDS_IDLEMESSAGE);
+	const String current = CVersionInfo().GetProductVersion();
+	const auto version = UpdateCheck::ParseVersion(ucr::toUTF8(strutils::trim_ws(current)));
+	if (pResult->status == UpdateCheck::Status::NoRelease)
+	{
+		AfxMessageBox(_("No version has been published yet.").c_str(), MB_ICONINFORMATION);
+		return 0;
+	}
+	if (pResult->status == UpdateCheck::Status::Failed || !version)
+	{
+		AfxMessageBox(_("Eazy Compare could not look for a newer version. Check your internet connection and try again.").c_str(), MB_ICONWARNING);
+		return 0;
+	}
+	if (pResult->version <= *version)
+	{
+		AfxMessageBox(strutils::format_string1(_("You have the newest version, %1."), current).c_str(), MB_ICONINFORMATION);
+		return 0;
+	}
+	const UpdateCheck::Version newVersion = pResult->version;
+	const String newName = ucr::toTString(UpdateCheck::ToString(newVersion));
+	// Only an installed program can be updated by the installer
+	if (paths::DoesPathExist(paths::ConcatPath(env::GetProgPath(), _T("unins000.exe"))) != paths::IS_EXISTING_FILE)
+	{
+		if (AfxMessageBox(strutils::format_string2(_("Version %1 is available. You have %2.\n\nOpen its page on GitHub?"), newName, current).c_str(), MB_ICONQUESTION | MB_YESNO) == IDYES)
+			shell::Open(UpdateCheck::GetReleaseURL(newVersion).c_str());
+		return 0;
+	}
+	if (AfxMessageBox(strutils::format_string2(_("Version %1 is available. You have %2.\n\nDownload it from GitHub and start the installer? Eazy Compare closes first and asks about unsaved text."), newName, current).c_str(), MB_ICONQUESTION | MB_YESNO) != IDYES)
+		return 0;
+	s_bUpdateRunning = true;
+	std::thread([hWnd = m_hWnd, newVersion, newName]() {
+		auto* pUpdate = new DownloadedUpdate;
+		const bool bCom = SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED));
+		{
+			CComPtr<IProgressDialog> pDialog;
+			if (SUCCEEDED(pDialog.CoCreateInstance(CLSID_ProgressDialog)))
+			{
+				pDialog->SetTitle(L"Eazy Compare");
+				pDialog->SetLine(1, ucr::toUTF16(strutils::format_string1(_("Downloading version %1"), newName)).c_str(), FALSE, nullptr);
+				pDialog->StartProgressDialog(hWnd, nullptr, PROGDLG_NORMAL | PROGDLG_AUTOTIME | PROGDLG_NOMINIMIZE, nullptr);
+			}
+			pUpdate->path = UpdateCheck::Download(newVersion, [&](unsigned long long received, unsigned long long total) {
+				if (pDialog == nullptr)
+					return true;
+				if (total > 0)
+					pDialog->SetProgress64(received, total);
+				return !pDialog->HasUserCancelled();
+			}, pUpdate->error);
+			if (pDialog != nullptr)
+				pDialog->StopProgressDialog();
+		}
+		if (bCom)
+			CoUninitialize();
+		if (!::PostMessage(hWnd, MSG_UPDATE_DOWNLOADED, 0, reinterpret_cast<LPARAM>(pUpdate)))
+			delete pUpdate;
+	}).detach();
+	return 0;
+}
+
+LRESULT CMainFrame::OnUpdateDownloaded(WPARAM, LPARAM lParam)
+{
+	const std::unique_ptr<DownloadedUpdate> pUpdate(reinterpret_cast<DownloadedUpdate*>(lParam));
+	s_bUpdateRunning = false;
+	if (pUpdate->path.empty())
+	{
+		if (!pUpdate->error.empty())
+			AfxMessageBox(pUpdate->error.c_str(), MB_ICONWARNING);
+		return 0;
+	}
+	theApp.SetInstallerToStart(pUpdate->path);
+	PostMessage(WM_CLOSE);
+	PostMessage(MSG_UPDATE_NOT_CLOSED);
+	return 0;
+}
+
+/** @brief The user kept the window open, for example to save text. Then the installer must not start later. */
+LRESULT CMainFrame::OnUpdateNotClosed(WPARAM, LPARAM)
+{
+	theApp.SetInstallerToStart(_T(""));
+	return 0;
+}
+
 void CMainFrame::OnShortcutList()
 {
 	const HMENU hMenu = m_wndMenuBar.GetMenuHandle();

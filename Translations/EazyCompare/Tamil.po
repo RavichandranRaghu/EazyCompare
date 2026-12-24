@@ -6,8 +6,8 @@
 # * தமிழ்நேரம் <https://TamilNeram.github.io>
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge\n"
-"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
+"Project-Id-Version: Eazy Compare\n"
+"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\n"
 "POT-Creation-Date: 2020-03-28 08:32+0000\n"
 "PO-Revision-Date: 2025-06-11 23:41\n"
 "Last-Translator: தமிழ் நேரம்\n"

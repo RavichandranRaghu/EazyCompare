@@ -531,6 +531,11 @@ protected:
 	afx_msg void OnShortcutSet(UINT nID);
 	afx_msg void OnUpdateShortcutSet(CCmdUI* pCmdUI);
 	afx_msg void OnShortcutList();
+	afx_msg void OnCheckUpdates();
+	afx_msg void OnFindElsewhere(UINT nID);
+	afx_msg LRESULT OnUpdateChecked(WPARAM wParam, LPARAM lParam);
+	afx_msg LRESULT OnUpdateDownloaded(WPARAM wParam, LPARAM lParam);
+	afx_msg LRESULT OnUpdateNotClosed(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnUpdateCopySide(CCmdUI* pCmdUI);
 	afx_msg void OnMenubarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDiffWhitespace(UINT nID);

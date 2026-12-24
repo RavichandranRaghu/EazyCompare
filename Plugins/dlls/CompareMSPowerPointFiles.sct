@@ -27,7 +27,7 @@
 <script language="JScript">
 
 /*
-    This is a plugin for WinMerge.
+    This is a plugin for Eazy Compare. It comes from WinMerge.
     It will display the text content of MS PowerPoint files.
     Copyright (C) 2016-2024 Takashi Sawanaka
 

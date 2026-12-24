@@ -4,8 +4,8 @@
 # * VenusGirl <venusgirl at https://github.com/VenusGirl>
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge Shell Extension\n"
-"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues\n"
+"Project-Id-Version: Eazy Compare Shell Extension\n"
+"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"

@@ -108,7 +108,7 @@ public:
 	}
 	void characters(const XMLChar ch[], int start, int length)
 	{
-		//process .winmerge entries of third level deep only
+		//process the entries of third level deep only
 		if (m_stack.size() != 3 && m_pProject->size() == 0)
 			return;
 

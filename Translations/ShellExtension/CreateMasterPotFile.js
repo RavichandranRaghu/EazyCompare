@@ -163,11 +163,11 @@ function CreateMasterPotFile(sPotPath, oStrings) {
   oPotFile.WriteLine("msgid \"\"");
   oPotFile.WriteLine("msgstr \"\"");
   oPotFile.WriteLine("\"Project-Id-Version: Eazy Compare Shell Extension\\n\"");
-  oPotFile.WriteLine("\"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues\\n\"");
+  oPotFile.WriteLine("\"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\\n\"");
   oPotFile.WriteLine("\"POT-Creation-Date: " + GetPotCreationDate() + "\\n\"");
   oPotFile.WriteLine("\"PO-Revision-Date: \\n\"");
   oPotFile.WriteLine("\"Last-Translator: \\n\"");
-  oPotFile.WriteLine("\"Language-Team: English <winmerge-translate@lists.sourceforge.net>\\n\"");
+  oPotFile.WriteLine("\"Language-Team: English\\n\"");
   oPotFile.WriteLine("\"MIME-Version: 1.0\\n\"");
   oPotFile.WriteLine("\"Content-Type: text/plain; charset=UTF-8\\n\"");
   oPotFile.WriteLine("\"Content-Transfer-Encoding: 8bit\\n\"");

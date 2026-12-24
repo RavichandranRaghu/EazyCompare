@@ -25,7 +25,7 @@
 
 <script language="JScript">
 /**
-    This is a plugin for WinMerge.
+    This is a plugin for Eazy Compare. It comes from WinMerge.
     It will display the text content of ASCII propery file for Java.
     Copyright (C) 2024 libraplanet
 

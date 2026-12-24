@@ -684,7 +684,7 @@ int CMergeDoc::Rescan(bool &bBinary, IDENTLEVEL &identical,
 		//  display functions happens, and hides the first assert)
 		ForEachView([](auto& pView) { pView->DetachFromBuffer(); });
 
-		// Remove blank lines and clear winmerge flags
+		// Remove blank lines and clear the difference flags
 		// this operation does not change the modified flag
 		for (nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 			m_ptBuf[nBuffer]->prepareForRescan();

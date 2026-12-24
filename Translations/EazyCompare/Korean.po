@@ -15,8 +15,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge\n"
-"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
+"Project-Id-Version: Eazy Compare\n"
+"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\n"
 "POT-Creation-Date: 2022-01-22 21:51+0000\n"
 "PO-Revision-Date: 2026-10-25 20:53+0900\n"
 "Last-Translator: VenusGirl <venusgirl@outlook.com>\n"

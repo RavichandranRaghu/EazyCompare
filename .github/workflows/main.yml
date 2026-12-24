@@ -41,8 +41,8 @@ jobs:
     - name: Cache
       uses: actions/cache@v6
       with:
-        path: Build/WinMergeDownloadDeps
-        key: WinMergeDownloadDeps-${{ hashFiles('DownloadDeps.cmd') }}
+        path: Build/DownloadDeps
+        key: DownloadDeps-${{ hashFiles('DownloadDeps.cmd') }}
 
     - name: Add MSBuild to PATH
       uses: microsoft/setup-msbuild@v3

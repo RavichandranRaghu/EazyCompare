@@ -286,6 +286,14 @@ void CHomeFrame::FillList()
 	}
 	m_list.SetRedraw(TRUE);
 	m_list.Invalidate();
+	const bool bEmpty = m_rows.empty() && search.empty();
+	if (bEmpty != m_bEmpty)
+	{
+		m_bEmpty = bEmpty;
+		m_list.ShowWindow(bEmpty ? SW_HIDE : SW_SHOWNA);
+		m_filter.ShowWindow(bEmpty ? SW_HIDE : SW_SHOWNA);
+		Invalidate();
+	}
 }
 
 void CHomeFrame::Layout()
@@ -395,7 +403,42 @@ void CHomeFrame::OnPaint()
 	const String titleNew = _("New Comparison"), titleOpen = _("Open");
 	dc.TextOut(Scale(24), Scale(14) - m_yScroll, titleNew.c_str(), static_cast<int>(titleNew.length()));
 	dc.TextOut(Scale(24), m_yListTitle - m_yScroll, titleOpen.c_str(), static_cast<int>(titleOpen.length()));
+	if (m_bEmpty)
+		DrawWelcome(dc);
 	dc.SelectObject(pOldFont);
+}
+
+/** @brief Tell a new user what will be here, instead of an empty list. */
+void CHomeFrame::DrawWelcome(CDC& dc)
+{
+	CRect rc;
+	m_list.GetWindowRect(&rc);
+	ScreenToClient(&rc);
+	const COLORREF clrWindow = GetSysColor(COLOR_WINDOW), clrText = GetSysColor(COLOR_WINDOWTEXT);
+	const COLORREF clrBox = CEColor::GetIntermediateColor(GetSysColor(COLOR_HIGHLIGHT), clrWindow, 0.03f);
+	const COLORREF clrEdge = WindowBorder::GetLineColor();
+	CPen pen(PS_SOLID, 1, clrEdge);
+	CBrush brush(clrBox);
+	CPen* pOldPen = dc.SelectObject(&pen);
+	CBrush* pOldBrush = dc.SelectObject(&brush);
+	dc.RoundRect(&rc, CPoint(Scale(12), Scale(12)));
+	dc.SelectObject(pOldPen);
+	dc.SelectObject(pOldBrush);
+
+	const int size = Scale(32), line = Scale(26);
+	int y = rc.top + (std::max)((rc.Height() - size - Scale(12) - 3 * line) / 2, Scale(8));
+	if (m_icons.GetSafeHandle())
+		m_icons.Draw(&dc, EazyIcons::Sessions, CPoint(rc.CenterPoint().x - size / 2, y), ILD_NORMAL);
+	y += size + Scale(12);
+	dc.SelectObject(&m_fontTitle);
+	dc.SetTextColor(clrText);
+	CRect rcText(rc.left + Scale(16), y, rc.right - Scale(16), y + line);
+	dc.DrawText(_("Your comparisons will be listed here").c_str(), -1, &rcText, DT_CENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
+	dc.SelectObject(&m_font);
+	dc.SetTextColor(CEColor::GetIntermediateColor(clrText, clrWindow, 0.65f));
+	rcText.top = rcText.bottom + Scale(4);
+	rcText.bottom = rc.bottom - Scale(4);
+	dc.DrawText(_("Choose a type above, or drop two files or folders on this window.\nSave a comparison as a session to open it again with one click.").c_str(), -1, &rcText, DT_CENTER | DT_WORDBREAK | DT_NOPREFIX);
 }
 
 HBRUSH CHomeFrame::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)

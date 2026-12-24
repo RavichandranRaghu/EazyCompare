@@ -1,8 +1,8 @@
 #include "pch.h"
 
 // command line examples
-//   --exepath=c:\dev\winmerge\build\x64\debug\winmergeu.exe --all-languages --gtest_filter=*/OptionsDialogTest.*/* 
-//  .\GUITests.exe --exepath=c:\dev\winmerge\build\x64\debug\winmergeu.exe --gtest_filter=*/FileTestInstance/FileTest*/*
+//   --exepath=c:\dev\EazyCompare\Build\x64\Debug\EazyCompare.exe --all-languages --gtest_filter=*/OptionsDialogTest.*/* 
+//  .\GUITests.exe --exepath=c:\dev\EazyCompare\Build\x64\Debug\EazyCompare.exe --gtest_filter=*/FileTestInstance/FileTest*/*
 int _tmain(int argc, TCHAR **argv)
 {
 	testing::InitGoogleTest(&argc, argv);

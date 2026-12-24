@@ -960,6 +960,10 @@
     <ClCompile Include="SessionListPopup.cpp" />
     <ClCompile Include="StateIcons.cpp" />
     <ClCompile Include="WindowBorder.cpp" />
+    <ClCompile Include="UpdateCheck.cpp">
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(TargetName)2.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
     <ClCompile Include="NavigateButtons.cpp" />
     <ClCompile Include="GitFile.cpp" />
     <ClCompile Include="Recovery.cpp" />
@@ -1626,6 +1630,7 @@
     <ClInclude Include="Common\ShortenTitle.h" />
     <ClInclude Include="StateIcons.h" />
     <ClInclude Include="WindowBorder.h" />
+    <ClInclude Include="UpdateCheck.h" />
     <ClInclude Include="NavigateButtons.h" />
     <ClInclude Include="GitFile.h" />
     <ClInclude Include="Recovery.h" />
@@ -1907,7 +1912,6 @@
     <None Include="res\copy_right_to_browse.bmp" />
     <None Include="res\copy_right_to_left.bmp" />
     <None Include="res\sigma.ico" />
-    <None Include="..\Docs\Users\ChangeLog.md" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Merge.rc">

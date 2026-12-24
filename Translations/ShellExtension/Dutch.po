@@ -6,8 +6,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge Shell Extension\n"
-"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues\n"
+"Project-Id-Version: Eazy Compare Shell Extension\n"
+"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\n"
 "POT-Creation-Date: 2021-08-17 20:34+0000\n"
 "PO-Revision-Date: 2021-01-28 18:56+0000\n"
 "Last-Translator: Thomas De Rocker, 2021\n"

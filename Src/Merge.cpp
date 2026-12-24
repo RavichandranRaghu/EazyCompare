@@ -716,6 +716,8 @@ int CMergeApp::ExitInstance()
 	delete m_mainThreadScripts;
 	CWinApp::ExitInstance();
 	
+	if (!m_sInstaller.empty())
+		ShellExecute(nullptr, _T("open"), m_sInstaller.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 	const int exitstatus = m_bEnableExitCode ? ConvertLastCompareResultToExitCode(m_nLastCompareResult) : 0;
 	if (!WaitZombieThreads())
 		TerminateProcess(GetCurrentProcess(), exitstatus);
@@ -1302,24 +1304,7 @@ FileFilterHelper* CMergeApp::GetGlobalFileFilter()
  */
 void CMergeApp::ShowHelp(const tchar_t* helpLocation /*= nullptr*/)
 {
-	String sPath = paths::ConcatPath(env::GetProgPath(), strutils::format(DocsPath, I18n::GetLangName()));
-	if (paths::DoesPathExist(sPath) != paths::IS_EXISTING_FILE)
-		sPath = paths::ConcatPath(env::GetProgPath(), strutils::format(DocsPath, _T("")));
-	if (helpLocation == nullptr)
-	{
-		if (paths::DoesPathExist(sPath) == paths::IS_EXISTING_FILE)
-			::HtmlHelp(nullptr, sPath.c_str(), HH_DISPLAY_TOC, NULL);
-		else
-			shell::Open(GuideURL);
-	}
-	else
-	{
-		if (paths::DoesPathExist(sPath) == paths::IS_EXISTING_FILE)
-		{
-			sPath += helpLocation;
-			::HtmlHelp(nullptr, sPath.c_str(), HH_DISPLAY_TOPIC, NULL);
-		}
-	}
+	shell::Open((String(GuideURL) + (helpLocation != nullptr ? helpLocation : _T(""))).c_str());
 }
 
 /**

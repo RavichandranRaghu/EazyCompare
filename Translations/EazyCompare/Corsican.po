@@ -9,8 +9,8 @@
 # * Patriccollu di Santa Maria è Sichè, 2021-2026
 msgid ""
 msgstr ""
-"Project-Id-Version: WinMerge in Corsican\n"
-"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues/\n"
+"Project-Id-Version: Eazy Compare in Corsican\n"
+"Report-Msgid-Bugs-To: https://github.com/RavichandranRaghu/EazyCompare/issues\n"
 "POT-Creation-Date: 2026-10-04 13:26+0000\n"
 "PO-Revision-Date: 2026-10-06 20:27+0200\n"
 "Last-Translator: Patriccollu di Santa Maria è Sichè <https://github.com/Patriccollu/Lingua_Corsa-Infurmatica/#readme>\n"

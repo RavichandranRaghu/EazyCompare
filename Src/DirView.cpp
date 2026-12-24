@@ -3827,7 +3827,7 @@ bool CDirView::IsItemToHide(const String& currentItem, const std::vector<String>
 }
 
 /**
- * @brief hides items specified in the .winmerge file
+ * @brief hides items specified in the project file
  */
 
 void CDirView::HideItems(const std::vector<String>& ItemsToHide)

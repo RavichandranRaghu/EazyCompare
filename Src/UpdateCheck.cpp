@@ -1,0 +1,285 @@
+/**
+ * @file  UpdateCheck.cpp
+ *
+ * @brief Looks for a newer version on GitHub and downloads its installer.
+ *
+ * Part of Eazy Compare, which is based on WinMerge (https://winmerge.org/).
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+#include "pch.h"
+#include "UpdateCheck.h"
+#include <windows.h>
+#include <winhttp.h>
+#include <algorithm>
+#include <cctype>
+#include <memory>
+#include <sstream>
+#include <vector>
+#include "HashCalc.h"
+#include "I18n.h"
+#include "paths.h"
+#include "unicoder.h"
+
+#pragma comment(lib, "winhttp.lib")
+
+namespace UpdateCheck
+{
+namespace
+{
+const char TagPrefix[] = "eazy-v";
+const char Repository[] = "RavichandranRaghu/EazyCompare";
+constexpr unsigned long long MaxInstallerSize = 500ULL * 1024 * 1024;
+
+struct InternetCloser { void operator()(HINTERNET h) const { WinHttpCloseHandle(h); } };
+using InternetHandle = std::unique_ptr<void, InternetCloser>;
+
+/**
+ * @brief Get a file with HTTPS.
+ * @param [in] onData Gets each part and the total size, 0 if it is not known. It returns false to stop.
+ * @return HTTP status, 0 if there was no complete answer.
+ */
+DWORD Get(const std::wstring& host, const std::wstring& path, const std::function<bool(const char*, DWORD, unsigned long long)>& onData)
+{
+	const InternetHandle session(WinHttpOpen(L"EazyCompare", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+	if (session == nullptr)
+		return 0;
+	WinHttpSetTimeouts(session.get(), 10000, 10000, 15000, 15000);
+	const InternetHandle connection(WinHttpConnect(session.get(), host.c_str(), INTERNET_DEFAULT_HTTPS_PORT, 0));
+	if (connection == nullptr)
+		return 0;
+	const InternetHandle request(WinHttpOpenRequest(connection.get(), L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE));
+	if (request == nullptr)
+		return 0;
+	// GitHub sends downloads to another of its servers, but never to one without HTTPS
+	DWORD policy = WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
+	WinHttpSetOption(request.get(), WINHTTP_OPTION_REDIRECT_POLICY, &policy, sizeof policy);
+	if (!WinHttpSendRequest(request.get(), WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) || !WinHttpReceiveResponse(request.get(), nullptr))
+		return 0;
+	DWORD status = 0, size = sizeof status;
+	if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status, &size, WINHTTP_NO_HEADER_INDEX))
+		return 0;
+	if (status != 200)
+		return status;
+	wchar_t length[32]{};
+	size = sizeof length;
+	unsigned long long total = 0;
+	if (WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_CONTENT_LENGTH, WINHTTP_HEADER_NAME_BY_INDEX, length, &size, WINHTTP_NO_HEADER_INDEX))
+		total = _wcstoui64(length, nullptr, 10);
+	std::vector<char> buffer(64 * 1024);
+	unsigned long long received = 0;
+	for (;;)
+	{
+		DWORD read = 0;
+		if (!WinHttpReadData(request.get(), buffer.data(), static_cast<DWORD>(buffer.size()), &read))
+			return 0;
+		if (read == 0)
+			return total == 0 || received == total ? status : 0;
+		received += read;
+		if (!onData(buffer.data(), read, total))
+			return 0;
+	}
+}
+
+DWORD GetText(const std::wstring& host, const std::wstring& path, std::string& text)
+{
+	return Get(host, path, [&](const char* data, DWORD size, unsigned long long) {
+		text.append(data, size);
+		return text.size() < 4 * 1024 * 1024;
+	});
+}
+
+std::wstring GetDownloadPath(const Version& version, const std::string& fileName)
+{
+	return ucr::toUTF16(ucr::toTString("/" + std::string(Repository) + "/releases/download/" + TagPrefix + ToString(version) + "/" + fileName));
+}
+
+/** @brief Remove what earlier updates left behind. */
+void RemoveOldInstallers(const String& temp)
+{
+	auto forEach = [](const String& pattern, const std::function<void(const String&)>& action) {
+		WIN32_FIND_DATA data{};
+		const HANDLE h = FindFirstFile(pattern.c_str(), &data);
+		if (h == INVALID_HANDLE_VALUE)
+			return;
+		do
+		{
+			action(data.cFileName);
+		} while (FindNextFile(h, &data));
+		FindClose(h);
+	};
+	forEach(paths::ConcatPath(temp, _T("EazyCompare_Update_*")), [&](const String& name) {
+		const String folder = paths::ConcatPath(temp, name);
+		forEach(paths::ConcatPath(folder, _T("EazyCompare-*-x64-Setup.exe")), [&](const String& file) { DeleteFile(paths::ConcatPath(folder, file).c_str()); });
+		RemoveDirectory(folder.c_str());
+	});
+}
+}
+
+std::optional<Version> ParseVersion(const std::string& text)
+{
+	Version version{};
+	size_t pos = 0;
+	for (size_t part = 0; part < version.size(); ++part)
+	{
+		const size_t start = pos;
+		while (pos < text.length() && text[pos] >= '0' && text[pos] <= '9')
+			++pos;
+		if (pos == start || pos - start > 5)
+			return std::nullopt;
+		version[part] = atoi(text.substr(start, pos - start).c_str());
+		if (part + 1 < version.size() && (pos >= text.length() || text[pos++] != '.'))
+			return std::nullopt;
+	}
+	return pos == text.length() ? std::optional<Version>(version) : std::nullopt;
+}
+
+std::string ToString(const Version& version)
+{
+	return std::to_string(version[0]) + "." + std::to_string(version[1]) + "." + std::to_string(version[2]);
+}
+
+std::optional<Version> ParseRelease(const std::string& json)
+{
+	const std::string key = "\"tag_name\"";
+	size_t pos = json.find(key);
+	if (pos == std::string::npos)
+		return std::nullopt;
+	pos += key.length();
+	while (pos < json.length() && (isspace(static_cast<unsigned char>(json[pos])) || json[pos] == ':'))
+		++pos;
+	const std::string start = std::string("\"") + TagPrefix;
+	if (json.compare(pos, start.length(), start) != 0)
+		return std::nullopt;
+	pos += start.length();
+	const size_t end = json.find('"', pos);
+	return end == std::string::npos ? std::nullopt : ParseVersion(json.substr(pos, end - pos));
+}
+
+std::string FindHash(const std::string& sums, const std::string& fileName)
+{
+	std::istringstream stream(sums);
+	std::string line;
+	while (std::getline(stream, line))
+	{
+		std::istringstream words(line);
+		std::string hash, name, more;
+		words >> hash >> name;
+		if (name != fileName || words >> more || hash.length() != 64)
+			continue;
+		std::transform(hash.begin(), hash.end(), hash.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
+		if (hash.find_first_not_of("0123456789abcdef") == std::string::npos)
+			return hash;
+	}
+	return "";
+}
+
+std::string GetInstallerName(const Version& version)
+{
+	return "EazyCompare-" + ToString(version) + "-x64-Setup.exe";
+}
+
+String GetReleaseURL(const Version& version)
+{
+	return ucr::toTString("https://github.com/" + std::string(Repository) + "/releases/tag/" + TagPrefix + ToString(version));
+}
+
+Result FindNewest()
+{
+	std::string json;
+	const DWORD status = GetText(L"api.github.com", ucr::toUTF16(ucr::toTString("/repos/" + std::string(Repository) + "/releases/latest")), json);
+	Result result;
+	if (status == 404)
+	{
+		result.status = Status::NoRelease;
+	}
+	else if (status == 200)
+	{
+		if (const auto version = ParseRelease(json))
+		{
+			result.status = Status::Found;
+			result.version = *version;
+		}
+	}
+	return result;
+}
+
+String Download(const Version& version, const std::function<bool(unsigned long long, unsigned long long)>& onProgress, String& error)
+{
+	error = _("The download failed. Check your internet connection and try again.");
+	const std::string name = GetInstallerName(version);
+	std::string sums;
+	if (GetText(L"github.com", GetDownloadPath(version, "SHA256.txt"), sums) != 200)
+		return _T("");
+	const std::string expected = FindHash(sums, name);
+	if (expected.empty())
+	{
+		error = _("The release has no checksum for the installer, so it was not downloaded.");
+		return _T("");
+	}
+	tchar_t temp[MAX_PATH + 1]{};
+	if (GetTempPath(MAX_PATH + 1, temp) == 0)
+		return _T("");
+	RemoveOldInstallers(temp);
+	// A new folder that nobody else can have prepared. The own temporary folder is not used, because it is emptied when the program ends.
+	GUID guid{};
+	if (FAILED(CoCreateGuid(&guid)))
+		return _T("");
+	const String folder = paths::ConcatPath(temp, strutils::format(_T("EazyCompare_Update_%08lx%04x%04x"), guid.Data1, guid.Data2, guid.Data3));
+	if (!CreateDirectory(folder.c_str(), nullptr))
+		return _T("");
+	const String path = paths::ConcatPath(folder, ucr::toTString(name));
+	// It stays open for reading until the check is done, so that no other program can change it
+	const HANDLE hFile = CreateFile(path.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		RemoveDirectory(folder.c_str());
+		return _T("");
+	}
+	unsigned long long received = 0;
+	bool bStopped = false, bWritten = true;
+	const DWORD status = Get(L"github.com", GetDownloadPath(version, name), [&](const char* data, DWORD size, unsigned long long total) {
+		DWORD written = 0;
+		bWritten = WriteFile(hFile, data, size, &written, nullptr) && written == size;
+		received += size;
+		bStopped = !onProgress(received, total);
+		return bWritten && !bStopped && received <= MaxInstallerSize && total <= MaxInstallerSize;
+	});
+	std::vector<uint8_t> hash;
+	bool bOk = false;
+	if (status == 200)
+	{
+		const LARGE_INTEGER zero{};
+		std::string actual;
+		if (SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) && CalculateHashValue(hFile, L"SHA256", hash) >= 0)
+		{
+			for (const uint8_t byte : hash)
+			{
+				char hex[3];
+				sprintf_s(hex, "%02x", byte);
+				actual += hex;
+			}
+		}
+		bOk = actual == expected;
+		if (!bOk)
+			error = _("The downloaded file does not match its checksum, so it was deleted.");
+	}
+	else if (bStopped)
+	{
+		error.clear();
+	}
+	else if (!bWritten)
+	{
+		error = _("The installer could not be saved. Is the disk full?");
+	}
+	CloseHandle(hFile);
+	if (!bOk)
+	{
+		DeleteFile(path.c_str());
+		RemoveDirectory(folder.c_str());
+		return _T("");
+	}
+	error.clear();
+	return path;
+}
+
+}
