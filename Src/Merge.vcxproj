@@ -1804,6 +1804,7 @@
     <ClInclude Include="PluginsListDlg.h" />
     <ClInclude Include="Common\PreferencesDlg.h" />
     <ClInclude Include="ProjectFile.h" />
+    <ClInclude Include="SafeXMLReader.h" />
     <ClInclude Include="PropArchive.h" />
     <ClInclude Include="PropBackups.h" />
     <ClInclude Include="PropCodepage.h" />

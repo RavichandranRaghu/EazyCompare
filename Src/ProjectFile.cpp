@@ -7,18 +7,17 @@
 
 #include "pch.h"
 #include "ProjectFile.h"
+#include "SafeXMLReader.h"
 #include <stack>
 #include <string>
 #include <Poco/FileStream.h>
 #include <Poco/XML/XMLWriter.h>
-#include <Poco/SAX/SAXParser.h>
 #include <Poco/SAX/ContentHandler.h>
 #include <Poco/Exception.h>
 #include "UnicodeString.h"
 #include "unicoder.h"
 
 using Poco::FileStream;
-using Poco::XML::SAXParser;
 using Poco::XML::ContentHandler;
 using Poco::XML::Locator;
 using Poco::XML::XMLWriter;
@@ -392,11 +391,7 @@ void ProjectFileItem::GetPaths(PathContext& files, bool & bSubfolders) const
 bool ProjectFile::Read(const String& path)
 {
 	ProjectFileHandler handler(&m_items);
-	SAXParser parser;
-	parser.setFeature(SAXParser::FEATURE_EXTERNAL_GENERAL_ENTITIES, false);
-	parser.setFeature(SAXParser::FEATURE_EXTERNAL_PARAMETER_ENTITIES, false);
-	parser.setContentHandler(&handler);
-	parser.parse(toUTF8(path));
+	SafeXML::ParseFile(toUTF8(path), handler);
 	return true;
 }
 

@@ -118,4 +118,38 @@ namespace
 
 	}
 
+	// Without a length, the text ends at its zero character
+	TEST_F(UnicoderTest, CrossConvertWithoutLength)
+	{
+		const std::wstring expected(5000, L'\x0141');
+		const unsigned noLength = static_cast<unsigned>(-1);
+		const size_t bytes = expected.length() * sizeof(wchar_t);
+		std::vector<wchar_t> out(expected.length() + 10);
+		const unsigned outSize = static_cast<unsigned>(out.size() * sizeof(wchar_t));
+		bool lossy;
+
+		// The text starts at an odd address, as it can in a file
+		std::vector<char> le(bytes + 3), be(bytes + 3);
+		memcpy(&le[1], expected.c_str(), bytes);
+		for (size_t i = 0; i < bytes; i += 2)
+		{
+			be[1 + i] = le[2 + i];
+			be[2 + i] = le[1 + i];
+		}
+		EXPECT_EQ(bytes, ucr::CrossConvert(&le[1], noLength, (char *)out.data(), outSize, 1200, 1200, &lossy));
+		EXPECT_EQ(expected, out.data());
+		EXPECT_EQ(bytes, ucr::CrossConvert(&be[1], noLength, (char *)out.data(), outSize, 1201, 1200, &lossy));
+		EXPECT_EQ(expected, out.data());
+
+		std::string utf8;
+		for (size_t i = 0; i < expected.length(); ++i)
+			utf8 += "\xc5\x81";
+		EXPECT_EQ(bytes, ucr::CrossConvert(utf8.c_str(), noLength, (char *)out.data(), outSize, ucr::CP_UTF_8, 1200, &lossy));
+		EXPECT_EQ(expected, out.data());
+
+		// Empty text
+		EXPECT_EQ(0, ucr::CrossConvert("\0", noLength, (char *)out.data(), outSize, 1200, 1200, &lossy));
+		EXPECT_EQ(0, ucr::CrossConvert("", noLength, (char *)out.data(), outSize, ucr::CP_UTF_8, 1200, &lossy));
+	}
+
 }  // namespace

@@ -6,6 +6,9 @@
 
 #include "pch.h"
 #include <gtest/gtest.h>
+#include <filesystem>
+#include <fstream>
+#include <Poco/Exception.h>
 #include "UnicodeString.h"
 #include "ProjectFile.h"
 
@@ -165,6 +168,29 @@ TEST_F(SimpleLeftTest, GetUnpacker)
 
 	String unpacker = m_pProjectFileItem->GetUnpacker();
 	ASSERT_TRUE(unpacker.empty());
+}
+
+/**
+ * @brief A project file from somebody else must not read other files or grow without limit.
+ */
+TEST(ProjectFileSafety, RefusesDocumentType)
+{
+	const std::filesystem::path file = std::filesystem::temp_directory_path() / L"EazyCompareDocumentType.eazy";
+	const std::string body = "<project><paths><left>C:\\Temp\\Left</left></paths></project>";
+	auto read = [&](const std::string& text)
+	{
+		std::ofstream(file, std::ios::binary) << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" << text;
+		ProjectFile project;
+		project.Read(file.wstring());
+		return project.Items().size();
+	};
+	EXPECT_EQ(1u, read("<!-- note -->" + body));
+	EXPECT_THROW(read("<!DOCTYPE project>" + body), Poco::Exception);
+	EXPECT_THROW(read("<!DOCTYPE project SYSTEM \"file:///C:/Windows/win.ini\">" + body), Poco::Exception);
+	EXPECT_THROW(read("<!DOCTYPE project [<!ENTITY a \"b\">]>" + body), Poco::Exception);
+	EXPECT_THROW(read("<project><paths>"), Poco::Exception);
+	std::error_code ec;
+	std::filesystem::remove(file, ec);
 }
 
 }

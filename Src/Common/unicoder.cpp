@@ -682,9 +682,21 @@ String CrossConvertToStringA(const char* src, unsigned srclen, int cpin, int cpo
 #endif
 
 /**
+ * @brief Number of bytes before the 16-bit zero that ends a UTF-16 text of either byte order
+ */
+static unsigned Utf16ByteLength(const char* src)
+{
+	unsigned len = 0;
+	while (src[len] != 0 || src[len + 1] != 0)
+		len += 2;
+	return len;
+}
+
+/**
  * @brief Convert from one 8-bit codepage to another
  *
  * destsize must be at least 2
+ * If srclen is -1, src must end with a zero character
  */
 int CrossConvert(const char* src, unsigned srclen, char* dest, unsigned destsize, int cpin, int cpout, bool * lossy)
 {
@@ -692,20 +704,24 @@ int CrossConvert(const char* src, unsigned srclen, char* dest, unsigned destsize
 
 	// Convert input to Unicode, using specified codepage
 	DWORD flags = 0;
+	if (srclen == static_cast<unsigned>(-1))
+	{
+		// The size of the buffer depends on the real length
+		if (cpin == CP_UCS2LE || cpin == CP_UCS2BE)
+			srclen = Utf16ByteLength(src);
+		else
+			srclen = static_cast<unsigned>(strlen(src)) + 1;
+	}
 	int wlen = srclen * 2 + 6;
 	auto wbuff = std::make_unique<wchar_t[]>(wlen);
 	int n;
 	if (cpin == CP_UCS2LE)
 	{
-		if (srclen == -1)
-			srclen = static_cast<unsigned>(wcslen((wchar_t *)src) * sizeof(wchar_t));
 		memcpy(wbuff.get(), src, srclen);
 		n = srclen / sizeof(wchar_t);
 	}
 	else if (cpin == CP_UCS2BE)
 	{
-		if (srclen == -1)
-			srclen = static_cast<unsigned>(wcslen((wchar_t *)src) * sizeof(wchar_t));
 		_swab((char *)src, (char *)wbuff.get(), srclen);
 		n = srclen / sizeof(wchar_t);
 	}
@@ -725,7 +741,7 @@ int CrossConvert(const char* src, unsigned srclen, char* dest, unsigned destsize
 	zero-terminate even if input wasn't.
 	So we check if it zero-terminated and adjust count accordingly.
 	*/
-	if (wbuff[n-1] == 0)
+	if (n > 0 && wbuff[n-1] == 0)
 		--n;
 	wbuff[n] = 0; // zero-terminate string
 

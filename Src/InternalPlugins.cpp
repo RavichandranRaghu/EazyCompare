@@ -3,7 +3,7 @@
 #define POCO_NO_UNWINDOWS 1
 #include <Poco/FileStream.h>
 #include <Poco/XML/XMLWriter.h>
-#include <Poco/SAX/SAXParser.h>
+#include "SafeXMLReader.h"
 #include <Poco/SAX/SAXException.h>
 #include <Poco/SAX/ContentHandler.h>
 #include <Poco/SAX/Attributes.h>
@@ -27,7 +27,6 @@
 using Poco::FileStream;
 using Poco::Exception;
 using Poco::XML::XMLWriter;
-using Poco::XML::SAXParser;
 using Poco::XML::ContentHandler;
 using Poco::XML::Locator;
 using Poco::XML::XMLChar;
@@ -760,15 +759,11 @@ String GetPluginXMLPath(LocationType locationType)
 bool LoadFromXML(LocationType locationType, std::list<Info>& internalPlugins, String& errmsg)
 {
 	XMLHandler handler(&internalPlugins);
-	SAXParser parser;
-	parser.setFeature(SAXParser::FEATURE_EXTERNAL_GENERAL_ENTITIES, false);
-	parser.setFeature(SAXParser::FEATURE_EXTERNAL_PARAMETER_ENTITIES, false);
-	parser.setContentHandler(&handler);
 	try
 	{
 		size_t size = internalPlugins.size();
 		const String pluginsXMLPath = GetPluginXMLPath(locationType);
-		try { parser.parse(ucr::toUTF8(pluginsXMLPath)); }
+		try { SafeXML::ParseFile(ucr::toUTF8(pluginsXMLPath), handler); }
 		catch (Poco::FileNotFoundException&) { }
 		size_t i = 0;
 		for (auto& info : internalPlugins)
@@ -778,7 +773,7 @@ bool LoadFromXML(LocationType locationType, std::list<Info>& internalPlugins, St
 			++i;
 		}
 	}
-	catch (Poco::XML::SAXParseException& e)
+	catch (Poco::XML::SAXException& e)
 	{
 		errmsg = ucr::toTString(e.message());
 		return false;
