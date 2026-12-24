@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropMessageBoxes.h
  *
  * @brief Declaration file for PropMessageBoxes propertyheet
@@ -13,7 +13,7 @@
 class COptionsMgr;
 
 /**
- * @brief Property page to set file type extension options for WinMerge.
+ * @brief Property page to set file type extension options for Eazy Compare.
  */
 class PropMessageBoxes : public OptionsPanel
 {

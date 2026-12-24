@@ -344,7 +344,7 @@
       <DelayLoadDLLs>wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -402,7 +402,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
@@ -458,7 +458,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">
@@ -514,7 +514,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -568,7 +568,7 @@
       <DelayLoadDLLs>wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Test|Win32'">
@@ -584,7 +584,7 @@
       <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>.;..\Externals\googletest\googletest\;..\Externals\googletest\googletest\include;.\CompareEngines;.\Common;..\Externals\crystaledit\editlib;.\diffutils;.\diffutils\lib;.\diffutils\src;..\Externals\boost;..\Externals\poco\Foundation\include;..\Externals\poco\XML\include;..\Externals\poco\dependencies\pcre2\src;..\Externals\poco\dependencies\expat\src;..\Externals\poco\dependencies\v8_double_conversion\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>TEST_WINMERGE;WINVER=0x0501;_DEBUG;WIN32;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>TEST_EAZYCOMPARE;WINVER=0x0501;_DEBUG;WIN32;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -621,7 +621,7 @@
       <DelayLoadDLLs>wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -672,7 +672,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
@@ -721,7 +721,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">
@@ -770,7 +770,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Test|x64'">
@@ -786,7 +786,7 @@
       <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>.;..\Externals\googletest\googletest\;..\Externals\googletest\googletest\include;.\CompareEngines;.\Common;..\Externals\crystaledit\editlib;.\diffutils;.\diffutils\lib;.\diffutils\src;..\Externals\boost;..\Externals\poco\Foundation\include;..\Externals\poco\XML\include;..\Externals\poco\dependencies\pcre2\src;..\Externals\poco\dependencies\expat\src;..\Externals\poco\dependencies\v8_double_conversion\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>TEST_WINMERGE;WINVER=0x0601;_DEBUG;WIN64;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>TEST_EAZYCOMPARE;WINVER=0x0601;_DEBUG;WIN64;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -820,7 +820,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Test|ARM64'">
@@ -835,7 +835,7 @@
       <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>.;..\Externals\googletest\googletest\;..\Externals\googletest\googletest\include;.\CompareEngines;.\Common;..\Externals\crystaledit\editlib;.\diffutils;.\diffutils\lib;.\diffutils\src;..\Externals\boost;..\Externals\poco\Foundation\include;..\Externals\poco\XML\include;..\Externals\poco\dependencies\pcre2\src;..\Externals\poco\dependencies\expat\src;..\Externals\poco\dependencies\v8_double_conversion\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>TEST_WINMERGE;WINVER=0x0601;_DEBUG;WIN64;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>TEST_EAZYCOMPARE;WINVER=0x0601;_DEBUG;WIN64;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -868,7 +868,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Test|ARM'">
@@ -883,7 +883,7 @@
       <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>.;..\Externals\googletest\googletest\;..\Externals\googletest\googletest\include;.\CompareEngines;.\Common;..\Externals\crystaledit\editlib;.\diffutils;.\diffutils\lib;.\diffutils\src;..\Externals\boost;..\Externals\poco\Foundation\include;..\Externals\poco\XML\include;..\Externals\poco\dependencies\pcre2\src;..\Externals\poco\dependencies\expat\src;..\Externals\poco\dependencies\v8_double_conversion\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>TEST_WINMERGE;WINVER=0x0601;_DEBUG;WIN64;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>TEST_EAZYCOMPARE;WINVER=0x0601;_DEBUG;WIN64;_WINDOWS;POCO_STATIC;POCO_NO_AUTOMATIC_LIBS;EDITPADC_CLASS=;UNICODE;_AFX_NO_MFC_CONTROLS_IN_DIALOGS;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;GTEST_HAS_TR1_TUPLE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -916,7 +916,7 @@
       <DelayLoadDLLs>propsys.dll;bcrypt.dll;wininet.dll;comdlg32.dll;oledlg.dll;version.dll;winspool.drv</DelayLoadDLLs>
     </Link>
     <Manifest>
-      <AdditionalManifestFiles>res\WinMerge.exe.manifest</AdditionalManifestFiles>
+      <AdditionalManifestFiles>res\EazyCompare.exe.manifest</AdditionalManifestFiles>
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -1853,7 +1853,7 @@
     <ClInclude Include="WindowsManager.h" />
     <ClInclude Include="WindowsManagerDialog.h" />
     <ClInclude Include="WinIMergeLib.h" />
-    <ClInclude Include="WinMergePluginBase.h" />
+    <ClInclude Include="EazyComparePluginBase.h" />
     <ClInclude Include="WinWebDiffLib.h" />
     <ClInclude Include="Win_VersionHelper.h" />
     <ClInclude Include="WMGotoDlg.h" />
@@ -2014,7 +2014,7 @@
     <Image Include="res\zoom_out.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="res\WinMerge.exe.manifest" />
+    <Manifest Include="res\EazyCompare.exe.manifest" />
   </ItemGroup>
   <ItemGroup>
     <Xml Include="res\EazyCompare.VisualElementsManifest.xml" />

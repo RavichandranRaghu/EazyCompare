@@ -1,4 +1,4 @@
-## This is a directory/file filter for WinMerge
+## This is a directory/file filter for Eazy Compare
 ## This filter suppresses various binaries found in Visual Basic source trees
 name: Visual Basic loose
 desc: Suppresses various binaries found in Visual Basic source trees

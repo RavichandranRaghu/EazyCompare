@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       TreeSitterParser.cpp
 //  Version:    1.0.1
 //  Created:    2026-03-26
@@ -86,11 +86,11 @@ static constexpr uint64_t MakeByteRangeKey(uint32_t startByte, uint32_t endByte)
 
 CTreeSitterColorMap::CTreeSitterColorMap()
 {
-	// Map standard tree-sitter highlight capture names to WinMerge COLORINDEX.
+	// Map standard tree-sitter highlight capture names to Eazy Compare COLORINDEX.
 	//
 	// Tree-sitter highlight queries use capture names like @keyword, @string,
 	// @comment, etc. These names come from nvim-treesitter conventions.
-	// We collapse them into WinMerge's available color categories.
+	// We collapse them into Eazy Compare's available color categories.
 
 	// Keywords: control flow, storage, operators as keywords
 	m_map["keyword"]                = COLORINDEX_KEYWORD;
@@ -1229,7 +1229,7 @@ void CTreeSitterParser::EmitLineBlocks(const std::vector<HighlightEntry>& entrie
  * @brief Run the highlight query against the parsed tree and collect token ranges.
  *
  * This produces per-line block arrays by walking all highlight query matches
- * and mapping tree-sitter byte positions to WinMerge character positions.
+ * and mapping tree-sitter byte positions to Eazy Compare character positions.
  *
  * If locals information is available, definition nodes get their highlights
  * recorded, and references are resolved to use the same highlight as their

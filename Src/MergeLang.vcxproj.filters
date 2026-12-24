@@ -1,125 +1,125 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <None Include="..\Translations\WinMerge\Ukrainian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Ukrainian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Arabic.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Arabic.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Basque.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Basque.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Brazilian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Brazilian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Bulgarian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Bulgarian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Catalan.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Catalan.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\ChineseSimplified.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\ChineseSimplified.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\ChineseTraditional.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\ChineseTraditional.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Croatian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Croatian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Czech.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Czech.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Danish.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Danish.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Dutch.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Dutch.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\English.pot">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\English.pot">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Finnish.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Finnish.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\French.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\French.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Galician.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Galician.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\German.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\German.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Greek.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Greek.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Hungarian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Hungarian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Italian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Italian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Japanese.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Japanese.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Korean.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Korean.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Lithuanian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Lithuanian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Norwegian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Norwegian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Persian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Persian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Polish.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Polish.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Portuguese.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Portuguese.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Romanian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Romanian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Russian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Russian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Serbian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Serbian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Sinhala.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Sinhala.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Slovak.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Slovak.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Slovenian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Slovenian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Spanish.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Spanish.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Swedish.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Swedish.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Tamil.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Tamil.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Turkish.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Turkish.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Vietnamese.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Vietnamese.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\UpdatePoFilesFromPotFile.ps1">
-      <Filter>Scripts\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\UpdatePoFilesFromPotFile.ps1">
+      <Filter>Scripts\EazyCompare</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\CreateMasterPotFile.js">
-      <Filter>Scripts\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\CreateMasterPotFile.js">
+      <Filter>Scripts\EazyCompare</Filter>
     </None>
     <None Include="..\Translations\ShellExtension\UpdatePoFilesFromPotFile.ps1">
       <Filter>Scripts\ShellExtension</Filter>
@@ -241,14 +241,14 @@
     <None Include="..\Translations\ShellExtension\English.pot">
       <Filter>Translations\ShellExtension</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Corsican.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Corsican.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
     <None Include="..\Translations\ShellExtension\Corsican.po">
       <Filter>Translations\ShellExtension</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Hebrew.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Hebrew.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
     <None Include="..\Translations\ShellExtension\Hebrew.po">
       <Filter>Translations\ShellExtension</Filter>
@@ -256,14 +256,14 @@
     <None Include="..\Translations\StripPoComments.ps1">
       <Filter>Scripts</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Azerbaijani.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Azerbaijani.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
     <None Include="..\Translations\ShellExtension\Azerbaijani.po">
       <Filter>Translations\ShellExtension</Filter>
     </None>
-    <None Include="..\Translations\WinMerge\Indonesian.po">
-      <Filter>Translations\WinMerge</Filter>
+    <None Include="..\Translations\EazyCompare\Indonesian.po">
+      <Filter>Translations\EazyCompare</Filter>
     </None>
     <None Include="..\Translations\ShellExtension\Indonesian.po">
       <Filter>Translations\ShellExtension</Filter>
@@ -279,10 +279,10 @@
     <Filter Include="Translations">
       <UniqueIdentifier>{745e3235-658b-4c1e-a2e0-81869dde161e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Translations\WinMerge">
+    <Filter Include="Translations\EazyCompare">
       <UniqueIdentifier>{ed83cf1e-3fd4-4e50-8867-8d646521f5df}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scripts\WinMerge">
+    <Filter Include="Scripts\EazyCompare">
       <UniqueIdentifier>{c9edd0b7-bfef-4cc6-b2df-dfb06dabb4b0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Translations\ShellExtension">
@@ -304,8 +304,8 @@
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\Translations\WinMerge\StringBlacklist.txt">
-      <Filter>Translations\WinMerge</Filter>
+    <Text Include="..\Translations\EazyCompare\StringBlacklist.txt">
+      <Filter>Translations\EazyCompare</Filter>
     </Text>
   </ItemGroup>
 </Project>

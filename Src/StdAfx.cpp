@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -10,7 +10,7 @@
 
 #include "stdafx.h"
 
-int CWinMergeProfile::level = 0;
-CMapStringToPtr CWinMergeProfile::map;
-LARGE_INTEGER CWinMergeProfile::origin;
+int CEazyCompareProfile::level = 0;
+CMapStringToPtr CEazyCompareProfile::map;
+LARGE_INTEGER CEazyCompareProfile::origin;
 

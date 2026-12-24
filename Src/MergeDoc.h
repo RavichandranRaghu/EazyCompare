@@ -34,7 +34,7 @@ class CMergeResultTextBuffer;
 typedef CTypedPtrList<CPtrList, CMergeDoc*> MergeDocList;
 
 /**
- * @brief Additional action codes for WinMerge.
+ * @brief Additional action codes for Eazy Compare.
  * @note Reserve first 100 for CrystalEditor
  */
 enum

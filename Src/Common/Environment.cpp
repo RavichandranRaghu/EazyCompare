@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  Environment.cpp
  *
  * @brief Environment related routines.
@@ -151,7 +151,7 @@ String GetAppDataPath()
 
 /**
  * @brief Return unique string for the instance.
- * This function formats an unique string for WinMerge instance. The string
+ * This function formats an unique string for Eazy Compare instance. The string
  * is quaranteed to be unique for instance asking it.
  * @param [in] name Additional name used as part of the string.
  * @return Unique string for the instance.

@@ -24,7 +24,7 @@ DownloadDeps.cmd
 Open **Developer PowerShell for VS 2022** in the source folder and run:
 
 ```bat
-msbuild WinMerge.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m
+msbuild EazyCompare.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m
 msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /p:Configuration=Release /p:Platform=x64
 ```
 

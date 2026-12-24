@@ -33,7 +33,7 @@ msbuild ShellExtension.sln /t:Rebuild /p:Configuration=Release /p:Platform="%PLA
 
 if exist "%SIGNBAT_PATH%" (
   call "%SIGNBAT_PATH%" "..\Build\%PLATFORM%\Release\%DLLFILENAME%"
-  call "%SIGNBAT_PATH%" "..\Build\%PLATFORM%\Release\WinMergeContextMenu.dll"
+  call "%SIGNBAT_PATH%" "..\Build\%PLATFORM%\Release\EazyCompareContextMenu.dll"
 )
 
 goto :eof

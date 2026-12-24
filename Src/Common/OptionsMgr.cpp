@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file OptionsMgr.cpp
  *
  * @brief Implementation of Options management classes
@@ -702,15 +702,15 @@ int COptionsMgr::ExportOptions(const String& filename, const bool bHexColor /*= 
 		}
 
 		// https://learn.microsoft.com/en-us/answers/questions/578134/error-in-writeprivateprofilestring-function-when-j
-		bool bRet = !!WritePrivateProfileString(_T("WinMerge"), name.c_str(),
+		bool bRet = !!WritePrivateProfileString(_T("EazyCompare"), name.c_str(),
 				nullptr, filename.c_str());
 		if (!bRet)
 			retVal = COption::OPT_ERR;
-		bRet = !!WritePrivateProfileString(_T("WinMerge"), name.c_str(),
+		bRet = !!WritePrivateProfileString(_T("EazyCompare"), name.c_str(),
 				strVal.c_str(), filename.c_str());
 		if (!bRet)
 			retVal = COption::OPT_ERR;
-		bRet = !!WritePrivateProfileString(_T("WinMerge.TypeInfo"), name.c_str(),
+		bRet = !!WritePrivateProfileString(_T("EazyCompare.TypeInfo"), name.c_str(),
 				strType.c_str(), filename.c_str());
 		if (!bRet)
 			retVal = COption::OPT_ERR;
@@ -737,7 +737,7 @@ int COptionsMgr::ImportOptions(const String& filename)
 	auto oleTranslateColor = [](unsigned color) -> unsigned { return ((color & 0xffffff00) == 0x80000000) ? GetSysColor(color & 0x000000ff) : color; };
 
 	// Query keys - returns NUL separated strings
-	auto iniFileKeyValues = ReadIniFile(filename, _T("WinMerge"));
+	auto iniFileKeyValues = ReadIniFile(filename, _T("EazyCompare"));
 	if (iniFileKeyValues.empty())
 		return COption::OPT_NOTFOUND;
 
@@ -835,7 +835,17 @@ std::pair<String, String> COptionsMgr::SplitName(const String& strName)
 	return { strPath, strValue };
 }
 
+/** @brief Read one section. Files made before the new name have the section [WinMerge] instead of [EazyCompare]. */
 std::map<String, String> COptionsMgr::ReadIniFile(const String& filename, const String& section)
+{
+	auto values = ReadIniSection(filename, section);
+	const String name = _T("EazyCompare");
+	if (values.empty() && section.compare(0, name.length(), name) == 0)
+		values = ReadIniSection(filename, _T("WinMerge") + section.substr(name.length()));
+	return values;
+}
+
+std::map<String, String> COptionsMgr::ReadIniSection(const String& filename, const String& section)
 {
 	std::map<String, String> iniFileKeyValues;
 	UniMemFile file;

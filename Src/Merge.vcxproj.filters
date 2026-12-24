@@ -1370,7 +1370,7 @@
     <ClInclude Include="Common\IniOptionsMgr.h">
       <Filter>Common\Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="WinMergePluginBase.h">
+    <ClInclude Include="EazyComparePluginBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PropMessageBoxes.h">
@@ -2191,7 +2191,7 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="res\WinMerge.exe.manifest">
+    <Manifest Include="res\EazyCompare.exe.manifest">
       <Filter>Resource Files</Filter>
     </Manifest>
   </ItemGroup>

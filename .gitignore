@@ -61,7 +61,7 @@ Testing/Data/ShellFileOpTest/File1.txt
 Testing/result-*.txt
 Testing/PerfTest*.cmd
 Testing/result.csv
-Translations/WinMerge/MergeLang.lastbuild
+Translations/EazyCompare/MergeLang.lastbuild
 ShellExtension/ShellExtension/*_i.c
 ShellExtension/ShellExtension/*_p.c
 ShellExtension/ShellExtension/dlldata.c

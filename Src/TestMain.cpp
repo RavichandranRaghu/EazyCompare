@@ -1,10 +1,10 @@
-#include "StdAfx.h"
-#ifdef TEST_WINMERGE
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
+#ifdef TEST_EAZYCOMPARE
 #include "TestMain.h"
 #include "OptionsMgr.h"
 #include "../../Externals/googletest/googletest/src/gtest-all.cc"
 
-namespace WinMergeTest
+namespace EazyCompareTest
 {
 
 void TestAll()

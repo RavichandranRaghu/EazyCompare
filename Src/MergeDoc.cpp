@@ -1893,7 +1893,7 @@ void CMergeDoc::OnUpdateRefresh(CCmdUI* pCmdUI)
 }
 
 /**
- * @brief Build the diff array and prepare buffers accordingly (insert ghost lines, set WinMerge flags)
+ * @brief Build the diff array and prepare buffers accordingly (insert ghost lines, set Eazy Compare flags)
  *
  * @note After PrimeTextBuffers(), all buffers should have the same length.
  */
@@ -2511,7 +2511,7 @@ int CMergeDoc::LoadFile(const String& sFileName, int nBuffer, bool & readOnly, c
 }
 
 /**
- * @brief Check if specified codepage number is valid for WinMerge Editor.
+ * @brief Check if specified codepage number is valid for Eazy Compare Editor.
  * @param [in] cp Codepage number to check.
  * @return true if codepage is valid, false otherwise.
  */
@@ -2524,7 +2524,7 @@ bool CMergeDoc::IsValidCodepageForMergeEditor(unsigned cp) const
 
 /**
  * @brief Sanity check file's specified codepage.
- * This function checks if file's specified codepage is valid for WinMerge
+ * This function checks if file's specified codepage is valid for Eazy Compare
  * editor and if not resets the codepage to default.
  * @param [in,out] fileinfo Class containing file's codepage.
  */

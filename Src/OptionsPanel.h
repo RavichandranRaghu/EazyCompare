@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  OptionsPanel.h
  *
  * @brief Declaration file for OptionsPanel class.
@@ -14,7 +14,7 @@
 class COptionsMgr;
 
 /**
- * @brief A base class for WinMerge options dialogs.
+ * @brief A base class for Eazy Compare options dialogs.
  */
 class OptionsPanel : public CTrPropertyPage, public IOptionsPanel
 {

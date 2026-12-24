@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  UnicodeString.cpp
  *
@@ -51,7 +51,7 @@ String makeupper(const String &str)
 String strip_hot_key(const String& str)
 {
 	String str2 = str;
-	// In WinMerge resources, accelerator markers like "(&X)" are always placed at the end.
+	// In Eazy Compare resources, accelerator markers like "(&X)" are always placed at the end.
   // So we safely strip everything from "(&" to the end.
 	auto it = str2.find(_T("(&"));
 	if (it != String::npos)

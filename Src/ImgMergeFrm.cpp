@@ -2431,7 +2431,7 @@ void CImgMergeFrame::OnHelp()
  */
 void CImgMergeFrame::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (m_pImgToolWindow && WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (m_pImgToolWindow && EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 	{
 		HWND hPane = m_pImgToolWindow->GetHWND();
 		if (hPane != nullptr)

@@ -44,7 +44,7 @@ class CMergeDiffNavigation;
 class CMergeConflictNavigation;
 
 /**
-This class is the base class for WinMerge editor panels.
+This class is the base class for Eazy Compare editor panels.
 It hooks the painting of ghost lines (GetLineColors), the shared
 scrollbar (OnUpdateSibling...).
 It offers the UI interface commands to work with diffs 

@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       ccrystaltextbuffer.cpp
 //  Version:    1.0.0.0
 //  Created:    29-Dec-1998
@@ -333,7 +333,7 @@ void CCrystalTextBuffer::SetReadOnly (bool bReadOnly /*= true*/ )
 }
 
 
-// WinMerge has own routine for loading
+// Eazy Compare has own routine for loading
 #ifdef CRYSTALEDIT_ENABLELOADER
 
 static const tchar_t* crlfs[] =
@@ -499,7 +499,7 @@ LoadFromFile (const tchar_t* pszFileName, CRLFSTYLE nCrlfStyle /*= CRLFSTYLE::AU
 }
 #endif // #if 0 loadfromfile
 
-// WinMerge has own routine for saving
+// Eazy Compare has own routine for saving
 #ifdef CRYSTALEDIT_ENABLESAVER
 bool CCrystalTextBuffer::SaveToFile(const tchar_t* pszFileName,
                   CRLFSTYLE nCrlfStyle /*= CRLFSTYLE::AUTOMATIC*/,

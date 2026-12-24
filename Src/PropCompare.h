@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropCompare.h
  *
  * @brief Declaration of PropCompare propertysheet
@@ -10,7 +10,7 @@
 class COptionsMgr;
 
 /**
- * @brief Property page to set compare options for WinMerge.
+ * @brief Property page to set compare options for Eazy Compare.
  *
  * Whitespace compare:
  *  - Compare all whitespaces, recommended for merging!

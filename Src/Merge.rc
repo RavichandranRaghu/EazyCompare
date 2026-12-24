@@ -1640,7 +1640,7 @@ BEGIN
         MENUITEM "${DST_URL} - Destination URL", ID_PLUGIN_COMMAND_LINE_DST_URL
         MENUITEM "${DST_URL_PROTOCOL} - Destination URL Protocol", ID_PLUGIN_COMMAND_LINE_DST_URL_PROTOCOL
         MENUITEM "${DST_URL_SUFFIX} - Destination URL Suffix", ID_PLUGIN_COMMAND_LINE_DST_URL_SUFFIX
-        MENUITEM "${WINMERGE_HOME} - Eazy Compare Home Directory", ID_PLUGIN_COMMAND_LINE_WINMERGE_HOME
+        MENUITEM "${EAZYCOMPARE_HOME} - Eazy Compare Home Directory", ID_PLUGIN_COMMAND_LINE_HOME
         MENUITEM "${SCRIPT_FILE} - Script File", ID_PLUGIN_COMMAND_LINE_SCRIPT_FILE
         MENUITEM "${*} - All Arguments",        ID_PLUGIN_COMMAND_LINE_ARGALL
         MENUITEM "${1} - First Argument",       ID_PLUGIN_COMMAND_LINE_ARG1
@@ -2504,7 +2504,7 @@ BEGIN
     VK_F7,          ID_PREVFILE,            VIRTKEY, CONTROL, NOINVERT
 END
 
-// Shortcuts of WinMerge, a choice in the Tools menu
+// Shortcuts of Eazy Compare, a choice in the Tools menu
 IDR_ACCEL_CLASSIC ACCELERATORS
 BEGIN
     "A",            ID_EDIT_SELECT_ALL,     VIRTKEY, CONTROL, NOINVERT
@@ -2884,7 +2884,7 @@ BEGIN
     PUSHBUTTON      "Delete &current scheme...",IDC_COLOR_SCHEME_DELETE,17,136,292,14
 END
 
-IDD_PROPPAGE_COLORS_WINMERGE DIALOGEX 0, 0, 325, 294
+IDD_PROPPAGE_COLORS_EAZYCOMPARE DIALOGEX 0, 0, 325, 294
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
 CAPTION "Colors"
 FONT 8, FONTNAME, 0, 0, 0x1
@@ -4050,7 +4050,7 @@ BEGIN
     BEGIN
     END
 
-    IDD_PROPPAGE_COLORS_WINMERGE, DIALOG
+    IDD_PROPPAGE_COLORS_EAZYCOMPARE, DIALOG
     BEGIN
     END
 
@@ -4439,7 +4439,7 @@ BEGIN
     0, 0, 100, 0
 END
 
-IDD_PROPPAGE_COLORS_WINMERGE AFX_DIALOG_LAYOUT
+IDD_PROPPAGE_COLORS_EAZYCOMPARE AFX_DIALOG_LAYOUT
 BEGIN
     0,
     100, 0, 0, 0,
@@ -4973,7 +4973,7 @@ BEGIN
     ID_FILE_SAVE            "\nSave (Ctrl+S)"
 END
 
-// WinMerge Project Files
+// Eazy Compare Project Files
 STRINGTABLE
 BEGIN
     IDS_UNK_ERROR_READING_PROJECT "Unknown error opening project file."
@@ -4994,7 +4994,7 @@ BEGIN
     ID_EDIT_REDO            "\nRedo (Ctrl+Y)"
 END
 
-// WINMERGE INFORMATION
+// EAZYCOMPARE INFORMATION
 STRINGTABLE
 BEGIN
     IDR_MAINFRAME           "Eazy Compare"
@@ -5072,7 +5072,7 @@ BEGIN
     IDS_OPTIONSPG_WEBPAGECOMPARE "Webpage"
 END
 
-// WINMERGE CUSTOM STRINGS
+// EAZYCOMPARE CUSTOM STRINGS
 STRINGTABLE
 BEGIN
     IDS_TO                  "To:"
@@ -5084,7 +5084,7 @@ BEGIN
     IDS_TO_MIDDLE           "To middle:"
 END
 
-// WINMERGE INFORMATION
+// EAZYCOMPARE INFORMATION
 STRINGTABLE
 BEGIN
     IDS_VERSION_FMT         "Version %1"
@@ -5105,8 +5105,8 @@ BEGIN
     IDS_OPEN_TITLE          "Open"
     IDS_PROGRAMFILES        "Programs|*.exe;*.bat;*.cmd|All Files (*.*)|*.*||"
     IDS_ALLFILES            "All Files (*.*)|*.*||"
-    IDS_PROJECTFILES        "Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"
-    IDS_PROJECTFILES_EXT    "WinMerge"
+    IDS_PROJECTFILES        "Eazy Compare Project Files (*.eazy;*.WinMerge)|*.eazy;*.WinMerge||"
+    IDS_PROJECTFILES_EXT    "eazy"
     IDS_INIFILES            "Options files (*.ini)|*.ini|All Files (*.*)|*.*||"
     IDS_REPLACELIST_FILES   "Tab-Separated Values (*.tsv;*.txt)|*.tsv;*.txt|All Files (*.*)|*.*||"
     IDS_ARCHIVEFILES        "ZIP Files (*.zip)|*.zip|7z Files (*.7z)|*.7z|TAR Files (*.tar)|*.tar|All Files (*.*)|*.*||"

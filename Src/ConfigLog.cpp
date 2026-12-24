@@ -271,7 +271,7 @@ void CConfigLog::WriteVersionOf1(int indent, const String& path)
 			?	_T(" %*s%-18s %s=%u.%02u %s=%04u\r\n")
 			:	_T(" %*s%-18s %s=%u.%02u %s=%04u path=%s%s\r\n"),
 		indent,
-		// Tilde prefix for modules currently mapped into WinMerge
+		// Tilde prefix for modules currently mapped into Eazy Compare
 		GetModuleHandle(path2.c_str()) 
 			? _T("~") 
 			: _T("")/*name*/,
@@ -294,7 +294,7 @@ void CConfigLog::WriteVersionOf1(int indent, const String& path)
 /**
  * @brief Write winmerge configuration
  */
-void CConfigLog::WriteWinMergeConfig()
+void CConfigLog::WriteEazyCompareConfig()
 {
 	TempFile tmpfile;
 	String tmppath = tmpfile.Create();
@@ -322,7 +322,7 @@ bool CConfigLog::DoFile(String &sError)
 	CVersionInfo version;
 	String text;
 
-	String sFileName = paths::ConcatPath(GetOptionsMgr()->GetInt(OPT_USERDATA_LOCATION) == 0 ? env::GetAppDataPath() : env::GetMyDocuments(), WinMergeUserDataFolder);
+	String sFileName = paths::ConcatPath(GetOptionsMgr()->GetInt(OPT_USERDATA_LOCATION) == 0 ? env::GetAppDataPath() : env::GetMyDocuments(), EazyCompareUserDataFolder);
 	paths::CreateIfNeeded(sFileName);
 	m_sFileName = paths::ConcatPath(sFileName, _T("EazyCompare.txt"));
 
@@ -358,7 +358,7 @@ bool CConfigLog::DoFile(String &sError)
 		FileWriteString(text);
 	}
 
-// WinMerge stuff
+// Eazy Compare stuff
 
 	FileWriteString(_T("\r\n\r\nEazy Compare Info:"));
 	String sEXEFullFileName = paths::GetLongPath(version.GetFullFileName(), false);
@@ -427,7 +427,7 @@ bool CConfigLog::DoFile(String &sError)
 	WriteVersionOf1(2, _T(".\\ShellExtensionX64.dll"));
 	WriteVersionOf1(2, _T(".\\ShellExtensionARM.dll"));
 	WriteVersionOf1(2, _T(".\\ShellExtensionARM64.dll"));
-	WriteVersionOf1(2, _T(".\\WinMergeContextMenu.dll"));
+	WriteVersionOf1(2, _T(".\\EazyCompareContextMenu.dll"));
 	WriteVersionOf1(2, _T(".\\Frhed\\hekseditU.dll"));
 	WriteVersionOf1(2, _T(".\\WinIMerge\\WinIMergeLib.dll"));
 	WriteVersionOf1(2, _T(".\\WinWebDiff\\WinWebDiffLib.dll"));
@@ -462,9 +462,9 @@ bool CConfigLog::DoFile(String &sError)
 
 	FileWriteString(_T("\r\n\r\n"));
 
-// WinMerge settings
+// Eazy Compare settings
 	FileWriteString(_T("\r\nEazy Compare configuration:\r\n"));
-	WriteWinMergeConfig();
+	WriteEazyCompareConfig();
 
 	CloseFile();
 
@@ -556,8 +556,8 @@ String CConfigLog::GetBuildFlags()
 	flags += _T(" _DEBUG ");
 #endif
 
-#if defined TEST_WINMERGE
-	flags += _T(" TEST_WINMERGE ");
+#if defined TEST_EAZYCOMPARE
+	flags += _T(" TEST_EAZYCOMPARE ");
 #endif
 
 	return flags;

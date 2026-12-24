@@ -1,4 +1,4 @@
-/* File I/O for GNU DIFF.
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /* File I/O for GNU DIFF.
    Copyright (C) 1988, 1989, 1992, 1993 Free Software Foundation, Inc.
 
 This file is part of GNU DIFF.
@@ -918,7 +918,7 @@ find_identical_ends (struct file_data filevec[])
             linbuf0 = (char const HUGE **) xrealloc ((void *)linbuf0, (alloc_lines0 *= 2)
                * sizeof(*linbuf0));
           linbuf0[l] = p0;
-          /* Perry/WinMerge (2004-01-05) altered original diffutils loop "while (*p0++ != '\n') ;" for other EOLs */
+          /* Perry/Eazy Compare (2004-01-05) altered original diffutils loop "while (*p0++ != '\n') ;" for other EOLs */
           while (1)
             {
               char ch = *p0++;
@@ -1006,7 +1006,7 @@ static int isnulldev(const char* filename)
    with each one, and build the table of equivalence classes.
    Return 1 if either file appears to be a binary file.
    If PRETEND_BINARY is nonzero, pretend they are binary regardless.  */
-/* WinMerge: Add int * bin_file param for getting actual binary file
+/* Eazy Compare: Add int * bin_file param for getting actual binary file
    If bin_file is given, then check both files for binary files,
    otherwise check second file only if first wasn't binary */
 int

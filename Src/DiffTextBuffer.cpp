@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DiffTextBuffer.cpp
  *
  * @brief Implementation file for CDiffTextBuffer
@@ -345,7 +345,7 @@ int CDiffTextBuffer::LoadFromFile(const tchar_t* pszFileNameInit,
 		// Set the return value : OK + info if the file is impure
 		// A pure file is a file where EOL are consistent (all DOS, or all UNIX, or all MAC)
 		// An impure file is a file with several EOL types
-		// WinMerge may display impure files, but the default option is to unify the EOL
+		// Eazy Compare may display impure files, but the default option is to unify the EOL
 		// We return this info to the caller, so it may display a confirmation box
 		if (IsTextFileStylePure(pufile->GetTxtStats()))
 			nRetVal = FileLoadResult::FRESULT_OK;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ConfigLog.h
  *
@@ -31,7 +31,7 @@ protected:
 	void WriteItem(int indent, const String& key, long value);
 	void WriteVersionOf1(int indent, const String& path);
 	void WriteLocaleSettings(unsigned locid, const String& title);
-	void WriteWinMergeConfig(void);
+	void WriteEazyCompareConfig(void);
 
 private:
 	bool DoFile(String &sError);

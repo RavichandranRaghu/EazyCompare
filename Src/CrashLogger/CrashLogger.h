@@ -1,7 +1,7 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  CrashLogger.h
  *
- * @brief Lightweight crash information logger for WinMerge
+ * @brief Lightweight crash information logger for Eazy Compare
  */
 #pragma once
 

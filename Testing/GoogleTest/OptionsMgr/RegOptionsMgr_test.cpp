@@ -1,4 +1,4 @@
-#include "pch.h"
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "pch.h"
 #include <gtest/gtest.h>
 #include <vector>
 #include "UnicodeString.h"
@@ -55,7 +55,7 @@ namespace
 	TEST_F(RegOptionsMgrTest, ReadNonexistingBool1)
 	{
 		CRegOptionsMgr mgr;
-		mgr.SetRegRootKey(_T("Thingamahoochie\\WinMerge\\UnitTesting"));
+		mgr.SetRegRootKey(_T("EazyCompare\\UnitTesting"));
 		EXPECT_EQ(true, mgr.GetBool(_T("BoolOpt2"));
 	}
 #endif
@@ -63,7 +63,7 @@ namespace
 	// Add new bool option with false default value
 	TEST_F(RegOptionsMgrTest, AddBoolOption1)
 	{
-		CRegOptionsMgr mgr(_T("Thingamahoochie\\WinMerge\\UnitTesting"));
+		CRegOptionsMgr mgr(_T("EazyCompare\\UnitTesting"));
 		EXPECT_EQ(COption::OPT_OK, mgr.InitOption(_T("BoolOpt1"), false));
 		EXPECT_EQ(false, mgr.GetBool(_T("BoolOpt1")));
 	}
@@ -71,14 +71,14 @@ namespace
 	// Add new bool option with true default value
 	TEST_F(RegOptionsMgrTest, AddBoolOption2)
 	{
-		CRegOptionsMgr mgr(_T("Thingamahoochie\\WinMerge\\UnitTesting"));
+		CRegOptionsMgr mgr(_T("EazyCompare\\UnitTesting"));
 		EXPECT_EQ(COption::OPT_OK, mgr.InitOption(_T("BoolOpt2"), true));
 		EXPECT_EQ(true, mgr.GetBool(_T("BoolOpt2")));
 	}
 
 	TEST_F(RegOptionsMgrTest, ExportAndImport)
 	{
-		CRegOptionsMgr mgr(_T("Thingamahoochie\\WinMerge\\UnitTesting"));
+		CRegOptionsMgr mgr(_T("EazyCompare\\UnitTesting"));
 		EXPECT_EQ(COption::OPT_OK, mgr.InitOption(_T("StringOpt1"), _T("")));
 		EXPECT_EQ(COption::OPT_OK, mgr.SaveOption(_T("StringOpt1"), _T("  abc\r\ndef\tghi  ")));
 		EXPECT_EQ(_T("  abc\r\ndef\tghi  "), mgr.GetString(_T("StringOpt1")));

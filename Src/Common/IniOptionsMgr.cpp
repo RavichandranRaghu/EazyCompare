@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file IniOptionsMgr.cpp
  *
  * @brief Implementation of Ini file Options management class.
@@ -11,7 +11,7 @@
 #include <process.h>
 #include "OptionsMgr.h"
 
-LPCWSTR lpAppName = TEXT("WinMerge");
+LPCWSTR lpAppName = TEXT("EazyCompare");
 LPCWSTR lpDefaultSection = TEXT("Defaults");
 
 struct AsyncWriterThreadParams
@@ -31,6 +31,7 @@ public:
 		, m_dwQueueCount(0)
 		, m_path(path)
 	{
+		CopyOldSection();
 		m_hEvent = CreateEvent(nullptr, TRUE, FALSE, nullptr);
 		if (m_hEvent)
 		{
@@ -57,7 +58,7 @@ public:
 	{
 		std::map<String, String> iniFileKeyValues = ReadIniFile(iniFilePath, lpAppName);
 
-		// after reading the "WinMerge" section try to read the "Defaults" section; overwrite existing entries in "iniFileKeyValues" with the ones from the "Defaults" section
+		// after reading the "Eazy Compare" section try to read the "Defaults" section; overwrite existing entries in "iniFileKeyValues" with the ones from the "Defaults" section
 		std::map<String, String> iniFileKeyDefaultValues = ReadIniFile(iniFilePath, lpDefaultSection);
 		for (auto& [key, strValue] : iniFileKeyDefaultValues)
 			iniFileKeyValues.insert_or_assign(key, strValue);
@@ -65,6 +66,19 @@ public:
 	}
 
 	const String& GetPath() const { return m_path; }
+
+	/** @brief Settings files made before 2026-12-24 have the section [WinMerge]. Copy it once, so that no value is lost. */
+	void CopyOldSection() const
+	{
+		std::vector<tchar_t> buffer(32768);
+		if (GetPrivateProfileSection(lpAppName, buffer.data(), static_cast<DWORD>(buffer.size()), m_path.c_str()) != 0)
+			return;
+		DWORD length;
+		while ((length = GetPrivateProfileSection(L"WinMerge", buffer.data(), static_cast<DWORD>(buffer.size()), m_path.c_str())) == buffer.size() - 2)
+			buffer.resize(buffer.size() * 2);
+		if (length != 0)
+			WritePrivateProfileSection(lpAppName, buffer.data(), m_path.c_str());
+	}
 
 	void WriteAsync(const String& name, const varprop::VariantValue& value)
 	{
@@ -80,9 +94,9 @@ public:
 	void WriteKeyValue(const String& key, const String& value, const String& filename)
 	{
 		// https://learn.microsoft.com/en-us/answers/questions/578134/error-in-writeprivateprofilestring-function-when-j
-		WritePrivateProfileString(_T("WinMerge"), key.c_str(),
+		WritePrivateProfileString(lpAppName, key.c_str(),
 			nullptr, filename.c_str());
-		WritePrivateProfileString(_T("WinMerge"), key.c_str(),
+		WritePrivateProfileString(lpAppName, key.c_str(),
 			EscapeValue(value).c_str(), filename.c_str());
 	}
 

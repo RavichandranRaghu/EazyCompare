@@ -1580,7 +1580,7 @@ void CMainFrame::OnHelpGnulicense()
 void CMainFrame::OnOptions() 
 {
 	const DarkMode::DarkModeType dmType =
-		WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+		EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
 	const bool sysColorHookEnabled = GetOptionsMgr()->GetBool(OPT_SYSCOLOR_HOOK_ENABLED);
 	const String sysColorsSerialized = GetOptionsMgr()->GetString(OPT_SYSCOLOR_HOOK_COLORS);
 	// Using singleton shared syntax colors
@@ -1633,7 +1633,7 @@ void CMainFrame::OnOptions()
 			pImgMergeFrame->RefreshOptions();
 
 		const DarkMode::DarkModeType dmTypeNew =
-			WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
 		const bool colorModeChanged = dmType != dmTypeNew;
 		if (sysColorHookEnabled != GetOptionsMgr()->GetBool(OPT_SYSCOLOR_HOOK_ENABLED) ||
 		    sysColorsSerialized != GetOptionsMgr()->GetString(OPT_SYSCOLOR_HOOK_COLORS) ||
@@ -2118,7 +2118,7 @@ void CMainFrame::UpdateResources()
 }
 
 /**
- * @brief Open WinMerge help.
+ * @brief Open Eazy Compare help.
  *
  * If local HTMLhelp file is found, open it, otherwise open HTML page from web.
  */
@@ -2616,7 +2616,7 @@ CMergeEditView * CMainFrame::GetActiveMergeEditView()
 }
 
 /**
- * @brief Save WinMerge configuration and info to file
+ * @brief Save Eazy Compare configuration and info to file
  */
 void CMainFrame::OnSaveConfigData()
 {
@@ -2691,7 +2691,7 @@ bool CMainFrame::DoFileNew(UINT nID, int nPanes,
 		dwFlags2[i] = FFILEOPEN_NOMRU | (dwFlags ? dwFlags[i] : 0);
 	}
 
-	// Keep temp folders alive until WinMerge exits
+	// Keep temp folders alive until Eazy Compare exits
 	for (auto& f : newFolders)
 		m_tempFolders.push_back(f);
 
@@ -3021,7 +3021,7 @@ void CMainFrame::OnFileOpenProject()
 	// get the default projects path
 	String strProjectPath = GetOptionsMgr()->GetString(OPT_PROJECTS_PATH);
 	if (!SelectFile(GetSafeHwnd(), sFilepath, true, strProjectPath.c_str(), _T(""),
-			_("Eazy Compare Project Files (*.WinMerge)|*.WinMerge||")))
+			_("Eazy Compare Project Files (*.eazy;*.WinMerge)|*.eazy;*.WinMerge||")))
 		return;
 	
 	strProjectPath = paths::GetParentPath(sFilepath);
@@ -3330,7 +3330,7 @@ BOOL CMainFrame::CreateToolbar()
 	if (SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof ncm, &ncm, 0) && m_fontToolbar.CreateFontIndirect(&ncm.lfMenuFont))
 		m_wndToolBar.SetFont(&m_fontToolbar);
 
-	EazyIcons::g_bDark = WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE)) == DarkMode::DarkModeType::dark;
+	EazyIcons::g_bDark = EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE)) == DarkMode::DarkModeType::dark;
 	LoadToolbarImages();
 	UpdateToolbar();
 
@@ -3628,7 +3628,7 @@ BOOL CMainFrame::OnToolTipText(UINT, NMHDR* pNMHDR, LRESULT* pResult)
 /**
  * @brief Ask user for close confirmation when closing the mainframe.
  * This function asks if user wants to close multiple open windows when user
- * selects (perhaps accidentally) to close WinMerge (application).
+ * selects (perhaps accidentally) to close Eazy Compare (application).
  * @return true if user agreeds to close all windows.
  */
 bool CMainFrame::AskCloseConfirmation()
@@ -5619,7 +5619,7 @@ void CMainFrame::OnSysCommand(UINT nID, LPARAM lParam)
 void CMainFrame::ReloadTheme()
 {
 	const DarkMode::DarkModeType dmTypeNew =
-		WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+		EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
 	EazyIcons::g_bDark = dmTypeNew == DarkMode::DarkModeType::dark;
 	const String path = ColorSchemes::GetColorSchemePath(dmTypeNew == DarkMode::DarkModeType::dark ?
 		GetOptionsMgr()->GetString(OPT_COLOR_SCHEME_DARK) : GetOptionsMgr()->GetString(OPT_COLOR_SCHEME));
@@ -5668,12 +5668,12 @@ void CMainFrame::ReloadTheme()
  */
 void CMainFrame::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 	{
 		const DarkMode::DarkModeType dmTypeNew =
-			WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
 		const DarkMode::DarkModeType dmTypeOld =
-			WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
+			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
 		if (dmTypeNew != dmTypeOld)
 		{
 			ReloadTheme();

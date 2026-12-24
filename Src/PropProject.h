@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropProject.h
  *
  * @brief Declaration file for PropProject propertysheet
@@ -13,7 +13,7 @@
 class COptionsMgr;
 
 /**
- * @brief Property page to set project options for WinMerge.
+ * @brief Property page to set project options for Eazy Compare.
  */
 class PropProject : public OptionsPanel
 {

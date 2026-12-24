@@ -1,4 +1,4 @@
-## This is a directory/file filter for WinMerge
+## This is a directory/file filter for Eazy Compare
 name: MASM loose
 desc: Suppresses various binaries found in MASM source trees
 

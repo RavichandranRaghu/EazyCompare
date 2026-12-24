@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  LanguageSelect.cpp
  *
  * @brief Implements the Language Selection dialog class (which contains the language data)
@@ -20,7 +20,7 @@
 #define new DEBUG_NEW
 #endif
 
-/** @brief Relative path to WinMerge executable for lang files. */
+/** @brief Relative path to Eazy Compare executable for lang files. */
 static const tchar_t szRelativePath[] = _T("Languages");
 
 static wchar_t *EatPrefix(wchar_t *text, const wchar_t *prefix);
@@ -1048,7 +1048,7 @@ void CLanguageSelect::InitializeLanguage(WORD langID)
 	}
 	// User has not specified a language
 	// so look in thread locale, user locale, and then system locale for
-	// a language that WinMerge supports
+	// a language that Eazy Compare supports
 	WORD Lang1 = GetLangFromLocale(GetThreadLocale());
 	if (SetLanguage(Lang1))
 		return;

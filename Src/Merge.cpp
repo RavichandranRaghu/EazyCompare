@@ -159,7 +159,7 @@ static COptionsMgr *CreateOptionManager(const MergeCmdLineInfo& cmdInfo)
 		if (paths::DoesPathExist(iniFilePath) == paths::IS_EXISTING_FILE)
 			return new CIniOptionsMgr(iniFilePath);
 	}
-#ifndef TEST_WINMERGE
+#ifndef TEST_EAZYCOMPARE
 	if (!cmdInfo.m_bNoPrefs)
 		SettingsImport::ImportWinMergeSettingsOnce();
 #endif
@@ -267,7 +267,7 @@ CMergeApp theApp;
 // CMergeApp initialization
 
 /**
- * @brief Initialize WinMerge application instance.
+ * @brief Initialize Eazy Compare application instance.
  * @return TRUE if application initialization succeeds (and we'll run it),
  *   FALSE if something failed and we exit the instance.
  * @todo We could handle these failure situations more gratefully, i.e. show
@@ -305,7 +305,7 @@ BOOL CMergeApp::InitInstance()
 		// Keep freed memory blocks in the heap's linked list and mark them as freed
 		tmpFlag |= _CRTDBG_DELAY_FREE_MEM_DF;
 		// Call _CrtCheckMemory at every allocation and deallocation request.
-		// WARNING: This slows down WinMerge *A LOT*
+		// WARNING: This slows down Eazy Compare *A LOT*
 		tmpFlag |= _CRTDBG_CHECK_ALWAYS_DF;
 		// Set the new state for the flag
 		_CrtSetDbgFlag( tmpFlag );
@@ -326,11 +326,11 @@ BOOL CMergeApp::InitInstance()
 	COleMessageFilter* pOldFilter = AfxOleGetMessageFilter();
 	pOldFilter->Revoke();
 
-	// Load registry keys from WinMerge.reg if existing WinMerge.reg
-	env::LoadRegistryFromFile(paths::ConcatPath(env::GetProgPath(), _T("WinMerge.reg")));
+	// Load registry keys from Eazy Compare.reg if existing Eazy Compare.reg
+	env::LoadRegistryFromFile(paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.reg")));
 
 	// Parse command-line arguments.
-#ifdef TEST_WINMERGE
+#ifdef TEST_EAZYCOMPARE
 	MergeCmdLineInfo cmdInfo(_T(""));
 #else
 	MergeCmdLineInfo cmdInfo(GetCommandLine());
@@ -395,9 +395,9 @@ BOOL CMergeApp::InitInstance()
 		DarkMode::LoadDarkModeDll();
 
 		const DarkMode::DarkModeType dmTypeOld =
-			WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
+			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE_EFFECTIVE));
 		const DarkMode::DarkModeType dmType =
-			WinMergeDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
+			EazyCompareDarkMode::GetDarkModeType(GetOptionsMgr()->GetInt(OPT_COLOR_MODE));
 		if (dmTypeOld != dmType)
 		{
 			const String path = ColorSchemes::GetColorSchemePath( 
@@ -523,14 +523,14 @@ BOOL CMergeApp::InitInstance()
 	if (hMutex != nullptr)
 		ReleaseMutex(hMutex);
 
-	// If user wants to cancel the compare, close WinMerge
+	// If user wants to cancel the compare, close Eazy Compare
 	if (!bContinue)
 	{
 		pMainFrame->PostMessage(WM_CLOSE, 0, 0);
 	}
 
-#ifdef TEST_WINMERGE
-	WinMergeTest::TestAll();
+#ifdef TEST_EAZYCOMPARE
+	EazyCompareTest::TestAll();
 #endif
 
 	return bContinue;
@@ -657,7 +657,7 @@ static void OpenContributersFile(int&)
 
 static void OpenUrl(int&)
 {
-	shell::Open(WinMergeURL);
+	shell::Open(EazyCompareURL);
 }
 
 // App command to run the dialog
@@ -691,8 +691,8 @@ int CMergeApp::ExitInstance()
 
 	charsets_cleanup();
 
-	//  Save registry keys if existing WinMerge.reg
-	env::SaveRegistryToFile(paths::ConcatPath(env::GetProgPath(), _T("WinMerge.reg")), RegDir);
+	//  Save registry keys if existing Eazy Compare.reg
+	env::SaveRegistryToFile(paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.reg")), RegDir);
 
 	// Remove tempfolder
 	const String temp = env::GetTemporaryPath();
@@ -700,7 +700,7 @@ int CMergeApp::ExitInstance()
 
 	// Cleanup left over tempfiles from previous instances.
 	// Normally this should not need to do anything - but if for some reason
-	// WinMerge did not delete temp files this makes sure they are removed.
+	// Eazy Compare did not delete temp files this makes sure they are removed.
 	CleanupWMtemp();
 
 	strdiff::Close();
@@ -1046,7 +1046,7 @@ bool CMergeApp::ParseArgsAndDoOpen(MergeCmdLineInfo& cmdInfo, CMainFrame* pMainF
 	if (cmdInfo.m_nCompMethod.has_value())
 		GetOptionsMgr()->Set(OPT_CMP_METHOD, *cmdInfo.m_nCompMethod);
 
-	// Unless the user has requested to see WinMerge's usage open files for
+	// Unless the user has requested to see Eazy Compare's usage open files for
 	// comparison.
 	if (cmdInfo.m_bShowUsage)
 	{
@@ -1454,7 +1454,7 @@ bool CMergeApp::IsProjectFile(const String& filepath)
 {
 	String ext;
 	paths::SplitFilename(filepath, nullptr, nullptr, &ext);
-	if (strutils::compare_nocase(ext, ProjectFile::PROJECTFILE_EXT) == 0)
+	if (ProjectFile::IsProjectExtension(ext))
 		return true;
 	else
 		return false;

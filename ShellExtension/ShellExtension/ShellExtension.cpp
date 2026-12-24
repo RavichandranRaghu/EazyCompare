@@ -31,14 +31,14 @@
 #include "ShellExtension_i.c"
 #include "../Common/RegKey.h"
 
-class CWinMergeShellModule : public ATL::CAtlDllModuleT< CWinMergeShellModule >
+class CEazyCompareShellModule : public ATL::CAtlDllModuleT< CEazyCompareShellModule >
 {
 public :
 	DECLARE_LIBID(LIBID_SHELLEXTENSIONLib)
-	DECLARE_REGISTRY_APPID_RESOURCEID(IDR_WINMERGESHELL, "{797B68C7-C619-48EF-AB99-B4A6C454AD2E}")
+	DECLARE_REGISTRY_APPID_RESOURCEID(IDR_EAZYCOMPARESHELL, "{797B68C7-C619-48EF-AB99-B4A6C454AD2E}")
 };
 
-class CWinMergeShellModule _AtlModule;
+class CEazyCompareShellModule _AtlModule;
 
 // DLL Entry Point
 extern "C" BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID lpReserved)

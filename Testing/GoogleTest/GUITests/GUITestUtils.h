@@ -1,4 +1,4 @@
-#include <windows.h>
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include <windows.h>
 #include <filesystem>
 #include <set>
 #include <optional>
@@ -23,8 +23,8 @@ namespace GUITestUtils
 	void waitUntilProcessExit(HWND hwnd);
 	void selectMenu(HWND hwnd, unsigned id, bool async = false);
 	inline void selectMenuAsync(HWND hwnd, unsigned id) { selectMenu(hwnd, id, true); };
-	HWND execWinMerge(const std::string& args = "/noprefs /maxmize");
-	bool execWinMergeAndWait(const std::wstring& args, DWORD dwMilliseconds);
+	HWND execEazyCompare(const std::string& args = "/noprefs /maxmize");
+	bool execEazyCompareAndWait(const std::wstring& args, DWORD dwMilliseconds);
 	HWND execInstaller(const std::string& args = "");
 	const std::set<int> languages();
 	const char * languageIdToName(int id);
@@ -45,12 +45,12 @@ class CommonTest : public testing::TestWithParam<int>
 public:
 	void selectMenu(UINT id)
 	{
-		GUITestUtils::selectMenu(m_hwndWinMerge, id);
+		GUITestUtils::selectMenu(m_hwndEazyCompare, id);
 	}
 
 	void selectMenuAsync(UINT id)
 	{
-		GUITestUtils::selectMenu(m_hwndWinMerge, id, true);
+		GUITestUtils::selectMenu(m_hwndEazyCompare, id, true);
 	}
 
 	void selectYesOnFileNavConfirmationMessageBox()
@@ -59,13 +59,13 @@ public:
 		if (foreground)
 		{
 			int cTxtLen = GetWindowTextLength(foreground);
-			// Expecting message box title "WinMerge" in File navigation confirmations
+			// Expecting message box title "Eazy Compare" in File navigation confirmations
 			// for Tests not run in English, tbd, needed?
 			if (cTxtLen > 0)
 			{
 				LPWSTR pszMem = (LPWSTR)VirtualAlloc((LPVOID)NULL, (DWORD)(cTxtLen + 1), MEM_COMMIT, PAGE_READWRITE);
 				GetWindowText(foreground, pszMem, cTxtLen + 1);
-				if (wcscmp(pszMem, L"WinMerge") == 0)
+				if (wcscmp(pszMem, L"EazyCompare") == 0)
 				{
 					GUITestUtils::typeKey(VK_RETURN);
 				}
@@ -78,7 +78,7 @@ public:
 	{
 		selectMenu(id);
 		Sleep(500);
-		if (GUITestUtils::isMenuItemChecked(m_hwndWinMerge, id))
+		if (GUITestUtils::isMenuItemChecked(m_hwndEazyCompare, id))
 			saveImage((std::string(str) + ".Checked").c_str());
 		else
 			saveImage(str);
@@ -86,7 +86,7 @@ public:
 
 	HWND selectOpenDialogMenu(UINT id)
 	{
-		GUITestUtils::selectMenuAsync(m_hwndWinMerge, id);
+		GUITestUtils::selectMenuAsync(m_hwndEazyCompare, id);
 		HWND hwndDlg = GUITestUtils::findForegroundDialog();
 		return hwndDlg;
 	}
@@ -142,7 +142,7 @@ public:
 
 	void saveImage(const char *id = nullptr)
 	{
-		ASSERT_TRUE(GUITestUtils::saveWindowImageAsPNG(m_hwndWinMerge, getScreenshotFilePath(id)));
+		ASSERT_TRUE(GUITestUtils::saveWindowImageAsPNG(m_hwndEazyCompare, getScreenshotFilePath(id)));
 	}
 
 	void saveForegroundDialogImage(const char *id = "")
@@ -162,5 +162,5 @@ public:
 	}
 
 protected:
-	HWND m_hwndWinMerge = nullptr;
+	HWND m_hwndEazyCompare = nullptr;
 };

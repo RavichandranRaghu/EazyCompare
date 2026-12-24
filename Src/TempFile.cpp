@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  TempFile.cpp
  *
  * @brief Implementation file for TempFile
@@ -113,8 +113,8 @@ bool TempFolder::Delete()
 }
 
 /** 
- * @brief Cleanup tempfiles created by WinMerge.
- * This function finds temp folders which don't have WinMerge instance using
+ * @brief Cleanup tempfiles created by Eazy Compare.
+ * This function finds temp folders which don't have Eazy Compare instance using
  * them anymore.
  */
 void CleanupWMtemp()
@@ -141,8 +141,8 @@ void CleanupWMtemp()
 }
 
 /**
- * @brief Is WinMerge with given processID running?
- * @param [in] processIDs List of WinMerge processes.
+ * @brief Is Eazy Compare with given processID running?
+ * @param [in] processIDs List of Eazy Compare processes.
  * @param [in] iPI ProcessID to check.
  * @return true if processID was found from the list, `false` otherwise.
  */

@@ -297,7 +297,7 @@ DoSetTextType (LangServices::TextDefinition *def)
 
 // Do not set these
 // EOL is determined from file, tabsize and viewtabs are
-// global WinMerge settings, selection margin is not needed
+// global Eazy Compare settings, selection margin is not needed
 // and wordwrapping must be false always
 #if 0
   SetWordWrapping ((def->flags & SRCOPT_WORDWRAP) != false);
@@ -3892,7 +3892,7 @@ GetScreenLines ()
 bool CCrystalTextView::
 GetItalic (int nColorIndex)
 {
-  // WINMERGE - since italic text has problems,
+  // EAZYCOMPARE - since italic text has problems,
   // lets disable it. E.g. "_" chars disappear and last
   // char may be cropped.
   return false;
@@ -7055,7 +7055,7 @@ void CCrystalTextView::EnsureVisible (CEPoint ptStart, CEPoint ptEnd)
 
   if ( !m_bWordWrap && !m_bHideLines )
     {
-      // WINMERGE: This line fixes (cursor) slowdown after merges!
+      // EAZYCOMPARE: This line fixes (cursor) slowdown after merges!
       // I don't know exactly why, but propably we are setting
       // m_nTopLine to zero in ResetView() and are not setting to
       // valid value again. Maybe this is a good place to set it?

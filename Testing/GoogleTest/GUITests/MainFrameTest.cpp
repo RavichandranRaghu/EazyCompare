@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MainFrameTest.cpp
  *
  * @brief Implementation for MainFrame testcase.
@@ -18,14 +18,14 @@ public:
 	MainFrameTest()
 	{
 		std::string lang = std::to_string(GetParam());
-		m_hwndWinMerge = execWinMerge(("/noprefs /cfg Locale/LanguageId=" + lang).c_str());
+		m_hwndEazyCompare = execEazyCompare(("/noprefs /cfg Locale/LanguageId=" + lang).c_str());
 	}
 
 	virtual ~MainFrameTest()
 	{
 		// You can do clean-up work	that doesn't throw exceptions here.
-		PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-		waitUntilProcessExit(m_hwndWinMerge);
+		PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+		waitUntilProcessExit(m_hwndEazyCompare);
 	}
 
 	static void SetUpTestCase()
@@ -49,9 +49,9 @@ public:
 	{
 		// Code	here will be called	immediately	after each test	(right
 		// before the destructor).
-		ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-		waitForInputIdleByHWND(m_hwndWinMerge);
-		SendMessage(m_hwndWinMerge, WM_COMMAND, ID_WINDOW_CLOSEALL, 0);
+		ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+		waitForInputIdleByHWND(m_hwndEazyCompare);
+		SendMessage(m_hwndEazyCompare, WM_COMMAND, ID_WINDOW_CLOSEALL, 0);
 	}
 
 	// Objects declared here can be used by all tests in the test case for Foo.
@@ -258,12 +258,12 @@ TEST_P(MainFrameTest, WindowArrangement)
 	selectMenuAndSaveWindowImage(ID_WINDOW_CASCADE);
 }
 
-TEST_P(MainFrameTest, HelpWinMergeHelp)
+TEST_P(MainFrameTest, HelpEazyCompareHelp)
 {
 	selectMenuAsync(ID_HELP_CONTENTS);
 	Sleep(1000);
 	saveForegroundWindowImage();
-	SwitchToThisWindow(m_hwndWinMerge, TRUE);
+	SwitchToThisWindow(m_hwndEazyCompare, TRUE);
 }
 
 TEST_P(MainFrameTest, HelpReleaseNotes)
@@ -271,7 +271,7 @@ TEST_P(MainFrameTest, HelpReleaseNotes)
 	selectMenuAsync(ID_HELP_RELEASENOTES);
 	Sleep(1000);
 	saveForegroundWindowImage();
-	SwitchToThisWindow(m_hwndWinMerge, TRUE);
+	SwitchToThisWindow(m_hwndEazyCompare, TRUE);
 }
 
 TEST_P(MainFrameTest, HelpTranslations)
@@ -279,7 +279,7 @@ TEST_P(MainFrameTest, HelpTranslations)
 	selectMenuAsync(ID_HELP_TRANSLATIONS);
 	Sleep(1000);
 	saveForegroundWindowImage();
-	SwitchToThisWindow(m_hwndWinMerge, TRUE);
+	SwitchToThisWindow(m_hwndEazyCompare, TRUE);
 }
 
 TEST_P(MainFrameTest, HelpConfiguraiton)
@@ -287,7 +287,7 @@ TEST_P(MainFrameTest, HelpConfiguraiton)
 	selectMenuAsync(ID_HELP_GETCONFIG);
 	Sleep(1000);
 	saveForegroundWindowImage();
-	SwitchToThisWindow(m_hwndWinMerge, TRUE);
+	SwitchToThisWindow(m_hwndEazyCompare, TRUE);
 }
 
 TEST_P(MainFrameTest, HelpGNULicense)
@@ -295,7 +295,7 @@ TEST_P(MainFrameTest, HelpGNULicense)
 	selectMenuAsync(ID_HELP_GNULICENSE);
 	Sleep(1000);
 	saveForegroundWindowImage();
-	SwitchToThisWindow(m_hwndWinMerge, TRUE);
+	SwitchToThisWindow(m_hwndEazyCompare, TRUE);
 }
 
 TEST_P(MainFrameTest, HelpAbout)

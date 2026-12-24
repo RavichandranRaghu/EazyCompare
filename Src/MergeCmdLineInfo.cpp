@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge: An interactive diff/merge utility
 //    Copyright (C) 1997 Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -102,9 +102,9 @@ const tchar_t *MergeCmdLineInfo::EatParam(const tchar_t *p, String &param, bool 
 }
 
 /**
- * @brief Set WinMerge option from command line.
+ * @brief Set Eazy Compare option from command line.
  * @param [in] p Points into the command line.
- * @param [in] key Name of WinMerge option to set.
+ * @param [in] key Name of Eazy Compare option to set.
  * @param [in] value Default value in case none is specified.
  * @return Points to the remaining portion of the command line.
  */
@@ -166,7 +166,7 @@ MergeCmdLineInfo::MergeCmdLineInfo(const tchar_t* q)
 {
 	String exeName;
 	q = EatParam(q, exeName);
-	ParseWinMergeCmdLine(q);
+	ParseEazyCompareCmdLine(q);
 }
 
 /**
@@ -207,10 +207,10 @@ void MergeCmdLineInfo::AddPath(const String &path)
 }
 
 /**
- * @brief Parse native WinMerge command line.
+ * @brief Parse native Eazy Compare command line.
  * @param [in] p Points into the command line.
  */
-void MergeCmdLineInfo::ParseWinMergeCmdLine(const tchar_t *q)
+void MergeCmdLineInfo::ParseEazyCompareCmdLine(const tchar_t *q)
 {
 	String param;
 	bool flag;

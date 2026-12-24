@@ -1,4 +1,4 @@
-#include "pch.h"
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "pch.h"
 #include <gtest/gtest.h>
 #include <vector>
 #include "FileTransform.h"
@@ -52,7 +52,7 @@ namespace
 	TEST_F(PluginsTest, Unpack)
 	{
 		String oldModulePath = env::GetProgPath();
-		env::SetProgPath(_T("c:/Program Files/WinMerge"));
+		env::SetProgPath(_T("c:/Program Files/EazyCompare"));
 		CAssureScriptsForThread asft(nullptr);
 		PackingInfo *iu = nullptr;
 		PrediffingInfo *ip = nullptr;

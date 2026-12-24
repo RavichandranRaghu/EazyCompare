@@ -11,11 +11,11 @@ mkdir ..\Build\ShellExtension\ARM64 2> NUL
 
 copy /y "..\Build\x86\Release\ShellExtensionU.dll" ..\Build\ShellExtension\
 copy /y "..\Build\x64\Release\ShellExtensionX64.dll" ..\Build\ShellExtension\
-copy /y "..\Build\x64\Release\WinMergeContextMenu.dll" ..\Build\ShellExtension\x64
+copy /y "..\Build\x64\Release\EazyCompareContextMenu.dll" ..\Build\ShellExtension\x64
 copy /y "..\Build\ARM\Release\ShellExtensionARM.dll" ..\Build\ShellExtension\
 copy /y "..\Build\ARM64\Release\ShellExtensionARM64.dll" ..\Build\ShellExtension\
-copy /y "..\Build\ARM64\Release\WinMergeContextMenu.dll" ..\Build\ShellExtension\ARM64
-copy /y "..\Build\x64\Release\WinMergeContextMenuPackage.msix" ..\Build\ShellExtension\
+copy /y "..\Build\ARM64\Release\EazyCompareContextMenu.dll" ..\Build\ShellExtension\ARM64
+copy /y "..\Build\x64\Release\EazyCompareContextMenuPackage.msix" ..\Build\ShellExtension\
 
 powershell -NoLogo -NoProfile -Command "(Get-Item '..\Build\ShellExtension\ShellExtensionX64.dll').VersionInfo.FileVersion" > _tmp_.txt
 set /P DLLVERSIONTMP=<_tmp_.txt

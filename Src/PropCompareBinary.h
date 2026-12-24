@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropCompareBinary.h
  *
  * @brief Declaration of PropCompareBinary propertysheet
@@ -11,7 +11,7 @@
 class COptionsMgr;
 
 /**
- * @brief Property page to set image compare options for WinMerge.
+ * @brief Property page to set image compare options for Eazy Compare.
  */
 class PropCompareBinary : public OptionsPanel
 {

@@ -1,5 +1,5 @@
 /* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
-#ifdef TEST_WINMERGE
+#ifdef TEST_EAZYCOMPARE
 #include "Merge.h"
 #include "Environment.h"
 #include "paths.h"

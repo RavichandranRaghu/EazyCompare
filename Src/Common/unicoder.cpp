@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  *  @file   unicoder.cpp
  *  @author Perry Rapp, Creator, 2003-2006
  *  @date   Created: 2003-10
@@ -1132,7 +1132,7 @@ std::string toSystemCP(const std::wstring& str)
 /**
  * @brief Convert from Unicode to Ansi using thread codepage.
  * This function converts Unicode string to ansi string using thread codepage.
- * Thread codepage is practically the codepage WinMerge is using internally.
+ * Thread codepage is practically the codepage Eazy Compare is using internally.
  * @param [in] str String to convert.
  * @return Ansi string.
  */

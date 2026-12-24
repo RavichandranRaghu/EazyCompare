@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  DiffList.h
  *
@@ -40,7 +40,7 @@ enum
  * This struct defines one set of different lines "diff".
  * @p begin0, @p end0, @p begin1 & @p end1 are linenumbers
  * in original files. Other struct members point to linenumbers
- * calculated by WinMerge after adding empty lines to make diffs
+ * calculated by Eazy Compare after adding empty lines to make diffs
  * be in line in screen.
  *
  * @note @p blank0 & @p blank1 are -1 if there are no blank lines

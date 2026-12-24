@@ -19,14 +19,14 @@ public:
 	{
 		std::string lang = languageIdToName(GetParam());
 		std::string path = (GUITestUtils::getModuleFolder() / "..\\..\\..\\Build\\GUITests\\InstallDir").string();
-		m_hwndWinMerge = execInstaller(("/LANG=" + lang + " /DIR=" + path + " /TASKS=\"TortoiseSVN,TortoiseGit\"").c_str());
+		m_hwndEazyCompare = execInstaller(("/LANG=" + lang + " /DIR=" + path + " /TASKS=\"TortoiseSVN,TortoiseGit\"").c_str());
 	}
 
 	virtual ~InstallerTest()
 	{
 		// You can do clean-up work	that doesn't throw exceptions here.
-		PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-		waitUntilProcessExit(m_hwndWinMerge);
+		PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+		waitUntilProcessExit(m_hwndEazyCompare);
 	}
 
 	static void SetUpTestCase()
@@ -57,7 +57,7 @@ public:
 
 TEST_P(InstallerTest, Pages)
 {
-	if (m_hwndWinMerge == nullptr) {
+	if (m_hwndEazyCompare == nullptr) {
 		GTEST_FAIL();
 	}
 
@@ -74,15 +74,15 @@ TEST_P(InstallerTest, Pages)
 	Sleep(15000);
 	saveImage("Information");
 	typeKey(VK_RETURN); Sleep(200);
-	saveImage("CompletingTheWinMergeSetupWizard");
+	saveImage("CompletingTheEazyCompareSetupWizard");
 	typeKey(VK_RETURN); Sleep(1000);
 	
 	for (;;)
 	{
-		HWND hwndWinMerge = FindWindow(L"EazyCompareWindowClassW", nullptr);
-		if (!hwndWinMerge)
+		HWND hwndEazyCompare = FindWindow(L"EazyCompareWindowClassW", nullptr);
+		if (!hwndEazyCompare)
 			break;
-		PostMessage(hwndWinMerge, WM_CLOSE, 0, 0);
+		PostMessage(hwndEazyCompare, WM_CLOSE, 0, 0);
 		Sleep(100);
 	}
 }

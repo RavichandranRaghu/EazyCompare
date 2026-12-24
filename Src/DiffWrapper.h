@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  DiffWrapper.h
  *
@@ -33,7 +33,7 @@ class SubstitutionList;
 
 /** @enum COMPARE_TYPE
  * @brief Different foldercompare methods.
- * These values are the foldercompare methods WinMerge supports.
+ * These values are the foldercompare methods Eazy Compare supports.
  */
 
 /** @var CMP_CONTENT
@@ -49,7 +49,7 @@ class SubstitutionList;
  * @brief Faster byte per byte -compare.
  * This type of compare was a response for needing faster compare results
  * in folder compare. It independent from diffutils, and fully customised
- * for WinMerge. It basically does byte-per-byte compare, still implementing
+ * for Eazy Compare. It basically does byte-per-byte compare, still implementing
  * different whitespace ignore options.
  *
  * Optionally this compare type can be stopped when first difference is found.
@@ -208,11 +208,11 @@ public:
 
 protected:
 	String FormatSwitchString() const;
-	void LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const file_data * inf);
+	void LoadEazyCompareDiffsFromDiffUtilsScript(struct change * script, const file_data * inf);
 	std::vector<DiffRangeInfo> InsertMovedBlocks3Way();
 	void WritePatchFile(struct change * script, file_data * inf);
 public:
-	void LoadWinMergeDiffsFromDiffUtilsScript3(
+	void LoadEazyCompareDiffsFromDiffUtilsScript3(
 		struct change * script10, struct change * script12, struct change * script02,
 		const file_data * inf10, const file_data * inf12, const file_data * inf02);
 	static bool IsIdenticalOrIgnorable(struct change* script);

@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  GhostTextView.h
  *
  * @brief Declaration of CGhostTextView (subclasses CCrystalEditView to handle ghost lines)
@@ -24,7 +24,7 @@ to handle apparent/real lines differences.
 
 We don't need to hook the drawing. Drawing ghost lines with the function used for
 real lines is correct, as they are empty and have no EOL. 
-WinMerge also paints the ghost lines in a custom color through virtualizing 
+Eazy Compare also paints the ghost lines in a custom color through virtualizing 
 GetLineColors (in MergeEditView).
 */
 class EDITPADC_CLASS CGhostTextView : public CCrystalEditView

@@ -1,9 +1,9 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  Win_VersionHelper.h
  *
  * @brief Defines quick-and-dirty runtime Windows version checking.
 
- * All we need in WinMerge is `IsWin7_OrGreater()`
+ * All we need in Eazy Compare is `IsWin7_OrGreater()`
  * But other possibilities (and slightly different implementation) can be seen in ...
  *		'C:\Program Files (x86)\Windows Kits\10\Include\10.0.17134.0\um\VersionHelpers.h'
  *

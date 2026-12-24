@@ -163,7 +163,7 @@ namespace
 			} // MyStrCpy
 
 			// Adapted from StackWalker.cpp.
-			// Modified to output module-relative offsets (WinMergeU+0xXXXXXX)
+			// Modified to output module-relative offsets (EazyCompare+0xXXXXXX)
 			// to simplify crash analysis in WinDbg.
 			void OnCallstackEntry(CallstackEntryType eType, CallstackEntry& entry)
 			{
@@ -224,7 +224,7 @@ namespace
 		CloseHandle(hFile);
 	}
 
-	LONG WINAPI WinMergeUnhandledExceptionFilter(EXCEPTION_POINTERS* ex)
+	LONG WINAPI EazyCompareUnhandledExceptionFilter(EXCEPTION_POINTERS* ex)
 	{
 		if (!g_bCrashLoggingEnabled || !ex)
 			return EXCEPTION_CONTINUE_SEARCH;
@@ -371,7 +371,7 @@ namespace CrashLogger
 	 */
 	bool Install()
 	{
-		SetUnhandledExceptionFilter(WinMergeUnhandledExceptionFilter);
+		SetUnhandledExceptionFilter(EazyCompareUnhandledExceptionFilter);
 		g_bCrashLoggingEnabled = true;
 		return true;
 	}

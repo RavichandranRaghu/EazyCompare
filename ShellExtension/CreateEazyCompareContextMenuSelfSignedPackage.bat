@@ -1,0 +1,2 @@
+powershell -executionpolicy remotesigned %~dp0CreateEazyCompareContextMenuPackage.ps1 SelfSignedPackage
+pause

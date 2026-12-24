@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  FileFilterHelper.h
  *
@@ -98,7 +98,7 @@ public:
  * This is kind of a File Filter SuperManager, taking care of both inline filters from strings
  *  and loaded file filters (the latter handled by its internal file filter manager)
  *
- * This class is mainly for handling two ways to filter files in WinMerge:
+ * This class is mainly for handling two ways to filter files in Eazy Compare:
  * - File masks: *.ext lists (*.cpp *.h etc)
  * - File filters: regular expression rules in separate files
  *

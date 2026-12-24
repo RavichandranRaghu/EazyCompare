@@ -1,4 +1,4 @@
-## This is a directory/file filter for WinMerge
+## This is a directory/file filter for Eazy Compare
 name: Frontpage
 desc: Suppresses _vti and other system directories in Frontpage websites
 

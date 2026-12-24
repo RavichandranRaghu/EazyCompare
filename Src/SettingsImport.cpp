@@ -57,7 +57,7 @@ void CopyUserFolder(const String& parent)
 {
 	std::error_code ec;
 	const std::filesystem::path from = paths::ConcatPath(parent, WinMergeOriginalUserDataFolder);
-	const std::filesystem::path to = paths::ConcatPath(parent, WinMergeUserDataFolder);
+	const std::filesystem::path to = paths::ConcatPath(parent, EazyCompareUserDataFolder);
 	if (parent.empty() || !std::filesystem::is_directory(from, ec) || std::filesystem::exists(to, ec))
 		return;
 	std::filesystem::copy(from, to, std::filesystem::copy_options::recursive |

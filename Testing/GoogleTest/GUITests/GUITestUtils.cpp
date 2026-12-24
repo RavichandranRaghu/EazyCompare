@@ -171,7 +171,7 @@ std::filesystem::path getExecutablePath()
 		if (pos != std::wstring::npos)
 			return argstr.substr(pos + std::size("--exepath=") - 1);
 	}
-	return "C:\\Program Files\\WinMerge\\WinMergeU.exe";
+	return "C:\\Program Files\\EazyCompare\\EazyCompare.exe";
 }
 
 std::filesystem::path getInstallerPath()
@@ -185,7 +185,7 @@ std::filesystem::path getInstallerPath()
 		if (pos != std::wstring::npos)
 			return argstr.substr(pos + std::size("--installerpath=") - 1);
 	}
-	std::regex re{ "WinMerge-.*-x64-PerUser-Setup.exe" };
+	std::regex re{ "EazyCompare-.*-x64-PerUser-Setup.exe" };
 	std::filesystem::path path;
 	std::filesystem::file_time_type time;
 	for (auto& ent : std::filesystem::directory_iterator("../../../Build"))
@@ -202,30 +202,30 @@ std::filesystem::path getInstallerPath()
 	return path;
 }
 
-HWND execWinMerge(const std::string& args)
+HWND execEazyCompare(const std::string& args)
 {
-	HWND hwndWinMerge = nullptr;
+	HWND hwndEazyCompare = nullptr;
 	auto command = "start \"\" \"" + getExecutablePath().string() + "\" " + args;
 	system(command.c_str());
-	for (int i = 0; i < 50 && !hwndWinMerge; ++i)
+	for (int i = 0; i < 50 && !hwndEazyCompare; ++i)
 	{
-		hwndWinMerge = FindWindow(L"EazyCompareWindowClassW", nullptr);
+		hwndEazyCompare = FindWindow(L"EazyCompareWindowClassW", nullptr);
 		Sleep(100);
 	}
-	if (hwndWinMerge)
+	if (hwndEazyCompare)
 	{
-		SwitchToThisWindow(hwndWinMerge, TRUE);
-		waitForInputIdleByHWND(hwndWinMerge);
+		SwitchToThisWindow(hwndEazyCompare, TRUE);
+		waitForInputIdleByHWND(hwndEazyCompare);
 	}
-	return hwndWinMerge;
+	return hwndEazyCompare;
 }
 
 /**
- * @brief Run WinMerge and wait for it to exit.
+ * @brief Run Eazy Compare and wait for it to exit.
  * @return false if it could not be started or was still running after the
  *         given time (it is terminated then).
  */
-bool execWinMergeAndWait(const std::wstring& args, DWORD dwMilliseconds)
+bool execEazyCompareAndWait(const std::wstring& args, DWORD dwMilliseconds)
 {
 	std::wstring command = L"\"" + getExecutablePath().wstring() + L"\" " + args;
 	STARTUPINFOW si{ sizeof(si) };
@@ -357,7 +357,7 @@ const char* languageIdToName(int id)
 
 static std::pair<std::wstring, std::wstring> splitOptionName(const std::wstring& name)
 {
-	std::wstring key = L"Software\\Thingamahoochie\\WinMerge";
+	std::wstring key = L"Software\\EazyCompare";
 	key += L"\\" + name.substr(0, name.find('/'));
 	std::wstring name2 = name.substr(name.find('/') + 1);
 	return { key, name2 };

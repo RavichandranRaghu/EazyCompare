@@ -1,4 +1,4 @@
-/* Support routines for GNU DIFF.
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /* Support routines for GNU DIFF.
    Copyright (C) 1988, 1989, 1992, 1993 Free Software Foundation, Inc.
 
 This file is part of GNU DIFF.
@@ -862,7 +862,7 @@ analyze_hunk (struct change *hunk,
   if (trivial)
     show_from = show_to = 0;
 
-  /* WinMerge editor needs to know if there were trivial changes though,
+  /* Eazy Compare editor needs to know if there were trivial changes though,
      so stash that off in the trivial field */
   if (trivial)
     hunk->trivial = 1;

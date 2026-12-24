@@ -92,15 +92,15 @@ END
 // REGISTRY
 //
 
-IDR_WINMERGESHELL       REGISTRY                "WinMergeShell.rgs"
+IDR_EAZYCOMPARESHELL       REGISTRY                "EazyCompareShell.rgs"
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // Icon
 //
 
-IDI_WINMERGE            ICON                    "../../Src/res/Merge.ico"
-IDI_WINMERGEDIR         ICON                    "../../Src/res/Merge.ico"
+IDI_EAZYCOMPARE            ICON                    "../../Src/res/Merge.ico"
+IDI_EAZYCOMPAREDIR         ICON                    "../../Src/res/Merge.ico"
 
 /////////////////////////////////////////////////////////////////////////////
 //

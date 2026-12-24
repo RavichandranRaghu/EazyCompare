@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       TreeSitterParser.h
 //  Version:    1.0.1
 //  Created:    2026-03-26
@@ -7,10 +7,10 @@
 //
 //  Loads tree-sitter grammar DLLs and highlight query (.scm) files
 //  at runtime. Parses full documents into ASTs and extracts per-line
-//  color blocks mapped to WinMerge's COLORINDEX values.
+//  color blocks mapped to Eazy Compare's COLORINDEX values.
 //
 //  Grammar DLLs are loaded from a "TreeSitterGrammars" directory
-//  alongside the WinMerge executable. Each DLL exports a function
+//  alongside the Eazy Compare executable. Each DLL exports a function
 //  named tree_sitter_<language>() returning const TSLanguage*.
 //
 //  Highlight queries are loaded from .scm files in the same directory.
@@ -109,7 +109,7 @@ private:
  *   @operator, @type, @variable, @property, @constant, @punctuation,
  *   @constructor, @module, @attribute, @label, @preproc, etc.
  *
- * These are collapsed into WinMerge's 9 syntax COLORINDEX values.
+ * These are collapsed into Eazy Compare's 9 syntax COLORINDEX values.
  */
 class CTreeSitterColorMap
 {

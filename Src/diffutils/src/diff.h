@@ -1,4 +1,4 @@
-/* Shared definitions for GNU DIFF
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /* Shared definitions for GNU DIFF
    Copyright (C) 1988, 89, 91, 92, 93 Free Software Foundation, Inc.
 
 This file is part of GNU DIFF.
@@ -114,7 +114,7 @@ EXTERN int      ignore_all_space_flag;
 /* Ignore changes that affect only blank lines (-B).  */
 EXTERN int      ignore_blank_lines_flag;
 
-/* WinMerge moved block code */
+/* Eazy Compare moved block code */
 EXTERN int moved_blocks_flag;
 
 /* 1 if lines may match even if their lengths are different.
@@ -230,8 +230,8 @@ struct change
   int line1;			/* Line number of 1st inserted line.  */
   char ignore;			/* Flag used in context.c */
   char trivial;                 /* Flag if change is trivial (ignored blanks or filtered regexps) */
-  int match0;                   /* side0 matching line for line 1 */ /* WinMerge moved block code */
-  int match1;                   /* side1 matching line for line 0 */ /* WinMerge moved block code */
+  int match0;                   /* side0 matching line for line 1 */ /* Eazy Compare moved block code */
+  int match1;                   /* side1 matching line for line 0 */ /* Eazy Compare moved block code */
 };
 
 /* Structures that describe the input files.  */
@@ -302,7 +302,7 @@ struct file_data {
        sibling file. */
     int equiv_max;
 
-    /* text stats for WinMerge */
+    /* text stats for Eazy Compare */
     int count_crlfs, count_crs, count_lfs, count_zeros;
 };
 
@@ -317,7 +317,7 @@ EXTERN FILE *outfile;
 /* Declare various functions.  */
 
 /* analyze.c */
-/* WinMerge: add last two params */
+/* Eazy Compare: add last two params */
 struct change * diff_2_files (struct file_data[], int, int *, int, int*);
 void moved_block_analysis(struct change ** pscript, struct file_data fd[]);
 
@@ -339,7 +339,7 @@ void pr_forward_ed_script (struct change *);
 void print_ifdef_script (struct change *);
 
 /* io.c */
-/* WinMerge: add last pointer param */
+/* Eazy Compare: add last pointer param */
 int read_files (struct file_data[], int, int *);
 int sip (struct file_data *, int);
 void slurp (struct file_data *);

@@ -1419,9 +1419,9 @@ void CMergeEditView::GetLineColors2(int nLineIndex, DWORD ignoreFlags, CEColor &
 
 	if (m_bDetailView)
 	{
-		// Line with WinMerge flag, 
+		// Line with Eazy Compare flag, 
 		// Lines with only the LF_DIFF/LF_TRIVIAL flags are not colored with Winmerge colors
-		if (dwLineFlags & (LF_WINMERGE_FLAGS & ~LF_DIFF & ~LF_TRIVIAL & ~LF_MOVED & ~LF_SNP & ~LF_DIFF_1STONLY & ~LF_DIFF_2NDONLY & ~LF_DIFF_3RDONLY))
+		if (dwLineFlags & (LF_EAZYCOMPARE_FLAGS & ~LF_DIFF & ~LF_TRIVIAL & ~LF_MOVED & ~LF_SNP & ~LF_DIFF_1STONLY & ~LF_DIFF_2NDONLY & ~LF_DIFF_3RDONLY))
 		{
 			crText = m_cachedColors.clrDiffText;
 			bDrawWhitespace = true;
@@ -1455,7 +1455,7 @@ void CMergeEditView::GetLineColors2(int nLineIndex, DWORD ignoreFlags, CEColor &
 	}
 
 	// Line inside diff
-	if (dwLineFlags & LF_WINMERGE_FLAGS)
+	if (dwLineFlags & LF_EAZYCOMPARE_FLAGS)
 	{
 		crText = m_cachedColors.clrDiffText;
 		bDrawWhitespace = true;
@@ -4688,7 +4688,7 @@ void CMergeEditView::DocumentsLoaded()
 	SetInsertTabs(bInsertTabs);
 	ApplyFormatSettings();
 
-	// Sometimes WinMerge doesn't update scrollbars correctly (they remain
+	// Sometimes Eazy Compare doesn't update scrollbars correctly (they remain
 	// disabled) after docs are open in screen. So lets make sure they are
 	// really updated, even though this is unnecessary in most cases.
 	InvalidateHorzScrollBar();

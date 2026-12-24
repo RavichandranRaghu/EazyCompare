@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "StdAfx.h"
 #include "FrameWndHelper.h"
 #include <../src/mfc/afximpl.h>
 
@@ -11,7 +11,7 @@ namespace FrameWndHelper
  * @note Without this, SetDockState will assert or crash if a bar from the
  * CDockState is missing in the current CMergeEditFrame.
  * The bars are identified with their ID. This means the missing bar bug is triggered
- * when we run WinMerge after changing the ID of a bar.
+ * when we run Eazy Compare after changing the ID of a bar.
  */
 bool EnsureValidDockState(CFrameWnd* pFrameWnd, CDockState& state)
 {

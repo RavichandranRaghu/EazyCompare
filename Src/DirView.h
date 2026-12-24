@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -49,7 +49,7 @@ class CFileFilterHelperMenu;
 /**
  * @brief Flags controlling CDirView::OnCtxtDirZip() / CreateZipItems() behavior.
  *        (Moved out of the Merge7z adapter class, since that class no longer
- *        knows anything about WinMerge's directory-compare domain.)
+ *        knows anything about Eazy Compare's directory-compare domain.)
  */
 namespace DirViewZipFlags
 {

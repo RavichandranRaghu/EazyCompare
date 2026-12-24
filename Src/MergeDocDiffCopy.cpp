@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MergeDocDiffCopy.cpp
  *
  * @brief The functions to copy the selected differences to the specified pane.
@@ -434,7 +434,7 @@ bool CMergeDoc::SanityCheckDiff(const DIFFRANGE& dr) const
 		// Optimization - check last line first so we don't need to
 		// check whole diff for obvious cases
 		lineflags_t dwFlags = m_ptBuf[nBuffer]->GetLineFlags(cd_dend);
-		if (!(dwFlags & LF_WINMERGE_FLAGS))
+		if (!(dwFlags & LF_EAZYCOMPARE_FLAGS))
 			return false;
 	}
 
@@ -443,7 +443,7 @@ bool CMergeDoc::SanityCheckDiff(const DIFFRANGE& dr) const
 		for (int nBuffer = 0; nBuffer < m_nBuffers; nBuffer++)
 		{
 			lineflags_t dwFlags = m_ptBuf[nBuffer]->GetLineFlags(cd_dend);
-			if (!(dwFlags & LF_WINMERGE_FLAGS))
+			if (!(dwFlags & LF_EAZYCOMPARE_FLAGS))
 				return false;
 		}
 	}

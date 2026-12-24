@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file OptionsMgr.h
  *
  * @brief Interface for Options management classes
@@ -167,7 +167,7 @@ public:
 	/**
 	 * @brief Read the string values stored under a section from the storage itself (registry or ini file)
 	 * rather than from the options loaded in this process, after this process's pending writes.
-	 * For data that several WinMerge processes update, such as the recent comparison list.
+	 * For data that several Eazy Compare processes update, such as the recent comparison list.
 	 * @param [in] section Section path without the trailing '/', e.g. "Recent Compare List"
 	 * @return Value name (without the section) and value of each stored string value
 	 */
@@ -183,6 +183,7 @@ protected:
 	static String UnescapeValue(const String& text);
 	static std::pair<String, String> SplitName(const String& strName);
 	static std::map<String, String> ReadIniFile(const String& filename, const String& section);
+	static std::map<String, String> ReadIniSection(const String& filename, const String& section);
 
 	OptionsMap m_optionsMap; /**< Map where options are stored. */
 

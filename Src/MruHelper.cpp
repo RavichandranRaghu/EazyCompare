@@ -104,9 +104,9 @@ namespace MruHelper
 	}
 
 	/**
-	 * WinMerge's own recent comparison list: one stored value per comparison, named after a hash of its command
+	 * Eazy Compare's own recent comparison list: one stored value per comparison, named after a hash of its command
 	 * line parameters and holding "<last opened time>\t<title>\t<params>". Adding a comparison writes only its own
-	 * value, and the list is always read from the storage, so WinMerge processes running at the same time keep each
+	 * value, and the list is always read from the storage, so Eazy Compare processes running at the same time keep each
 	 * other's entries. Only the oldest entries beyond the maximum are removed.
 	 */
 	static const TCHAR RecentCompareSection[] = _T("Recent Compare List");
@@ -133,7 +133,7 @@ namespace MruHelper
 	}
 
 	/**
-	 * @brief Read WinMerge's own recent comparison list from the storage, newest first
+	 * @brief Read Eazy Compare's own recent comparison list from the storage, newest first
 	 */
 	static std::vector<StoredRecentCompare> LoadRecentCompares()
 	{
@@ -153,7 +153,7 @@ namespace MruHelper
 	}
 
 	/**
-	 * @brief Get the recent comparisons, newest first: the jump list where Windows keeps its history, otherwise WinMerge's own list
+	 * @brief Get the recent comparisons, newest first: the jump list where Windows keeps its history, otherwise Eazy Compare's own list
 	 */
 	std::vector<RecentCompare> GetRecentCompares(unsigned nMaxItems)
 	{
@@ -179,7 +179,7 @@ namespace MruHelper
 	}
 
 	/**
-	 * @brief Add a comparison to WinMerge's own recent comparison list, or move it to the top when it is already there,
+	 * @brief Add a comparison to Eazy Compare's own recent comparison list, or move it to the top when it is already there,
 	 * then remove the entries beyond nMaxItems (the oldest ones).
 	 * Where Windows keeps the jump list history, the comparison is added there too.
 	 */

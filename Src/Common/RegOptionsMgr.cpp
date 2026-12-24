@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file RegOptionsMgr.cpp
  *
  * @brief Implementation of Registry Options management class.
@@ -335,18 +335,18 @@ public:
 					switch (dwType)
 					{
 					case REG_DWORD:
-						WritePrivateProfileString(_T("WinMerge"), strName.c_str(),
+						WritePrivateProfileString(_T("EazyCompare"), strName.c_str(),
 							strutils::to_str(*(reinterpret_cast<int*>(data.data()))).c_str(), filename.c_str());
-						WritePrivateProfileString(_T("WinMerge.TypeInfo"), strName.c_str(),
+						WritePrivateProfileString(_T("EazyCompare.TypeInfo"), strName.c_str(),
 								_T("int"), filename.c_str());
 						break;
 					case REG_SZ:
 						// https://learn.microsoft.com/en-us/answers/questions/578134/error-in-writeprivateprofilestring-function-when-j
-						WritePrivateProfileString(_T("WinMerge"), strName.c_str(),
+						WritePrivateProfileString(_T("EazyCompare"), strName.c_str(),
 							nullptr, filename.c_str());
-						WritePrivateProfileString(_T("WinMerge"), strName.c_str(),
+						WritePrivateProfileString(_T("EazyCompare"), strName.c_str(),
 							EscapeValue(reinterpret_cast<tchar_t*>(data.data())).c_str(), filename.c_str());
-						WritePrivateProfileString(_T("WinMerge.TypeInfo"), strName.c_str(),
+						WritePrivateProfileString(_T("EazyCompare.TypeInfo"), strName.c_str(),
 								_T("string"), filename.c_str());
 						break;
 					default:
@@ -398,8 +398,8 @@ public:
 
 	int ImportAllUnloadedValues(const String& filename, OptionsMap& optionsMap)
 	{
-		auto iniFileKeyValues = ReadIniFile(filename, _T("WinMerge"));
-		auto iniFileKeyTypes = ReadIniFile(filename, _T("WinMerge.TypeInfo"));
+		auto iniFileKeyValues = ReadIniFile(filename, _T("EazyCompare"));
+		auto iniFileKeyTypes = ReadIniFile(filename, _T("EazyCompare.TypeInfo"));
 		for (const auto& [key, strValue] : iniFileKeyValues)
 		{
 			if (optionsMap.find(key) == optionsMap.end() &&

@@ -179,13 +179,13 @@
     <PostBuildEvent>
       <Command>mkdir $(OutDir)\Languages\ 2&gt; NUL
 mkdir $(OutDir)\Languages\ShellExtension 2&gt; NUL
-copy /Y "$(ProjectDir)..\Translations\WinMerge\*.po" "$(OutDir)\Languages\"
+copy /Y "$(ProjectDir)..\Translations\EazyCompare\*.po" "$(OutDir)\Languages\"
 copy /Y "$(ProjectDir)..\Translations\ShellExtension\*.po" "$(OutDir)\Languages\ShellExtension"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <CustomBuild Include="Merge.rc">
-      <Command>pushd $(ProjectDir)..\Translations\WinMerge
+      <Command>pushd $(ProjectDir)..\Translations\EazyCompare
 
 date /t &gt; MergeLang.lastbuild
 attrib -a English.pot
@@ -215,7 +215,7 @@ if "%POT_UPDATED%" == "true" (
 )
 popd
 </Command>
-      <Outputs>$(ProjectDir)..\Translations\WinMerge\MergeLang.lastbuild</Outputs>
+      <Outputs>$(ProjectDir)..\Translations\EazyCompare\MergeLang.lastbuild</Outputs>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
@@ -264,50 +264,50 @@ popd
     <None Include="..\Translations\ShellExtension\Vietnamese.po" />
     <None Include="..\Translations\ShellExtension\UpdatePoFilesFromPotFile.ps1" />
     <None Include="..\Translations\StripPoComments.ps1" />
-    <None Include="..\Translations\WinMerge\Arabic.po" />
-    <None Include="..\Translations\WinMerge\Azerbaijani.po" />
-    <None Include="..\Translations\WinMerge\Basque.po" />
-    <None Include="..\Translations\WinMerge\Brazilian.po" />
-    <None Include="..\Translations\WinMerge\Bulgarian.po" />
-    <None Include="..\Translations\WinMerge\Catalan.po" />
-    <None Include="..\Translations\WinMerge\ChineseSimplified.po" />
-    <None Include="..\Translations\WinMerge\ChineseTraditional.po" />
-    <None Include="..\Translations\WinMerge\Corsican.po" />
-    <None Include="..\Translations\WinMerge\CreateMasterPotFile.js" />
-    <None Include="..\Translations\WinMerge\Croatian.po" />
-    <None Include="..\Translations\WinMerge\Czech.po" />
-    <None Include="..\Translations\WinMerge\Danish.po" />
-    <None Include="..\Translations\WinMerge\Dutch.po" />
-    <None Include="..\Translations\WinMerge\English.pot" />
-    <None Include="..\Translations\WinMerge\Finnish.po" />
-    <None Include="..\Translations\WinMerge\French.po" />
-    <None Include="..\Translations\WinMerge\Galician.po" />
-    <None Include="..\Translations\WinMerge\German.po" />
-    <None Include="..\Translations\WinMerge\Greek.po" />
-    <None Include="..\Translations\WinMerge\Hebrew.po" />
-    <None Include="..\Translations\WinMerge\Hungarian.po" />
-    <None Include="..\Translations\WinMerge\Indonesian.po" />
-    <None Include="..\Translations\WinMerge\Italian.po" />
-    <None Include="..\Translations\WinMerge\Japanese.po" />
-    <None Include="..\Translations\WinMerge\Korean.po" />
-    <None Include="..\Translations\WinMerge\Lithuanian.po" />
-    <None Include="..\Translations\WinMerge\Norwegian.po" />
-    <None Include="..\Translations\WinMerge\Persian.po" />
-    <None Include="..\Translations\WinMerge\Polish.po" />
-    <None Include="..\Translations\WinMerge\Portuguese.po" />
-    <None Include="..\Translations\WinMerge\Romanian.po" />
-    <None Include="..\Translations\WinMerge\Russian.po" />
-    <None Include="..\Translations\WinMerge\Serbian.po" />
-    <None Include="..\Translations\WinMerge\Sinhala.po" />
-    <None Include="..\Translations\WinMerge\Slovak.po" />
-    <None Include="..\Translations\WinMerge\Slovenian.po" />
-    <None Include="..\Translations\WinMerge\Spanish.po" />
-    <None Include="..\Translations\WinMerge\Swedish.po" />
-    <None Include="..\Translations\WinMerge\Tamil.po" />
-    <None Include="..\Translations\WinMerge\Turkish.po" />
-    <None Include="..\Translations\WinMerge\Ukrainian.po" />
-    <None Include="..\Translations\WinMerge\Vietnamese.po" />
-    <None Include="..\Translations\WinMerge\UpdatePoFilesFromPotFile.ps1" />
+    <None Include="..\Translations\EazyCompare\Arabic.po" />
+    <None Include="..\Translations\EazyCompare\Azerbaijani.po" />
+    <None Include="..\Translations\EazyCompare\Basque.po" />
+    <None Include="..\Translations\EazyCompare\Brazilian.po" />
+    <None Include="..\Translations\EazyCompare\Bulgarian.po" />
+    <None Include="..\Translations\EazyCompare\Catalan.po" />
+    <None Include="..\Translations\EazyCompare\ChineseSimplified.po" />
+    <None Include="..\Translations\EazyCompare\ChineseTraditional.po" />
+    <None Include="..\Translations\EazyCompare\Corsican.po" />
+    <None Include="..\Translations\EazyCompare\CreateMasterPotFile.js" />
+    <None Include="..\Translations\EazyCompare\Croatian.po" />
+    <None Include="..\Translations\EazyCompare\Czech.po" />
+    <None Include="..\Translations\EazyCompare\Danish.po" />
+    <None Include="..\Translations\EazyCompare\Dutch.po" />
+    <None Include="..\Translations\EazyCompare\English.pot" />
+    <None Include="..\Translations\EazyCompare\Finnish.po" />
+    <None Include="..\Translations\EazyCompare\French.po" />
+    <None Include="..\Translations\EazyCompare\Galician.po" />
+    <None Include="..\Translations\EazyCompare\German.po" />
+    <None Include="..\Translations\EazyCompare\Greek.po" />
+    <None Include="..\Translations\EazyCompare\Hebrew.po" />
+    <None Include="..\Translations\EazyCompare\Hungarian.po" />
+    <None Include="..\Translations\EazyCompare\Indonesian.po" />
+    <None Include="..\Translations\EazyCompare\Italian.po" />
+    <None Include="..\Translations\EazyCompare\Japanese.po" />
+    <None Include="..\Translations\EazyCompare\Korean.po" />
+    <None Include="..\Translations\EazyCompare\Lithuanian.po" />
+    <None Include="..\Translations\EazyCompare\Norwegian.po" />
+    <None Include="..\Translations\EazyCompare\Persian.po" />
+    <None Include="..\Translations\EazyCompare\Polish.po" />
+    <None Include="..\Translations\EazyCompare\Portuguese.po" />
+    <None Include="..\Translations\EazyCompare\Romanian.po" />
+    <None Include="..\Translations\EazyCompare\Russian.po" />
+    <None Include="..\Translations\EazyCompare\Serbian.po" />
+    <None Include="..\Translations\EazyCompare\Sinhala.po" />
+    <None Include="..\Translations\EazyCompare\Slovak.po" />
+    <None Include="..\Translations\EazyCompare\Slovenian.po" />
+    <None Include="..\Translations\EazyCompare\Spanish.po" />
+    <None Include="..\Translations\EazyCompare\Swedish.po" />
+    <None Include="..\Translations\EazyCompare\Tamil.po" />
+    <None Include="..\Translations\EazyCompare\Turkish.po" />
+    <None Include="..\Translations\EazyCompare\Ukrainian.po" />
+    <None Include="..\Translations\EazyCompare\Vietnamese.po" />
+    <None Include="..\Translations\EazyCompare\UpdatePoFilesFromPotFile.ps1" />
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="..\ShellExtension\ShellExtension\ShellExtension.rc">
@@ -348,7 +348,7 @@ popd
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\Translations\WinMerge\StringBlacklist.txt" />
+    <Text Include="..\Translations\EazyCompare\StringBlacklist.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
