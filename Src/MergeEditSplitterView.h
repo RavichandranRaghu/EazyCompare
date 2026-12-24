@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -14,6 +14,7 @@
 /////////////////////////////////////////////////////////////////////////////
 // CMergeEditSplitterView view
 #include "SplitterWndEx.h"
+#include "NavigateButtons.h"
 
 class CMergeEditSplitterView : public CView
 {
@@ -25,6 +26,7 @@ public:
 // Attributes
 public:
 	CSplitterWndEx m_wndSplitter;
+	CNavigateButtons m_navigateButtons;
 	bool m_bDetailView;
 
 protected:

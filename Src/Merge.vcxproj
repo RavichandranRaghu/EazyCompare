@@ -958,6 +958,7 @@
     <ClCompile Include="DiffListBar.cpp" />
     <ClCompile Include="CommandSearchDlg.cpp" />
     <ClCompile Include="SessionListPopup.cpp" />
+    <ClCompile Include="NavigateButtons.cpp" />
     <ClCompile Include="GitFile.cpp" />
     <ClCompile Include="Recovery.cpp" />
     <ClCompile Include="DerivedText.cpp">
@@ -1615,6 +1616,7 @@
     <ClInclude Include="DiffListBar.h" />
     <ClInclude Include="CommandSearchDlg.h" />
     <ClInclude Include="SessionListPopup.h" />
+    <ClInclude Include="NavigateButtons.h" />
     <ClInclude Include="GitFile.h" />
     <ClInclude Include="Recovery.h" />
     <ClInclude Include="DerivedText.h" />

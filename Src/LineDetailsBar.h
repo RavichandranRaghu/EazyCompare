@@ -69,6 +69,8 @@ private:
 	void UpdateScrollBar();
 	void ScrollTo(int nPos);
 	void CopyLine(int pane);
+	bool CanCopyLine(int pane) const;
+	void DrawCopyArrow(CDC& dc, const CRect& rc, bool bLeft, bool bEnabled) const;
 
 	CMergeDoc* m_pDoc = nullptr;
 	std::vector<Row> m_rows;

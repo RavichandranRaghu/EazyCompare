@@ -10,6 +10,9 @@
 #include "TextFormatsDlg.h"
 #include "FileOrFolderSelect.h"
 #include "TextDefinition.h"
+#include "charsets.h"
+#include "ExConverter.h"
+#include "unicoder.h"
 #include "resource.h"
 
 #ifdef _DEBUG
@@ -36,6 +39,21 @@ BOOL CTextFormatsDlg::OnInitDialog()
 {
 	SetDlgItemComboBoxList(IDC_FORMAT_TABTYPE, { _("Use the general option"), _("Insert tabs"), _("Insert spaces") });
 	CTrDialog::OnInitDialog();
+	CComboBox* pCodepages = static_cast<CComboBox*>(GetDlgItem(IDC_FORMAT_CODEPAGE));
+	pCodepages->SetItemData(pCodepages->AddString(_("Detect").c_str()), 0);
+	pCodepages->SetItemData(pCodepages->AddString(_T("65001 - UTF-8")), ucr::CP_UTF_8);
+	if (IExconverter* pexconv = Exconverter::getInstance())
+	{
+		std::vector<CodePageInfo> codepages = pexconv->enumCodePages();
+		std::sort(codepages.begin(), codepages.end(), [](const CodePageInfo& a, const CodePageInfo& b) { return a.codepage < b.codepage; });
+		for (const auto& info : codepages)
+		{
+			// UTF-16 is always detected
+			if (info.codepage == 0 || info.codepage == ucr::CP_UTF_8 || info.codepage == 1200 || info.codepage == 1201 || GetEncodingNameFromCodePage(info.codepage) == nullptr)
+				continue;
+			pCodepages->SetItemData(pCodepages->AddString(strutils::format(_T("%05d - %s"), info.codepage, info.desc).c_str()), info.codepage);
+		}
+	}
 	CListBox* pList = static_cast<CListBox*>(GetDlgItem(IDC_FORMAT_LIST));
 	int nSelected = -1;
 	for (int i = LangServices::LanguageId::SRC_ABAP; i < LangServices::LanguageId::SRC_MAX_ENTRY; ++i)
@@ -67,6 +85,13 @@ void CTextFormatsDlg::ShowFormat()
 	SetDlgItemText(IDC_FORMAT_MASKS, settings.masks);
 	SetDlgItemText(IDC_FORMAT_TABSIZE, settings.nTabSize > 0 ? strutils::to_str(settings.nTabSize) : _T(""));
 	static_cast<CComboBox*>(GetDlgItem(IDC_FORMAT_TABTYPE))->SetCurSel(settings.nTabType + 1);
+	CComboBox* pCodepages = static_cast<CComboBox*>(GetDlgItem(IDC_FORMAT_CODEPAGE));
+	pCodepages->SetCurSel(0);
+	for (int i = 0; i < pCodepages->GetCount(); ++i)
+		if (static_cast<int>(pCodepages->GetItemData(i)) == settings.nCodepage)
+			pCodepages->SetCurSel(i);
+	CheckDlgButton(IDC_FORMAT_TRIM, settings.bTrimOnSave);
+	CheckDlgButton(IDC_FORMAT_LEADINGTABS, settings.bLeadingTabsOnSave);
 	for (int i = 0; i < TextFormats::WordKindCount; ++i)
 		SetDlgItemText(WordControls[i], settings.words[i]);
 }
@@ -94,6 +119,10 @@ void CTextFormatsDlg::ReadControls()
 	GetDlgItemText(IDC_FORMAT_TABSIZE, tabSize);
 	settings.nTabSize = std::clamp(_ttoi(tabSize.c_str()), 0, 64);
 	settings.nTabType = static_cast<CComboBox*>(GetDlgItem(IDC_FORMAT_TABTYPE))->GetCurSel() - 1;
+	const CComboBox* pCodepages = static_cast<CComboBox*>(GetDlgItem(IDC_FORMAT_CODEPAGE));
+	settings.nCodepage = pCodepages->GetCurSel() < 0 ? 0 : static_cast<int>(pCodepages->GetItemData(pCodepages->GetCurSel()));
+	settings.bTrimOnSave = IsDlgButtonChecked(IDC_FORMAT_TRIM) == BST_CHECKED;
+	settings.bLeadingTabsOnSave = IsDlgButtonChecked(IDC_FORMAT_LEADINGTABS) == BST_CHECKED;
 	for (int i = 0; i < TextFormats::WordKindCount; ++i)
 	{
 		GetDlgItemText(WordControls[i], settings.words[i]);

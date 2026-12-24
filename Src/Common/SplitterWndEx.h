@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  SplitterWndEx.h
  *
  * @brief Declaration of CSplitterWndEx class
@@ -40,12 +40,17 @@ public:
 	virtual CWnd* GetActivePane(int* pRow = NULL, int* pCol = NULL) override;
 
 	CScrollBar* GetScrollBarCtrl(CWnd* pWnd, int nBar) const;
+	/** @brief Show a small window below the last vertical scroll bar. */
+	void SetScrollBarFooter(CWnd* pFooter, int nHeight);
 
 private:
 	bool m_bBarLocked;
 	bool m_bResizePanes;
 	bool m_bAutoResizePanes;
 	bool m_bHideBorders;
+	CWnd* m_pFooter = nullptr;
+	int m_nFooterHeight = 0;
+	void LayoutFooter();
 	std::vector<int> m_rowRatios;
 	std::vector<int> m_colRatios;
 

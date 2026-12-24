@@ -35,13 +35,7 @@ using std::vector;
 /** @brief Size of empty frame above and below bars (in pixels). */
 static const int Y_OFFSET = 5;
 /** @brief Max pixels in view per line in file. */
-static const double MAX_LINEPIX = 4.0;
-/** @brief Top of difference marker, relative to difference start. */
-static const int DIFFMARKER_TOP = 3;
-/** @brief Bottom of difference marker, relative to difference start. */
-static const int DIFFMARKER_BOTTOM = 3;
-/** @brief Width of difference marker. */
-static const int DIFFMARKER_WIDTH = 6;
+static const double MAX_LINEPIX = 2.0;
 /** @brief Minimum height of the visible area indicator */
 static const int INDICATOR_MIN_HEIGHT = 12;
 
@@ -193,8 +187,8 @@ void CLocationView::CalculateBars()
 	GetClientRect(rc);
 	// One narrow page, divided between the sides
 	const int dpi = CClientDC(this).GetDeviceCaps(LOGPIXELSX);
-	const int left = MulDiv(10, dpi, 96);
-	const int width = (std::max)(static_cast<int>(rc.Width()) - left - MulDiv(8, dpi, 96), MulDiv(12, dpi, 96));
+	const int left = MulDiv(13, dpi, 96);
+	const int width = (std::max)(static_cast<int>(rc.Width()) - left - MulDiv(11, dpi, 96), MulDiv(12, dpi, 96));
 	int pane;
 	for (pane = 0; pane < pDoc->m_nBuffers; pane++)
 	{
@@ -378,9 +372,11 @@ void CLocationView::OnDraw(CDC* pDC)
 	}
 	dc.SelectObject(oldBrush);
 	dc.SelectObject(oldObj);
-	CRect rcPage(m_bar[0].left - 1, m_bar[0].top - 1, m_bar[pDoc->m_nBuffers - 1].right + 1, m_bar[0].bottom + 1);
-	const COLORREF clrFrame = GetSysColor(COLOR_3DSHADOW);
-	dc.Draw3dRect(&rcPage, clrFrame, clrFrame);
+	// Only a thin edge at the left and top
+	const COLORREF clrEdge = GetSysColor(COLOR_3DSHADOW);
+	const int nEdge = m_bar[0].left - MulDiv(3, dc.GetDeviceCaps(LOGPIXELSX), 96);
+	dc.FillSolidRect(nEdge, m_bar[0].top - 1, m_bar[pDoc->m_nBuffers - 1].right - nEdge, 1, clrEdge);
+	dc.FillSolidRect(nEdge, m_bar[0].top - 1, 1, m_bar[0].Height() + 1, clrEdge);
 
 	// Iterate the differences list and draw differences as colored blocks.
 
@@ -517,10 +513,6 @@ void CLocationView::DrawRect(CDC* pDC, const CRect& r, COLORREF cr, bool bSelect
 		if (drawRect.Height() < 2)
 			drawRect.bottom = drawRect.top + 2;
 		pDC->FillSolidRect(drawRect, cr);
-		if (bSelected)
-		{
-			DrawDiffMarker(pDC, r.top);
-		}
 	}
 }
 
@@ -905,6 +897,19 @@ void CLocationView::DrawVisibleAreaRect(CDC *pClientDC, int nTopLine, int nBotto
 	CRect rcVisibleArea(m_bar[0].left - pointToPixel(3), m_visibleTop, m_bar[pDoc->m_nBuffers - 1].right + pointToPixel(3), m_visibleBottom);
 	const COLORREF clrFrame = CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.5f);
 	pClientDC->Draw3dRect(&rcVisibleArea, clrFrame, clrFrame);
+	DrawCursorMarker(pClientDC);
+}
+
+/** @brief Move the marker when the cursor is on another line. */
+void CLocationView::UpdateCursorPos()
+{
+	CMergeEditView* pView = GetDocument()->GetActiveMergeView();
+	if (!m_bDrawn || m_pSavedBackgroundBitmap == nullptr || pView == nullptr || pView->GetCursorPos().y == m_nCursorLine)
+		return;
+	CClientDC dc(this);
+	CMyMemDC dcMem(&dc);
+	DrawBitmap(&dcMem, 0, 0, m_pSavedBackgroundBitmap.get());
+	DrawVisibleAreaRect(&dcMem);
 }
 
 /**
@@ -1045,31 +1050,21 @@ void CLocationView::OnSize(UINT nType, int cx, int cy)
 	m_currentSize.cy = cy;
 }
 
-/** 
- * @brief Draw marker for top of currently selected difference.
- * This function draws marker for top of currently selected difference.
- * This marker makes it a lot easier to see where currently selected
- * difference is in location bar. Especially when selected difference is
- * small and it is not easy to find it otherwise.
- * @param [in] pDC Pointer to draw context.
- * @param [in] yCoord Y-coord of top of difference, -1 if no difference.
- */
-void CLocationView::DrawDiffMarker(CDC* pDC, int yCoord)
+/** @brief Draw a small triangle at the left edge, at the line with the cursor. */
+void CLocationView::DrawCursorMarker(CDC* pDC)
 {
-	CPoint points[3];
-	points[0] = CPoint(0, yCoord - DIFFMARKER_TOP);
-	points[1] = CPoint(DIFFMARKER_WIDTH, yCoord);
-	points[2] = CPoint(0, yCoord + DIFFMARKER_BOTTOM);
-
-	COLORREF clrBlue = GetSysColor(COLOR_HIGHLIGHT);
-	CPen penDarkBlue(PS_SOLID, 0, CEColor::GetDarkenColor(clrBlue, 0.9f));
-	CPen* oldObj = (CPen*)pDC->SelectObject(&penDarkBlue);
-	CBrush brushBlue(clrBlue);
-	CBrush* pOldBrush = pDC->SelectObject(&brushBlue);
-
-	pDC->SetPolyFillMode(WINDING);
-	pDC->Polygon(points, 3);
-
-	pDC->SelectObject(pOldBrush);
-	pDC->SelectObject(oldObj);
+	CMergeEditView* pView = GetDocument()->GetActiveMergeView();
+	if (pView == nullptr)
+		return;
+	m_nCursorLine = pView->GetCursorPos().y;
+	if (m_nCursorLine < 0 || m_nCursorLine >= pView->GetLineCount())
+		return;
+	const float unit = pDC->GetDeviceCaps(LOGPIXELSX) / 96.0f;
+	const float y = static_cast<float>(Y_OFFSET + (pView->GetSubLineIndex(m_nCursorLine) + 0.5) * m_lineInPix);
+	const COLORREF clr = GetSysColor(COLOR_HIGHLIGHT);
+	Gdiplus::Graphics graphics(pDC->GetSafeHdc());
+	graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+	Gdiplus::SolidBrush brush(Gdiplus::Color(255, GetRValue(clr), GetGValue(clr), GetBValue(clr)));
+	const Gdiplus::PointF points[] = { { 0.0f, y - 5.0f * unit }, { 5.0f * unit, y }, { 0.0f, y + 5.0f * unit } };
+	graphics.FillPolygon(&brush, points, 3);
 }

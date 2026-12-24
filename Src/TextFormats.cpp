@@ -1,7 +1,7 @@
 /**
  * @file  TextFormats.cpp
  *
- * @brief Settings of each text format: tabs and extra words.
+ * @brief Settings of each text format: tabs, encoding, saving and extra words.
  *
  * Part of Eazy Compare, which is based on WinMerge (https://winmerge.org/).
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -11,6 +11,9 @@
 #include "OptionsMgr.h"
 #include "SyntaxColors.h"
 #include "TextDefinition.h"
+#include "codepage_detect.h"
+#include "paths.h"
+#include "unicoder.h"
 #include <fstream>
 
 #ifdef _DEBUG
@@ -47,6 +50,9 @@ void Init(COptionsMgr* pOptionsMgr)
 	ForEachFormat([pOptionsMgr](const LangServices::TextDefinition& def) {
 		pOptionsMgr->InitOption(GetKey(def, _T("tabsize")), 0, 0, 64);
 		pOptionsMgr->InitOption(GetKey(def, _T("tabtype")), -1, -1, 1);
+		pOptionsMgr->InitOption(GetKey(def, _T("codepage")), 0);
+		pOptionsMgr->InitOption(GetKey(def, _T("trim")), false);
+		pOptionsMgr->InitOption(GetKey(def, _T("leadingtabs")), false);
 		for (const tchar_t* key : WordKeys)
 			pOptionsMgr->InitOption(GetKey(def, key), _T(""));
 	});
@@ -59,6 +65,9 @@ Settings Load(const LangServices::TextDefinition& def)
 	settings.masks = pOptions->GetString(GetMaskKey(def));
 	settings.nTabSize = pOptions->GetInt(GetKey(def, _T("tabsize")));
 	settings.nTabType = pOptions->GetInt(GetKey(def, _T("tabtype")));
+	settings.nCodepage = pOptions->GetInt(GetKey(def, _T("codepage")));
+	settings.bTrimOnSave = pOptions->GetBool(GetKey(def, _T("trim")));
+	settings.bLeadingTabsOnSave = pOptions->GetBool(GetKey(def, _T("leadingtabs")));
 	for (int i = 0; i < WordKindCount; ++i)
 		settings.words[i] = pOptions->GetString(GetKey(def, WordKeys[i]));
 	return settings;
@@ -77,10 +86,31 @@ void Save(const LangServices::TextDefinition& def, const Settings& settings)
 	pOptions->SaveOption(GetMaskKey(def), settings.masks);
 	pOptions->SaveOption(GetKey(def, _T("tabsize")), std::clamp(settings.nTabSize, 0, 64));
 	pOptions->SaveOption(GetKey(def, _T("tabtype")), std::clamp(settings.nTabType, -1, 1));
+	pOptions->SaveOption(GetKey(def, _T("codepage")), settings.nCodepage);
+	pOptions->SaveOption(GetKey(def, _T("trim")), settings.bTrimOnSave);
+	pOptions->SaveOption(GetKey(def, _T("leadingtabs")), settings.bLeadingTabsOnSave);
 	for (int i = 0; i < WordKindCount; ++i)
 		pOptions->SaveOption(GetKey(def, WordKeys[i]), settings.words[i]);
 	LangServices::SetExtension(static_cast<int>(def.type), settings.masks.c_str());
 	s_wordColors.erase(def.name);
+}
+
+Settings LoadForFile(const String& path)
+{
+	String ext = paths::FindExtension(path);
+	if (!ext.empty() && ext[0] == '.')
+		ext.erase(0, 1);
+	const auto* def = LangServices::GetTextType(ext.c_str());
+	return def != nullptr ? Load(*def) : Settings();
+}
+
+FileTextEncoding GuessEncoding(const String& path, int nGuessType)
+{
+	FileTextEncoding encoding = codepage_detect::Guess(path, nGuessType);
+	if (encoding.m_unicoding == ucr::NONE && !encoding.m_bom)
+		if (const int nCodepage = LoadForFile(path).nCodepage)
+			encoding.SetCodepage(nCodepage);
+	return encoding;
 }
 
 const std::map<String, int>& GetWordColors(const LangServices::TextDefinition& def)
@@ -127,6 +157,9 @@ int Export(const String& path)
 		put(_T("masks"), settings.masks);
 		put(_T("tabsize"), strutils::to_str(settings.nTabSize));
 		put(_T("tabtype"), strutils::to_str(settings.nTabType));
+		put(_T("codepage"), strutils::to_str(settings.nCodepage));
+		put(_T("trim"), settings.bTrimOnSave ? _T("1") : _T("0"));
+		put(_T("leadingtabs"), settings.bLeadingTabsOnSave ? _T("1") : _T("0"));
 		for (int i = 0; i < WordKindCount; ++i)
 			put(WordKeys[i], settings.words[i]);
 		++nCount;
@@ -149,6 +182,9 @@ int Import(const String& path)
 		settings.masks = get(_T("masks"), settings.masks);
 		settings.nTabSize = _ttoi(get(_T("tabsize"), _T("0")).c_str());
 		settings.nTabType = _ttoi(get(_T("tabtype"), _T("-1")).c_str());
+		settings.nCodepage = _ttoi(get(_T("codepage"), _T("0")).c_str());
+		settings.bTrimOnSave = get(_T("trim"), _T("0")) == _T("1");
+		settings.bLeadingTabsOnSave = get(_T("leadingtabs"), _T("0")) == _T("1");
 		for (int i = 0; i < WordKindCount; ++i)
 			settings.words[i] = get(WordKeys[i], _T(""));
 		Save(def, settings);

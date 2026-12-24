@@ -55,9 +55,6 @@ void CLineDetailsBar::RefreshOptions()
 	if (lf.lfHeight == 0)
 		lf = theApp.m_lfDiff;
 	m_lf = lf;
-	const int size = GetSystemMetrics(SM_CXSMICON);
-	m_icons.DeleteImageList();
-	LoadPngResourceToImageList(AfxGetInstanceHandle(), EazyIcons::GetStripResource(size), EazyIcons::Count, size, size, m_icons, nullptr);
 	m_font.DeleteObject();
 	m_font.CreateFontIndirect(&lf);
 	CClientDC dc(this);
@@ -186,7 +183,7 @@ void CLineDetailsBar::UpdateLine()
 
 int CLineDetailsBar::GetTextLeft() const
 {
-	return GetSystemMetrics(SM_CXSMICON) + m_nCharWidth;
+	return GetSystemMetrics(SM_CXSMICON) + m_nCharWidth / 2;
 }
 
 std::vector<CLineDetailsBar::Run> CLineDetailsBar::MakeRuns(CDC& dc, const Row& row) const
@@ -307,8 +304,8 @@ void CLineDetailsBar::OnPaint()
 		auto tint = [&](CEColor clr) {
 			return bActive ? clr : CEColor::GetIntermediateColor(m_colors.clrInactiveTint, clr, m_colors.nInactiveTintPercent / 100.0f);
 		};
-		if (row.bDiff && !row.bMissing && m_icons.GetSafeHandle())
-			m_icons.Draw(&dc, i == nRows - 1 ? EazyIcons::LineLeft : EazyIcons::LineRight, CPoint(1, top + (m_nRowHeight - nIcon) / 2), ILD_TRANSPARENT);
+		if (!row.bMissing)
+			DrawCopyArrow(dc, CRect(1, top, 1 + nIcon, top + m_nRowHeight), i == nRows - 1, CanCopyLine(i));
 		if (row.bMissing)
 			continue;
 		const int nSaved = dc.SaveDC();
@@ -350,10 +347,10 @@ void CLineDetailsBar::OnPaint()
 		if (row.bEol)
 		{
 			dc.SetTextColor(tint(clrMark));
-			dc.ExtTextOut(nLeft + nWidth - m_nCharWidth, top, 0, nullptr, _T("\xB6"), 1, nullptr);
+			dc.ExtTextOut(nLeft + nWidth - m_nCharWidth, top, 0, nullptr, _T("\xA4"), 1, nullptr);
 		}
 		if (xCursor >= nTextLeft)
-			dc.FillSolidRect(xCursor, top, 2, m_nRowHeight, CEColor::GetIntermediateColor(clrText, clrFace, 0.3f));
+			dc.FillSolidRect(xCursor, top, 1, m_nRowHeight, CEColor::GetIntermediateColor(clrText, clrFace, 0.3f));
 		dc.RestoreDC(nSaved);
 	}
 	dcPaint.BitBlt(0, 0, rc.Width(), rc.Height(), &dc, 0, 0, SRCCOPY);
@@ -420,6 +417,29 @@ void CLineDetailsBar::OnHScroll(UINT nSBCode, UINT, CScrollBar*)
 	ScrollTo(nPos);
 }
 
+bool CLineDetailsBar::CanCopyLine(int pane) const
+{
+	return pane >= 0 && pane < static_cast<int>(m_rows.size()) && m_rows[pane].bDiff && !m_rows[pane].bMissing && !m_pDoc->GetMergeResultBuildState();
+}
+
+/** @brief Draw the arrow that copies a line. It is pale if both sides are the same. */
+void CLineDetailsBar::DrawCopyArrow(CDC& dc, const CRect& rc, bool bLeft, bool bEnabled) const
+{
+	const float unit = rc.Width() / 16.0f, y = (rc.top + rc.bottom) / 2.0f;
+	auto at = [&](float dx, float dy) { return Gdiplus::PointF(bLeft ? rc.right - 1 - dx * unit : rc.left + dx * unit, y + dy * unit); };
+	const Gdiplus::PointF points[] = { at(1.5f, -2.5f), at(8.0f, -2.5f), at(8.0f, -5.5f), at(14.0f, 0.0f), at(8.0f, 5.5f), at(8.0f, 2.5f), at(1.5f, 2.5f) };
+	const BYTE alpha = bEnabled ? 255 : 110;
+	const Gdiplus::Color clrFill = EazyIcons::g_bDark ? Gdiplus::Color(alpha, 27, 94, 104) : Gdiplus::Color(alpha, 217, 240, 241);
+	const Gdiplus::Color clrLine = EazyIcons::g_bDark ? Gdiplus::Color(alpha, 190, 204, 212) : Gdiplus::Color(alpha, 60, 74, 87);
+	Gdiplus::Graphics graphics(dc.m_hDC);
+	graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+	Gdiplus::SolidBrush brush(clrFill);
+	Gdiplus::Pen pen(clrLine, unit);
+	pen.SetLineJoin(Gdiplus::LineJoinRound);
+	graphics.FillPolygon(&brush, points, static_cast<int>(std::size(points)));
+	graphics.DrawPolygon(&pen, points, static_cast<int>(std::size(points)));
+}
+
 /** @brief Copy the line of one side to the next side. */
 void CLineDetailsBar::CopyLine(int pane)
 {
@@ -440,7 +460,7 @@ void CLineDetailsBar::OnLButtonDown(UINT nFlags, CPoint point)
 	}
 	if (point.x < GetSystemMetrics(SM_CXSMICON) + 2)
 	{
-		if (m_rows[nRow].bDiff && !m_rows[nRow].bMissing && !m_pDoc->GetMergeResultBuildState())
+		if (CanCopyLine(nRow))
 			CopyLine(nRow);
 		return;
 	}
@@ -464,7 +484,7 @@ BOOL CLineDetailsBar::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 	ScreenToClient(&pt);
 	if (nHitTest == HTCLIENT && GetRowAt(pt) >= 0)
 	{
-		SetCursor(::LoadCursor(nullptr, pt.x < GetSystemMetrics(SM_CXSMICON) + 2 ? IDC_HAND : IDC_IBEAM));
+		SetCursor(::LoadCursor(nullptr, pt.x >= GetSystemMetrics(SM_CXSMICON) + 2 ? IDC_IBEAM : CanCopyLine(GetRowAt(pt)) ? IDC_HAND : IDC_ARROW));
 		return TRUE;
 	}
 	return __super::OnSetCursor(pWnd, nHitTest, message);
@@ -479,7 +499,7 @@ void CLineDetailsBar::OnContextMenu(CWnd*, CPoint point)
 		return;
 	enum { CopyText = 1, CopyToOther, Hide };
 	const Row row = m_rows[nRow];
-	const bool bCanCopy = row.bDiff && !row.bMissing && !m_pDoc->GetMergeResultBuildState();
+	const bool bCanCopy = CanCopyLine(nRow);
 	CMenu menu;
 	menu.CreatePopupMenu();
 	menu.AppendMenu(MF_STRING | (row.bMissing ? MF_GRAYED : 0), CopyText, _("&Copy Line Text").c_str());

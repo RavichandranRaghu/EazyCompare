@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -103,6 +103,8 @@ BOOL CMergeEditSplitterView::Create(LPCTSTR lpszClassName, LPCTSTR lpszWindowNam
 		pView[nBuffer]->m_bDetailView = m_bDetailView;
 	}
 	pDoc->AddMergeViews(this, pView);
+	if (!m_bDetailView && m_navigateButtons.Create(&m_wndSplitter))
+		m_wndSplitter.SetScrollBarFooter(&m_navigateButtons, m_navigateButtons.GetHeight());
 	if (!m_bDetailView && pDoc->m_nGroups > 1)
 	{
 		for (int nBuffer = 0; nBuffer < pDoc->m_nBuffers; nBuffer++)

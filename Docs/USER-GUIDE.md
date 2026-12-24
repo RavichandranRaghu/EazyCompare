@@ -21,6 +21,12 @@ You can also start it with two paths: `EazyCompare.exe "C:\old\file.txt" "C:\new
 - **All, Diffs, Same, Context:** choose which lines are shown.
 - **Minor:** show or hide the highlighting of minor differences.
 
+## The strip, the bottom lines and the small buttons
+
+- **Left strip:** the whole file in small. Red marks are differences, the box is the part you see and the blue triangle is your line. Click or drag in it to go there.
+- **Bottom lines:** the current line of each side under each other. Click the arrow to copy only this line to the other side. The arrow is pale when both lines are the same. `»` is a tab and `¤` a line ending.
+- **Small buttons at the bottom right:** previous and next. The circle between them chooses what they go to: difference sections, search results, bookmarks, edits or conflicts.
+
 ## Copying changes
 
 - Click the arrow beside a section to copy it to the other side.
@@ -126,7 +132,7 @@ Unsaved text is copied every 20 seconds. If Eazy Compare did not end normally, i
 
 ## Text formats
 
-**Tools > Text Formats...** sets the file types, tab width and extra colored words of each format. **Export...** writes your changes to a file that others can import.
+**Tools > Text Formats...** sets the file types, tab width, encoding and extra colored words of each format. It can also remove spaces at line ends, or change leading spaces to tabs, whenever you save a file of that format. **Export...** writes your changes to a file that others can import.
 
 ## Shortcuts
 

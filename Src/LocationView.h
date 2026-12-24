@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  LocationView.h
  *
  * @brief Declaration of CLocationView class
@@ -62,6 +62,7 @@ public:
 	DECLARE_DYNCREATE(CLocationView)
 	void SetConnectMovedBlocks(bool displayMovedBlocks);
 	void UpdateVisiblePos(int nTopLine = -1, int nBottomLine = -1);
+	void UpdateCursorPos();
 	void SetFrameHwnd(HWND hwndFrame);
 	void ForceRecalculate();
 	void SetMoveCursorOnClick(bool bVal) { m_bMoveCursorOnClick = bVal; };
@@ -84,7 +85,7 @@ protected:
 	int IsInsideBar(const CRect& rc, const POINT& pt);
 	void DrawVisibleAreaRect(CDC* pDC, int nTopLine = -1, int nBottomLine = -1);
 	void DrawConnectLines(CDC* pDC);
-	void DrawDiffMarker(CDC* pDC, int yCoord);
+	void DrawCursorMarker(CDC* pDC);
 	void CalculateBars();
 	void CalculateBlocks();
 	void CalculateBlocksPixel(int nBlockStart, int nBlockEnd,
@@ -99,6 +100,7 @@ private:
 	CRect m_bar[3]; //*< Left/middle/riggt bar */
 	int m_visibleTop; //*< Top visible line for visible area indicator */
 	int m_visibleBottom; //*< Bottom visible line for visible area indicator */
+	int m_nCursorLine = -1; //*< Line of the marker beside the bars */
 	int m_nSubLineCount[3]; //*< Cached subline count */
 	MOVEDLINE_LIST m_movedLines; //*< List of moved block connecting lines */
 	HWND m_hwndFrame; //*< Frame window handle */
