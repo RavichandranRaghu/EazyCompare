@@ -495,7 +495,7 @@ function ExecFilterCommand(Text) {
     throw new Error(30001, "Canceled");
   }
 
-  var path = wsh.ExpandEnvironmentStrings("%TEMP%\\_winmerge_addin_temp_.txt");
+  var path = wsh.ExpandEnvironmentStrings("%TEMP%\\_eazycompare_addin_temp_.txt");
   try {
     var ts = fso.CreateTextFile(path, true, true);
     ts.Write(Text);

@@ -292,7 +292,7 @@ void CConfigLog::WriteVersionOf1(int indent, const String& path)
 }
 
 /**
- * @brief Write winmerge configuration
+ * @brief Write Eazy Compare configuration
  */
 void CConfigLog::WriteEazyCompareConfig()
 {

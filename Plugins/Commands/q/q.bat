@@ -16,12 +16,12 @@ set MESSAGE='q command is not installed. Do you want to download it from %DOWNLO
 set TITLE='CSV/TSV Data Querier Plugin'
 set SHA256=f534ab37868d4fd5a472f8be0936b42583bc08860f92fa8135ab16c0d80a03f1
 
-cd /d "%APPDATA%\WinMerge"
+cd /d "%APPDATA%\EazyCompare"
 if not exist %Q_PATH% (
   cd /d "%~dp0..\.."
   if not exist %Q_PATH% (
-    mkdir "%APPDATA%\WinMerge" 2> NUL
-    cd /d "%APPDATA%\WinMerge"
+    mkdir "%APPDATA%\EazyCompare" 2> NUL
+    cd /d "%APPDATA%\EazyCompare"
     for %%i in (%Q_PATH%) do mkdir %%~pi 2> NUL
     powershell "if ((New-Object -com WScript.Shell).Popup(%MESSAGE%,0,%TITLE%,1) -ne 1) { throw }" > NUL
     if errorlevel 1 (

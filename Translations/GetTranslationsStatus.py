@@ -54,7 +54,7 @@ def getGitUpdateDate(filepath):
     return result.stdout.strip() if result.returncode == 0 else ''
 
 def readInnoMessages(filepath):
-    """Read message keys from a WinMerge Inno Setup language file."""
+    """Read message keys from an Inno Setup language file."""
     messages = {}
     section = ''
     with open(filepath, 'r', encoding='utf-8-sig', errors='replace') as languagefile:
@@ -296,7 +296,7 @@ class TranslationsStatus(object):
         for project in self._projects: #For all projects...
             mdfile.write('## %s\n\n' % (project.name))
             if project.name == 'InnoSetup':
-                mdfile.write('Counts show populated keys in the WinMerge-specific `.islu` files compared with `English.islu`; they do not measure the bundled Inno Setup translations or translation quality.\n\n')
+                mdfile.write('Counts show populated keys in the `.islu` files compared with `English.islu`; they do not measure the bundled Inno Setup translations or translation quality.\n\n')
             mdfile.write('| Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |\n')
             mdfile.write('|:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|\n')
             for language in project.languages: #For all (sorted) languages...
@@ -687,10 +687,8 @@ def main():
     args = parser.parse_args()
 
     status = TranslationsStatus()
-    status.addProject(PoProject('WinMerge', 'WinMerge/English.pot', 'WinMerge'))
+    status.addProject(PoProject('Eazy Compare', 'EazyCompare/English.pot', 'EazyCompare'))
     status.addProject(PoProject('ShellExtension', 'ShellExtension/English.pot', 'ShellExtension'))
-    status.addProject(InnoSetupProject('InnoSetup', 'InnoSetup/English.islu', 'InnoSetup'))
-    status.addProject(ReadmeProject('Docs/Readme', '../Docs/Users/ReadMe.txt', 'Docs/Readme'))
     if 'xml' in args.format:
       status.writeToXmlFile('TranslationsStatus.xml')
     if 'html' in args.format:

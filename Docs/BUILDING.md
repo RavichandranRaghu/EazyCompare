@@ -17,7 +17,7 @@ cd EazyCompare
 DownloadDeps.cmd
 ```
 
-`DownloadDeps.cmd` downloads the helper programs of WinMerge (7-Zip plug-in, hex, picture and web page views) and copies the filters and color themes to the build folder.
+`DownloadDeps.cmd` downloads helper programs made by the WinMerge project (7-Zip plug-in, hex, picture and web page views) and copies the filters and color themes to the build folder.
 
 ## 3. Build
 
@@ -76,7 +76,7 @@ The files are written to `Build\EazyCompare`.
 ## Make a release (maintainer)
 
 1. Check that the newest build on `main` passed.
-2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Set it in `Version.h` and `SetVersion.cmd`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
+2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Set it in `Version.h`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
 3. Push a tag with the same number, for example `git tag eazy-v1.0.0` and then `git push origin eazy-v1.0.0`. Tags without `eazy-` belong to WinMerge.
 4. GitHub builds and tests it again and makes a **draft** release with the installer, the ZIP and `SHA256.txt`.
 5. Try the installer, edit the notes, then publish the draft on the Releases page.

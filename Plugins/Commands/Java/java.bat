@@ -15,12 +15,12 @@ set MESSAGE='OpenJDK is not installed. Do you want to download it from %DOWNLOAD
 set TITLE='OpenJDK'
 set OPENJDK_SHA256=9f70eba3f2631674a2d7d3aa01150d697f68be16ad76662ff948d7fe1b4985d8
 
-cd /d "%APPDATA%\WinMerge"
+cd /d "%APPDATA%\EazyCompare"
 if not exist %OPENJDK_JAVA_PATH% (
   cd /d "%~dp0..\.."
   if not exist %OPENJDK_JAVA_PATH% (
-    mkdir "%APPDATA%\WinMerge" 2> NUL
-    pushd "%APPDATA%\WinMerge"
+    mkdir "%APPDATA%\EazyCompare" 2> NUL
+    pushd "%APPDATA%\EazyCompare"
     for %%i in (%OPENJDK_JAVA_PATH%) do mkdir %%~pi 2> NUL
     powershell "if ((New-Object -com WScript.Shell).Popup(%MESSAGE%,0,%TITLE%,1) -ne 1) { throw }" > NUL
     if errorlevel 1 (

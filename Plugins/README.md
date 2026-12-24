@@ -1,8 +1,10 @@
-# WinMerge Plugins
+# Eazy Compare plugins
 
-This folders holds the WinMerge runtime plugins, source code and binaries both.
+Most of these plugins come from WinMerge, and Eazy Compare uses the same plugin system. That is why the class is called `WinMergeScript`: plugins made for WinMerge work here too.
 
-These filters are distributed in the `MergePlugins` subdirectory beneath the WinMerge executables.
+This folders holds the runtime plugins, source code and binaries both.
+
+These filters are distributed in the `MergePlugins` subdirectory beside `EazyCompare.exe`.
 
 ## Quick description
 
@@ -211,12 +213,12 @@ But easy to write from an existing plugin.
 
 ## How to debug VC++ plugins ?
 
-Easy with Visual Studio after you installed WinMerge source.
+Easy with Visual Studio after you got the source.
 
 ### `EDITOR_SCRIPT`
 
  1. Set a breakpoint at the beginning of `safeInvokeA` in `Plugins.cpp`.
- 2. Run WinMerge
+ 2. Run Eazy Compare
  3. Do all you need (open file, menu...) to call the plugin.
  4. The breakpoint is triggered. The plugin interface is loaded at this moment. Open the file `WinMergeScript.cpp` source of your plugin in the debugging session.
  5. Set a breakpoint in this file at the beginning of your function.

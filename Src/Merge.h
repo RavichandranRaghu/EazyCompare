@@ -78,6 +78,8 @@ public:
 	void AddToRecentProjectsMRU(const tchar_t* sPathName);
 	void SetNeedIdleTimer();
 	void SetLastCompareResult(int nResult) { m_nLastCompareResult = nResult; }
+	/** @brief Installer of a newer version that starts when the program has ended. Empty for none. */
+	void SetInstallerToStart(const String& path) { m_sInstaller = path; }
 	int GetLastCompareResult() const { return m_nLastCompareResult; }
 	bool GetNonInteractive() const { return m_bNonInteractive; }
 
@@ -181,6 +183,7 @@ private:
 	std::unique_ptr<FileFilterHelper> m_pGlobalFileFilter;
 	CAssureScriptsForThread * m_mainThreadScripts;
 	int m_nLastCompareResult;
+	String m_sInstaller;
 	bool m_bNonInteractive;
 	LONG m_nActiveOperations; /**< Active operations count. */
 	bool m_bMergingMode; /**< Merging or Edit mode */

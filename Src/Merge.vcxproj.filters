@@ -1849,9 +1849,6 @@
     <None Include="res\sigma.ico">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\Docs\Users\ChangeLog.md">
-      <Filter>ChangeLogs</Filter>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Merge.rc">

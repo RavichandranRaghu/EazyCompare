@@ -23,7 +23,7 @@
 
 /*
 +----------------------------------------------------------------------+
-| This is a plugin for WinMerge <www.winmerge.org>.                    |
+| This is a plugin for Eazy Compare. It comes from WinMerge.           |
 | It will ignores leading line numbers in text files.                  |
 | Copyright (C) 2007 by Tim Gerundt                                    |
 +----------------------------------------------------------------------+

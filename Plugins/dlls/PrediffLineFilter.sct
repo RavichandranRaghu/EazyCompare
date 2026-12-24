@@ -23,7 +23,7 @@
 <script language="JScript">
 
 /*
-    This is a plugin for WinMerge.
+    This is a plugin for Eazy Compare. It comes from WinMerge.
     It does almost the same thing as Substitution filters.
     Copyright (C) 2018-2024 Takashi Sawanaka
 

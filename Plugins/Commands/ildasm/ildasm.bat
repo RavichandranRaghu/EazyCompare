@@ -1,7 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
-if exist "%APPDATA%\WinMerge\Commands\ildasm\ildasmpath.txt" (
-  for /f "usebackq tokens=*" %%i in (%APPDATA%\WinMerge\Commands\ildasm\ildasmpath.txt) do set ILDASM_PATH=%%i
+if exist "%APPDATA%\EazyCompare\Commands\ildasm\ildasmpath.txt" (
+  for /f "usebackq tokens=*" %%i in (%APPDATA%\EazyCompare\Commands\ildasm\ildasmpath.txt) do set ILDASM_PATH=%%i
 )
 if not exist "!ILDASM_PATH!" (
   if exist "%programfiles(x86)%\microsoft visual studio\installer\vswhere.exe" (
@@ -15,10 +15,10 @@ if not exist "!ILDASM_PATH!" (
     echo Visual Studio not installed
     goto :eof
   )
-  mkdir "%APPDATA%\WinMerge\Commands\ildasm\" 2> NUL
-  where ildasm.exe > "%APPDATA%\WinMerge\Commands\ildasm\ildasmpath.txt"
-  if exist "%APPDATA%\WinMerge\Commands\ildasm\ildasmpath.txt" (
-    for /f "usebackq tokens=*" %%i in (%APPDATA%\WinMerge\Commands\ildasm\ildasmpath.txt) do set ILDASM_PATH=%%i
+  mkdir "%APPDATA%\EazyCompare\Commands\ildasm\" 2> NUL
+  where ildasm.exe > "%APPDATA%\EazyCompare\Commands\ildasm\ildasmpath.txt"
+  if exist "%APPDATA%\EazyCompare\Commands\ildasm\ildasmpath.txt" (
+    for /f "usebackq tokens=*" %%i in (%APPDATA%\EazyCompare\Commands\ildasm\ildasmpath.txt) do set ILDASM_PATH=%%i
   )
 )
 "!ILDASM_PATH!" %*

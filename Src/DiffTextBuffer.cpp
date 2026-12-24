@@ -147,7 +147,7 @@ bool CDiffTextBuffer::FlagIsSet(int line, lineflags_t flag) const
 }
 
 /**
-Remove blank lines and clear winmerge flags
+Remove blank lines and clear the difference flags
 (2003-06-21, Perry: I don't understand why this is necessary, but if this isn't 
 done, more and more gray lines appear in the file)
 (2003-07-31, Laoran I don't understand either why it is necessary, but it works

@@ -1826,6 +1826,7 @@
 #define ID_EAZY_REVIEW_REPORT           39173
 #define ID_EAZY_FOLDER_SYNC             39174
 #define ID_EAZY_NEW_FOLDER_SYNC         39175
+#define ID_EAZY_CHECK_UPDATES           39176
 #define IDR_EAZY_DARK16_PNG             295
 #define IDR_EAZY_DARK20_PNG             296
 #define IDR_EAZY_DARK24_PNG             297

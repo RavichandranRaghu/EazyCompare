@@ -55,7 +55,7 @@
 **/Win32Release
 **/Win32Debug
 .vscode
-winmerge-cppcheck-build-dir/
+EazyCompare-cppcheck-build-dir/
 Docs/Manual/Tools/ReadMe_ENG.html
 Testing/Data/ShellFileOpTest/File1.txt
 Testing/result-*.txt
@@ -70,9 +70,9 @@ ShellExtension/ShellExtension/ShellExtension_i.c
 ShellExtension/ShellExtension/ShellExtension_p.c
 ShellExtension/selfsigncert.cer
 ShellExtension/selfsigncert.pfx
-ShellExtension/WinMergeContextMenuPackage.msix
-ShellExtension/WinMergePkg/resources.pri
-ShellExtension/WinMergePkg/AppxManifest.xml
+ShellExtension/EazyCompareContextMenuPackage.msix
+ShellExtension/EazyComparePkg/resources.pri
+ShellExtension/EazyComparePkg/AppxManifest.xml
 ShellExtension/publisher.txt
 packages/
 Plugins/**/dlldata.c

@@ -162,13 +162,49 @@ Unsaved text is copied every 20 seconds. If Eazy Compare did not end normally, i
 
 **Tools > Text Formats...** sets the file types, tab width, encoding and extra colored words of each format. It can also remove spaces at line ends, or change leading spaces to tabs, whenever you save a file of that format. **Export...** writes your changes to a file that others can import.
 
+## Options
+
+**Tools > Options...** has the settings of the program: language, colors, editor, backups, archives and the menu in File Explorer. Settings that decide which differences count are in **Rules**.
+
+## Filters
+
+**Tools > Filters...** has file filters, which leave files and folders out of a folder comparison, and line filters, which ignore differences in lines that match a regular expression.
+
+## Plugins
+
+Plugins read other file types, such as Word and Excel files, or change the text before it is compared. Choose them in the **Tools** menu under **Plugins**.
+
+## Binary files, pictures and web pages
+
+Eazy Compare chooses the window that fits the files. To use another one, choose it in **Session > New Session**, or open the files from Home.
+
+## Command line
+
+```
+EazyCompare.exe C:\old\Order.java C:\new\Order.java
+EazyCompare.exe /r C:\old C:\new
+```
+
+`/r` compares subfolders too. Eazy Compare knows the same options as WinMerge.
+
+## More details
+
+Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) describes filters, plugins and command-line options in full. Names and menus can differ.
+
+## Updates
+
+**Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. If there is one, Eazy Compare can download and start the installer. With the portable version, the download page opens.
+
 ## Shortcuts
 
 | Key | Command |
 |---|---|
 | Ctrl+T | Home page |
 | Ctrl+O | Open a file in the side in use |
+| Ctrl+S | Save the changed files |
 | Ctrl+Shift+S | Save session |
+| Ctrl+F | Search, or filter the names in a folder comparison |
+| F3, Shift+F3 | Find next, previous |
 | Alt+Down, Alt+Up | Next, previous difference section |
 | Ctrl+R | Copy the section to the other side |
 | Ctrl+Shift+R | Copy the line to the other side |

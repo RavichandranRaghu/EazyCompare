@@ -134,7 +134,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_ARCHIVE_INCLUDEPROJECT, false);
 	pOptions->InitOption(OPT_ARCHIVE_COPYTOCLIPBOARD, false);
 
-	pOptions->InitOption(OPT_AUTOMATIC_RESCAN, false);
+	pOptions->InitOption(OPT_AUTOMATIC_RESCAN, true);
 	pOptions->InitOption(OPT_ALLOW_MIXED_EOL, false);
 	pOptions->InitOption(OPT_COPY_GRANULARITY, 3/*Character*/);
 	pOptions->InitOption(OPT_TAB_SIZE, (int)4, 0, 64);

@@ -27,7 +27,7 @@
 <script language="JScript">
 
 /*
-    This is a plugin for WinMerge.
+    This is a plugin for Eazy Compare. It comes from WinMerge.
     It will apply selected patch to specified file or folder using GNU patch.
     Copyright (C) 2015-2024 Takashi Sawanaka
 
@@ -48,7 +48,7 @@
 
 
 var REGKEY_PATH = "Plugins\\ApplyPatch.sct/";
-var PLUGIN_NAME = "ApplyPatch.sct WinMerge Plugin";
+var PLUGIN_NAME = "ApplyPatch.sct Eazy Compare Plugin";
 
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 var wsh = new ActiveXObject("WScript.Shell");
@@ -249,11 +249,8 @@ function run(sh, cmd) {
 }
 
 function getPatchExeFolder() {
-  var winMergeExePath = "C:\\Program Files\\WinMerge\\WinMergeU.exe";
-  try {
-    winMergeExePath = wsh.RegRead("Executable");
-  } catch (e) {}
-  return fso.BuildPath(fso.GetParentFolderName(winMergeExePath), "Commands\\msys2\\usr\\bin");
+  // Eazy Compare sets this when it starts
+  return fso.BuildPath(wsh.ExpandEnvironmentStrings("%EAZYCOMPARE_HOME%"), "Commands\\msys2\\usr\\bin");
 }
 
 function isPatchFile(path) {

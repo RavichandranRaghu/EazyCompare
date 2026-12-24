@@ -6,12 +6,12 @@ Enter-VsDevShell $instid -DevCmdArguments -arch=x64
 cd $(Split-Path $MyInvocation.MyCommand.Path -Parent)
 
 if (($env:SIGNBAT_PATH -eq "") -or !(Test-Path publisher.txt) -or (($args[0] -ne $null) -and ($args[0].ToLower() -eq "selfsignedpackage"))) {
-  $publisher = "CN=winmergedev"
+  $publisher = "CN=EazyCompareDev"
 } else {
   $publisher = Get-Content publisher.txt
   $certList = dir Cert:\CurrentUser\My | where { $_.Subject -eq $publisher }
   if ($certList.Length -eq 0) {
-    $publisher = "CN=winmergedev"
+    $publisher = "CN=EazyCompareDev"
   }
 }
 
@@ -19,7 +19,7 @@ Get-Content EazyComparePkg\AppxManifest.xml.in | % { $_ -replace '\${Publisher}'
 if (Test-Path EazyCompareContextMenuPackage.msix) { del EazyCompareContextMenuPackage.msix }
 MakeAppx.exe pack /d EazyComparePkg /p EazyCompareContextMenuPackage.msix /nv
 
-if ($publisher -eq "CN=winmergedev") {
+if ($publisher -eq "CN=EazyCompareDev") {
   $certList = dir Cert:\CurrentUser\My | where { $_.Subject -eq $publisher  }
   if ($certList.Length -eq 0)  {
     $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -FriendlyName "Your friendly name goes here" -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")

@@ -197,8 +197,8 @@ TEST(CommandLineTest, WindowType)
 		paths::ConcatPath(projectRoot, L"Src/res/aborted.ico") + L" " +
 		paths::ConcatPath(projectRoot, L"Src/res/binarydiff.ico");
 	String pathsWebpage =
-		paths::ConcatPath(projectRoot, L"Docs/Users/ReleaseNotes.html") + L" " +
-		paths::ConcatPath(projectRoot, L"Docs/Users/ChangeLog.html");
+		paths::ConcatPath(projectRoot, L"Docs/Developers/Options.html") + L" " +
+		paths::ConcatPath(projectRoot, L"Docs/Developers/UnitTesting.html");
 
 	MergeCmdLineInfo cmdInfo((progpath + L" /t text " + pathsTable).c_str());
 	theApp.ParseArgsAndDoOpen(cmdInfo, GetMainFrame());

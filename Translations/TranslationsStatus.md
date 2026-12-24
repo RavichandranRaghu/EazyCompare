@@ -4,7 +4,7 @@ Status from **2026-10-26**:
 
 Last Update is the date of the latest Git commit affecting each file (or its PO metadata when Git history is unavailable).
 
-## WinMerge
+## Eazy Compare
 
 | Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
 |:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
@@ -98,105 +98,9 @@ Last Update is the date of the latest Git commit affecting each file (or its PO 
 | Ukrainian            |    10 |          9 |     0 |            1 |     90 % |  2025-03-23 |
 | Vietnamese           |    10 |          2 |     0 |            8 |     20 % |  2026-01-22 |
 
-## InnoSetup
-
-Counts show populated keys in the WinMerge-specific `.islu` files compared with `English.islu`; they do not measure the bundled Inno Setup translations or translation quality.
-
-| Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
-|:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
-| Arabic               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Azerbaijani          |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Basque               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Brazilian            |    72 |         72 |     0 |            0 |    100 % |  2026-10-06 |
-| Bulgarian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Catalan              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| ChineseSimplified    |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| ChineseTraditional   |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Corsican             |    72 |         72 |     0 |            0 |    100 % |  2026-10-07 |
-| Croatian             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Czech                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Danish               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Dutch                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| English              |    72 |         72 |     0 |            0 |    100 % |  2026-10-04 |
-| Finnish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| French               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Galician             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| German               |    72 |         72 |     0 |            0 |    100 % |  2026-10-10 |
-| Greek                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Hebrew               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Hungarian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Indonesian           |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Italian              |    72 |         72 |     0 |            0 |    100 % |  2026-10-05 |
-| Japanese             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Korean               |    72 |         72 |     0 |            0 |    100 % |  2026-10-19 |
-| Lithuanian           |    72 |         72 |     0 |            0 |    100 % |  2026-10-05 |
-| Norwegian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Persian              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Polish               |    72 |         72 |     0 |            0 |    100 % |  2026-10-25 |
-| Portuguese           |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Romanian             |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Russian              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Serbian              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Sinhala              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Slovak               |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Slovenian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Spanish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Swedish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Tamil                |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Turkish              |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Ukrainian            |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-| Vietnamese           |    72 |         72 |     0 |            0 |    100 % |  2026-09-16 |
-
-## Docs/Readme
-
-| Language             | Total | Translated | Fuzzy | Untranslated | Complete | Last Update |
-|:---------------------|------:|-----------:|------:|-------------:|---------:|:-----------:|
-| Arabic               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Azerbaijani          |     - |          - |     - |            - |        - |  2026-10-24 |
-| Basque               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Brazilian            |     - |          - |     - |            - |        - |  2026-10-24 |
-| Bulgarian            |     - |          - |     - |            - |        - |  2026-10-24 |
-| Catalan              |     - |          - |     - |            - |        - |  2026-10-24 |
-| ChineseSimplified    |     - |          - |     - |            - |        - |  2023-12-29 |
-| ChineseTraditional   |     - |          - |     - |            - |        - |  2026-10-24 |
-| Corsican             |     - |          - |     - |            - |        - |  2024-01-16 |
-| Croatian             |     - |          - |     - |            - |        - |  2026-10-24 |
-| Czech                |     - |          - |     - |            - |        - |  2026-10-24 |
-| Danish               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Dutch                |     - |          - |     - |            - |        - |  2026-10-24 |
-| English              |     - |          - |     - |            - |        - |  2023-02-18 |
-| Finnish              |     - |          - |     - |            - |        - |  2026-10-24 |
-| French               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Galician             |     - |          - |     - |            - |        - |  2026-10-24 |
-| German               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Greek                |     - |          - |     - |            - |        - |  2026-10-24 |
-| Hebrew               |     - |          - |     - |            - |        - |  2025-03-13 |
-| Hungarian            |     - |          - |     - |            - |        - |  2026-10-24 |
-| Indonesian           |     - |          - |     - |            - |        - |  2026-10-24 |
-| Italian              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Japanese             |     - |          - |     - |            - |        - |  2023-12-29 |
-| Korean               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Lithuanian           |     - |          - |     - |            - |        - |  2026-10-24 |
-| Norwegian            |     - |          - |     - |            - |        - |  2026-10-24 |
-| Persian              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Polish               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Portuguese           |     - |          - |     - |            - |        - |  2026-10-24 |
-| Romanian             |     - |          - |     - |            - |        - |  2026-10-24 |
-| Russian              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Serbian              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Sinhala              |     - |          - |     - |            - |        - |  2023-12-29 |
-| Slovak               |     - |          - |     - |            - |        - |  2026-10-24 |
-| Slovenian            |     - |          - |     - |            - |        - |  2026-10-24 |
-| Spanish              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Swedish              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Tamil                |     - |          - |     - |            - |        - |  2023-12-29 |
-| Turkish              |     - |          - |     - |            - |        - |  2026-10-24 |
-| Ukrainian            |     - |          - |     - |            - |        - |  2026-10-24 |
-| Vietnamese           |     - |          - |     - |            - |        - |  2026-01-22 |
-
 ## Translators
 
-### WinMerge
+### Eazy Compare
 
  * Arabic
    - [Downzen team](https://downzen.com)

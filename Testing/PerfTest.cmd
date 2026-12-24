@@ -1,5 +1,5 @@
 if "%1" == "" (
-  set exepath=c:\program files\winmerge\winmergeu.exe
+  set exepath=%LOCALAPPDATA%\Programs\Eazy Compare\EazyCompare.exe
 ) else (
   set exepath=%1
 )

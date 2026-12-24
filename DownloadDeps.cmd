@@ -8,10 +8,8 @@ if not %ERRORLEVEL% == 0 (
 )
 @echo on
 
-set downloadsdir=%~dp0\build\WinMergeDownloadDeps
+set downloadsdir=%~dp0\build\DownloadDeps
 set urls_destdirs=^
-https://github.com/WinMerge/winmerge-manual/releases/latest/download/winmerge-manual.zip!Build\Manual\htmlhelp ^
-https://github.com/WinMerge/winmerge/releases/download/ShellExtension-1.18.8.0/ShellExtension-1.18.8.0.zip!Build ^
 https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-x86.zip!Build\x86\Release ^
 https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-x64.zip!Build\X64\Release ^
 https://github.com/WinMerge/merge7z/releases/download/v2606.0/Merge7z2606.0-ARM.zip!Build\ARM\Release ^
@@ -142,8 +140,6 @@ for %%i in (x86 x64 ARM ARM64) do (
     xcopy /s/y Plugins\dlls\*.sct Build\%%i\%%j\MergePlugins\
     xcopy /s/y Plugins\Plugins.xml Build\%%i\%%j\MergePlugins\
     copy Plugins\dlls\%%i\*.dll Build\%%i\%%j\MergePlugins\
-    echo ** ShellExtension
-    xcopy /s/y Build\ShellExtension\WinMergeContextMenuPackage.msix Build\%%i\%%j
   )
 )
 
