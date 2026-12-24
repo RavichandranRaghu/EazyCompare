@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file I18nGUI.cpp
  * @brief Implementation of GUI-related internationalization functions
  */
@@ -11,7 +11,7 @@
 namespace I18n
 {
 /**
- * @brief Return windows language ID of current WinMerge GUI language
+ * @brief Return windows language ID of current Eazy Compare GUI language
  */
 short GetLangId()
 {
@@ -34,7 +34,7 @@ void SetIndicators(CStatusBar& sb, const UINT* rgid, int n)
 }
 
 /**
- * @brief Translate menu to current WinMerge GUI language
+ * @brief Translate menu to current Eazy Compare GUI language
  */
 void TranslateMenu(HMENU h)
 {
@@ -42,7 +42,7 @@ void TranslateMenu(HMENU h)
 }
 
 /**
- * @brief Translate dialog to current WinMerge GUI language
+ * @brief Translate dialog to current Eazy Compare GUI language
  */
 void TranslateDialog(HWND h)
 {
@@ -54,7 +54,7 @@ void TranslateDialog(HWND h)
 }
 
 /**
- * @brief Load string and translate to current WinMerge GUI language
+ * @brief Load string and translate to current Eazy Compare GUI language
  */
 String LoadString(UINT id)
 {
@@ -72,7 +72,7 @@ bool TranslateString(const std::wstring& str, String& translated_str)
 }
 
 /**
- * @brief Load dialog caption and translate to current WinMerge GUI language
+ * @brief Load dialog caption and translate to current Eazy Compare GUI language
  */
 std::wstring LoadDialogCaption(const tchar_t* lpDialogTemplateID)
 {

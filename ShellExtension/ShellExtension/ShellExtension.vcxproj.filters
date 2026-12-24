@@ -24,7 +24,7 @@
     <ClCompile Include="StdAfx.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="WinMergeShell.cpp">
+    <ClCompile Include="EazyCompareShell.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\Common\LanguageSelect.cpp">
@@ -36,12 +36,12 @@
     <ClCompile Include="..\Common\UnicodeString.cpp">
       <Filter>Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\WinMergeContextMenu.cpp">
+    <ClCompile Include="..\Common\EazyCompareContextMenu.cpp">
       <Filter>Common</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="WinMergeShell.rgs">
+    <None Include="EazyCompareShell.rgs">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
@@ -57,7 +57,7 @@
     <ClInclude Include="StdAfx.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="WinMergeShell.h">
+    <ClInclude Include="EazyCompareShell.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\LanguageSelect.h">
@@ -69,7 +69,7 @@
     <ClInclude Include="..\Common\UnicodeString.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\WinMergeContextMenu.h">
+    <ClInclude Include="..\Common\EazyCompareContextMenu.h">
       <Filter>Common</Filter>
     </ClInclude>
   </ItemGroup>
@@ -87,10 +87,10 @@
     </CustomBuildStep>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="../Resrouces/WinMerge.ico">
+    <Image Include="../Resrouces/EazyCompare.ico">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="../Resrouces/WinMergeDir.ico">
+    <Image Include="../Resrouces/EazyCompareDir.ico">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

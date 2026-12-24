@@ -513,12 +513,12 @@
     <ClCompile Include="..\Common\LanguageSelect.cpp" />
     <ClCompile Include="..\Common\RegKey.cpp" />
     <ClCompile Include="..\Common\UnicodeString.cpp" />
-    <ClCompile Include="..\Common\WinMergeContextMenu.cpp">
+    <ClCompile Include="..\Common\EazyCompareContextMenu.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="ShellExtension.cpp" />
     <ClCompile Include="StdAfx.cpp" />
-    <ClCompile Include="WinMergeShell.cpp" />
+    <ClCompile Include="EazyCompareShell.cpp" />
   </ItemGroup>
   <ItemGroup>
     <CustomBuildStep Include="ShellExtension.def">
@@ -532,7 +532,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">true</ExcludedFromBuild>
     </CustomBuildStep>
     <CustomBuildStep Include="ShellExtensionU.def" />
-    <None Include="WinMergeShell.rgs" />
+    <None Include="EazyCompareShell.rgs" />
   </ItemGroup>
   <ItemGroup>
     <Midl Include="ShellExtension.idl">
@@ -574,10 +574,10 @@
     <ClInclude Include="..\Common\LanguageSelect.h" />
     <ClInclude Include="..\Common\RegKey.h" />
     <ClInclude Include="..\Common\UnicodeString.h" />
-    <ClInclude Include="..\Common\WinMergeContextMenu.h" />
+    <ClInclude Include="..\Common\EazyCompareContextMenu.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="StdAfx.h" />
-    <ClInclude Include="WinMergeShell.h" />
+    <ClInclude Include="EazyCompareShell.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="ShellExtension.rc">
@@ -600,8 +600,8 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="../Resrouces/WinMerge.ico" />
-    <Image Include="../Resrouces/WinMergeDir.ico" />
+    <Image Include="../Resrouces/EazyCompare.ico" />
+    <Image Include="../Resrouces/EazyCompareDir.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

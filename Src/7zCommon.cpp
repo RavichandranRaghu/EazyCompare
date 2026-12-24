@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -11,15 +11,15 @@
  *
  * Remarks:	Different versions of 7-Zip are interfaced through specific
  *			versions of Merge7z (Merge7z311.dll, Merge7z312.dll, etc.)
- *			WinMerge can either use an installed copy of the 7-Zip software,
+ *			Eazy Compare can either use an installed copy of the 7-Zip software,
  *			or fallback to a local set of 7-Zip DLLs, which are to be included
- *			in the WinMerge binary distribution.
+ *			in the Eazy Compare binary distribution.
  *
  *			Fallback policies are as follows:
  *
  *			1. Detect 7-Zip version installed (XXX).
  *			2. If there is a Merge7zXXX.dll, be happy to use it
- *			3. Detect 7-Zip version from WinMerge distribution (YYY).
+ *			3. Detect 7-Zip version from Eazy Compare distribution (YYY).
  *			4. If there is a Merge7zYYY.dll, be happy to use it.
  *			5. Sorry, no way.
  *

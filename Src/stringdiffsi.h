@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  stringdiffsi.h
  *
  * @brief Declaration file for class stringdiffs
@@ -10,7 +10,7 @@
 #include "utils/icu.hpp"
 
 // Uncomment this to see stringdiff log messages
-// We don't use _DEBUG since stringdiff logging is verbose and slows down WinMerge
+// We don't use _DEBUG since stringdiff logging is verbose and slows down Eazy Compare
 //#define STRINGDIFF_LOGGING
 
 namespace strdiff

@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  WebPageDiffFrm.cpp
  *
  * @brief Implementation file for CWebPageDiffFrame
@@ -1693,7 +1693,7 @@ void CWebPageDiffFrame::OnHelp()
  */
 void CWebPageDiffFrame::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (m_pWebToolWindow && WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (m_pWebToolWindow && EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 	{
 		for (int pane = 0; pane < m_pWebDiffWindow->GetPaneCount(); ++pane)
 		{

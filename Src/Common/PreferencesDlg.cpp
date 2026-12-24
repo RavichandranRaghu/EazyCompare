@@ -1,11 +1,11 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file PreferencesDlg.cpp
  *
  * @brief Implementation file for CPreferencesDlg
  *
  * @note This code originates from AbstractSpoon / TodoList
  * (http://www.abstractspoon.com/) but is modified to use in
- * WinMerge.
+ * Eazy Compare.
  */
 
 #include "StdAfx.h"

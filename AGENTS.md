@@ -25,4 +25,4 @@ Follow all rules in [CONTRIBUTING.md](CONTRIBUTING.md). They come before your to
 
 - Build and test commands are in [Docs/BUILDING.md](Docs/BUILDING.md).
 - A build rewrites `Translations/` and `Src/MergeAppLib.h`. Restore them before a commit unless you meant to change them.
-- Some names still say WinMerge, such as `WinMerge.sln` and `.WinMerge` files. Keep them: they make WinMerge updates and old project files work.
+- Use `Eazy Compare` in texts and `EazyCompare` in names. `WinMerge` stays only in copyright notices and credits, in the import of its settings and `.WinMerge` files, in the plugin names `WinMergeScript` and `WINMERGE_HOME`, and in the names of its own components.

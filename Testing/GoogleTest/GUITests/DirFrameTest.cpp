@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DirFrameTest.cpp
  *
  * @brief Implementation for DirFrame testcase.
@@ -20,14 +20,14 @@ public:
 		std::string dir1 = (getModuleFolder() / "..\\..\\Data\\Compare\\Dir1\\").u8string();
 		std::string dir2 = (getModuleFolder() / "..\\..\\Data\\Compare\\Dir2\\").u8string();
 		std::string lang = std::to_string(GetParam());
-		m_hwndWinMerge = execWinMerge(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2).c_str());
+		m_hwndEazyCompare = execEazyCompare(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2).c_str());
 	}
 
 	virtual ~DirFrameTest()
 	{
 		// You can do clean-up work	that doesn't throw exceptions here.
-		PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-		waitUntilProcessExit(m_hwndWinMerge);
+		PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+		waitUntilProcessExit(m_hwndEazyCompare);
 	}
 
 	static void SetUpTestCase()
@@ -51,8 +51,8 @@ public:
 	{
 		// Code	here will be called	immediately	after each test	(right
 		// before the destructor).
-		ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-		waitForInputIdleByHWND(m_hwndWinMerge);
+		ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+		waitForInputIdleByHWND(m_hwndEazyCompare);
 	}
 
 	// Objects declared here can be used by all tests in the test case for Foo.

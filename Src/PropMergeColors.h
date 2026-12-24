@@ -24,7 +24,7 @@ public:
 // Dialog Data
 private:
 	//{{AFX_DATA(PropMergeColors)
-	enum { IDD = IDD_PROPPAGE_COLORS_WINMERGE };
+	enum { IDD = IDD_PROPPAGE_COLORS_EAZYCOMPARE };
 	CColorButton	m_cTrivialDeleted;
 	CColorButton	m_cTrivial;
 	CColorButton	m_cSelDiffText;

@@ -5,7 +5,7 @@
 //
 #define IDS_PROJNAME                    100
 #define IDS_CONTEXT_MENU                101
-#define IDR_WINMERGESHELL               102
+#define IDR_EAZYCOMPARESHELL               102
 #define IDS_COMPARE_AS                  103
 #define IDS_COMPARE                     104
 #define IDS_COMPARE_ELLIPSIS            105
@@ -14,8 +14,8 @@
 #define IDS_RESELECT_LEFT               108
 #define IDS_COMPARE_WITH                109
 #define IDS_COMPARE_WITH_TWO            110
-#define IDI_WINMERGE                    208
-#define IDI_WINMERGEDIR                 209
+#define IDI_EAZYCOMPARE                    208
+#define IDI_EAZYCOMPAREDIR                 209
 
 // Next default values for new objects
 //

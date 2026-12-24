@@ -2,7 +2,7 @@
 : RegisterPerUser.bat
 :
 : ShellExtension.dll is a so called 'Shell Extension'
-: allowing user to start WinMerge from explorer's context
+: allowing user to start EazyCompare from explorer's context
 : menu to compare selected files/directories.
 : However this dll file must be registered for
 : Windows before it works.

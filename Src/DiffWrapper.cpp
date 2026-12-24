@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  DiffWrapper.cpp
  *
@@ -900,14 +900,14 @@ bool CDiffWrapper::RunFileDiff()
 		WritePatchFile(script, &inf[0]);
 	}
 	
-	// Go through diffs adding them to WinMerge's diff list
-	// This is done on every WinMerge's doc rescan!
+	// Go through diffs adding them to Eazy Compare's diff list
+	// This is done on every Eazy Compare's doc rescan!
 	if (!m_status.bBinaries && m_bUseDiffList)
 	{
 		if (aFiles.GetSize() == 2)
-			LoadWinMergeDiffsFromDiffUtilsScript(script, diffdata.m_inf);
+			LoadEazyCompareDiffsFromDiffUtilsScript(script, diffdata.m_inf);
 		else
-			LoadWinMergeDiffsFromDiffUtilsScript3(
+			LoadEazyCompareDiffsFromDiffUtilsScript3(
 				script10, script12, script02,
 				diffdata10.m_inf, diffdata12.m_inf, diffdata02.m_inf);
 	}			
@@ -1283,10 +1283,10 @@ bool CDiffWrapper::RegExpFilter(std::string& lines) const
 }
 
 /**
- * @brief Walk the diff utils change script, building the WinMerge list of diff blocks
+ * @brief Walk the diff utils change script, building the Eazy Compare list of diff blocks
  */
 void
-CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript(struct change * script, const file_data * file_data_ary)
+CDiffWrapper::LoadEazyCompareDiffsFromDiffUtilsScript(struct change * script, const file_data * file_data_ary)
 {
 	//Logic needed for Ignore comment option
 	PostFilterContext ctxt;
@@ -1603,10 +1603,10 @@ static void AlignInsertions(std::vector<DiffRangeInfo>& diff10, const file_data&
 }
 
 /**
- * @brief Walk the diff utils change script, building the WinMerge list of diff blocks
+ * @brief Walk the diff utils change script, building the Eazy Compare list of diff blocks
  */
 void
-CDiffWrapper::LoadWinMergeDiffsFromDiffUtilsScript3(
+CDiffWrapper::LoadEazyCompareDiffsFromDiffUtilsScript3(
 	struct change * script10, 
 	struct change * script12,  
 	struct change * script02,  

@@ -13,7 +13,7 @@ String GetSysError(int nerr)
 	return _T("");
 }
 
-CRegOptionsMgr m_option(_T("Thingamahoochie\\WinMerge\\"));
+CRegOptionsMgr m_option(_T("EazyCompare\\"));
 
 COptionsMgr * GetOptionsMgr()
 {

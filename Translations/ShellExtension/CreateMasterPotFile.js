@@ -162,7 +162,7 @@ function CreateMasterPotFile(sPotPath, oStrings) {
   oPotFile.WriteLine("#");
   oPotFile.WriteLine("msgid \"\"");
   oPotFile.WriteLine("msgstr \"\"");
-  oPotFile.WriteLine("\"Project-Id-Version: WinMerge Shell Extension\\n\"");
+  oPotFile.WriteLine("\"Project-Id-Version: Eazy Compare Shell Extension\\n\"");
   oPotFile.WriteLine("\"Report-Msgid-Bugs-To: https://github.com/WinMerge/winmerge/issues\\n\"");
   oPotFile.WriteLine("\"POT-Creation-Date: " + GetPotCreationDate() + "\\n\"");
   oPotFile.WriteLine("\"PO-Revision-Date: \\n\"");

@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file ByteComparator.h
  *
  * @brief Declaration file for ByteComparator class.
@@ -16,8 +16,8 @@ namespace CompareEngines
 /**
  * @brief Byte per byte compare class implementing Quick Compare.
  *
- * This class implements WinMerge's Quick Compare -compare method. Basically it
- * compares two buffers byte per byte. But it also respects WinMerge compare
+ * This class implements Eazy Compare's Quick Compare -compare method. Basically it
+ * compares two buffers byte per byte. But it also respects Eazy Compare compare
  * options for whitespace ignore etc. Which makes it more complex than just
  * simple byte per byte compare. Also counts EOL / 0-byte statistics from
  * buffers so we can detect binary files and EOL types.

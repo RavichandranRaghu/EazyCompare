@@ -64,7 +64,7 @@ void PropColorSchemes::WriteOptions()
 {
 	WriteOptionBindings();
 	GetOptionsMgr()->SaveOption(OPT_COLOR_MODE_EFFECTIVE,
-		WinMergeDarkMode::GetEffectiveColorMode(m_nColorMode));
+		EazyCompareDarkMode::GetEffectiveColorMode(m_nColorMode));
 }
 
 /** 
@@ -94,7 +94,7 @@ void PropColorSchemes::ReloadColorSchemes()
 
 String PropColorSchemes::GetCurrentColorSchemePath() const
 {
-	const int colorMode = WinMergeDarkMode::GetEffectiveColorMode(m_nColorMode);
+	const int colorMode = EazyCompareDarkMode::GetEffectiveColorMode(m_nColorMode);
 	const String colorScheme = colorMode == 0 ? m_sColorScheme : m_sColorSchemeDark;
 	return ColorSchemes::GetColorSchemePath(colorScheme);
 }
@@ -110,7 +110,7 @@ void PropColorSchemes::UpdateControls()
 
 void PropColorSchemes::UpdateColorScheme()
 {
-	DarkMode::DarkModeType dmType = WinMergeDarkMode::GetDarkModeType(m_nColorMode);
+	DarkMode::DarkModeType dmType = EazyCompareDarkMode::GetDarkModeType(m_nColorMode);
 	String path = ColorSchemes::GetColorSchemePath(dmType == DarkMode::DarkModeType::dark ? m_sColorSchemeDark : m_sColorScheme);
 	WriteOptions();
 	SysColorHook::Unhook(AfxGetInstanceHandle());
@@ -190,7 +190,7 @@ void PropColorSchemes::OnDeleteCurrentScheme()
 		return;
 	}
 	ReloadColorSchemes();
-	if (WinMergeDarkMode::GetEffectiveColorMode(m_nColorMode) == 0)
+	if (EazyCompareDarkMode::GetEffectiveColorMode(m_nColorMode) == 0)
 		m_sColorScheme = _T("Eazy Light");
 	else
 		m_sColorSchemeDark = _T("VS Dark");

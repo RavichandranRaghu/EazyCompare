@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       ccrystaltextbuffer.h
 //  Version:    1.0.0.0
 //  Created:    29-Dec-1998
@@ -187,7 +187,7 @@ public :
     //  Basic functions
     bool InitNew (CRLFSTYLE nCrlfStyle = CRLFSTYLE::DOS);
 
-// WinMerge has own routines for loading and saving
+// Eazy Compare has own routines for loading and saving
 #ifdef CRYSTALEDIT_ENABLELOADER
     bool LoadFromFile (const tchar_t* pszFileName, CRLFSTYLE nCrlfStyle = CRLFSTYLE::AUTOMATIC);
 #endif

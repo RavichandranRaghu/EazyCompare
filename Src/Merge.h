@@ -47,7 +47,7 @@ namespace JumpList { struct Item; }
 enum { IDLE_TIMER = 9754 };
 
 /**
- * @brief WinMerge application class
+ * @brief Eazy Compare application class
  */
 class CMergeApp : public CWinApp
 {

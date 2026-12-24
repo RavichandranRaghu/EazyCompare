@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  SharedFilterDlg.h
  *
  * @brief Declaration file for CSharedFilterDlg.
@@ -14,7 +14,7 @@
 /**
  * @brief A dialog for selecting shared/private filter creation.
  * This dialog allows user to select if the new filter is a shared filter
- * (placed into WinMerge executable's subfolder) or private filter
+ * (placed into Eazy Compare executable's subfolder) or private filter
  * (placed into profile folder).
  */
 class CSharedFilterDlg : public CTrDialog

@@ -1,4 +1,4 @@
-// stdafx.h : include file for standard system include files,
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // stdafx.h : include file for standard system include files,
 //  or project specific include files that are used frequently, but
 //      are changed infrequently
 //
@@ -108,9 +108,9 @@ inline void NTAPI LangTranslateDialog(HWND h)
 #endif
 #define MAX_PATH_FULL (32767 * sizeof(wchar_t) / sizeof(tchar_t))
 
-#define WMPROFILE(x) CWinMergeProfile __wmtl__(x)
+#define WMPROFILE(x) CEazyCompareProfile __wmtl__(x)
 
-class CWinMergeProfile
+class CEazyCompareProfile
 {
 private:
 	static int level;
@@ -120,7 +120,7 @@ private:
 	LARGE_INTEGER freq;
 	tchar_t funcname[256];
 public:
-	explicit CWinMergeProfile(const tchar_t* pFuncName) {
+	explicit CEazyCompareProfile(const tchar_t* pFuncName) {
 		tchar_t buf[256];
 		_stprintf_s(buf, _T("%-*s funcname=%s Start\n"), level, L"", pFuncName);
 		OutputDebugString(buf);
@@ -131,7 +131,7 @@ public:
 			origin = li[0];
 		++level;
 	}
-	~CWinMergeProfile() {
+	~CEazyCompareProfile() {
 		QueryPerformanceCounter(&li[1]);
 		tchar_t buf[256];
 		level--;

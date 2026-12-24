@@ -21,7 +21,7 @@
 #include "OptionsDef.h"
 #include "codepage_detect.h"
 #include "UniFile.h"
-#include "WinMergePluginBase.h"
+#include "EazyComparePluginBase.h"
 #include "TempFile.h"
 
 using Poco::FileStream;
@@ -228,11 +228,11 @@ private:
 	Method* m_pMethod = nullptr;
 };
 
-class UnpackerGeneratedFromEditorScript : public WinMergePluginBase
+class UnpackerGeneratedFromEditorScript : public EazyComparePluginBase
 {
 public:
 	UnpackerGeneratedFromEditorScript(const PluginInfo& plugin, const std::wstring& funcname, int id)
-		: WinMergePluginBase(
+		: EazyComparePluginBase(
 			L"FILE_PACK_UNPACK",
 			strutils::format_string1(_T("Unpacker to execute %1 script (automatically generated)"), funcname),
 			L"\\.nomatch$", L"")
@@ -300,11 +300,11 @@ private:
 	bool m_hasVariablesProperty;
 };
 
-class InternalPlugin : public WinMergePluginBase
+class InternalPlugin : public EazyComparePluginBase
 {
 public:
 	InternalPlugin(Info&& info)
-		: WinMergePluginBase(info.m_event, info.m_description, info.m_fileFilters, info.m_unpackedFileExtension, info.m_extendedProperties, info.m_arguments, info.m_pipeline, info.m_isAutomatic)
+		: EazyComparePluginBase(info.m_event, info.m_description, info.m_fileFilters, info.m_unpackedFileExtension, info.m_extendedProperties, info.m_arguments, info.m_pipeline, info.m_isAutomatic)
 		, m_info(std::move(info))
 	{
 	}
@@ -553,8 +553,8 @@ protected:
 				strutils::replace(command, _T("${SRC_FOLDER}"), fileSrc);
 			else if (name == _T("DST_FOLDER"))
 				strutils::replace(command, _T("${DST_FOLDER}"), fileDst);
-			else if (name == _T("WINMERGE_HOME"))
-				strutils::replace(command, _T("${WINMERGE_HOME}"), env::GetProgPath());
+			else if (name == _T("EAZYCOMPARE_HOME") || name == _T("WINMERGE_HOME")) // the second is for plugins made for WinMerge
+				strutils::replace(command, _T("${") + name + _T("}"), env::GetProgPath());
 			else if (name.length() == 1 && tc::istdigit(name.front()))
 			{
 				if (args.empty())
@@ -608,6 +608,7 @@ protected:
 		_wgetenv_s(&size, nullptr, 0, L"WINMERGE_HOME");
 		if (size == 0)
 			_wputenv_s(L"WINMERGE_HOME", env::GetProgPath().c_str());
+		_wputenv_s(L"EAZYCOMPARE_HOME", env::GetProgPath().c_str());
 		String command = sCmd;
 		STARTUPINFO stInfo = { sizeof(STARTUPINFO) };
 		stInfo.dwFlags = STARTF_USESHOWWINDOW;
@@ -658,11 +659,11 @@ protected:
 	Info m_info;
 };
 
-class EditorScriptGeneratedFromUnpacker: public WinMergePluginBase
+class EditorScriptGeneratedFromUnpacker: public EazyComparePluginBase
 {
 public:
 	EditorScriptGeneratedFromUnpacker(const PluginInfo& plugin, const String& funcname, bool hasArgumentProperty)
-		: WinMergePluginBase(
+		: EazyComparePluginBase(
 			L"EDITOR_SCRIPT",
 			plugin.m_description,
 			plugin.m_filtersTextDefault, L"", plugin.m_extendedProperties,

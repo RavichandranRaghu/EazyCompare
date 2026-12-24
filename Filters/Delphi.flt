@@ -1,4 +1,4 @@
-## This is a directory/file filter template for WinMerge
+## This is a directory/file filter template for Eazy Compare
 name: Delphi filter
 desc: View only files .PAS and files .DFM
 
@@ -21,7 +21,7 @@ f: \.dof$ 	## EXCLUDE Delphi options file
 f: \.ddp$ 	## EXCLUDE Delphi diagram portfolio file
 f: \.db$ 	## EXCLUDE File Paradox
 f: \.ims$ 	## EXCLUDE Icon file, normally created with IconForge
-f: \.bak$ 	## EXCLUDE Backup file made with WinMerge
+f: \.bak$ 	## EXCLUDE Backup file made with Eazy Compare
 
 ## f: \.dfm$ ## Delphi Form
 ## f: \.pas$ ## Delphi source

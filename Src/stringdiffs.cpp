@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  stringdiffs.cpp
  *
  * @brief Implementation file for ComputeWordDiffs (q.v.)
@@ -944,7 +944,7 @@ stringdiffs::ComputeByteDiff(const String & str1, const String & str2,
 			break;
 		}
 
-		// handle all the whitespace logic (due to WinMerge whitespace settings)
+		// handle all the whitespace logic (due to Eazy Compare whitespace settings)
 		if (xwhite && py1 < pen1 && isSafeWhitespace(*py1))
 		{
 			if (xwhite==WHITESPACE_IGNORE_CHANGE && !isSafeWhitespace(*py2))
@@ -1010,7 +1010,7 @@ stringdiffs::ComputeByteDiff(const String & str1, const String & str2,
 			break;
 		}
 
-		// handle all the whitespace logic (due to WinMerge whitespace settings)
+		// handle all the whitespace logic (due to Eazy Compare whitespace settings)
 		if (xwhite && pz1 > py1 && isSafeWhitespace(*pz1))
 		{
 			if (xwhite==1 && !isSafeWhitespace(*pz2))

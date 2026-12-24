@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ConflictFileParser.cpp
  *
@@ -70,7 +70,7 @@ bool IsConflictFile(const String& conflictFileName)
 /**
  * @brief Parse a conflict file to separate files.
  * This function parses a conflict file to two different files which can be
- * opened into WinMerge's file compare.
+ * opened into Eazy Compare's file compare.
  * @param [in] conflictFileName Full path to conflict file.
  * @param [in] workingCopyFileName Full path for user's modified file in
  *  working copy/working folder.

@@ -116,12 +116,15 @@ namespace SessionStore
 String GetFolder(Kind kind)
 {
 	const String parent = GetOptionsMgr()->GetInt(OPT_USERDATA_LOCATION) == 0 ? env::GetAppDataPath() : env::GetMyDocuments();
-	return paths::ConcatPath(paths::ConcatPath(parent, WinMergeUserDataFolder), kind == Kind::Session ? _T("Sessions") : _T("Workspaces"));
+	return paths::ConcatPath(paths::ConcatPath(parent, EazyCompareUserDataFolder), kind == Kind::Session ? _T("Sessions") : _T("Workspaces"));
 }
 
 String GetPath(Kind kind, const String& name)
 {
-	return paths::ConcatPath(GetFolder(kind), name) + _T(".WinMerge");
+	const String path = paths::ConcatPath(GetFolder(kind), name);
+	// A session saved before the new file type keeps its file
+	const String oldPath = path + _T(".WinMerge");
+	return paths::DoesPathExist(oldPath) == paths::IS_EXISTING_FILE ? oldPath : path + _T(".eazy");
 }
 
 String GetName(Kind kind, const String& path)
@@ -157,7 +160,7 @@ std::vector<Entry> List(Kind kind)
 	std::filesystem::recursive_directory_iterator it(GetFolder(kind), std::filesystem::directory_options::skip_permission_denied, ec), end;
 	for (; !ec && it != end; it.increment(ec))
 	{
-		if (!it->is_regular_file(ec) || !SamePath(it->path().extension().wstring(), _T(".WinMerge")))
+		if (!it->is_regular_file(ec) || !ProjectFile::IsProjectExtension(it->path().extension().wstring()))
 			continue;
 		Entry entry;
 		entry.kind = kind;
@@ -239,7 +242,7 @@ void SetPinned(const String& path, bool bPinned)
 
 String GetLastTabsPath()
 {
-	return paths::ConcatPath(paths::GetParentPath(GetFolder(Kind::Workspace)), _T("LastTabs.WinMerge"));
+	return paths::ConcatPath(paths::GetParentPath(GetFolder(Kind::Workspace)), _T("LastTabs.eazy"));
 }
 
 bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name, bool bCheck /*= true*/)

@@ -1,4 +1,4 @@
-#include "pch.h"
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ #include "pch.h"
 #include <gtest/gtest.h>
 #include <vector>
 #include "Constants.h"  // FFILEOPEN_* flags
@@ -49,7 +49,7 @@ namespace
 	// Empty command line
 	TEST_F(MergeCmdLineInfoTest, Empty)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -85,7 +85,7 @@ namespace
 	// Empty command line containing space
 	TEST_F(MergeCmdLineInfoTest, EmptySpace)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe "));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe "));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -121,7 +121,7 @@ namespace
 	// Empty command line containing tab
 	TEST_F(MergeCmdLineInfoTest, EmptyTab)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe\t"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe\t"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -157,7 +157,7 @@ namespace
 	// Empty command line containing tab
 	TEST_F(MergeCmdLineInfoTest, EmptyEOL)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe\n"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe\n"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -193,7 +193,7 @@ namespace
 	// Command line with left path
 	TEST_F(MergeCmdLineInfoTest, LeftPath1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -230,7 +230,7 @@ namespace
 	// Command line with left path
 	TEST_F(MergeCmdLineInfoTest, LeftPath2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -267,7 +267,7 @@ namespace
 	// Command line with left path
 	TEST_F(MergeCmdLineInfoTest, LeftPath3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe  C:\\Temp\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe  C:\\Temp\\"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -304,7 +304,7 @@ namespace
 	// Command line with left path
 	TEST_F(MergeCmdLineInfoTest, LeftPath4)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe\tC:\\Temp\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe\tC:\\Temp\\"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -341,7 +341,7 @@ namespace
 	// Command line with left path
 	TEST_F(MergeCmdLineInfoTest, LeftPath5)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\ "));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\ "));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -378,7 +378,7 @@ namespace
 	// Command line with left path
 	TEST_F(MergeCmdLineInfoTest, LeftPath6)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\\t"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\\t"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -415,7 +415,7 @@ namespace
 	// Command line with left and right paths
 	TEST_F(MergeCmdLineInfoTest, LeftRightPath1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\ C:\\Temp2\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\ C:\\Temp2\\"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -453,7 +453,7 @@ namespace
 	// Command line with left and right paths
 	TEST_F(MergeCmdLineInfoTest, LeftRightPath2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp C:\\Temp2"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp C:\\Temp2"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -491,7 +491,7 @@ namespace
 	// Command line with three paths
 	TEST_F(MergeCmdLineInfoTest, ThreePaths1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp C:\\Temp2 C:\\Temp3"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp C:\\Temp2 C:\\Temp3"));
 		EXPECT_EQ(3, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -530,7 +530,7 @@ namespace
 	// Command line with three paths
 	TEST_F(MergeCmdLineInfoTest, ThreePaths2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\ C:\\Temp2\\ C:\\Temp3\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\ C:\\Temp2\\ C:\\Temp3\\"));
 		EXPECT_EQ(3, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -569,7 +569,7 @@ namespace
 	// Command line with left and right paths, spaces between
 	TEST_F(MergeCmdLineInfoTest, PathMid1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\  C:\\Temp2\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\  C:\\Temp2\\"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -607,7 +607,7 @@ namespace
 	// Command line with left and right paths, spaces between
 	TEST_F(MergeCmdLineInfoTest, PathMid2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\        C:\\Temp2\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\        C:\\Temp2\\"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -645,7 +645,7 @@ namespace
 	// Command line with left and right paths, tab between
 	TEST_F(MergeCmdLineInfoTest, PathMid3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\\tC:\\Temp2\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\\tC:\\Temp2\\"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -683,7 +683,7 @@ namespace
 	// Command line with left and right paths, EOL between
 	TEST_F(MergeCmdLineInfoTest, PathMid4)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\\nC:\\Temp2\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\\nC:\\Temp2\\"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -721,7 +721,7 @@ namespace
 	// Command line with left path, Linux separators
 	TEST_F(MergeCmdLineInfoTest, PathLeftLinux1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:/Temp/"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:/Temp/"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -758,7 +758,7 @@ namespace
 	// Command line with left path, Linux separators
 	TEST_F(MergeCmdLineInfoTest, PathLeftLinux2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:/Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:/Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -795,7 +795,7 @@ namespace
 	// Command line with left and right paths, Linux separators
 	TEST_F(MergeCmdLineInfoTest, PathLeftRightLinux1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:/Temp/ C:/Temp2/"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:/Temp/ C:/Temp2/"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -833,7 +833,7 @@ namespace
 	// Command line with left and right paths, Linux separators
 	TEST_F(MergeCmdLineInfoTest, PathLeftRightLinux2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:/Temp/ C:/Temp2"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:/Temp/ C:/Temp2"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -871,7 +871,7 @@ namespace
 	// Command line with three paths, Linux separators
 	TEST_F(MergeCmdLineInfoTest, PathThreeLinux1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:/Temp/ C:/Temp2/ C:/Temp3/"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:/Temp/ C:/Temp2/ C:/Temp3/"));
 		EXPECT_EQ(3, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -910,7 +910,7 @@ namespace
 	// Command line with three paths, Linux separators
 	TEST_F(MergeCmdLineInfoTest, PathThreeLinux2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:/Temp/ C:/Temp2 C:/Temp3"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:/Temp/ C:/Temp2 C:/Temp3"));
 		EXPECT_EQ(3, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -949,7 +949,7 @@ namespace
 	// Command line with left quoted path
 	TEST_F(MergeCmdLineInfoTest, PathQuote1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe \"C:\\Temp\\\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe \"C:\\Temp\\\""));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -986,7 +986,7 @@ namespace
 	// Command line with left quoted path
 	TEST_F(MergeCmdLineInfoTest, PathQuote2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe \"C:\\Program Files\\\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe \"C:\\Program Files\\\""));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Program Files"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1023,7 +1023,7 @@ namespace
 	// Command line with left quoted and right non-quoted path
 	TEST_F(MergeCmdLineInfoTest, PathQuote3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe \"C:\\Program Files\\\" C:\\Temp\\"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe \"C:\\Program Files\\\" C:\\Temp\\"));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Program Files"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[1]);
@@ -1061,7 +1061,7 @@ namespace
 	// Command line with left non-quoted and right quoted path
 	TEST_F(MergeCmdLineInfoTest, PathQuote4)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\ \"C:\\Program Files\\\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\ \"C:\\Program Files\\\""));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Program Files"), cmdInfo.m_Files[1]);
@@ -1099,7 +1099,7 @@ namespace
 	// Command line with left and right quoted paths
 	TEST_F(MergeCmdLineInfoTest, PathQuote5)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe \"C:\\Program Files\\\" \"C:\\Program Files2\\\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe \"C:\\Program Files\\\" \"C:\\Program Files2\\\""));
 		EXPECT_EQ(2, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Program Files"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Program Files2"), cmdInfo.m_Files[1]);
@@ -1137,7 +1137,7 @@ namespace
 	// Command line with third path quoted
 	TEST_F(MergeCmdLineInfoTest, PathQuote6)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe C:\\Temp\\ C:\\Temp2\\ \"C:\\Program Files\\\" "));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe C:\\Temp\\ C:\\Temp2\\ \"C:\\Program Files\\\" "));
 		EXPECT_EQ(3, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[1]);
@@ -1176,7 +1176,7 @@ namespace
 	// Command line with three quoted paths
 	TEST_F(MergeCmdLineInfoTest, PathQuote7)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe \"C:\\Program Files\\\" \"C:\\Program Files2\\\" \"C:\\Program Files3\\\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe \"C:\\Program Files\\\" \"C:\\Program Files2\\\" \"C:\\Program Files3\\\""));
 		EXPECT_EQ(3, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Program Files"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(_T("C:\\Program Files2"), cmdInfo.m_Files[1]);
@@ -1215,7 +1215,7 @@ namespace
 	// Command line with a correct codepage 
 	TEST_F(MergeCmdLineInfoTest, CorrectCodepage)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -cp 1251"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -cp 1251"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1251,7 +1251,7 @@ namespace
 	// Command line with a correct codepage and with '/'
 	TEST_F(MergeCmdLineInfoTest, CorrectCodepage2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /cp 1251"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /cp 1251"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1287,7 +1287,7 @@ namespace
 	// Command line with a wrong specified codepage
 	TEST_F(MergeCmdLineInfoTest, IncorrectCodepage)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -cp windows1251"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -cp windows1251"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1323,7 +1323,7 @@ namespace
 	// Command line with a missed codepage
 	TEST_F(MergeCmdLineInfoTest, MissedCodepage)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -cp "));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -cp "));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1359,7 +1359,7 @@ namespace
 	// Command line with a missed codepage and with left path
 	TEST_F(MergeCmdLineInfoTest, MissedCodepageWithLeftPath)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -cp C:\\Temp "));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -cp C:\\Temp "));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1395,7 +1395,7 @@ namespace
 	// Missed codepage with both paths
 	TEST_F(MergeCmdLineInfoTest, MissedCodepageWithBothPaths)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -cp C:\\Temp C:\\Temp2"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -cp C:\\Temp C:\\Temp2"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp2"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1432,7 +1432,7 @@ namespace
 	// Left description
 	TEST_F(MergeCmdLineInfoTest, LeftDesc1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl First C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl First C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1469,7 +1469,7 @@ namespace
 	// Left description
 	TEST_F(MergeCmdLineInfoTest, LeftDesc2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl \"First desc\" C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl \"First desc\" C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1506,7 +1506,7 @@ namespace
 	// Left description
 	TEST_F(MergeCmdLineInfoTest, LeftDesc3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl \"First desc\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl \"First desc\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1542,7 +1542,7 @@ namespace
 	// Right description
 	TEST_F(MergeCmdLineInfoTest, RightDesc1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dr First C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dr First C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1579,7 +1579,7 @@ namespace
 	// Right description
 	TEST_F(MergeCmdLineInfoTest, RightDesc2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dr \"First desc\" C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dr \"First desc\" C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1616,7 +1616,7 @@ namespace
 	// Right description
 	TEST_F(MergeCmdLineInfoTest, RightDesc3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dr \"First desc\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dr \"First desc\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1652,7 +1652,7 @@ namespace
 	// Middle description
 	TEST_F(MergeCmdLineInfoTest, MiddleDesc1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dm First C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dm First C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1689,7 +1689,7 @@ namespace
 	// Middle description
 	TEST_F(MergeCmdLineInfoTest, MiddleDesc2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dm \"First desc\" C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dm \"First desc\" C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1726,7 +1726,7 @@ namespace
 	// Middle description
 	TEST_F(MergeCmdLineInfoTest, MiddleDesc3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dm \"First desc\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dm \"First desc\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1762,7 +1762,7 @@ namespace
 	// Both descriptions
 	TEST_F(MergeCmdLineInfoTest, BothDesc1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl First -dr Second C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl First -dr Second C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1799,7 +1799,7 @@ namespace
 	// Both descriptions
 	TEST_F(MergeCmdLineInfoTest, BothDesc2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl \"First desc\" -dr \"Second text\" C:\\Temp"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl \"First desc\" -dr \"Second text\" C:\\Temp"));
 		EXPECT_EQ(1, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(_T("C:\\Temp"), cmdInfo.m_Files[0]);
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
@@ -1836,7 +1836,7 @@ namespace
 	// Both descriptions
 	TEST_F(MergeCmdLineInfoTest, BothDesc3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl \"First desc\" -dr \"Second text\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl \"First desc\" -dr \"Second text\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1872,7 +1872,7 @@ namespace
 	// Both descriptions
 	TEST_F(MergeCmdLineInfoTest, BothDesc4)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl First -dr \"Second text\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl First -dr \"Second text\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1908,7 +1908,7 @@ namespace
 	// Both descriptions
 	TEST_F(MergeCmdLineInfoTest, BothDesc5)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl \"First desc\" -dr Second"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl \"First desc\" -dr Second"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1944,7 +1944,7 @@ namespace
 	// Both descriptions
 	TEST_F(MergeCmdLineInfoTest, BothDesc6)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl First -dr Second"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl First -dr Second"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -1980,7 +1980,7 @@ namespace
 	// Three descriptions
 	TEST_F(MergeCmdLineInfoTest, ThreeDesc1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl First -dm Second -dr Third"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl First -dm Second -dr Third"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -2016,7 +2016,7 @@ namespace
 	// Unpacker
 	TEST_F(MergeCmdLineInfoTest, Unpacker1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /unpacker CompareMSExcelFiles.sct"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /unpacker CompareMSExcelFiles.sct"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -2050,7 +2050,7 @@ namespace
 	}
 	TEST_F(MergeCmdLineInfoTest, Unpacker2)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /unpacker \"Replace -e ',\\s*\\n\\s*}' '}' -e ',\\s*\\n\\s*\\]' ']' | QueryJSON '.Parameters|=sort_by(.HandleId)'\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /unpacker \"Replace -e ',\\s*\\n\\s*}' '}' -e ',\\s*\\n\\s*\\]' ']' | QueryJSON '.Parameters|=sort_by(.HandleId)'\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -2084,7 +2084,7 @@ namespace
 	}
 	TEST_F(MergeCmdLineInfoTest, Unpacker3)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /unpacker \"Replace -e \"\",\\s*\\n\\s*}\"\" \"\"}\"\" -e \"\",\\s*\\n\\s*\\]\"\" \"\"]\"\" | QueryJSON \"\".Parameters|=sort_by(.HandleId)\"\"\""));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /unpacker \"Replace -e \"\",\\s*\\n\\s*}\"\" \"\"}\"\" -e \"\",\\s*\\n\\s*\\]\"\" \"\"]\"\" | QueryJSON \"\".Parameters|=sort_by(.HandleId)\"\"\""));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -2120,7 +2120,7 @@ namespace
 	// Prediffer
 	TEST_F(MergeCmdLineInfoTest, Prediffer1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /prediffer PrediffLineFilter.sct"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /prediffer PrediffLineFilter.sct"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);
@@ -2157,11 +2157,11 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, SelfCompare)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /self-compare test.cpp"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /self-compare test.cpp"));
 			EXPECT_TRUE(cmdInfo.m_bSelfCompare);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe test.cpp"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe test.cpp"));
 			EXPECT_FALSE(cmdInfo.m_bSelfCompare);
 		}
 	}
@@ -2170,11 +2170,11 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, NewCompare)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /new"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /new"));
 			EXPECT_TRUE(cmdInfo.m_bNewCompare);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe test.cpp"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe test.cpp"));
 			EXPECT_FALSE(cmdInfo.m_bNewCompare);
 		}
 	}
@@ -2183,25 +2183,25 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, Table)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t table /table-delimiter tab /table-quote dq /table-allownewlinesinquotes test1.tsv test2.tsv"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t table /table-delimiter tab /table-quote dq /table-allownewlinesinquotes test1.tsv test2.tsv"));
 			EXPECT_EQ('\t', *cmdInfo.m_cTableDelimiter);
 			EXPECT_EQ('"', *cmdInfo.m_cTableQuote);
 			EXPECT_TRUE( *cmdInfo.m_bTableAllowNewlinesInQuotes);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t table /table-delimiter vt /table-quote doublequote /table-allownewlinesinquotes test1.tsv test2.tsv"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t table /table-delimiter vt /table-quote doublequote /table-allownewlinesinquotes test1.tsv test2.tsv"));
 			EXPECT_EQ('\v', *cmdInfo.m_cTableDelimiter);
 			EXPECT_EQ('"', *cmdInfo.m_cTableQuote);
 			EXPECT_TRUE( *cmdInfo.m_bTableAllowNewlinesInQuotes);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t table /table-delimiter \\t /table-quote sq /table-allownewlinesinquotes test1.tsv test2.tsv"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t table /table-delimiter \\t /table-quote sq /table-allownewlinesinquotes test1.tsv test2.tsv"));
 			EXPECT_EQ('\t', *cmdInfo.m_cTableDelimiter);
 			EXPECT_EQ('\'', *cmdInfo.m_cTableQuote);
 			EXPECT_TRUE( *cmdInfo.m_bTableAllowNewlinesInQuotes);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t table /table-delimiter \\v /table-quote singlequote /table-allownewlinesinquotes test1.tsv test2.tsv"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t table /table-delimiter \\v /table-quote singlequote /table-allownewlinesinquotes test1.tsv test2.tsv"));
 			EXPECT_EQ('\v', *cmdInfo.m_cTableDelimiter);
 			EXPECT_EQ('\'', *cmdInfo.m_cTableQuote);
 			EXPECT_TRUE( *cmdInfo.m_bTableAllowNewlinesInQuotes);
@@ -2212,15 +2212,15 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, LineNumber)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /l 10000000 test1.cpp test2.cpp"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /l 10000000 test1.cpp test2.cpp"));
 			EXPECT_EQ(9999999, cmdInfo.m_nLineIndex);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /l 1 test1.cpp test2.cpp"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /l 1 test1.cpp test2.cpp"));
 			EXPECT_EQ(0, cmdInfo.m_nLineIndex);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /l 0 test1.cpp test2.cpp"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /l 0 test1.cpp test2.cpp"));
 			EXPECT_EQ(-1, cmdInfo.m_nLineIndex);
 			EXPECT_EQ(1, cmdInfo.m_sErrorMessages.size());
 		}
@@ -2230,31 +2230,31 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, WindowType)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t Automatic"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t Automatic"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::AUTOMATIC, cmdInfo.m_nWindowType);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t text"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t text"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::TEXT, cmdInfo.m_nWindowType);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t TABLE"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t TABLE"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::TABLE, cmdInfo.m_nWindowType);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t binary"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t binary"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::BINARY, cmdInfo.m_nWindowType);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t iMAGE"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t iMAGE"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::IMAGE, cmdInfo.m_nWindowType);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t folder"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t folder"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::FOLDER, cmdInfo.m_nWindowType);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /t unknown"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /t unknown"));
 			EXPECT_EQ(MergeCmdLineInfo::WindowType::AUTOMATIC, cmdInfo.m_nWindowType);
 			EXPECT_EQ(1, cmdInfo.m_sErrorMessages.size());
 		}
@@ -2264,11 +2264,11 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, FileExt)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe test1.txt test2.txt /fileext json"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe test1.txt test2.txt /fileext json"));
 			EXPECT_EQ(_T(".json"), cmdInfo.m_sFileExt);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe test1.txt test2.txt /fileext .yaml"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe test1.txt test2.txt /fileext .yaml"));
 			EXPECT_EQ(_T(".yaml"), cmdInfo.m_sFileExt);
 		}
 	}
@@ -2277,11 +2277,11 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, IniFilepath)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe test1.txt test2.txt /inifile c:\\tmp\\tmp.ini"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe test1.txt test2.txt /inifile c:\\tmp\\tmp.ini"));
 			EXPECT_EQ(_T("c:\\tmp\\tmp.ini"), cmdInfo.m_sIniFilepath);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe test1.txt test2.txt  /inifile tmp.ini"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe test1.txt test2.txt  /inifile tmp.ini"));
 			EXPECT_EQ(_T("tmp.ini"), cmdInfo.m_sIniFilepath);
 		}
 	}
@@ -2290,35 +2290,35 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, CompareMethod)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m full"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m full"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::CONTENT, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m quick"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m quick"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::QUICK_CONTENT, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m binary"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m binary"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::BINARY_CONTENT, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m date"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m date"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::DATE, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m datesize"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m datesize"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::DATE_SIZE, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m sizedate"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m sizedate"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::DATE_SIZE, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m size"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m size"));
 			EXPECT_EQ(MergeCmdLineInfo::CompareMethodType::SIZE, *cmdInfo.m_nCompMethod);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /m unknown"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /m unknown"));
 			EXPECT_FALSE(cmdInfo.m_nCompMethod.has_value());
 			EXPECT_EQ(1, cmdInfo.m_sErrorMessages.size());
 		}
@@ -2328,27 +2328,27 @@ namespace
 	TEST_F(MergeCmdLineInfoTest, SingleInstanceMode)
 	{
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe"));
 			EXPECT_FALSE(cmdInfo.m_nSingleInstance.has_value());
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /s-"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /s-"));
 			EXPECT_EQ(0, *cmdInfo.m_nSingleInstance);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /s"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /s"));
 			EXPECT_EQ(1, *cmdInfo.m_nSingleInstance);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /s:0"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /s:0"));
 			EXPECT_EQ(0, *cmdInfo.m_nSingleInstance);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /s:1"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /s:1"));
 			EXPECT_EQ(1, *cmdInfo.m_nSingleInstance);
 		}
 		{
-			MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe /s:2"));
+			MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe /s:2"));
 			EXPECT_EQ(2, *cmdInfo.m_nSingleInstance);
 		}
 	}
@@ -2356,7 +2356,7 @@ namespace
 	// Config
 	TEST_F(MergeCmdLineInfoTest, SetConfig1)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -cfg Settings/TreeMode=1 -cfg Settings/ToolbarSize=0"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -cfg Settings/TreeMode=1 -cfg Settings/ToolbarSize=0"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_EQ(_T("1"), cmdInfo.m_Options[_T("Settings/TreeMode")]);
@@ -2367,7 +2367,7 @@ namespace
 	// Missing description
 	TEST_F(MergeCmdLineInfoTest, DescMissing)
 	{
-		MergeCmdLineInfo cmdInfo(_T("C:\\WinMerge\\WinMerge.exe -dl -dr Second"));
+		MergeCmdLineInfo cmdInfo(_T("C:\\EazyCompare\\EazyCompare.exe -dl -dr Second"));
 		EXPECT_EQ(0, cmdInfo.m_Files.GetSize());
 		EXPECT_EQ(MergeCmdLineInfo::SHOWNORMAL, cmdInfo.m_nCmdShow);
 		EXPECT_FALSE(cmdInfo.m_bEscShutdown);

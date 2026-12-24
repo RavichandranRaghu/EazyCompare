@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  FileTest.cpp
  *
  * @brief Implementation for File Compare testcase.
@@ -23,8 +23,8 @@ public:
 	virtual ~FileTest()
 	{
 		// You can do clean-up work	that doesn't throw exceptions here.
-		PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-		waitUntilProcessExit(m_hwndWinMerge);
+		PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+		waitUntilProcessExit(m_hwndEazyCompare);
 	}
 
 	static void SetUpTestCase()
@@ -48,8 +48,8 @@ public:
 	{
 		// Code	here will be called	immediately	after each test	(right
 		// before the destructor).
-		PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-		waitUntilProcessExit(m_hwndWinMerge);
+		PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+		waitUntilProcessExit(m_hwndEazyCompare);
 	}
 
 	void SetUp3WayCompare()
@@ -58,7 +58,7 @@ public:
 		std::string dir2 = (getModuleFolder() / "..\\..\\Data\\Compare\\Dir2\\file123_diffsize1.txt").u8string();
 		std::string dir3 = (getModuleFolder() / "..\\..\\Data\\Compare\\Dir3\\file123_diffsize1.txt").u8string();
 		std::string lang = std::to_string(GetParam());
-		m_hwndWinMerge = execWinMerge(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2 + " " + dir3).c_str());
+		m_hwndEazyCompare = execEazyCompare(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2 + " " + dir3).c_str());
 	}
 
 	void SetUp2WayCompare()
@@ -66,7 +66,7 @@ public:
 		std::string dir1 = (getModuleFolder() / "..\\..\\Data\\Compare\\Dir1\\file123_diffsize1.txt").u8string();
 		std::string dir2 = (getModuleFolder() / "..\\..\\Data\\Compare\\Dir2\\file123_diffsize1.txt").u8string();
 		std::string lang = std::to_string(GetParam());
-		m_hwndWinMerge = execWinMerge(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2).c_str());
+		m_hwndEazyCompare = execEazyCompare(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2).c_str());
 	}
 
 	void SetUp3WayCompareFiles()
@@ -75,7 +75,7 @@ public:
 		std::string dir2 = (getModuleFolder() / "..\\..\\Data\\Compare1\\Dir2\\").u8string();
 		std::string dir3 = (getModuleFolder() / "..\\..\\Data\\Compare1\\Dir3\\").u8string();
 		std::string lang = std::to_string(GetParam());
-		m_hwndWinMerge = execWinMerge(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2 + " " + dir3).c_str());
+		m_hwndEazyCompare = execEazyCompare(("/noprefs /maximize /cfg Locale/LanguageId=" + lang + " /r " + dir1 + " " + dir2 + " " + dir3).c_str());
 	}
 	// Objects declared here can be used by all tests in the test case for Foo.
 };

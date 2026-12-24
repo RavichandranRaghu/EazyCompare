@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -121,7 +121,7 @@ public:
 		String *pPluginPipelineResolved, String& errorMessage, int stack = 0) const;
 
 	// Events handler
-	// WinMerge uses one of these entry points to call a plugin
+	// Eazy Compare uses one of these entry points to call a plugin
 
 	// bMayOverwrite : tells if we can overwrite the source file
 	// if we don't, don't forget do delete the temp file after use
@@ -131,7 +131,7 @@ public:
 	 *
 	 * @param filepath : [in, out] Most plugins change this filename
 	 *
-	 * @return Tells if WinMerge handles this file
+	 * @return Tells if Eazy Compare handles this file
 	 *
 	 * @note Event FILE_UNPACK
 	 * Apply only the first correct handler
@@ -189,7 +189,7 @@ public:
 	 * @param filepath : [in, out] Most plugins change this filename
 	 * @param handler : unpacking handler, to keep to pack again
 	 *
-	 * @return Tells if WinMerge handles this file
+	 * @return Tells if Eazy Compare handles this file
 	 *
 	 * @note Event FILE_PREDIFF BUFFER_PREDIFF
 	 * Apply only the first correct handler

@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MergeResultView.cpp
  *
  * @brief Implementation of CMergeResultView (kdiff3-style merge result pane)
@@ -218,7 +218,7 @@ void CMergeResultView::OnInitialUpdate()
 
 void CMergeResultView::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 		DarkMode::setDarkScrollBar(GetSafeHwnd());
 	__super::OnSettingChange(uFlags, lpszSection);
 }

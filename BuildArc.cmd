@@ -125,7 +125,7 @@ copy "Build\ShellExtension\WinMergeContextMenuPackage.msix" "%DISTDIR%\%PLATFORM
 
 rem Translations
 echo Copy Translations...
-copy Build\Translations\WinMerge\*.po "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Languages\" > NUL
+copy Build\Translations\EazyCompare\*.po "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Languages\" > NUL
 copy Build\Translations\ShellExtension\*.po "%DISTDIR%\%PLATFORMH%zip-version\WinMerge\Languages\ShellExtension\" > NUL
 
 rem ColorSchemes

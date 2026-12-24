@@ -1,4 +1,4 @@
-## This is a directory/file filter for WinMerge
+## This is a directory/file filter for Eazy Compare
 ## This filter suppresses various binaries found in Visual C++ source trees
 name: Visual C++ loose
 desc: Suppresses various binaries found in Visual C++ source trees

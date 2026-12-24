@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge: An interactive diff/merge utility
 //    Copyright (C) 1997 Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -18,7 +18,7 @@
 #include <optional>
 
 /** 
- * @brief WinMerge's command line handler.
+ * @brief Eazy Compare's command line handler.
  * This class calls command line parser(s) and allows reading parsed values
  * from public member variables.
  */
@@ -95,7 +95,7 @@ public:
 	std::optional<bool> m_bRecurse; /**< Include sub folder in directories compare. */
 	std::optional<CompareMethodType> m_nCompMethod; /**< Compare method */
 	bool m_bNonInteractive; /**< Suppress user's notifications. */
-	std::optional<int> m_nSingleInstance; /**< Allow only one instance of WinMerge executable. */
+	std::optional<int> m_nSingleInstance; /**< Allow only one instance of Eazy Compare executable. */
 	bool m_bShowUsage; /**< Show a brief reminder to command line arguments. */
 	int  m_nCodepage;  /**< Codepage. */
 	bool m_bNoPrefs; /**< Do not load or remember options (preferences) */   
@@ -142,7 +142,7 @@ private:
 	static const tchar_t *EatParam(const tchar_t *, String &, bool *flag = nullptr);
 	const tchar_t *SetOption(const tchar_t *, const String& key, const tchar_t *value = _T("1"));
 	const tchar_t *SetConfig(const tchar_t *);
-	void ParseWinMergeCmdLine(const tchar_t *);
+	void ParseEazyCompareCmdLine(const tchar_t *);
 	void AddPath(const String &path);
 
 	/** Operator= is not implemented. */

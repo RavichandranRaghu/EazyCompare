@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  DirCmpReport.cpp
  *
  * @brief Implementation file for DirCmpReport
@@ -435,7 +435,7 @@ void DirCmpReport::GenerateHTMLHeaderBodyPortion()
 void DirCmpReport::GenerateXmlHeader()
 {
 	WriteString(_T("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
-				_T("<WinMergeDiffReport version=\"2\">\n")
+				_T("<EazyCompareDiffReport version=\"2\">\n")
 				_T("<left>"));
 	WriteStringEntityAware(m_rootPaths.GetLeft());
 	WriteString(_T("</left>\n"));
@@ -561,6 +561,6 @@ void DirCmpReport::GenerateHTMLFooter()
  */
 void DirCmpReport::GenerateXmlFooter()
 {
-	WriteString(_T("</WinMergeDiffReport>\n"));
+	WriteString(_T("</EazyCompareDiffReport>\n"));
 }
 

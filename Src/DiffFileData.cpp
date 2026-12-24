@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file DiffFileData.cpp
  *
  * @brief Code for DiffFileData class
@@ -59,7 +59,7 @@ bool DiffFileData::DoOpenFiles()
 
 	for (int i = 0; i < 2; ++i)
 	{
-		// Fill in 8-bit versions of names for diffutils (WinMerge doesn't use these)
+		// Fill in 8-bit versions of names for diffutils (Eazy Compare doesn't use these)
 		// Actual paths are m_FileLocation[i].filepath
 		// but these are often temporary files
 		// Displayable (original) paths are m_sDisplayFilepath[i]
@@ -69,7 +69,7 @@ bool DiffFileData::DoOpenFiles()
 
 		// Open up file descriptors
 		// Always use O_BINARY mode, to avoid terminating file read on ctrl-Z (DOS EOF)
-		// Also, WinMerge-modified diffutils handles all three major eol styles
+		// Also, Eazy Compare-modified diffutils handles all three major eol styles
 		if (m_inf[i].desc == 0)
 		{
 			cio::tsopen_s(&m_inf[i].desc, m_FileLocation[i].filepath, O_RDONLY | O_BINARY, _SH_DENYNO, _S_IREAD);

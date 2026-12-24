@@ -3130,7 +3130,7 @@ void CDirView::OnTimer(UINT_PTR nIDEvent)
  */
 void CDirView::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 	{
 		HWND hList = GetSafeHwnd();
 		if (hList != nullptr)

@@ -1,4 +1,4 @@
-/* File:	lwdisp.c - light weight dispatch API
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /* File:	lwdisp.c - light weight dispatch API
  * Author:	Jochen Tucht 2003/01/09
  *			Copyright (C) 2003 herbert dahm datensysteme GmbH
  *
@@ -149,7 +149,7 @@ LPDISPATCH CreatDispatchBy32BitProxy(LPCTSTR source, LPCWSTR progid)
 		tmp = FormatMessageFromString(_T("Failed to load 32bit plugin(%1):%2\n")
 			_T("WinMerge32BitPluginProxy.exe may not be registered.\n")
 			_T("Try running the following in an elevated command prompt.\n\n")
-			_T("\"{WinMerge installation path}\\WinMerge32BitPluginProxy.exe\" /RegServer"), source, errorText);
+			_T("\"{EazyCompare installation path}\\WinMerge32BitPluginProxy.exe\" /RegServer"), source, errorText);
 		LocalFree(errorText);
 		errorText = tmp;
 		MessageBox(NULL, errorText, NULL, MB_ICONSTOP|MB_TASKMODAL);
@@ -259,7 +259,7 @@ LPDISPATCH NTAPI CreateDispatchBySource(LPCTSTR source, LPCWSTR progid)
 	
 		if (bGUIDFound)
 		{
-			// we have found the CLSID, so this is really a COM dll for WinMerge
+			// we have found the CLSID, so this is really a COM dll for Eazy Compare
 			// now try to load the dll and to create an instance of the object
 #ifdef _WIN64
 			{

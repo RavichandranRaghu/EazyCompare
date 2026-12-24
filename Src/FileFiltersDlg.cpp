@@ -320,9 +320,9 @@ void FileFiltersDlg::OnFilterfileMaskMenu()
 /**
  * @brief Open selected filter for editing.
  *
- * This opens selected file filter file for user to edit. Other WinMerge UI is
+ * This opens selected file filter file for user to edit. Other Eazy Compare UI is
  * not (anymore) blocked during editing. We let user continue working with
- * WinMerge while editing filter(s). Before opening this dialog and before
+ * Eazy Compare while editing filter(s). Before opening this dialog and before
  * doing directory compare we re-load changed filter files from disk. So we
  * always compare with latest saved filters.
  * @sa CMainFrame::OnToolsFilters()

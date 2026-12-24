@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       ccrystaltextview2.cpp
 //  Version:    1.0.0.0
 //  Created:    29-Dec-1998
@@ -1178,7 +1178,7 @@ PutToClipboard (const tchar_t* pszText, int cchText, bool bColumnSelection)
                   if (bColumnSelection)
                     SetClipboardData (RegisterClipboardFormat (_T("MSDEVColumnSelect")), nullptr);
                   if (dwSize == cbData)
-                    SetClipboardData (RegisterClipboardFormat (_T("WinMergeClipboard")), nullptr);
+                    SetClipboardData (RegisterClipboardFormat (_T("EazyCompareClipboard")), nullptr);
                 }
             }
         }
@@ -1211,7 +1211,7 @@ GetFromClipboard (CString & text, bool & bColumnSelection)
               if (IsClipboardFormatAvailable (RegisterClipboardFormat (_T("MSDEVColumnSelect"))))
                 bColumnSelection = true;
               // If in doubt, assume zero-terminated string
-              if (!IsClipboardFormatAvailable (RegisterClipboardFormat (_T("WinMergeClipboard"))))
+              if (!IsClipboardFormatAvailable (RegisterClipboardFormat (_T("EazyCompareClipboard"))))
                 text.ReleaseBuffer();
             }
         }

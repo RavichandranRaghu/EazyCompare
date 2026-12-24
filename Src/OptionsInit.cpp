@@ -34,7 +34,7 @@ namespace Options
  * @brief Initialise options and set default values.
  *
  * @note Remember default values are what users see first time
- * using WinMerge and many users never change them. So pick
+ * using Eazy Compare and many users never change them. So pick
  * default values carefully!
  */
 void Init(COptionsMgr *pOptions)
@@ -332,7 +332,7 @@ void CopyHKLMValues()
 /**
  * @brief Open HKLM registry key.
  * @param [out] key Pointer to open HKLM key.
- * @param [in] relpath Relative registry path (to WinMerge reg path) to open, or nullptr.
+ * @param [in] relpath Relative registry path (to Eazy Compare reg path) to open, or nullptr.
  * @return true if opening succeeded.
  */
 static bool OpenHKLM(HKEY *key, const tchar_t* relpath)
@@ -353,9 +353,9 @@ static bool OpenHKLM(HKEY *key, const tchar_t* relpath)
 
 /**
  * @brief Open HKCU registry key.
- * Opens the HKCU key for WinMerge. If the key does not exist, creates one.
+ * Opens the HKCU key for Eazy Compare. If the key does not exist, creates one.
  * @param [out] key Pointer to open HKCU key.
- * @param [in] relpath Relative registry path (to WinMerge reg path) to open, or nullptr.
+ * @param [in] relpath Relative registry path (to Eazy Compare reg path) to open, or nullptr.
  * @return true if opening succeeded.
  */
 static bool OpenHKCU(HKEY *key, const tchar_t* relpath)

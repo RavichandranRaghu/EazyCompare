@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  NonInteractiveTest.cpp
  *
  * @brief Tests for unattended runs (/noninteractive).
@@ -19,7 +19,7 @@ namespace
 	protected:
 		void SetUp() override
 		{
-			m_dir = std::filesystem::temp_directory_path() / L"WinMergeNonInteractiveTest";
+			m_dir = std::filesystem::temp_directory_path() / L"EazyCompareNonInteractiveTest";
 			std::filesystem::remove_all(m_dir);
 			std::filesystem::create_directories(m_dir);
 		}
@@ -49,7 +49,7 @@ namespace
 			const std::wstring args = L"/noprefs /noninteractive /minimize /u /am " + options +
 				L" /o \"" + output.wstring() + L"\" \"" + (m_dir / L"left").wstring() + extension + L"\" \"" +
 				(m_dir / L"middle").wstring() + extension + L"\" \"" + (m_dir / L"right").wstring() + extension + L"\"";
-			return execWinMergeAndWait(args, 30000);
+			return execEazyCompareAndWait(args, 30000);
 		}
 
 		std::filesystem::path m_dir;
@@ -67,7 +67,7 @@ namespace
 		{
 			const std::filesystem::path output = m_dir / L"output.txt";
 			std::filesystem::remove(output);
-			ASSERT_TRUE(autoMerge(options, output)) << "WinMerge did not exit";
+			ASSERT_TRUE(autoMerge(options, output)) << "EazyCompare did not exit";
 			EXPECT_EQ("a2\nb\nc\nd\ne2\n", read(output));
 		}
 	}
@@ -81,7 +81,7 @@ namespace
 		{
 			const std::filesystem::path output = m_dir / L"output.txt";
 			std::filesystem::remove(output);
-			ASSERT_TRUE(autoMerge(options, output)) << "WinMerge did not exit";
+			ASSERT_TRUE(autoMerge(options, output)) << "EazyCompare did not exit";
 			// what could be merged is written; the conflict is still in the output
 			const std::string merged = read(output);
 			EXPECT_NE(std::string::npos, merged.find("a2\n"));
@@ -100,7 +100,7 @@ namespace
 		std::filesystem::copy_file(data / L"Dir3" / image, m_dir / L"right.png");
 
 		const std::filesystem::path output = m_dir / L"output.png";
-		ASSERT_TRUE(autoMerge(L"", output, L".png")) << "WinMerge did not exit";
+		ASSERT_TRUE(autoMerge(L"", output, L".png")) << "EazyCompare did not exit";
 		EXPECT_TRUE(std::filesystem::exists(output));
 	}
 

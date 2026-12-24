@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  FullQuickCompare.cpp
  *
  * @brief Implementation file for FullQuickCompare
@@ -203,7 +203,7 @@ void FullQuickCompare::CompareFiles(DIFFITEM& di) const
 			dw.SetSubstitutionList(m_pCtxt->m_pSubstitutionList);
 			dw.SetFilterCommentsSourceDef(Ext);
 			dw.SetCreateDiffList(&diffList);
-			dw.LoadWinMergeDiffsFromDiffUtilsScript3(
+			dw.LoadEazyCompareDiffsFromDiffUtilsScript3(
 				script10, script12, script02,
 				diffdata10.m_inf, diffdata12.m_inf, diffdata02.m_inf);
 			m_ndiffs = diffList.GetSignificantDiffs(); 

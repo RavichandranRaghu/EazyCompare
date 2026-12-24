@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropCompareTable.h
  *
  * @brief Declaration of PropCompareTable propertysheet
@@ -11,7 +11,7 @@
 class COptionsMgr;
 
 /**
- * @brief Property page to set image compare options for WinMerge.
+ * @brief Property page to set image compare options for Eazy Compare.
  */
 class PropCompareTable : public OptionsPanel
 {

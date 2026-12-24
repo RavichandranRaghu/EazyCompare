@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  ConfigTest.cpp
  *
  * @brief Implementation for Config testcase.
@@ -401,8 +401,8 @@ namespace
 		std::string csvfile2 = (getModuleFolder() / "..\\..\\..\\Externals\\crystaledit\\test\\test2.csv").u8string();
 		std::string binfile1 = (getModuleFolder() / "..\\..\\Data\\Unicode\\UTF-8\\DiffItem.h").u8string();
 		std::string binfile2 = (getModuleFolder() / "..\\..\\Data\\Unicode\\UTF-8\\DiffItem.h").u8string();
-		std::string imgfile1 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\WinMerge_logo_24bit.png").u8string();
-		std::string imgfile2 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\WinMerge_logo_shadow_24bit.png").u8string();
+		std::string imgfile1 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\EazyCompare_logo_24bit.png").u8string();
+		std::string imgfile2 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\EazyCompare_logo_shadow_24bit.png").u8string();
 
 		auto savedOptions = SaveOptions();
 
@@ -433,36 +433,36 @@ namespace
 			}
 
 			// Text file compare
-			m_hwndWinMerge = execWinMerge(("/t text " + file1 + " " + file2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t text " + file1 + " " + file2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Table file compare
-			m_hwndWinMerge = execWinMerge(("/t table /table-delimiter , " + csvfile1 + " " + csvfile2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t table /table-delimiter , " + csvfile1 + " " + csvfile2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Binary file compare
-			m_hwndWinMerge = execWinMerge(("/t binary " + binfile1 + " " + binfile2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t binary " + binfile1 + " " + binfile2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Image file compare
-			m_hwndWinMerge = execWinMerge(("/t image " + imgfile1 + " " + imgfile2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t image " + imgfile1 + " " + imgfile2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Folder compare
-			m_hwndWinMerge = execWinMerge(("-r " + dir1 + " " + dir2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("-r " + dir1 + " " + dir2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
 			Sleep(1000);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 		}
 
 		RestoreOptions(savedOptions);
@@ -478,8 +478,8 @@ namespace
 		std::string csvfile2 = (getModuleFolder() / "..\\..\\..\\Externals\\crystaledit\\test\\test2.csv").u8string();
 		std::string binfile1 = (getModuleFolder() / "..\\..\\Data\\Unicode\\UTF-8\\DiffItem.h").u8string();
 		std::string binfile2 = (getModuleFolder() / "..\\..\\Data\\Unicode\\UTF-8\\DiffItem.h").u8string();
-		std::string imgfile1 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\WinMerge_logo_24bit.png").u8string();
-		std::string imgfile2 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\WinMerge_logo_shadow_24bit.png").u8string();
+		std::string imgfile1 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\EazyCompare_logo_24bit.png").u8string();
+		std::string imgfile2 = (getModuleFolder() / "..\\..\\..\\Docs\\Logos\\EazyCompare_logo_shadow_24bit.png").u8string();
 
 		auto savedOptions = SaveOptions();
 
@@ -514,36 +514,36 @@ namespace
 			}
 
 			// Text file compare
-			m_hwndWinMerge = execWinMerge(("/t text " + file1 + " " + file2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t text " + file1 + " " + file2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Table file compare
-			m_hwndWinMerge = execWinMerge(("/t table /table-delimiter , " + csvfile1 + " " + csvfile2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t table /table-delimiter , " + csvfile1 + " " + csvfile2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Binary file compare
-			m_hwndWinMerge = execWinMerge(("/t binary " + binfile1 + " " + binfile2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t binary " + binfile1 + " " + binfile2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Image file compare
-			m_hwndWinMerge = execWinMerge(("/t image " + imgfile1 + " " + imgfile2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("/t image " + imgfile1 + " " + imgfile2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 			// Folder compare
-			m_hwndWinMerge = execWinMerge(("-r " + dir1 + " " + dir2).c_str());
-			ASSERT_TRUE(IsWindow(m_hwndWinMerge));
-			waitForInputIdleByHWND(m_hwndWinMerge);
+			m_hwndEazyCompare = execEazyCompare(("-r " + dir1 + " " + dir2).c_str());
+			ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
+			waitForInputIdleByHWND(m_hwndEazyCompare);
 			Sleep(1000);
-			PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-			waitUntilProcessExit(m_hwndWinMerge);
+			PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+			waitUntilProcessExit(m_hwndEazyCompare);
 		}
 
 		RestoreOptions(savedOptions);

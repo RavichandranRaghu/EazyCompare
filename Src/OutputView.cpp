@@ -1,4 +1,4 @@
-// OutputView.cpp : implementation of the COutputView class
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // OutputView.cpp : implementation of the COutputView class
 //
 
 #include "stdafx.h"
@@ -115,7 +115,7 @@ void COutputView::OnContextMenu(CWnd* pWnd, CPoint point)
 
 void COutputView::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 		DarkMode::setDarkScrollBar(GetSafeHwnd());
 	__super::OnSettingChange(uFlags, lpszSection);
 }

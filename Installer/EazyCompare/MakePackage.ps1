@@ -32,7 +32,7 @@ Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILD
 Copy-Item "$root\Docs\Images\*" "$package\Docs\Images"
 Copy-Item "$root\Docs\Users\Contributors.txt" "$package\Docs\Users"
 # With this file the program keeps its settings in its own folder
-Set-Content "$package\EazyCompare.ini" '[WinMerge]' -Encoding Ascii
+Set-Content "$package\EazyCompare.ini" '[EazyCompare]' -Encoding Ascii
 
 $zip = "$output\EazyCompare-$version-x64-Portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }

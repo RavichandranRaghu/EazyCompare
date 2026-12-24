@@ -1,4 +1,4 @@
-/* Analyze file differences for GNU DIFF.
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /* Analyze file differences for GNU DIFF.
    Copyright (C) 1988, 1989, 1992, 1993 Free Software Foundation, Inc.
 
 This file is part of GNU DIFF.
@@ -744,8 +744,8 @@ add_change (int line0, int line1, int deleted, int inserted, struct change *old)
   newob->inserted = inserted;
   newob->deleted = deleted;
   newob->link = old;
-  newob->match0 = -1; /* WinMerge moved block code */
-  newob->match1 = -1; /* WinMerge moved block code */
+  newob->match0 = -1; /* Eazy Compare moved block code */
+  newob->match1 = -1; /* Eazy Compare moved block code */
   return newob;
 }
 
@@ -832,7 +832,7 @@ briefly_report (int changes, struct file_data const filevec[])
 
 //  Report the differences of two files.  DEPTH is the current directory
 // depth. 
-// WinMerge: add bMoved_blocks_flag for detecting moved blocks and
+// Eazy Compare: add bMoved_blocks_flag for detecting moved blocks and
 // bin_file for getting info which file is binary file (can be NULL)
 // Winmerge: assume S_ISREG() files, not pipes, directories or devices
 struct change * diff_2_files (struct file_data filevec[], int depth, int * bin_status,
@@ -1022,7 +1022,7 @@ struct change * diff_2_files (struct file_data filevec[], int depth, int * bin_s
 			changes = (script != NULL);
 		}
 
-		/* WinMerge moved block support */
+		/* Eazy Compare moved block support */
 		if (bMoved_blocks_flag)
 		{
 			moved_block_analysis(&script, filevec);

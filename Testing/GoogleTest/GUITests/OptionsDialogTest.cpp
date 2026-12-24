@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  OptionsDialogTest.cpp
  *
  * @brief Implementation for OptionsDialog testcase.
@@ -18,14 +18,14 @@ public:
 	OptionsDialogTest()
 	{
 		std::string lang = std::to_string(GetParam());
-		m_hwndWinMerge = execWinMerge(("/noprefs /cfg Locale/LanguageId=" + lang).c_str());
+		m_hwndEazyCompare = execEazyCompare(("/noprefs /cfg Locale/LanguageId=" + lang).c_str());
 	}
 
 	virtual ~OptionsDialogTest()
 	{
 		// You can do clean-up work	that doesn't throw exceptions here.
-		PostMessage(m_hwndWinMerge, WM_CLOSE, 0, 0);
-		waitUntilProcessExit(m_hwndWinMerge);
+		PostMessage(m_hwndEazyCompare, WM_CLOSE, 0, 0);
+		waitUntilProcessExit(m_hwndEazyCompare);
 	}
 
 	static void SetUpTestCase()
@@ -49,7 +49,7 @@ public:
 	{
 		// Code	here will be called	immediately	after each test	(right
 		// before the destructor).
-		ASSERT_TRUE(IsWindow(m_hwndWinMerge));
+		ASSERT_TRUE(IsWindow(m_hwndEazyCompare));
 	}
 
 	void selectCategory(HWND hwndDlg, int index)

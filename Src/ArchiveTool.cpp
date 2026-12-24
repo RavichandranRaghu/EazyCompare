@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /**
  * @file  ArchiveTool.cpp
  *
@@ -413,10 +413,10 @@ bool ArchiveTool::CreateArchive()
 	}
 	if (options.includeProject)
 	{
-		projectFile.Create(_T("WM"), _T(".WinMerge"));
+		projectFile.Create(_T("WM"), _T(".eazy"));
 		if (!CMergeApp::SaveProjectFile(projectFile.GetPath(), project))
 			return false;
-		AddArchiveItem(archiveItems, projectFile.GetPath(), _T("project.WinMerge"));
+		AddArchiveItem(archiveItems, projectFile.GetPath(), _T("project.eazy"));
 	}
 
 	if (archiveItems.empty())

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ProjectFile.cpp
  *
@@ -261,7 +261,14 @@ private:
 };
 
 /** @brief File extension for path files */
-const String ProjectFile::PROJECTFILE_EXT = toTString("WinMerge");
+const String ProjectFile::PROJECTFILE_EXT = toTString("eazy");
+
+/** @brief Is this the extension of a project file, with or without the dot? Files of WinMerge can be opened too. */
+bool ProjectFile::IsProjectExtension(const String& ext)
+{
+	const String name = !ext.empty() && ext[0] == '.' ? ext.substr(1) : ext;
+	return strutils::compare_nocase(name, PROJECTFILE_EXT) == 0 || strutils::compare_nocase(name, _T("WinMerge")) == 0;
+}
 
 /** 
  * @brief Standard constructor.

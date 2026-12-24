@@ -11,10 +11,10 @@ import "ocidl.idl";
 		object,
 		uuid(D47CBC91-BE58-4936-9F6D-FB6E0F850C15),
 		dual,
-		helpstring("IWinMergeShell Interface"),
+		helpstring("IEazyCompareShell Interface"),
 		pointer_default(unique)
 	]
-	interface IWinMergeShell : IDispatch
+	interface IEazyCompareShell : IDispatch
 	{
 	};
 
@@ -32,8 +32,8 @@ library SHELLEXTENSIONLib
 		uuid(8C36846B-208A-406E-8BCE-F2C939884AB9),
 		helpstring("Eazy Compare menu for File Explorer")
 	]
-	coclass WinMergeShell
+	coclass EazyCompareShell
 	{
-		[default] interface IWinMergeShell;
+		[default] interface IEazyCompareShell;
 	};
 };

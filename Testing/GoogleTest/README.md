@@ -1,4 +1,4 @@
-Quick help to get started with Google Test for WinMerge
+Quick help to get started with Google Test for Eazy Compare
 =======================================================
 
 As name suggest, this test set uses Google's unit testing framework. So first
@@ -20,7 +20,7 @@ Build the 'Release' target of 'gtest' project. You don't need to build other
 projects or targets. Indeed, 'rebuild all' for the solution does not work.
 
 Copy the gtest.lib file from `msvc\Release` subfolder to `Testing\GoogleTest`-
-folder in WinMerge source tree.
+folder in the source tree.
 
 Setup Visual Studio for Google Test
 -----------------------------------

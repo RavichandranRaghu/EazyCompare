@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  MovedBlocks.cpp
  *
@@ -91,7 +91,7 @@ static bool isLineInDiffBlock(int nside, int lineno, change *script)
 }
 
 /*
- WinMerge moved block code
+ Eazy Compare moved block code
  This is called by diffutils code, by diff_2_files routine (in ANALYZE.C)
  read_files earlier computed the hash chains ("equivs" file variable) and freed them,
  but the equivs numerics are still available in each line

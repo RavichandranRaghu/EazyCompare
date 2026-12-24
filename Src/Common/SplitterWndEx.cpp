@@ -1,4 +1,4 @@
-//////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ //////////////////////////////////////////////////////////////////////
 /** 
  * @file  SplitterWndEx.cpp
  *
@@ -282,7 +282,7 @@ void CSplitterWndEx::EqualizeCols()
 		sum += v;
 	}
 
-	// Sum is negative if WinMerge started minimized.
+	// Sum is negative if Eazy Compare started minimized.
 	if (sum > 0)
 	{
 		int remain = sum;
@@ -363,7 +363,7 @@ void CSplitterWndEx::RecalcLayout()
 {
 	if (m_nCols == 2 && m_bAutoResizePanes)
 	{
-		// If WinMerge spans multiple monitors, split the panes on the monitor split.
+		// If Eazy Compare spans multiple monitors, split the panes on the monitor split.
 		CRect vSplitterWndRect;
 		GetWindowRect(vSplitterWndRect);
 		HMONITOR hLeftMonitor = MonitorFromPoint(vSplitterWndRect.TopLeft(), MONITOR_DEFAULTTONEAREST);
@@ -461,7 +461,7 @@ void CSplitterWndEx::OnSize(UINT nType, int cx, int cy)
 
 void CSplitterWndEx::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 		DarkMode::setChildCtrlsTheme(GetSafeHwnd());
 	__super::OnSettingChange(uFlags, lpszSection);
 }

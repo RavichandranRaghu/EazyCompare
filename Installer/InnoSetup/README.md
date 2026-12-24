@@ -20,7 +20,7 @@ Installer script is in `Installer/InnoSetup` folder: `WinMerge{arch}.iss` (for I
 First make sure you have all needed files compiled and available: 
 
  * WinMerge executable: `WinMergeU.exe`
- * Executable translations: `/Translations/WinMerge/*.po`
+ * Executable translations: `/Translations/EazyCompare/*.po`
  * Manual: `WinMerge.chm`
  * ShellExtension: `ShellExtensionU.dll` and `ShellExtension{arch}.dll`
  * Documents: `/Docs/Users/*`

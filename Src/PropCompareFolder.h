@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  PropCompareFolder.h
  *
  * @brief Declaration of PropCompareFolder propertysheet
@@ -16,7 +16,7 @@ class COptionsMgr;
 // PropCompareFolder dialog
 
 /**
- * @brief Property page to set folder compare options for WinMerge.
+ * @brief Property page to set folder compare options for Eazy Compare.
  *
  * Compare methods:
  *  - compare by contents

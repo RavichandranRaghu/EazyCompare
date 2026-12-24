@@ -58,7 +58,7 @@ Click a picture for the full size.
 | **Ready-made installer and ZIP** | Will be on the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page. The first release is not published yet. |
 | **Build it yourself** | Follow [How to build](Docs/BUILDING.md). |
 
-Eazy Compare can be installed beside WinMerge. It keeps its own settings: on the first start it copies your WinMerge settings once, without colours and fonts, and never changes them. `.WinMerge` project files still open.
+Eazy Compare can be installed beside WinMerge. It keeps its own settings: on the first start it copies your WinMerge settings once, without colours and fonts, and never changes them. Project files are saved as `.eazy`, and `.WinMerge` project files still open.
 
 ## Documents
 

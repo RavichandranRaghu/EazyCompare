@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ProjectFile.h
  *
@@ -178,6 +178,7 @@ public:
 	const std::list<ProjectFileItem>& Items() const { return m_items; };
 	std::list<ProjectFileItem>& Items() { return m_items; }
 	static const String PROJECTFILE_EXT;
+	static bool IsProjectExtension(const String& ext);
 private:
 	std::list<ProjectFileItem> m_items;
 };

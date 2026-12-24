@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: MIT
 /**
  * @file darkmodelib.h
  * @brief Header file for darkmode.dll
@@ -10,7 +10,7 @@
 constexpr DWORD CC_FLAGS_DARK = CC_RGBINIT | CC_FULLOPEN | CC_ENABLEHOOK;
 
 namespace ATL { class CImage; };
-namespace WinMergeDarkMode { inline void LoadFunc(HMODULE hDll); }
+namespace EazyCompareDarkMode { inline void LoadFunc(HMODULE hDll); }
 
 namespace DarkMode
 {
@@ -113,14 +113,14 @@ namespace DarkMode
 		LOAD_FN(getBackgroundColor);
 		LOAD_FN(getDlgBackgroundBrush);
 		LOAD_FN(HookDlgProc);
-		WinMergeDarkMode::LoadFunc(hDll);
+		EazyCompareDarkMode::LoadFunc(hDll);
 
 #undef LOAD_FN
 		return true;
 	}
 }
 
-namespace WinMergeDarkMode
+namespace EazyCompareDarkMode
 {
 	inline void DummyInvertLightness(ATL::CImage&) {}
 	inline void DummySetAsciiArtSubclass(HWND) {}

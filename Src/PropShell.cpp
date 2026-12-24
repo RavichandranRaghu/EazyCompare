@@ -252,7 +252,7 @@ void PropShell::SaveMergePath()
 		return;
 	}
 
-	// Save path to WinMerge(U).exe
+	// Save path to Eazy Compare(U).exe
 	retVal = reg.WriteString(f_RegValuePath, temp);
 	if (retVal != ERROR_SUCCESS)
 	{

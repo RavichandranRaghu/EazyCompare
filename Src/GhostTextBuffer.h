@@ -1,4 +1,4 @@
-/**
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  GhostTextBuffer.h
  *
  * @brief Declaration of CGhostTextBuffer (subclasses CCrystalTextBuffer to handle ghost lines)
@@ -104,7 +104,7 @@ public:
 	 * (real line numbers) and screen line numbers (apparent line numbers).
 	 *
 	 * This mapping is needed to handle ghost lines (ones with no text or
-	 * EOL chars) which WinMerge uses for left-only or right-only lines.
+	 * EOL chars) which Eazy Compare uses for left-only or right-only lines.
 	*/
 	int ApparentLastRealLine() const;
 	int ComputeRealLine(int nApparentLine) const;

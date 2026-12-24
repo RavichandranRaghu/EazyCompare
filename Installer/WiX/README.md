@@ -16,7 +16,7 @@ The main installer script is in `Installer/WIX` folder: `WinMerge.wxs`. This fil
 First make sure you have all needed files compiled and available:
 
  * WinMerge executables: `WinMergeU.exe`
- * Executable translations: `/Translations/WinMerge/*.po`
+ * Executable translations: `/Translations/EazyCompare/*.po`
  * Manual: `WinMerge.chm`
  * ShellExtension: `ShellExtensionU.dll` and `ShellExtensionX64.dll`
  * Documents: `/Docs/Users/*`

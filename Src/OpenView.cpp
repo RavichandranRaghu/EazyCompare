@@ -521,7 +521,7 @@ LRESULT COpenView::OnThemeChanged()
 
 void COpenView::OnSettingChange(UINT uFlags, LPCTSTR lpszSection)
 {
-	if (WinMergeDarkMode::IsImmersiveColorSet(lpszSection))
+	if (EazyCompareDarkMode::IsImmersiveColorSet(lpszSection))
 	{
 		if (HWND hSelf = GetSafeHwnd())
 		{
@@ -783,7 +783,7 @@ void COpenView::OnCompare(UINT nID)
 	paths::SplitFilename(m_strPath[0], nullptr, nullptr, &ext);
 	if (nFiles == 1)
 	{
-		if (strutils::compare_nocase(ext, ProjectFile::PROJECTFILE_EXT) == 0)
+		if (ProjectFile::IsProjectExtension(ext))
 		{
 			theApp.LoadAndOpenProjectFile(m_strPath[0]);
 		}
@@ -1243,7 +1243,7 @@ String COpenView::AskProjectFileName(bool bOpen)
 	String strProjectPath = GetOptionsMgr()->GetString(OPT_PROJECTS_PATH);
 
 	if (!::SelectFile(GetSafeHwnd(), strProjectFileName, bOpen, strProjectPath.c_str(),
-			_T(""), _("Eazy Compare Project Files (*.WinMerge)|*.WinMerge||"), _T(".WinMerge")))
+			_T(""), _("Eazy Compare Project Files (*.eazy;*.WinMerge)|*.eazy;*.WinMerge||"), _T(".eazy")))
 		return _T("");
 
 	if (strProjectFileName.empty())
@@ -1320,7 +1320,7 @@ static UINT UpdateButtonStatesThread(LPVOID lpParam)
 		bool bProject = false;
 		String ext;
 		paths::SplitFilename(paths[0], nullptr, nullptr, &ext);
-		if (paths[1].empty() && strutils::compare_nocase(ext, ProjectFile::PROJECTFILE_EXT) == 0)
+		if (paths[1].empty() && ProjectFile::IsProjectExtension(ext))
 			bProject = true;
 
 		if (!bProject)
@@ -1897,7 +1897,7 @@ void COpenView::TrimPaths()
  *
  * Update control states when user re-activates dialog. User might have
  * switched for other program to e.g. update files/folders and then
- * swiches back to WinMerge. Its nice to see WinMerge detects updated
+ * swiches back to Eazy Compare. Its nice to see Eazy Compare detects updated
  * files/folders.
  */
 void COpenView::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)

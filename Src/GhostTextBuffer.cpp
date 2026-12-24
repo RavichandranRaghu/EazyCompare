@@ -1,4 +1,4 @@
-////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ ////////////////////////////////////////////////////////////////////////////
 //  File:       GhostTextBuffer.cpp
 //  Version:    1.0.0.0
 //  Created:    31-Jul-2003
@@ -432,7 +432,7 @@ bool CGhostTextBuffer::InsertGhostLine (CCrystalTextView * pSource, int nLine)
 	if (!InternalInsertGhostLine (pSource, nLine))
 		return false;
 
-	// Set WinMerge flags  
+	// Set Eazy Compare flags  
 	SetLineFlag (nLine, LF_GHOST, true, false, false);
 	RecomputeRealityMapping();
 

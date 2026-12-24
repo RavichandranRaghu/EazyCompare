@@ -1,4 +1,4 @@
-## This is a directory/file filter for WinMerge
+## This is a directory/file filter for Eazy Compare
 ## This filter lets through only files XML/HTML developer cares about
 name: XML/HTML Devel
 desc: Lets through only files XML/HTML developer cares about

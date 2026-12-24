@@ -24,7 +24,7 @@ endlocal
 goto :eof
 
 :BuildBin
-msbuild WinMerge.sln /t:Rebuild /p:Configuration=Release /p:Platform="%1" || goto :eof
+msbuild EazyCompare.sln /t:Rebuild /p:Configuration=Release /p:Platform="%1" || goto :eof
 
 if exist "%SIGNBAT_PATH%" (
   call "%SIGNBAT_PATH%" Build\%1\Release\EazyCompare.exe

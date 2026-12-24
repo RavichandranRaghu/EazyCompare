@@ -157,5 +157,5 @@ AboutInfo::AboutInfo()
 	copyright += _(" - All rights reserved.");
 	copyright += _T("\r\nParts of code by Andrei Stcherbatchenko (Crystal Edit).");
 
-	website = WinMergeURL;
+	website = EazyCompareURL;
 }
