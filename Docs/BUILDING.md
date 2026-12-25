@@ -16,11 +16,13 @@ Use a short folder such as `C:\Source`. Some libraries have long file names.
 
 ```bat
 git config --global core.longpaths true
-git clone --recurse-submodules https://github.com/RavichandranRaghu/EazyCompare
+git clone https://github.com/RavichandranRaghu/EazyCompare
 cd EazyCompare
 ```
 
-**Everything with one command:** this gets the helper programs, builds, tests and makes the installer. Without `-Package` you do not need Inno Setup.
+Do not add `--recurse-submodules`. It also gets sample files of other projects, which takes long and can ask for an SSH key.
+
+**Everything with one command:** this gets the libraries and helper programs, builds, tests and makes the installer. Without `-Package` you do not need Inno Setup.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File Tools\Build.ps1 -Test -Package
@@ -29,6 +31,7 @@ powershell -ExecutionPolicy Bypass -File Tools\Build.ps1 -Test -Package
 Use `-Platform arm64` or `-Platform x86` for the other versions. The rest of this page explains the single steps.
 
 ```bat
+git submodule update --init --depth 1
 DownloadDeps.cmd
 ```
 

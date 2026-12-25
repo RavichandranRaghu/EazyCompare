@@ -24,8 +24,9 @@ Push-Location $root
 try {
 	# The build starts scripts of this folder by their name only
 	$env:PATH = "$root;$env:PATH"
-	if (git submodule status --recursive | Where-Object { $_ -match '^-' }) {
-		git submodule update --init --recursive
+	# Only the libraries themselves. What is inside them is not needed, and some of it asks for an SSH key of GitHub.
+	if (git submodule status | Where-Object { $_ -match '^-' }) {
+		git -c core.longpaths=true submodule update --init --depth 1 --jobs 4
 		if ($LASTEXITCODE -ne 0) { throw 'Git could not get the libraries' }
 	}
 	$folder = @{ x64 = 'x64'; arm64 = 'ARM64'; x86 = 'x86' }[$Platform]
