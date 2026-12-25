@@ -112,6 +112,11 @@ th, td { text-align: left; padding: .8rem 1.5rem .8rem 0; border-bottom: 1px sol
 thead th { font-size: .95rem; font-weight: 400; color: var(--soft); }
 tbody th { font-weight: 600; }
 
+.why { padding-block: 1rem 4.5rem; }
+.why > p { margin-top: .9rem; max-width: 44rem; color: var(--soft); }
+.why h3 { margin-top: 2.6rem; }
+.why ul { margin: .7rem 0 0; padding-left: 1.2rem; color: var(--soft); }
+.why li + li { margin-top: .4rem; }
 .questions { padding-block: 4.5rem; }
 details { border-bottom: 1px solid var(--line); max-width: 48rem; }
 h2 + details { margin-top: 1.4rem; }
