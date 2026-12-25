@@ -95,6 +95,8 @@ WinMerge is a mature, reliable program, and Eazy Compare is built on it. Text, f
 
 | If you want to | Eazy Compare adds |
 |---|---|
+| Find your way easily | Buttons with their names under them, a Home page to start from, and small buttons beside the text that jump to the next change |
+| See at a glance what a button does | One clear icon style in the whole program, sharp at every size, with light and dark versions |
 | Review a long list of changes | A difference list with ticks and notes that are still there tomorrow, and a report for others |
 | Bring two folders in line | Folder Sync: see every copy and delete first, then update or mirror |
 | Compare with Git | The last commit, a branch or a tag, without leaving the program |
