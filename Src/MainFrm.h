@@ -453,6 +453,8 @@ protected:
 	afx_msg void OnViewUsedefaultfont();
 	afx_msg void OnHelpContents();
 	afx_msg void OnClose();
+	afx_msg BOOL OnQueryEndSession();
+	afx_msg void OnEndSession(BOOL bEnding);
 	afx_msg void OnToolsGeneratePatch();
 	afx_msg void OnToolsGenerateArchive();
 	afx_msg void OnDropFiles(const std::vector<String>& files);

@@ -55,7 +55,23 @@ Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: explorermenu; Description: "Add Eazy Compare to the right-click menu of files and folders"
 
 [Files]
-Source: "{#PackageDir}\*"; DestDir: "{app}"; Excludes: "EazyCompare.ini"; Flags: recursesubdirs ignoreversion
+Source: "{#PackageDir}\*"; DestDir: "{app}"; Excludes: "EazyCompare.ini,\TreeSitterGrammars,\Languages"; Flags: recursesubdirs ignoreversion
+; Large tables and texts. Windows keeps them compressed on the disk, which saves more than half of their space.
+Source: "{#PackageDir}\TreeSitterGrammars\*"; DestDir: "{app}\TreeSitterGrammars"; Flags: recursesubdirs ignoreversion setntfscompression
+Source: "{#PackageDir}\Languages\*"; DestDir: "{app}\Languages"; Flags: recursesubdirs ignoreversion setntfscompression
+
+; Files that are not part of Eazy Compare any more, see MakePackage.ps1
+[InstallDelete]
+Type: files; Name: "{app}\WinIMerge\WinIMerge.exe"
+Type: files; Name: "{app}\WinIMerge\cidiff.exe"
+Type: files; Name: "{app}\WinWebDiff\WinWebDiff.exe"
+Type: files; Name: "{app}\frhed\frhed.exe"
+Type: files; Name: "{app}\Commands\tidy-html5\tidy.dll"
+Type: files; Name: "{app}\TreeSitterGrammars\tree-sitter-php_only.dll"
+Type: files; Name: "{app}\TreeSitterGrammars\php_only-*.scm"
+Type: files; Name: "{app}\TreeSitterGrammars\tree-sitter-flow.dll"
+Type: files; Name: "{app}\TreeSitterGrammars\flow-*.scm"
+Type: filesandordirs; Name: "{app}\Docs\Images"
 
 [Registry]
 Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: deletekey; Tasks: not explorermenu

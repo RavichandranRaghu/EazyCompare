@@ -73,6 +73,8 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_SHOW_HOME, true);
 	pOptions->InitOption(OPT_REOPEN_TABS, false);
 	pOptions->InitOption(OPT_UPDATE_PENDING, _T(""));
+	pOptions->InitOption(OPT_UPDATE_DAILY, true);
+	pOptions->InitOption(OPT_UPDATE_LAST_CHECK, 0);
 	pOptions->InitOption(OPT_CLASSIC_SHORTCUTS, false);
 	pOptions->InitOption(OPT_SHOW_LINE_DETAILS, true);
 	pOptions->InitOption(OPT_RESIZE_PANES, false);

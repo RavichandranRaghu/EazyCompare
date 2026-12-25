@@ -1,3 +1,4 @@
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */
 /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
@@ -39,6 +40,7 @@ PropGeneral::PropGeneral(COptionsMgr *optionsMgr)
 	, m_bShowSelectFolderOnStartup(false)
 	, m_bCloseWithOK(true)
 	, m_nFileReloadMode(0)
+	, m_bUpdateDaily(true)
 {
 	BindOption(OPT_SCROLL_TO_FIRST, m_bScroll, IDC_SCROLL_CHECK, DDX_Check);
 	BindOption(OPT_SCROLL_TO_FIRST_INLINE_DIFF, m_bScrollToFirstInlineDiff, IDC_SCROLL_TO_FIRST_INLINE_DIFF_CHECK, DDX_Check);
@@ -51,6 +53,7 @@ PropGeneral::PropGeneral(COptionsMgr *optionsMgr)
 	BindOption(OPT_SHOW_SELECT_FILES_AT_STARTUP, m_bShowSelectFolderOnStartup, IDC_STARTUP_FOLDER_SELECT, DDX_Check);
 	BindOption(OPT_CLOSE_WITH_OK, m_bCloseWithOK, IDC_CLOSE_WITH_OK, DDX_Check);
 	BindOption(OPT_AUTO_RELOAD_MODIFIED_FILES, m_nFileReloadMode, IDC_AUTO_RELOAD_MODIFIED_FILES, DDX_CBIndex);
+	BindOption(OPT_UPDATE_DAILY, m_bUpdateDaily, IDC_UPDATE_DAILY, DDX_Check);
 }
 
 PropGeneral::~PropGeneral()

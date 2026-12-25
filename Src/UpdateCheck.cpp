@@ -130,10 +130,13 @@ std::string GetHash(HANDLE hFile)
 
 /** @brief The checked installer stays open for reading, so that no other program can change it before it starts. */
 std::atomic<HANDLE> s_hInstaller = nullptr;
+}
 
-/** @brief Remove what earlier updates left behind. */
-void RemoveOldInstallers(const String& temp)
+void RemoveOldInstallers()
 {
+	tchar_t temp[MAX_PATH + 1]{};
+	if (GetTempPath(MAX_PATH + 1, temp) == 0)
+		return;
 	auto forEach = [](const String& pattern, const std::function<void(const String&)>& action) {
 		WIN32_FIND_DATA data{};
 		const HANDLE h = FindFirstFile(pattern.c_str(), &data);
@@ -150,7 +153,6 @@ void RemoveOldInstallers(const String& temp)
 		forEach(paths::ConcatPath(folder, _T("EazyCompare-*-Setup.exe")), [&](const String& file) { DeleteFile(paths::ConcatPath(folder, file).c_str()); });
 		RemoveDirectory(folder.c_str());
 	});
-}
 }
 
 std::optional<Version> ParseVersion(const std::string& text)
@@ -259,7 +261,7 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 		return _T("");
 	if (const HANDLE hOld = s_hInstaller.exchange(nullptr))
 		CloseHandle(hOld);
-	RemoveOldInstallers(temp);
+	RemoveOldInstallers();
 	// A new folder that nobody else can have prepared. The own temporary folder is not used, because it is emptied when the program ends.
 	GUID guid{};
 	if (FAILED(CoCreateGuid(&guid)))

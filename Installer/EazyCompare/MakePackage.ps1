@@ -27,6 +27,17 @@ Copy-Item $menu "$package\EazyCompareMenu.dll"
 if ($Platform -ne 'x86') { Copy-Item "$release\EazyCompareContextMenu.dll" $package }
 Copy-Item "$root\ColorSchemes" $package -Recurse
 Get-ChildItem $package -Recurse -Include *.pdb, *.map, *.lib, *.exp | Remove-Item
+# Eazy Compare never uses these files of its helper programs: programs that work without it, a second copy of tidy,
+# and syntax files that no file type has. The same list is in [InstallDelete] of EazyCompare.iss.
+foreach ($unused in 'WinIMerge\WinIMerge.exe', 'WinIMerge\cidiff.exe', 'WinWebDiff\WinWebDiff.exe', 'frhed\frhed.exe', 'Commands\tidy-html5\tidy.dll',
+	'TreeSitterGrammars\tree-sitter-php_only.dll', 'TreeSitterGrammars\php_only-*.scm', 'TreeSitterGrammars\tree-sitter-flow.dll', 'TreeSitterGrammars\flow-*.scm') {
+	if (Test-Path "$package\$unused") { Remove-Item "$package\$unused" } else { Write-Warning "Not found: $unused" }
+}
+# Notes for translators are not needed to show the texts. The names of the translators at the start stay.
+foreach ($file in Get-ChildItem "$package\Languages" -Recurse -Filter *.po) {
+	$text = [IO.File]::ReadAllText($file.FullName) -replace '(?m)^#[:.,|][^\n]*\n', ''
+	[IO.File]::WriteAllText($file.FullName, $text, [Text.UTF8Encoding]::new($false))
+}
 Copy-Item ('LICENSE', 'NOTICE', 'ATTRIBUTION', 'README', 'CONTRIBUTING', 'CODE_OF_CONDUCT', 'SECURITY', 'SUPPORT', 'ROADMAP' | ForEach-Object { "$root\$_.md" }) $package
 # GNU patch is distributed under the GPL v3, which must go with it
 Copy-Item "$root\Externals\patch\src\COPYING" "$package\Commands\msys2\COPYING-patch.txt"
@@ -34,9 +45,8 @@ Copy-Item "$root\Externals\patch\src\COPYING" "$package\Commands\msys2\COPYING-p
 $licences = New-Item -ItemType Directory "$package\Licences"
 Copy-Item "$root\Docs\Licences\*.txt" $licences
 foreach ($part in @{ Boost = "boost\LICENSE_1_0.txt"; POCO = "poco\LICENSE"; "Tree-sitter" = "tree-sitter\LICENSE"; WIL = "wil\LICENSE"; LibXDiff = "xdiff\COPYING"; StackWalker = "StackWalker\LICENSE" }.GetEnumerator()) { Copy-Item "$root\Externals\$($part.Value)" "$licences\$($part.Key).txt" }
-New-Item -ItemType Directory "$package\Docs\Images", "$package\Docs\Users" | Out-Null
+New-Item -ItemType Directory "$package\Docs\Users" | Out-Null
 Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILDING.md", "$root\Docs\VERSIONS.md", "$root\Docs\WinMerge-README.md" "$package\Docs"
-Copy-Item "$root\Docs\Images\*" "$package\Docs\Images"
 New-Item -ItemType Directory "$package\Artwork" | Out-Null
 Copy-Item "$root\Artwork\logo.svg" "$package\Artwork"
 Copy-Item "$root\Docs\Users\Contributors.txt" "$package\Docs\Users"
