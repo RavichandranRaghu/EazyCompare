@@ -44,6 +44,9 @@ inline const String OPT_SHOW_HOME {_T("Settings/ShowHomeAtStartup"s)};
 inline const String OPT_REOPEN_TABS {_T("Settings/ReopenTabsAtStartup"s)};
 /** Version whose installer was started. Empty for none. */
 inline const String OPT_UPDATE_PENDING {_T("Settings/UpdatePending"s)};
+/** Look for a newer version once a day, and the time of the last answer in hours since 1970 */
+inline const String OPT_UPDATE_DAILY {_T("Settings/UpdateDaily"s)};
+inline const String OPT_UPDATE_LAST_CHECK {_T("Settings/UpdateLastCheck"s)};
 inline const String OPT_SHOW_DIFF_LIST {_T("Settings/ShowDifferenceList"s)};
 inline const String OPT_TOOLBAR_LABELS {_T("Settings/ToolbarLabels"s)};
 inline const String OPT_TOOLBAR_SIZE {_T("Settings/ToolbarSize"s)};
