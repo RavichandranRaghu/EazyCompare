@@ -1,13 +1,13 @@
 /* Website of Eazy Compare. SPDX-License-Identifier: GPL-2.0-or-later */
 :root {
 	--ground: #fbfdfc; --tint: #f0f7f6; --ink: #17302f; --soft: #4b6462; --line: #d5e3e1;
-	--teal: #0e6f7c; --teal-hover: #0b5660; --on-teal: #fff; --orange: #f08a24; --leaf: #dcefed; --leaf-2: #fdeedb;
+	--teal: #0e6f7c; --teal-hover: #0b5660; --on-teal: #fff; --orange: #f08a24; --leaf: #dcefed; --leaf-2: #fdeedb; --changed: #ffe1df; --changed-text: #b3261e;
 	--shadow: 0 1px 2px rgb(14 60 66 / .10), 0 18px 48px -18px rgb(14 60 66 / .28);
 }
 @media (prefers-color-scheme: dark) {
 	:root {
 		--ground: #14201f; --tint: #1a2928; --ink: #e6f0ee; --soft: #a5bab7; --line: #304442;
-		--teal: #5cc5c6; --teal-hover: #86d8d8; --on-teal: #0b2426; --leaf: #1a302e; --leaf-2: #262b24;
+		--teal: #5cc5c6; --teal-hover: #86d8d8; --on-teal: #0b2426; --leaf: #1a302e; --leaf-2: #262b24; --changed: #4b2529; --changed-text: #ff9c94;
 		--shadow: 0 1px 2px rgb(0 0 0 / .4), 0 18px 48px -18px rgb(0 0 0 / .7);
 	}
 }
@@ -53,6 +53,46 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
 .themes:focus-within:has(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 4px; }
 .hint { margin-top: 1rem; }
 
+/* Live demo */
+.try { padding-block: 1rem 3rem; }
+.try > p { margin-top: .9rem; color: var(--soft); }
+.demo { margin-top: 1.6rem; max-width: 52rem; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--ground); box-shadow: var(--shadow); font: .95rem/1.5 "Cascadia Mono", Consolas, monospace; }
+.demo-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; background: var(--tint); border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--soft); }
+.demo-head span { padding: .6rem 1rem; }
+#demo-rows { padding-block: .5rem; }
+.row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr); align-items: stretch; height: 2.1rem; }
+.cell { padding: .3rem 1rem; white-space: pre; overflow: hidden; transition: background-color .5s; }
+.row.differs .cell { background: var(--changed); }
+.row.differs mark { background: none; color: var(--changed-text); }
+.row.differs .cell.none { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+.row mark { background: none; color: inherit; }
+.copy { display: flex; justify-content: center; align-items: center; gap: .25rem; }
+.copy button { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--orange); cursor: pointer; }
+.copy button:hover { background: var(--leaf-2); }
+.copy svg { width: 20px; height: 20px; transition: transform .2s; }
+.copy .right:hover svg { transform: translateX(3px); }
+.copy .left:hover svg { transform: translateX(-3px); }
+.demo-foot { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; padding: .3rem .5rem .3rem 1rem; border-top: 1px solid var(--line); background: var(--tint); font: .95rem/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+#demo-again { font: inherit; color: var(--teal); background: none; border: 0; border-radius: 6px; padding: .5rem .7rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+/* Motion: only for people who have not asked Windows or their phone for less of it */
+@media (prefers-reduced-motion: no-preference) {
+	.leaves path { transform-origin: 32px 61px; animation: open-left 1.3s cubic-bezier(.2, .8, .2, 1) backwards, sway 9s 1.3s ease-in-out infinite alternate; }
+	.leaves path:last-child { animation-name: open-right, sway-back; }
+	.demo.done { animation: settle .5s ease-out; }
+	.row:not(.touched) .hint-arrow svg { animation: nudge 1.6s ease-in-out 3; }
+	@supports (animation-timeline: view()) {
+		.feature img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+	}
+}
+@keyframes open-left { from { transform: rotate(38deg) scale(.55); } }
+@keyframes open-right { from { transform: rotate(-38deg) scale(.55); } }
+@keyframes sway { to { transform: rotate(-2.5deg); } }
+@keyframes sway-back { to { transform: rotate(2.5deg); } }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+@keyframes rise { from { transform: translateY(48px); } }
+@keyframes settle { 40% { transform: scale(1.012); } }
+
 #features { padding-block: 2rem 5rem; }
 .feature { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem 3.5rem; align-items: center; padding-block: 3rem; }
 .feature + .feature { border-top: 1px solid var(--line); }
@@ -88,6 +128,11 @@ footer a + a { margin-left: 1.2rem; }
 	/* On a phone, show the left part of the picture large enough to read */
 	.themes img { width: 760px; max-width: none; }
 	.themes .over { width: 760px; height: auto; clip-path: inset(0 0 0 calc(var(--at) * var(--part, .5))); }
+	.demo { font-size: .8rem; }
+	.cell { padding: .4rem .6rem; }
+	.row { grid-template-columns: minmax(0, 1fr) 4.2rem minmax(0, 1fr); }
+	.demo-head { gap: 4.2rem; font-size: .75rem; }
+	.demo-head span { padding-inline: .6rem; }
 	.leaves { top: -3rem; right: -45vw; width: 130vw; }
 	th, td { padding-right: 1rem; }
 	footer a + a { margin-left: 0; }
