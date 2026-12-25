@@ -22,10 +22,13 @@ $source = "$work/$name-source"
 $gnu = "$work/$name-gnu-source"
 New-Item -ItemType Directory $source, $gnu | Out-Null
 
-# The files of one repository at its current commit, without its history
+# The files of one repository at its current commit, without its history. Links to other files are left out,
+# because Windows cannot unpack them; the files they point to are there.
 function Copy-Repository([string]$repository, [string]$target) {
 	New-Item -ItemType Directory -Force $target | Out-Null
-	git -C $repository archive --format=tar -o "$work/part.tar" HEAD
+	$links = @(git -C $repository ls-files -s | Where-Object { $_ -match '^120000 ' } | ForEach-Object { ($_ -split "`t", 2)[1] })
+	foreach ($link in $links) { Write-Host "Left out, a link: $target/$link -> $(git -C $repository show "HEAD:$link")" }
+	git -C $repository archive --format=tar -o "$work/part.tar" HEAD '--' '.' @($links | ForEach-Object { ":(exclude,literal)$_" })
 	tar -xf "$work/part.tar" -C $target
 	Remove-Item "$work/part.tar"
 }
