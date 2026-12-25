@@ -1,6 +1,6 @@
 # Notes for developers
 
-Start with [how to contribute](../../CONTRIBUTING.md) and [how to build and test](../BUILDING.md).
+Start with the [development guide](../DEVELOPMENT.md), [how to contribute](../../CONTRIBUTING.md) and [how to build and test](../BUILDING.md).
 
 - [Options](Options.html): how settings are stored, and how to add one
 - [Unit testing](UnitTesting.html)

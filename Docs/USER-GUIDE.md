@@ -78,6 +78,7 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 
 - **Edit > Align With...:** choose it on a line of one side, then on the matching line of the other side.
 - **Edit > Isolate:** compares the selected lines, or the section at the cursor, in a new tab.
+- **Edit > Add to Substitution Filters:** treats a changed word as equal from now on, for example a new product name. Click the changed line first. **Rules > Substitution Filters** shows the list, where you can change or remove it.
 
 ## Search
 

@@ -35,7 +35,7 @@ $licences = New-Item -ItemType Directory "$package\Licences"
 Copy-Item "$root\Docs\Licences\*.txt" $licences
 foreach ($part in @{ Boost = "boost\LICENSE_1_0.txt"; POCO = "poco\LICENSE"; "Tree-sitter" = "tree-sitter\LICENSE"; WIL = "wil\LICENSE"; LibXDiff = "xdiff\COPYING"; StackWalker = "StackWalker\LICENSE" }.GetEnumerator()) { Copy-Item "$root\Externals\$($part.Value)" "$licences\$($part.Key).txt" }
 New-Item -ItemType Directory "$package\Docs\Images", "$package\Docs\Users" | Out-Null
-Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILDING.md", "$root\Docs\VERSIONS.md", "$root\Docs\ORIGINAL-WORK.md", "$root\Docs\WinMerge-README.md" "$package\Docs"
+Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILDING.md", "$root\Docs\DEVELOPMENT.md", "$root\Docs\VERSIONS.md", "$root\Docs\ORIGINAL-WORK.md", "$root\Docs\WinMerge-README.md" "$package\Docs"
 Copy-Item "$root\Docs\Images\*" "$package\Docs\Images"
 New-Item -ItemType Directory "$package\Artwork" | Out-Null
 Copy-Item "$root\Artwork\logo.svg" "$package\Artwork"
