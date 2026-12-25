@@ -8,6 +8,7 @@
  */
 #include "StdAfx.h"
 #include "RulesPage.h"
+#include "I18nGUI.h"
 #include "resource.h"
 
 #ifdef _DEBUG
@@ -28,6 +29,10 @@ CRulesPage::CRulesPage(const DIFFOPTIONS& options, bool bMovedBlocks, bool bAlig
 	, m_bCanBeOwn(bCanBeOwn)
 	, m_nScope(bOwn ? 1 : 0)
 {
+	// The title of the tab
+	m_strCaption = I18n::LoadDialogCaption(m_lpszTemplateName).c_str();
+	m_psp.pszTitle = m_strCaption;
+	m_psp.dwFlags |= PSP_USETITLE;
 }
 
 BOOL CRulesPage::OnInitDialog()

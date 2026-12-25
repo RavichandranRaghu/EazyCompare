@@ -4,6 +4,7 @@
 # Translators:
 # * Afyonlu <afyonlu@users.sourceforge.net>
 #
+# The texts that are new in Eazy Compare were translated with AI on 2026-12-25. Native speakers, please check them.
 msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare Shell Extension\n"
@@ -55,30 +56,30 @@ msgstr "&Karşılaştır"
 #: ShellExtension.rc:116
 #, c-format
 msgid "&Open in Eazy Compare"
-msgstr ""
+msgstr "Eazy Compare ile &aç"
 
 #: ShellExtension.rc:117
 #: ShellExtension.rc:119
 #, c-format
 msgid "Select &Left File to Compare"
-msgstr ""
+msgstr "Karşılaştırılacak so&l dosyayı seç"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Select &Middle for 3-Way Compare"
-msgstr ""
+msgstr "3 panolu karşılaştırma için &ortadakini seç"
 
 #: ShellExtension.rc:120
 #, c-format
 msgid "Select &Left Folder to Compare"
-msgstr ""
+msgstr "Karşılaştırılacak so&l klasörü seç"
 
 #: ShellExtension.rc:121
 #, c-format
 msgid "&Compare with \"%s\""
-msgstr ""
+msgstr "\"%s\" ile &karşılaştır"
 
 #: ShellExtension.rc:122
 #, c-format
 msgid "&Compare with \"%s\" and \"%s\""
-msgstr ""
+msgstr "\"%s\" ve \"%s\" ile &karşılaştır"

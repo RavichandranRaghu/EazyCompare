@@ -117,7 +117,7 @@ Never change the name or meaning of an old setting. People would lose what they 
 
 ### A text that people see
 
-Write it in short, plain English, in `Src/Merge.rc` or as `_("Text")` in the code. A build adds it to `Translations/EazyCompare/English.pot`. Do not join sentences from pieces; use `%1` for the part that changes, because other languages have another word order.
+Write it in short, plain English, in `Src/Merge.rc` or as `_("Text")` in the code. A build adds it to `Translations/EazyCompare/English.pot` and to all PO files when `Merge.rc` has changed. After a change only in the code, run `cscript CreateMasterPotFile.js` and `powershell -ExecutionPolicy Bypass -File UpdatePoFilesFromPotFile.ps1` in that folder. Texts that must stay the same in every language go into `StringBlacklist.txt`. Do not join sentences from pieces; use `%1` for the part that changes, because other languages have another word order.
 
 ### A source file
 

@@ -80,6 +80,14 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 - **Edit > Isolate:** compares the selected lines, or the section at the cursor, in a new tab.
 - **Edit > Add to Substitution Filters:** treats a changed word as equal from now on, for example a new product name. Click the changed line first. **Rules > Substitution Filters** shows the list, where you can change or remove it.
 
+## Cleaning up and quick checks
+
+- **Edit > Convert File** changes tabs to spaces or leading spaces to tabs, and removes spaces at the end of lines. **Increase Indent** and **Decrease Indent** move the selected lines.
+- **Edit > Compare Selection to Clipboard** compares the selected text with the text you copied last. No files are needed.
+- **Search > Next Edit** and **Previous Edit** go through the places you changed.
+- **Session > Compare Parent Folders** opens the folders of the two files as a folder comparison.
+- **Session > Compare Info** counts the differences, changed lines and lines that are only on one side.
+
 ## Search
 
 ![Search](Images/search.png)

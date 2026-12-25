@@ -16,6 +16,8 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - Home page, saved sessions and workspaces
 - Compare Rules window, rules for one comparison, Align With and Isolate
 - Text Formats window
+- Clean-up commands: tabs to spaces, spaces to tabs, trim trailing spaces, more or less indent
+- Compare the selected text with the clipboard, compare the parent folders of two files, go to the next or previous edit, and numbers about a comparison
 - Content views: properties, sorted keys, plain Java, plain log, hidden passwords
 - Difference list with review marks, notes and report; release summary
 - Compare with Git, command search, team settings, recovery of unsaved text
@@ -36,6 +38,7 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - An installer can close the open program, except when there is unsaved text; the next start opens the same comparisons
 - Smaller: parts that nothing uses are left out, and Windows keeps the large tables compressed
 - F1 opens the right part of our own user guide
+- The new texts are translated into all 41 languages, with AI. Texts in the program code can be translated too
 - Differences are updated while you type
 - Parts of WinMerge that are not used any more are removed: code for Windows XP to 8 and 32-bit ARM, old project files, pictures, menus and texts
 - The question to reload a file that another program changed comes once for each change

@@ -7,6 +7,7 @@
 # Translators:
 #  * தமிழ்நேரம் <https://TamilNeram.github.io>
 #
+# The texts that are new in Eazy Compare were translated with AI on 2026-12-25. Native speakers, please check them.
 msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare\n"
@@ -58,30 +59,30 @@ msgstr "ஒப்பிடு"
 #: ShellExtension.rc:116
 #, c-format
 msgid "&Open in Eazy Compare"
-msgstr ""
+msgstr "Eazy Compare இல் &திற"
 
 #: ShellExtension.rc:117
 #: ShellExtension.rc:119
 #, c-format
 msgid "Select &Left File to Compare"
-msgstr ""
+msgstr "ஒப்பிட &இடது கோப்பைத் தேர்ந்தெடு"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Select &Middle for 3-Way Compare"
-msgstr ""
+msgstr "3-வழி ஒப்பீட்டுக்கு &நடுவைத் தேர்ந்தெடு"
 
 #: ShellExtension.rc:120
 #, c-format
 msgid "Select &Left Folder to Compare"
-msgstr ""
+msgstr "ஒப்பிட &இடது கோப்புறையைத் தேர்ந்தெடு"
 
 #: ShellExtension.rc:121
 #, c-format
 msgid "&Compare with \"%s\""
-msgstr ""
+msgstr "\"%s\" உடன் &ஒப்பிடு"
 
 #: ShellExtension.rc:122
 #, c-format
 msgid "&Compare with \"%s\" and \"%s\""
-msgstr ""
+msgstr "\"%s\" மற்றும் \"%s\" உடன் &ஒப்பிடு"

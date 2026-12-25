@@ -3,6 +3,7 @@
 //
 // Copyright (C) 2007-2009 by Tim Gerundt
 // Released under the "GNU General Public License"
+// Modified for Eazy Compare on 2026-12-25: also reads the texts in the program code.
 
 var ForReading = 1;
 
@@ -16,6 +17,7 @@ var ACCELERATORS_BLOCK = 5;
 var PATH_ENGLISH_POT = "English.pot";
 var PATH_MERGE_RC = "../../Src/Merge.rc";
 var PATH_PLUGIN_STRINGS_RC = "../../Plugins/Strings.rc";
+var PATH_SOURCE = "../../Src";
 
 var oFSO = new ActiveXObject("Scripting.FileSystemObject");
 
@@ -35,17 +37,15 @@ Main();
 function Main() {
   var StartTime = new Date().getTime();
   
-  InfoBox("Creating POT file from Merge.rc...", 3);
+  InfoBox("Creating POT file from Merge.rc and the source files...", 3);
   
-  var bNecessary = true;
-  if (oFSO.FileExists(PATH_ENGLISH_POT)) { //If the POT file exists...
-    bNecessary = GetArchiveBit(PATH_MERGE_RC) || GetArchiveBit(PATH_ENGLISH_POT); //RCs or POT file changed?
-  }
+  var bNecessary = true; //A source file may have changed, although Merge.rc did not
   
   if (bNecessary) { //If update necessary...
     var oStrings = MergeDictionaries(
       GetStringsFromRcFile(PATH_MERGE_RC),
       GetStringsFromRcFile(PATH_PLUGIN_STRINGS_RC));
+    oStrings = MergeDictionaries(oStrings, GetStringsFromSourceFolder(oFSO.GetFolder(PATH_SOURCE), {}, GetStringBlacklist("StringBlacklist.txt")));
     CreateMasterPotFile(PATH_ENGLISH_POT, oStrings);
     SetArchiveBit(PATH_MERGE_RC, false);
     SetArchiveBit(PATH_PLUGIN_STRINGS_RC, false);
@@ -236,6 +236,42 @@ function GetStringsFromRcFile(sRcFilePath) {
       fContinuation = (sLine !== "") && ",|".indexOf(sLine.substring(sLine.length - 1)) >= 0;
     }
     oRcFile.Close();
+  }
+  return oStrings;
+}
+
+////
+// Texts that are only in the program code, as _("Text"). The reference has no line number, so that not every change of
+// the code changes all PO files.
+function GetStringsFromSourceFolder(oFolder, oStrings, oBlacklist) {
+  var aNames = [];
+  for (var it = new Enumerator(oFolder.Files); !it.atEnd(); it.moveNext()) {
+    if (/\.(cpp|h)$/i.test(it.item().Name)) { aNames.push(it.item().Name); }
+  }
+  aNames.sort();
+  for (var i = 0; i < aNames.length; i++) {
+    var oFile = oFSO.OpenTextFile(oFSO.BuildPath(oFolder.Path, aNames[i]), ForReading);
+    var sText = oFile.AtEndOfStream ? "" : oFile.ReadAll();
+    oFile.Close();
+    var reCall = /(^|[^A-Za-z0-9_])_\(\s*((?:"(?:[^"\\\r\n]|\\.)*"\s*)+)\)/g;
+    var oMatch;
+    while ((oMatch = reCall.exec(sText)) !== null) {
+      var aParts = oMatch[2].match(/"(?:[^"\\\r\n]|\\.)*"/g);
+      var sString = "";
+      for (var j = 0; j < aParts.length; j++) { sString += aParts[j].substring(1, aParts[j].length - 1); }
+      if (sString === "" || sString in oBlacklist) { continue; }
+      if (!(sString in oStrings)) {
+        oStrings[sString] = { "Comment": "", "References": aNames[i], "Context": "", "Id": sString, "Str": "" };
+      } else if (("\t" + oStrings[sString].References + "\t").indexOf("\t" + aNames[i] + "\t") < 0) {
+        oStrings[sString].References += "\t" + aNames[i];
+      }
+    }
+  }
+  var aFolders = [];
+  for (var it2 = new Enumerator(oFolder.SubFolders); !it2.atEnd(); it2.moveNext()) { aFolders.push(it2.item().Name); }
+  aFolders.sort();
+  for (var k = 0; k < aFolders.length; k++) {
+    GetStringsFromSourceFolder(oFSO.GetFolder(oFSO.BuildPath(oFolder.Path, aFolders[k])), oStrings, oBlacklist);
   }
   return oStrings;
 }

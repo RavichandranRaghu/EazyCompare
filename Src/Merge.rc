@@ -2774,9 +2774,9 @@ BEGIN
     CONTROL         "Put &similar lines next to each other",IDC_RULE_SIMILAR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,276,66,236,10
     CONTROL         "Use the &indentation to find the sections",IDC_RULE_INDENT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,276,80,236,10
     GROUPBOX        "Where to Use These Rules",IDC_STATIC,268,108,256,46
-    COMBOBOX        IDC_RULE_SCOPE,276,122,240,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT           "Text rules and replacements always work for all comparisons.",IDC_STATIC,276,140,240,10
-    PUSHBUTTON      "De&faults",IDC_RULE_DEFAULTS,474,158,50,14
+    COMBOBOX        IDC_RULE_SCOPE,276,119,240,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Text rules and replacements always work for all comparisons.",IDC_STATIC,276,135,240,17
+    PUSHBUTTON      "De&faults",IDC_RULE_DEFAULTS,434,158,90,14
 END
 
 IDD_FILTERS_SUBSTITUTIONFILTERS DIALOGEX 0, 0, 530, 176
