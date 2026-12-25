@@ -13,6 +13,9 @@ $package = "$output\EazyCompare"
 $exe = "$release\EazyCompare.exe"
 if (-not (Test-Path $exe)) { throw "Build the program first: $exe" }
 $version = (Get-Item $exe).VersionInfo.ProductVersion.Trim()
+if ($version -notmatch '^(\d+)\.(\d+)\.(\d+)(?:-beta\.([1-9]\d*))?$') { throw "Not a version number as in Docs\VERSIONS.md: $version" }
+$numbers = '{0}.{1}.{2}.{3}' -f $Matches[1], $Matches[2], $Matches[3], [int]$Matches[4]
+if ("$((Get-Item $exe).VersionInfo.FileVersionRaw)" -ne $numbers) { throw "The numbers in Version.h are different: $version needs $numbers" }
 
 if (Test-Path $package) { Remove-Item $package -Recurse -Force }
 New-Item -ItemType Directory -Force $package | Out-Null

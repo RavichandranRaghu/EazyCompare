@@ -2838,6 +2838,8 @@ BEGIN
     COMBOBOX        IDC_LANGUAGE_LIST,7,211,310,41,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     CONTROL         "Look for a &newer version of Eazy Compare once a day",IDC_UPDATE_DAILY,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,230,310,10
+    CONTROL         "Also offer &beta versions, for testing",IDC_UPDATE_BETA,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,17,242,300,10
     PUSHBUTTON      "Defaults",IDC_COMPARE_DEFAULTS,230,280,88,14
 END
 

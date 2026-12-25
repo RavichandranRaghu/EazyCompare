@@ -41,6 +41,7 @@ PropGeneral::PropGeneral(COptionsMgr *optionsMgr)
 	, m_bCloseWithOK(true)
 	, m_nFileReloadMode(0)
 	, m_bUpdateDaily(true)
+	, m_bUpdateBeta(false)
 {
 	BindOption(OPT_SCROLL_TO_FIRST, m_bScroll, IDC_SCROLL_CHECK, DDX_Check);
 	BindOption(OPT_SCROLL_TO_FIRST_INLINE_DIFF, m_bScrollToFirstInlineDiff, IDC_SCROLL_TO_FIRST_INLINE_DIFF_CHECK, DDX_Check);
@@ -54,6 +55,7 @@ PropGeneral::PropGeneral(COptionsMgr *optionsMgr)
 	BindOption(OPT_CLOSE_WITH_OK, m_bCloseWithOK, IDC_CLOSE_WITH_OK, DDX_Check);
 	BindOption(OPT_AUTO_RELOAD_MODIFIED_FILES, m_nFileReloadMode, IDC_AUTO_RELOAD_MODIFIED_FILES, DDX_CBIndex);
 	BindOption(OPT_UPDATE_DAILY, m_bUpdateDaily, IDC_UPDATE_DAILY, DDX_Check);
+	BindOption(OPT_UPDATE_BETA, m_bUpdateBeta, IDC_UPDATE_BETA, DDX_Check);
 }
 
 PropGeneral::~PropGeneral()
@@ -105,7 +107,11 @@ END_MESSAGE_MAP()
  */
 void PropGeneral::WriteOptions()
 {
+	const bool bBeta = GetOptionsMgr()->GetBool(OPT_UPDATE_BETA);
 	WriteOptionBindings();
+	// The answer of today did not have the betas
+	if (GetOptionsMgr()->GetBool(OPT_UPDATE_BETA) && !bBeta)
+		GetOptionsMgr()->SaveOption(OPT_UPDATE_LAST_CHECK, 0);
 
 	int index = m_ctlLangList.GetCurSel();
 	if (index >= 0)

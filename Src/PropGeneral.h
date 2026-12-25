@@ -39,6 +39,7 @@ public:
 	bool  m_bShowSelectFolderOnStartup;
 	bool  m_bCloseWithOK;
 	bool  m_bUpdateDaily;
+	bool  m_bUpdateBeta;
 	Concurrent::Task<std::vector<std::pair<LANGID, String>>> m_asyncLanguagesLoader;
 	CComboBox	m_ctlLangList;
 	//}}AFX_DATA

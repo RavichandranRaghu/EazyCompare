@@ -157,42 +157,61 @@ void RemoveOldInstallers()
 
 std::optional<Version> ParseVersion(const std::string& text)
 {
-	Version version{};
+	Version version{ 0, 0, 0, NoBeta };
 	size_t pos = 0;
-	for (size_t part = 0; part < version.size(); ++part)
-	{
+	auto readNumber = [&](int& number) {
 		const size_t start = pos;
 		while (pos < text.length() && text[pos] >= '0' && text[pos] <= '9')
 			++pos;
-		if (pos == start || pos - start > 5)
+		number = atoi(text.substr(start, pos - start).c_str());
+		return pos > start && pos - start <= 5;
+	};
+	for (size_t part = 0; part < 3; ++part)
+	{
+		if (part > 0 && (pos >= text.length() || text[pos++] != '.'))
 			return std::nullopt;
-		version[part] = atoi(text.substr(start, pos - start).c_str());
-		if (part + 1 < version.size() && (pos >= text.length() || text[pos++] != '.'))
+		if (!readNumber(version[part]))
 			return std::nullopt;
 	}
-	return pos == text.length() ? std::optional<Version>(version) : std::nullopt;
+	if (pos == text.length())
+		return version;
+	const std::string beta = "-beta.";
+	if (text.compare(pos, beta.length(), beta) != 0)
+		return std::nullopt;
+	pos += beta.length();
+	// Betas start at 1. The text must be the same again when it is written, because it is part of a file name.
+	if (!readNumber(version[3]) || pos != text.length() || ToString(version) != text || version[3] == 0)
+		return std::nullopt;
+	return version;
 }
 
 std::string ToString(const Version& version)
 {
-	return std::to_string(version[0]) + "." + std::to_string(version[1]) + "." + std::to_string(version[2]);
+	return std::to_string(version[0]) + "." + std::to_string(version[1]) + "." + std::to_string(version[2]) +
+		(version[3] == NoBeta ? "" : "-beta." + std::to_string(version[3]));
 }
 
-std::optional<Version> ParseRelease(const std::string& json)
+std::optional<Version> ParseRelease(const std::string& json, bool bBeta /*= false*/)
 {
-	const std::string key = "\"tag_name\"";
-	size_t pos = json.find(key);
-	if (pos == std::string::npos)
-		return std::nullopt;
-	pos += key.length();
-	while (pos < json.length() && (isspace(static_cast<unsigned char>(json[pos])) || json[pos] == ':'))
-		++pos;
-	const std::string start = std::string("\"") + TagPrefix;
-	if (json.compare(pos, start.length(), start) != 0)
-		return std::nullopt;
-	pos += start.length();
-	const size_t end = json.find('"', pos);
-	return end == std::string::npos ? std::nullopt : ParseVersion(json.substr(pos, end - pos));
+	const std::string key = "\"tag_name\"", start = std::string("\"") + TagPrefix;
+	std::optional<Version> newest;
+	for (size_t pos = json.find(key); pos != std::string::npos; pos = json.find(key, pos))
+	{
+		pos += key.length();
+		while (pos < json.length() && (isspace(static_cast<unsigned char>(json[pos])) || json[pos] == ':'))
+			++pos;
+		if (json.compare(pos, start.length(), start) != 0)
+			continue;
+		pos += start.length();
+		const size_t end = json.find('"', pos);
+		if (end == std::string::npos)
+			break;
+		const auto version = ParseVersion(json.substr(pos, end - pos));
+		// A beta is never offered to people who did not ask for it, also if it was published as a normal release by mistake
+		if (version && (bBeta || (*version)[3] == NoBeta) && (!newest || *newest < *version))
+			newest = version;
+	}
+	return newest;
 }
 
 std::string FindHash(const std::string& sums, const std::string& fileName)
@@ -223,10 +242,10 @@ String GetReleaseURL(const Version& version)
 	return ucr::toTString("https://github.com/" + std::string(Repository) + "/releases/tag/" + TagPrefix + ToString(version));
 }
 
-Result FindNewest()
+Result FindNewest(bool bBeta)
 {
 	std::string json;
-	const DWORD status = GetText(L"api.github.com", ucr::toUTF16(ucr::toTString("/repos/" + std::string(Repository) + "/releases/latest")), json);
+	const DWORD status = GetText(L"api.github.com", ucr::toUTF16(ucr::toTString("/repos/" + std::string(Repository) + (bBeta ? "/releases?per_page=30" : "/releases/latest"))), json);
 	Result result;
 	if (status == 404)
 	{
@@ -234,7 +253,7 @@ Result FindNewest()
 	}
 	else if (status == 200)
 	{
-		if (const auto version = ParseRelease(json))
+		if (const auto version = ParseRelease(json, bBeta))
 		{
 			result.status = Status::Found;
 			result.version = *version;

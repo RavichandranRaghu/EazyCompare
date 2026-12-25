@@ -14,18 +14,37 @@ using namespace UpdateCheck;
 
 TEST(UpdateCheckRules, Versions)
 {
-	EXPECT_EQ((Version{ 1, 2, 3 }), ParseVersion("1.2.3").value());
+	EXPECT_EQ((Version{ 1, 2, 3, NoBeta }), ParseVersion("1.2.3").value());
 	EXPECT_LT(ParseVersion("1.9.9").value(), ParseVersion("1.10.0").value());
 	EXPECT_LT(ParseVersion("1.0.0").value(), ParseVersion("1.0.1").value());
-	EXPECT_EQ("10.0.12", ToString({ 10, 0, 12 }));
-	for (const char* text : { "", "1", "1.2", "1.2.", "1.2.3.4", "1.2.3-beta", "v1.2.3", " 1.2.3", "1..3", "-1.2.3", "1.2.3/../x", "123456.0.0" })
+	EXPECT_EQ("10.0.12", ToString({ 10, 0, 12, NoBeta }));
+	for (const char* text : { "", "1", "1.2", "1.2.", "1.2.3.4", "1.2.3-beta", "v1.2.3", " 1.2.3", "1..3", "-1.2.3", "1.2.3/../x", "123456.0.0",
+		"1.2.3-beta.", "1.2.3-beta.0", "1.2.3-beta.01", "1.2.3-beta.1/x", "1.2.3-beta.1.2", "1.2.3-rc.1", "1.2.3beta.1", "1.2.3-Beta.1", "1.2.3-beta.123456" })
 		EXPECT_FALSE(ParseVersion(text).has_value()) << text;
+}
+
+TEST(UpdateCheckRules, Betas)
+{
+	EXPECT_EQ((Version{ 1, 1, 0, 2 }), ParseVersion("1.1.0-beta.2").value());
+	EXPECT_EQ("1.1.0-beta.12", ToString({ 1, 1, 0, 12 }));
+	// The order of the versions: 1.0.9, 1.1.0-beta.1, 1.1.0-beta.2, 1.1.0-beta.10, 1.1.0, 1.1.1-beta.1
+	const char* order[] = { "1.0.9", "1.1.0-beta.1", "1.1.0-beta.2", "1.1.0-beta.10", "1.1.0", "1.1.1-beta.1" };
+	for (size_t i = 1; i < std::size(order); ++i)
+		EXPECT_LT(ParseVersion(order[i - 1]).value(), ParseVersion(order[i]).value()) << order[i];
+	const std::string list = R"([{"tag_name":"eazy-v1.1.0-beta.2","prerelease":true,"body":"\"tag_name\":\"eazy-v9.0.0\""},{"tag_name":"v2.16.60.2"},{"tag_name":"eazy-v1.0.1"},{"tag_name":"eazy-v1.1.0-beta.1"}])";
+	EXPECT_EQ("1.1.0-beta.2", ToString(ParseRelease(list, true).value()));
+	EXPECT_EQ("1.0.1", ToString(ParseRelease(list).value()));
+	// A finished version is newer than its betas
+	EXPECT_EQ("1.1.0", ToString(ParseRelease(R"([{"tag_name":"eazy-v1.1.0-beta.3"},{"tag_name":"eazy-v1.1.0"}])", true).value()));
+	EXPECT_FALSE(ParseRelease(R"({"tag_name":"eazy-v1.1.0-beta.1"})").has_value());
+	EXPECT_FALSE(ParseRelease("[]", true).has_value());
+	EXPECT_NE(std::string::npos, GetInstallerName({ 1, 1, 0, 1 }).find("EazyCompare-1.1.0-beta.1-"));
 }
 
 TEST(UpdateCheckRules, Release)
 {
-	EXPECT_EQ((Version{ 1, 0, 1 }), ParseRelease(R"({"id":5,"tag_name":"eazy-v1.0.1","name":"Eazy Compare 1.0.1"})").value());
-	EXPECT_EQ((Version{ 2, 0, 0 }), ParseRelease("{\n  \"tag_name\" : \"eazy-v2.0.0\"\n}").value());
+	EXPECT_EQ((Version{ 1, 0, 1, NoBeta }), ParseRelease(R"({"id":5,"tag_name":"eazy-v1.0.1","name":"Eazy Compare 1.0.1"})").value());
+	EXPECT_EQ((Version{ 2, 0, 0, NoBeta }), ParseRelease("{\n  \"tag_name\" : \"eazy-v2.0.0\"\n}").value());
 	for (const char* json : { "", "{}", R"({"tag_name":"v2.16.60.2"})", R"({"tag_name":"eazy-v1.0.0/../../x"})", R"({"tag_name":"eazy-v1.0)", R"({"tag_name":null})" })
 		EXPECT_FALSE(ParseRelease(json).has_value()) << json;
 }
@@ -37,10 +56,10 @@ TEST(UpdateCheckRules, Checksums)
 	for (const std::string platform : { "arm64", "x64", "x86" })
 	{
 		const std::string name = "EazyCompare-1.0.1-" + platform + "-Setup.exe";
-		sums += (name == GetInstallerName({ 1, 0, 1 }) ? B : a) + "  " + name + "\r\n";
+		sums += (name == GetInstallerName({ 1, 0, 1, NoBeta }) ? B : a) + "  " + name + "\r\n";
 	}
-	EXPECT_EQ(std::string(64, 'b'), FindHash(sums, GetInstallerName({ 1, 0, 1 })));
-	EXPECT_EQ("", FindHash(sums, GetInstallerName({ 1, 0, 2 })));
+	EXPECT_EQ(std::string(64, 'b'), FindHash(sums, GetInstallerName({ 1, 0, 1, NoBeta })));
+	EXPECT_EQ("", FindHash(sums, GetInstallerName({ 1, 0, 2, NoBeta })));
 	EXPECT_EQ("", FindHash("abc  x.exe\n", "x.exe"));
 	EXPECT_EQ("", FindHash(std::string(64, 'g') + "  x.exe\n", "x.exe"));
 	EXPECT_EQ("", FindHash(a + "  x.exe more\n", "x.exe"));

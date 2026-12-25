@@ -1,4 +1,5 @@
 # Pushing a tag such as eazy-v1.0.0 builds, tests and packages that version, then makes a DRAFT release.
+# A tag such as eazy-v1.1.0-beta.1 makes a beta: GitHub marks it as a pre-release, and only people who ask for betas get it.
 # Nobody else sees the draft until the maintainer publishes it on GitHub.
 name: Release
 
@@ -50,6 +51,12 @@ jobs:
         TAG: ${{ github.ref_name }}
       run: |
         version="${TAG#eazy-v}"
+        if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-beta\.[1-9][0-9]*)?$ ]]; then
+          echo "::error::$TAG is not a version as in Docs/VERSIONS.md"
+          exit 1
+        fi
+        kind_of_release=()
+        if [[ "$version" == *-beta.* ]]; then kind_of_release=(--prerelease); fi
         for platform in x64 arm64 x86; do
           for kind in Setup.exe Portable.zip; do
             if [ ! -f "packages/EazyCompare-$version-$platform-$kind" ]; then
@@ -66,4 +73,4 @@ jobs:
           fi
         done
         (cd packages && sha256sum --text *.exe *.zip > SHA256.txt)
-        gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare $version" --generate-notes
+        gh release create "$TAG" packages/* --draft "${kind_of_release[@]}" --verify-tag --title "Eazy Compare $version" --generate-notes
