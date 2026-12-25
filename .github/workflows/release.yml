@@ -13,9 +13,27 @@ jobs:
   build:
     uses: ./.github/workflows/main.yml
 
+  # The GPL asks for the source code of every program under it that we ship
+  source:
+    name: Collect the source code
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: recursive
+    - name: Make the source packages
+      shell: pwsh
+      run: ./Installer/EazyCompare/MakeSource.ps1 -Output packages
+    - uses: actions/upload-artifact@v7
+      with:
+        name: EazyCompare-source
+        if-no-files-found: error
+        compression-level: 0
+        path: packages/*.zip
+
   draft:
     name: Make the draft release
-    needs: build
+    needs: [ build, source ]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -40,6 +58,12 @@ jobs:
               exit 1
             fi
           done
+        done
+        for kind in Source.zip GNU-Source.zip; do
+          if [ ! -f "packages/EazyCompare-$version-$kind" ]; then
+            echo "::error::EazyCompare-$version-$kind is missing."
+            exit 1
+          fi
         done
         (cd packages && sha256sum --text *.exe *.zip > SHA256.txt)
         gh release create "$TAG" packages/* --draft --verify-tag --title "Eazy Compare $version" --generate-notes

@@ -119,9 +119,9 @@ The script makes a certificate, signs the package, deletes the private key and a
 1. Check that the newest build on `main` passed.
 2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Set it in `Version.h`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
 3. Push a tag with the same number, for example `git tag eazy-v1.0.0` and then `git push origin eazy-v1.0.0`. Tags without `eazy-` belong to WinMerge.
-4. GitHub builds and tests it again and makes a **draft** release with three installers, three ZIPs and one `SHA256.txt`.
+4. GitHub builds and tests it again and makes a **draft** release with three installers, three ZIPs, two source code ZIPs and one `SHA256.txt`. If you change the version of a helper program in `DownloadDeps.cmd`, change it in `Installer/EazyCompare/MakeSource.ps1` too.
 5. Try the installers, edit the notes, then publish the draft on the Releases page.
 
 ## Website
 
-The [website](https://ravichandranraghu.github.io/EazyCompare/) is in `Website`. It uses the pictures in `Docs/Images`. After a change on `main`, `.github/workflows/website.yml` puts it online.
+The [website](https://ravichandranraghu.github.io/EazyCompare/) is in `Website`. It uses the pictures in `Docs/Images`. After a change on `main`, `.github/workflows/website.yml` puts it online, when the repository variable `WEBSITE_ONLINE` is `yes`.

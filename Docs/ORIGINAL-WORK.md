@@ -48,7 +48,7 @@ The whole of Eazy Compare is under the GPL v2, so not every open-source licence 
 | Pictures, themes and sounds | Our own work under GPL-2.0-or-later, or CC0-1.0, MIT, ISC |
 | Separate programs that we ship | An open-source licence that allows it, with its licence text beside the program |
 
-Anything else needs an issue first. A program under the GPL or LGPL that we ship also needs a way for people to get its source code.
+Anything else needs an issue first. A program under the GPL or LGPL that we ship also needs its source code in the release: add it to `Installer/EazyCompare/MakeSource.ps1`.
 
 ## 5. AI tools
 

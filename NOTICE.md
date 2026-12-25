@@ -38,6 +38,17 @@ The licence texts are in the folder of each part, or in the folder `Licences`.
 | [GNU patch](https://www.gnu.org/software/patch/) 2.7.6, from [MSYS2](https://packages.msys2.org/base/patch), with the MSYS2 runtime (`msys-2.0.dll`) and the GCC runtime (`msys-gcc_s-1.dll`) | `Commands\msys2` | GPL-3.0; the MSYS2 runtime is LGPL-3.0-or-later, the GCC runtime GPL-3.0 with its runtime exception |
 | Microsoft OpenMP runtime (`vcomp140.dll`) | `WinIMerge` | Microsoft Visual Studio redistributable file |
 
+## Source code
+
+Each version on the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page has the source code beside the installers:
+
+| File | What is in it |
+|---|---|
+| `EazyCompare-<version>-Source.zip` | Eazy Compare with all its libraries, 7-Zip, Merge7z, Frhed, WinIMerge with FreeImage, WinWebDiff and darkmodelib |
+| `EazyCompare-<version>-GNU-Source.zip` | GNU patch, the MSYS2 runtime and the GCC runtime |
+
+`Installer/EazyCompare/MakeSource.ps1` makes these files from the same versions as the shipped programs.
+
 ## Not shipped
 
 Some menu commands use Apache Tika, CFR, Java, PlantUML, q or yq. These programs are not in the packages. Their licences are in `Plugins/Commands`.
