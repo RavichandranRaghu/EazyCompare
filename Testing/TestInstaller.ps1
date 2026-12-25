@@ -22,7 +22,9 @@ foreach ($mode in @{ Option = '/CURRENTUSER'; Root = 'HKCU:'; Folder = "$env:LOC
 	if (-not (Test-Path "$folder\EazyCompare.exe")) { throw "Not installed in $folder" }
 	# A program file that is not the right one must be replaced
 	Set-Content "$folder\README.md" 'old'
-	Remove-Item "$folder\EazyCompareMenu.dll"
+	Remove-Item "$folder\EazyCompareMenu.dll", "$folder\EazyCompare.exe"
+	# A setting of the user must stay
+	New-Item 'HKCU:\Software\EazyCompare\InstallerTest' -Force | Set-ItemProperty -Name Kept -Value 1
 	# The program starts an update with these options, without saying for whom it was installed
 	Start-AndWait $Setup '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/EAZYRESTART=`"$folder\EazyCompare.exe`""
 	Start-Sleep 10
@@ -30,6 +32,12 @@ foreach ($mode in @{ Option = '/CURRENTUSER'; Root = 'HKCU:'; Folder = "$env:LOC
 	if ($programs.Count -ne 1 -or $programs[0].ExecutablePath -ne "$folder\EazyCompare.exe") { throw "The update did not open the program again: $($programs.ExecutablePath)" }
 	Stop-Process -Id $programs[0].ProcessId -Force
 	if ((Get-Content "$folder\README.md" -Raw).Trim() -eq 'old' -or -not (Test-Path "$folder\EazyCompareMenu.dll")) { throw 'The update did not replace the files' }
+	if ((Get-ItemProperty 'HKCU:\Software\EazyCompare\InstallerTest' -ErrorAction Ignore).Kept -ne 1) { throw 'The settings of the user are gone' }
+	Remove-Item 'HKCU:\Software\EazyCompare\InstallerTest'
+	# A newer version is installed: an older installer without windows must not replace it
+	Set-ItemProperty "$($mode.Root)\$uninstall\$id" DisplayVersion 99.0.0
+	$older = Start-Process $Setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', $mode.Option -PassThru
+	if (-not $older.WaitForExit(60000) -or $older.ExitCode -eq 0) { throw 'An older installer replaced a newer version' }
 	$entries = @('HKCU:', 'HKLM:' | Where-Object { Test-Path "$_\$uninstall\$id" })
 	if ($entries.Count -ne 1 -or $entries[0] -ne $mode.Root) { throw "Wrong entries in the list of programs: $entries" }
 	Start-Sleep 2

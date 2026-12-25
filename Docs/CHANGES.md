@@ -35,6 +35,7 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - Name filter in the folder comparison, scroll bars only where they are needed, and a visible edge around every window
 - Thin, light lines between the areas in both themes
 - **Help > Check for Updates...** downloads a newer version from GitHub, checks it and installs it after a restart, with the progress in a line beside the menu. Once a day the program looks by itself and offers a newer version; an option stops this
+- The installer updates an older version, offers **Repair** when the same version is installed, and asks before it replaces a newer one
 - An installer can close the open program, except when there is unsaved text; the next start opens the same comparisons
 - Smaller: parts that nothing uses are left out, and Windows keeps the large tables compressed
 - F1 opens the right part of our own user guide
