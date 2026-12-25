@@ -111,6 +111,9 @@ public:
 	{
 	}
 
+	/** @brief A plain text would silently become the bool of the other constructor. */
+	explicit PackingInfo(const tchar_t*) = delete;
+
 	explicit PackingInfo(const String& pluginPipeline)
 	: PluginForFile(pluginPipeline), m_bWebBrowser(false)
 	{

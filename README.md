@@ -28,6 +28,12 @@ Eazy Compare is a modified version of [WinMerge](https://winmerge.org/) 2.16.60.
 
 The picture above shows the text compare. Two or three sides. Changed letters are red, and an arrow beside each section copies it to the other side. Click a line to see both versions under each other.
 
+### Merge three sides
+
+Compare your version, the original and the other version. Auto Merge takes over every change that does not conflict.
+
+![Three versions of a file side by side](Docs/Images/three-sides.png)
+
 ### Compare folders
 
 Red dots mark different files and blue dots files that are only on one side. Filter by name, copy, move, delete and make reports.
@@ -87,7 +93,7 @@ Light, dark and colour-safe themes.
 
 | | |
 |---|---|
-| **Ready-made installers and ZIPs** | Will be on the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page. The first release is not published yet. |
+| **Ready-made installers and ZIPs** | On the [Releases](https://github.com/RavichandranRaghu/EazyCompare/releases) page. |
 | **Build it yourself** | Follow [How to build](Docs/BUILDING.md). |
 
 Each version has an installer (`-Setup.exe`) and a portable ZIP (`-Portable.zip`) for three kinds of computer. The kind is in the file name, for example `EazyCompare-1.0.0-x64-Setup.exe`.

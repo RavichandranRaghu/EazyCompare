@@ -447,7 +447,7 @@ BEGIN
         POPUP "Wor&kspaces"
         BEGIN
             MENUITEM "&Save Workspace...", ID_EAZY_SAVE_WORKSPACE
-            MENUITEM "&Open Workspace...", ID_EAZY_HOME
+            MENUITEM "&Open Workspace...", ID_EAZY_OPEN_WORKSPACE
             MENUITEM SEPARATOR
             MENUITEM "&Reopen Tabs at Startup", ID_EAZY_REOPEN_TABS
             MENUITEM "Show &Home at Startup", ID_EAZY_HOME_AT_START
@@ -599,7 +599,7 @@ BEGIN
         POPUP "Wor&kspaces"
         BEGIN
             MENUITEM "&Save Workspace...", ID_EAZY_SAVE_WORKSPACE
-            MENUITEM "&Open Workspace...", ID_EAZY_HOME
+            MENUITEM "&Open Workspace...", ID_EAZY_OPEN_WORKSPACE
             MENUITEM SEPARATOR
             MENUITEM "&Reopen Tabs at Startup", ID_EAZY_REOPEN_TABS
             MENUITEM "Show &Home at Startup", ID_EAZY_HOME_AT_START
@@ -826,7 +826,7 @@ BEGIN
         POPUP "Wor&kspaces"
         BEGIN
             MENUITEM "&Save Workspace...", ID_EAZY_SAVE_WORKSPACE
-            MENUITEM "&Open Workspace...", ID_EAZY_HOME
+            MENUITEM "&Open Workspace...", ID_EAZY_OPEN_WORKSPACE
             MENUITEM SEPARATOR
             MENUITEM "&Reopen Tabs at Startup", ID_EAZY_REOPEN_TABS
             MENUITEM "Show &Home at Startup", ID_EAZY_HOME_AT_START
@@ -1034,8 +1034,8 @@ BEGIN
         MENUITEM "&Replace", ID_EAZY_REPLACE
         POPUP "Find in a &Window"
         BEGIN
-            MENUITEM "F&ind...\tCtrl+F", ID_EDIT_FIND
-            MENUITEM "Repla&ce...\tCtrl+H", ID_EDIT_REPLACE
+            MENUITEM "F&ind...", ID_EDIT_FIND
+            MENUITEM "Repla&ce...", ID_EDIT_REPLACE
         END
         MENUITEM "&Marker...\tCtrl+Shift+M", ID_EDIT_MARK
         MENUITEM SEPARATOR
@@ -3498,35 +3498,34 @@ BEGIN
     LTEXT           "Files:",IDC_STATIC,131,7,39,10
     GROUPBOX        "Different",IDC_STATIC,7,15,186,40
     ICON            "",IDC_STAT_INOTEQUALFOLDER,72,26,16,16
-    RTEXT           "Static",IDC_STAT_DIFFFOLDER,86,25,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_DIFFFOLDER,86,25,38,10
     ICON            "",IDC_STAT_INOTEQUAL,131,26,16,16
-    RTEXT           "Static",IDC_STAT_DIFFFILE,146,25,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_DIFFFILE,146,25,38,10
     RTEXT           "Binary:",IDC_STATIC,10,40,56,10
     ICON            "",IDC_STAT_IDIFFBINFILE,131,39,16,16
-    RTEXT           "Static",IDC_STAT_DIFFBINARY,146,38,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_DIFFBINARY,146,38,38,10
     GROUPBOX        "Unique",IDC_STATIC,7,55,186,40
     RTEXT           "Left:",IDC_STATIC,11,66,56,10
     ICON            "",IDC_STAT_ILUNIQFOLDER,72,66,16,16
-    RTEXT           "Static",IDC_STAT_LUNIQFOLDER,86,65,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_LUNIQFOLDER,86,65,38,10
     ICON            "",IDC_STAT_ILUNIQFILE,131,66,16,16
-    RTEXT           "Static",IDC_STAT_LUNIQFILE,146,65,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_LUNIQFILE,146,65,38,10
     RTEXT           "Right:",IDC_STATIC,11,79,56,10
     ICON            "",IDC_STAT_IRUNIQFOLDER,72,79,16,16
-    RTEXT           "Static",IDC_STAT_RUNIQFOLDER,86,78,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_RUNIQFOLDER,86,78,38,10
     ICON            "",IDC_STAT_IRUNIQFILE,131,79,16,16
-    RTEXT           "Static",IDC_STAT_RUNIQFILE,146,78,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_RUNIQFILE,146,78,38,10
     GROUPBOX        "Identical",IDC_STATIC,7,95,186,40
     ICON            "",IDC_STAT_IIDENTICFOLDER,72,106,16,16
-    RTEXT           "Static",IDC_STAT_IDENTICFOLDER,86,105,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_IDENTICFOLDER,86,105,38,10
     ICON            "",IDC_STAT_IEQUALFILE,131,106,16,16
-    RTEXT           "Static",IDC_STAT_IDENTICFILE,146,105,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_IDENTICFILE,146,105,38,10
     RTEXT           "Binary:",IDC_STATIC,10,119,56,10
     ICON            "",IDC_STAT_IEQUALBINFILE,131,119,16,16
-    RTEXT           "Static",IDC_STAT_IDENTICBINARY,146,118,38,10,SS_SUNKEN
-    CONTROL         "",IDC_STATIC,"Static",SS_ETCHEDHORZ,7,140,186,1
+    RTEXT           "Static",IDC_STAT_IDENTICBINARY,146,118,38,10
     RTEXT           "Total:",IDC_STATIC,13,148,56,10
-    RTEXT           "Static",IDC_STAT_TOTALFOLDER,86,147,38,10,SS_SUNKEN
-    RTEXT           "Static",IDC_STAT_TOTALFILE,146,147,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_TOTALFOLDER,86,147,38,10
+    RTEXT           "Static",IDC_STAT_TOTALFILE,146,147,38,10
     DEFPUSHBUTTON   "Close",IDOK,200,146,50,14
 END
 
@@ -3539,55 +3538,54 @@ BEGIN
     LTEXT           "Files:",IDC_STATIC,131,7,39,10
     GROUPBOX        "Different",IDC_STATIC,7,15,186,40
     ICON            "",IDC_STAT_INOTEQUALFOLDER,72,26,16,16
-    RTEXT           "Static",IDC_STAT_DIFFFOLDER,86,25,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_DIFFFOLDER,86,25,38,10
     ICON            "",IDC_STAT_INOTEQUAL,131,26,16,16
-    RTEXT           "Static",IDC_STAT_DIFFFILE,146,25,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_DIFFFILE,146,25,38,10
     RTEXT           "Binary:",IDC_STATIC,10,40,56,10
     ICON            "",IDC_STAT_IDIFFBINFILE,131,39,16,16
-    RTEXT           "Static",IDC_STAT_DIFFBINARY,146,38,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_DIFFBINARY,146,38,38,10
     GROUPBOX        "Unique",IDC_STATIC,7,55,186,90
     RTEXT           "Left:",IDC_STATIC,11,66,56,10
     ICON            "",IDC_STAT_ILUNIQFOLDER,72,66,16,16
-    RTEXT           "Static",IDC_STAT_LUNIQFOLDER,86,65,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_LUNIQFOLDER,86,65,38,10
     ICON            "",IDC_STAT_ILUNIQFILE,131,66,16,16
-    RTEXT           "Static",IDC_STAT_LUNIQFILE,146,65,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_LUNIQFILE,146,65,38,10
     RTEXT           "Middle:",IDC_STATIC,11,79,56,10
     ICON            "",IDC_STAT_IMUNIQFOLDER,72,79,16,16
-    RTEXT           "Static",IDC_STAT_MUNIQFOLDER,86,78,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_MUNIQFOLDER,86,78,38,10
     ICON            "",IDC_STAT_IMUNIQFILE,131,79,16,16
-    RTEXT           "Static",IDC_STAT_MUNIQFILE,146,78,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_MUNIQFILE,146,78,38,10
     RTEXT           "Right:",IDC_STATIC,11,92,56,10
     ICON            "",IDC_STAT_IRUNIQFOLDER,72,92,16,16
-    RTEXT           "Static",IDC_STAT_RUNIQFOLDER,86,91,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_RUNIQFOLDER,86,91,38,10
     ICON            "",IDC_STAT_IRUNIQFILE,131,93,16,16
-    RTEXT           "Static",IDC_STAT_RUNIQFILE,146,92,38,10,SS_SUNKEN
-    RTEXT           "Missing Left:",IDC_STATIC,11,105,56,10
+    RTEXT           "Static",IDC_STAT_RUNIQFILE,146,92,38,10
+    RTEXT           "Missing Left:",IDC_STATIC,7,105,62,10
     ICON            "",IDC_STAT_ILMISSINGFOLDER,72,105,16,16
-    RTEXT           "Static",IDC_STAT_LMISSINGFOLDER,86,104,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_LMISSINGFOLDER,86,104,38,10
     ICON            "",IDC_STAT_ILMISSINGFILE,131,105,16,16
-    RTEXT           "Static",IDC_STAT_LMISSINGFILE,146,104,38,10,SS_SUNKEN
-    RTEXT           "Missing Middle:",IDC_STATIC,11,118,56,10
+    RTEXT           "Static",IDC_STAT_LMISSINGFILE,146,104,38,10
+    RTEXT           "Missing Middle:",IDC_STATIC,7,118,62,10
     ICON            "",IDC_STAT_IMMISSINGFOLDER,72,118,16,16
-    RTEXT           "Static",IDC_STAT_MMISSINGFOLDER,86,117,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_MMISSINGFOLDER,86,117,38,10
     ICON            "",IDC_STAT_IMMISSINGFILE,131,118,16,16
-    RTEXT           "Static",IDC_STAT_MMISSINGFILE,146,117,38,10,SS_SUNKEN
-    RTEXT           "Missing Right:",IDC_STATIC,11,131,56,10
+    RTEXT           "Static",IDC_STAT_MMISSINGFILE,146,117,38,10
+    RTEXT           "Missing Right:",IDC_STATIC,7,131,62,10
     ICON            "",IDC_STAT_IRMISSINGFOLDER,72,131,16,16
-    RTEXT           "Static",IDC_STAT_RMISSINGFOLDER,86,130,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_RMISSINGFOLDER,86,130,38,10
     ICON            "",IDC_STAT_IRMISSINGFILE,131,131,16,16
-    RTEXT           "Static",IDC_STAT_RMISSINGFILE,146,130,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_RMISSINGFILE,146,130,38,10
     GROUPBOX        "Identical",IDC_STATIC,7,147,186,37
     ICON            "",IDC_STAT_IIDENTICFOLDER,72,157,16,16
-    RTEXT           "Static",IDC_STAT_IDENTICFOLDER,86,156,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_IDENTICFOLDER,86,156,38,10
     ICON            "",IDC_STAT_IEQUALFILE,131,157,16,16
-    RTEXT           "Static",IDC_STAT_IDENTICFILE,146,156,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_IDENTICFILE,146,156,38,10
     RTEXT           "Binary:",IDC_STATIC,10,170,56,10
     ICON            "",IDC_STAT_IEQUALBINFILE,131,170,16,16
-    RTEXT           "Static",IDC_STAT_IDENTICBINARY,146,169,38,10,SS_SUNKEN
-    CONTROL         "",IDC_STATIC,"Static",SS_ETCHEDHORZ,7,189,186,1
+    RTEXT           "Static",IDC_STAT_IDENTICBINARY,146,169,38,10
     RTEXT           "Total:",IDC_STATIC,13,195,56,10
-    RTEXT           "Static",IDC_STAT_TOTALFOLDER,86,194,38,10,SS_SUNKEN
-    RTEXT           "Static",IDC_STAT_TOTALFILE,146,194,38,10,SS_SUNKEN
+    RTEXT           "Static",IDC_STAT_TOTALFOLDER,86,194,38,10
+    RTEXT           "Static",IDC_STAT_TOTALFILE,146,194,38,10
     DEFPUSHBUTTON   "Close",IDOK,200,193,50,14
 END
 

@@ -162,7 +162,11 @@ static COptionsMgr *CreateOptionManager(const MergeCmdLineInfo& cmdInfo)
 	{
 		iniFilePath = paths::ConcatPath(env::GetProgPath(), name);
 		if (paths::DoesPathExist(iniFilePath) == paths::IS_EXISTING_FILE)
+		{
+			// It has its own list of recent comparisons too
+			JumpList::SetCurrentProcessExplicitAppUserModelID(strutils::format(L"EazyCompare.EazyCompare.%zx", std::hash<String>{}(strutils::makelower(iniFilePath))));
 			return new CIniOptionsMgr(iniFilePath);
+		}
 	}
 #ifndef TEST_EAZYCOMPARE
 	if (!cmdInfo.m_bNoPrefs)
@@ -695,7 +699,15 @@ int CMergeApp::ExitInstance()
 	{
 		// It installs without questions. In the end it opens the program again, also when it did not work.
 		const String params = _T("/SILENT /SUPPRESSMSGBOXES /NORESTART /EAZYRESTART=\"") + paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe")) + _T("\"");
-		ShellExecute(nullptr, _T("open"), m_sInstaller.c_str(), params.c_str(), nullptr, SW_SHOWNORMAL);
+		// If all users have the program, Windows asks for an administrator. Ask here, so that No opens the program again.
+		const String program = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
+		const HANDLE hTest = CreateFile(paths::ConcatPath(env::GetProgPath(), _T("update.tmp")).c_str(), GENERIC_WRITE | DELETE, 0, nullptr, CREATE_NEW, FILE_FLAG_DELETE_ON_CLOSE, nullptr);
+		const bool bOwnFolder = hTest != INVALID_HANDLE_VALUE;
+		if (bOwnFolder)
+			CloseHandle(hTest);
+		const HINSTANCE hStarted = ShellExecute(nullptr, bOwnFolder ? _T("open") : _T("runas"), m_sInstaller.c_str(), params.c_str(), nullptr, SW_SHOWNORMAL);
+		if (reinterpret_cast<INT_PTR>(hStarted) <= 32)
+			ShellExecute(nullptr, _T("open"), program.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 	}
 	const int exitstatus = m_bEnableExitCode ? ConvertLastCompareResultToExitCode(m_nLastCompareResult) : 0;
 	if (!WaitZombieThreads())
@@ -1503,6 +1515,14 @@ bool CMergeApp::LoadProjectFile(const String& sProject, ProjectFile &project)
 		AfxMessageBox(msg.c_str(), MB_ICONSTOP);
 		return false;
 	}
+	catch (const std::exception& e)
+	{
+		String sErr = _("Unknown error opening project file.");
+		sErr += ucr::toTString(std::string(e.what()));
+		String msg = strutils::format_string2(_("Cannot open file\n%1\n\n%2"), sProject, sErr);
+		AfxMessageBox(msg.c_str(), MB_ICONSTOP);
+		return false;
+	}
 
 	return true;
 }
@@ -1517,6 +1537,14 @@ bool CMergeApp::SaveProjectFile(const String& sProject, const ProjectFile &proje
 	{
 		String sErr = _("Unknown error saving project file.");
 		sErr += ucr::toTString(e.displayText());
+		String msg = strutils::format_string2(_("Cannot open file\n%1\n\n%2"), sProject, sErr);
+		AfxMessageBox(msg.c_str(), MB_ICONSTOP);
+		return false;
+	}
+	catch (const std::exception& e)
+	{
+		String sErr = _("Unknown error saving project file.");
+		sErr += ucr::toTString(std::string(e.what()));
 		String msg = strutils::format_string2(_("Cannot open file\n%1\n\n%2"), sProject, sErr);
 		AfxMessageBox(msg.c_str(), MB_ICONSTOP);
 		return false;

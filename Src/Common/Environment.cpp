@@ -139,10 +139,14 @@ String GetMyDocuments()
 /**
  * @brief Return User's Application Data Folder.
  * This function returns full path to User's Application Data -folder.
+ * The portable version, which has its settings beside the program, uses the folder Data there.
  * @return Full path to Application Data -folder.
  */
 String GetAppDataPath()
 {
+	static const bool bPortable = GetFileAttributes((paths::ConcatPath(GetProgPath(), _T("EazyCompare.ini"))).c_str()) != INVALID_FILE_ATTRIBUTES;
+	if (bPortable)
+		return paths::ConcatPath(GetProgPath(), _T("Data"));
 	tchar_t path[MAX_PATH];
 	path[0] = _T('\0');
 	SHGetFolderPath(nullptr, CSIDL_APPDATA, nullptr, 0, path);

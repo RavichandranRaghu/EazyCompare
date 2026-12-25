@@ -3296,6 +3296,8 @@ BOOL CMergeEditView::PreTranslateMessage(MSG* pMsg)
 		// Close window if user has allowed it from options
 		if (pMsg->wParam == VK_ESCAPE)
 		{
+			if (GetDocument()->CancelAlign())
+				return true;
 			int nCloseWithEsc = GetOptionsMgr()->GetInt(OPT_CLOSE_WITH_ESC);
 			if (nCloseWithEsc != 0)
 				GetParentFrame()->PostMessage(WM_CLOSE, 0, 0);

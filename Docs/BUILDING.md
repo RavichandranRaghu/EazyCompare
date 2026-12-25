@@ -41,8 +41,6 @@ Use the same two commands with these changes:
 | ARM64 | `/p:Platform=ARM64` | `/p:Platform=ARM64` | `Build\ARM64\Release` | `ShellExtensionARM64.dll` |
 | x86 (32-bit) | `/p:Platform=x86` | `/p:Platform=Win32` | `Build\x86\Release` | `ShellExtensionU.dll` |
 
-For x86, also add `/p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0` to both commands. Without them the project files choose older tools for Windows XP. GitHub adds them for all three versions.
-
 If a color theme was changed, copy the `ColorSchemes` folder to the build folder again.
 
 ## 4. Run the tests

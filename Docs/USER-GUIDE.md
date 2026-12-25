@@ -109,7 +109,7 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 | Tidy XML, JSON, YAML, HTML | Files written on one long line |
 | Java Class, Documents | `.class` files, PDF and Office files |
 
-**Java Class** and **Documents** need Java and download a free converter from its own website the first time.
+**Java Class** and **Documents** need Java and download a free converter from its own website the first time. **Tidy YAML** asks before it downloads the free program yq.
 
 **Hidden Passwords and Tokens** finds common names such as `password` and `token`. A changed password is not shown as a difference. Always look through the result before you share it.
 
@@ -122,14 +122,16 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 ![Folder compare](Images/folder-compare.png)
 
 - **Diffs**, **Same**, **Left Only** and **Right Only** choose which files are listed.
-- **File > Release Summary...** makes a web page with the added, removed and changed files of two versions.
-- **File > Compare Report...** makes a full report. To get a PDF, open it in a browser and print to PDF.
+- **Session > Release Summary...** makes a web page with the added, removed and changed files of two versions.
+- **Session > Compare Report...** makes a full report. To get a PDF, open it in a browser and print to PDF.
 
 ## Filter a folder comparison
 
 Type names in the box above the list, for example `*.java;*.xml`, and choose **Apply**. Only those files are shown. Close the box if you do not need it; **Ctrl+Shift+L** brings it back.
 
 ## Folder Sync
+
+![Folder Sync](Images/folder-sync.png)
 
 Folder Sync makes two folders alike. Choose **Folder Sync** on the Home page, or **Session > Synchronize Folders...** in a folder comparison.
 
@@ -198,11 +200,28 @@ EazyCompare.exe /r C:\old C:\new
 
 `/r` compares subfolders too. Eazy Compare knows the same options as WinMerge.
 
+## More tools
+
+- **Session > Swap Sides** puts the left side on the right.
+- **File > Open Conflict File...** opens a file with conflict marks from Git and shows both sides.
+- **Tools > Generate Patch...** writes the differences of the open files as a patch.
+- **File > Compare Registry...** compares two keys of the Windows registry.
+- **File > Print...** prints the open files.
+- **Session > Project Files** saves the open files or folders with their settings as a `.eazy` file that you can give to others.
+
+## Where the settings are
+
+The installed version keeps its settings in the Windows registry under `HKEY_CURRENT_USER\Software\EazyCompare`, and sessions and formats in `%APPDATA%\EazyCompare`. The portable version keeps everything in its own folder: the settings in `EazyCompare.ini`, the rest in `Data`.
+
+To remove an installed version, use **Settings > Apps** in Windows. Your settings and sessions stay, in case you install it again. Delete the two places above if you do not need them.
+
 ## More details
 
 Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) describes filters, plugins and command-line options in full. Names and menus can differ.
 
 ## Updates
+
+![Progress of an update](Images/update.png)
 
 **Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. A line at the right of the menu shows what happens:
 
@@ -229,8 +248,8 @@ Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) d
 | Ctrl+Shift+R | Copy the line to the other side |
 | Ctrl+D | Select the section |
 | F7 | Align with |
-| F5 | Reload files |
-| Ctrl+F5 | Compare again |
+| F5 | Reload files, or refresh a folder comparison |
+| Ctrl+F5 | Compare again, or refresh the selected items of a folder comparison |
 | Ctrl+I | Compare info |
 | Ctrl+Shift+P | Find a command |
 

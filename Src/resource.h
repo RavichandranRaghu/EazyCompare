@@ -1589,6 +1589,7 @@
 #define ID_EAZY_FIND                    38978
 #define ID_EAZY_REPLACE                 38979
 #define ID_EAZY_HOME                    38981
+#define ID_EAZY_OPEN_WORKSPACE          39177
 #define ID_EAZY_SAVE_SESSION            38982
 #define ID_EAZY_SAVE_WORKSPACE          38983
 #define ID_EAZY_REOPEN_TABS             38984

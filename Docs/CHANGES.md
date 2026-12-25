@@ -2,7 +2,7 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
-## 1.0.0 (not published yet)
+## 1.0.0
 
 The first version. This is what is different from WinMerge 2.16.60.2. All changes were made from 2026-12-23, and the commit history shows every changed file.
 

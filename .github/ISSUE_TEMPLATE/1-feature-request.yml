@@ -22,7 +22,7 @@ body:
     id: examples
     attributes:
       label: Examples or references (optional)
-      description: Screenshots, mockups, or examples from other tools, if any.
+      description: Your own sketches or examples, if any.
     validations:
       required: false
 

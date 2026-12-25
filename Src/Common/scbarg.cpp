@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////
 //
 // CSizingControlBarG           Version 2.44
 // 
@@ -218,7 +218,7 @@ void CSCBButton::Paint(CDC* pDC)
                 ::GetSysColor(COLOR_BTNSHADOW));
 
     COLORREF clrOldTextColor = pDC->GetTextColor();
-    pDC->SetTextColor(::GetSysColor(COLOR_BTNTEXT));
+    pDC->SetTextColor(::GetSysColor(COLOR_GRAYTEXT));
     int nPrevBkMode = pDC->SetBkMode(TRANSPARENT);
     CFont font;
     font.CreatePointFont(60/*6 points*/, _T("Marlett"));
