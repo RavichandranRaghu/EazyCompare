@@ -7,6 +7,7 @@
 # Translators:
 # * Patriccollu di Santa Maria è Sichè, 2021-2022
 #
+# The texts that are new in Eazy Compare were translated with AI on 2026-12-25. Native speakers, please check them.
 msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare in Corsican\n"
@@ -59,30 +60,30 @@ msgstr "&Paragunà"
 #: ShellExtension.rc:116
 #, c-format
 msgid "&Open in Eazy Compare"
-msgstr ""
+msgstr "A&pre in Eazy Compare"
 
 #: ShellExtension.rc:117
 #: ShellExtension.rc:119
 #, c-format
 msgid "Select &Left File to Compare"
-msgstr ""
+msgstr "Selezziunà u schedariu à &manca per paragunà"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Select &Middle for 3-Way Compare"
-msgstr ""
+msgstr "Selezziunà u &centru per u paragone à 3"
 
 #: ShellExtension.rc:120
 #, c-format
 msgid "Select &Left Folder to Compare"
-msgstr ""
+msgstr "Selezziunà u cartulare à &manca per paragunà"
 
 #: ShellExtension.rc:121
 #, c-format
 msgid "&Compare with \"%s\""
-msgstr ""
+msgstr "&Paragunà cù \"%s\""
 
 #: ShellExtension.rc:122
 #, c-format
 msgid "&Compare with \"%s\" and \"%s\""
-msgstr ""
+msgstr "&Paragunà cù \"%s\" è \"%s\""

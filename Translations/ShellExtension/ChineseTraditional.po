@@ -1,6 +1,7 @@
 # This file is from WinMerge <https://winmerge.org/>
 # Released under the "GNU General Public License"
 #
+# The texts that are new in Eazy Compare were translated with AI on 2026-12-25. Native speakers, please check them.
 msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare Shell Extension\n"
@@ -53,30 +54,30 @@ msgstr "比較 (&C)"
 #: ShellExtension.rc:116
 #, c-format
 msgid "&Open in Eazy Compare"
-msgstr ""
+msgstr "在 Eazy Compare 中開啟(&O)"
 
 #: ShellExtension.rc:117
 #: ShellExtension.rc:119
 #, c-format
 msgid "Select &Left File to Compare"
-msgstr ""
+msgstr "選取左側檔案以進行比對(&L)"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Select &Middle for 3-Way Compare"
-msgstr ""
+msgstr "選取中間項目以進行 3 方向比對(&M)"
 
 #: ShellExtension.rc:120
 #, c-format
 msgid "Select &Left Folder to Compare"
-msgstr ""
+msgstr "選取左側資料夾以進行比對(&L)"
 
 #: ShellExtension.rc:121
 #, c-format
 msgid "&Compare with \"%s\""
-msgstr ""
+msgstr "與「%s」比對(&C)"
 
 #: ShellExtension.rc:122
 #, c-format
 msgid "&Compare with \"%s\" and \"%s\""
-msgstr ""
+msgstr "與「%s」和「%s」比對(&C)"

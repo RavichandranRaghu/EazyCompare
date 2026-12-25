@@ -9,6 +9,8 @@ The translations are [gettext](https://en.wikipedia.org/wiki/Gettext) PO files. 
 
 Most translations were made by the translators of WinMerge. Their names are at the top of each file. Please keep them, and add yours.
 
+The texts that are new in Eazy Compare were translated with AI on 2026-12-25. They need a check by people who speak the language. If something sounds wrong, please correct it or [tell us](https://github.com/RavichandranRaghu/EazyCompare/issues/new/choose).
+
 ## Improve a language
 
 1. Open the PO file of the language in [Poedit](https://poedit.net/) or a text editor that saves UTF-8.

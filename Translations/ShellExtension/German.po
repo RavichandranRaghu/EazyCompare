@@ -4,6 +4,7 @@
 # Maintainer:
 # * Tim Gerundt <tim at gerundt.de>
 #
+# The texts that are new in Eazy Compare were translated with AI on 2026-12-25. Native speakers, please check them.
 msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare\n"
@@ -55,30 +56,30 @@ msgstr "Vergleichen"
 #: ShellExtension.rc:116
 #, c-format
 msgid "&Open in Eazy Compare"
-msgstr ""
+msgstr "In Eazy Compare ö&ffnen"
 
 #: ShellExtension.rc:117
 #: ShellExtension.rc:119
 #, c-format
 msgid "Select &Left File to Compare"
-msgstr ""
+msgstr "&Linke Datei zum Vergleichen auswählen"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Select &Middle for 3-Way Compare"
-msgstr ""
+msgstr "&Mitte für 3-Wege-Vergleich auswählen"
 
 #: ShellExtension.rc:120
 #, c-format
 msgid "Select &Left Folder to Compare"
-msgstr ""
+msgstr "&Linken Ordner zum Vergleichen auswählen"
 
 #: ShellExtension.rc:121
 #, c-format
 msgid "&Compare with \"%s\""
-msgstr ""
+msgstr "Mit \"%s\" &vergleichen"
 
 #: ShellExtension.rc:122
 #, c-format
 msgid "&Compare with \"%s\" and \"%s\""
-msgstr ""
+msgstr "Mit \"%s\" und \"%s\" &vergleichen"

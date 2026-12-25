@@ -51,30 +51,30 @@ msgstr "&השווה"
 #: ShellExtension.rc:116
 #, c-format
 msgid "&Open in Eazy Compare"
-msgstr ""
+msgstr "&פתח ב-Eazy Compare"
 
 #: ShellExtension.rc:117
 #: ShellExtension.rc:119
 #, c-format
 msgid "Select &Left File to Compare"
-msgstr ""
+msgstr "בחר קובץ &שמאל להשוואה"
 
 #: ShellExtension.rc:118
 #, c-format
 msgid "Select &Middle for 3-Way Compare"
-msgstr ""
+msgstr "בחר &אמצע להשוואה תלת-כיוונית"
 
 #: ShellExtension.rc:120
 #, c-format
 msgid "Select &Left Folder to Compare"
-msgstr ""
+msgstr "בחר תיקיה &שמאל להשוואה"
 
 #: ShellExtension.rc:121
 #, c-format
 msgid "&Compare with \"%s\""
-msgstr ""
+msgstr "&השווה עם \"%s\""
 
 #: ShellExtension.rc:122
 #, c-format
 msgid "&Compare with \"%s\" and \"%s\""
-msgstr ""
+msgstr "&השווה עם \"%s\" ו-\"%s\""

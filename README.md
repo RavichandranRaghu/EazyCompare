@@ -83,6 +83,8 @@ Light, dark and colour-safe themes.
 - **Other views of a file:** sorted keys, Java without comments, logs without times, file properties, hidden passwords
 - **Git:** compare a file with its last commit or another version
 - **Release summary** of two version folders
+- **Clean-up:** tabs, indents and spaces at the end of lines
+- **Quick checks:** compare a selection with the clipboard, or the parent folders of two files
 - **Text formats** with their own file types, tab settings and extra coloured words
 - **Command search**, two shortcut sets and team settings
 - **Recovery** of unsaved text after a crash
@@ -110,7 +112,7 @@ WinMerge is a mature, reliable program, and Eazy Compare is built on it. Text, f
 **Stay with WinMerge if:**
 
 - You want a program with a long history. WinMerge has been developed since 2000; Eazy Compare is new.
-- You want every text in your own language. Our new texts are in English only for now.
+- You want translations that people have checked. The 500 texts that are new in Eazy Compare were translated with AI into 41 languages and still need a check by native speakers.
 
 You do not have to choose: both can be installed together. This compares version 1.0.0 with WinMerge 2.16.60.2, on which it is based.
 

@@ -16,7 +16,8 @@ These are plans, not promises. [Open an issue](https://github.com/RavichandranRa
 
 - [ ] Preview before copying or deleting in a folder compare
 - [ ] Search in Options
-- [ ] Translations of the new texts
+- [x] Translations of the new texts into 41 languages, with AI
+- [ ] A check of these translations by native speakers ([you can help](Translations/README.md))
 
 ## Later
 

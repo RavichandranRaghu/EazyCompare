@@ -673,7 +673,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_wndStatusBar.SetPaneInfo(SBP_DIFFNUM, ID_STATUS_DIFFNUM, 0, pointToPixel(140));
 	m_wndStatusBar.SetPaneInfo(SBP_LINE, ID_EAZY_STATUS_LINE, 0, pointToPixel(100));
 	m_wndStatusBar.SetPaneInfo(SBP_INSERT, ID_EAZY_STATUS_INSERT, 0, pointToPixel(54));
-	m_wndStatusBar.SetPaneInfo(SBP_TIME, ID_EAZY_STATUS_TIME, 0, pointToPixel(135));
+	m_wndStatusBar.SetPaneInfo(SBP_TIME, ID_EAZY_STATUS_TIME, 0, pointToPixel(165));
 	m_wndStatusBar.SetPaneInfo(SBP_MESSAGE, 0, SBPS_STRETCH | SBPS_NOBORDERS, 0);
 	m_wndStatusBar.SetPaneInfo(SBP_PLUGIN, ID_STATUS_PLUGIN, SBPS_CLICKABLE, pointToPixel(90));
 	m_wndStatusBar.SetPaneInfo(SBP_MERGINGMODE, ID_STATUS_MERGINGMODE, SBPS_CLICKABLE, pointToPixel(15));
