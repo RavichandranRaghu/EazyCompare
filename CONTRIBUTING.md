@@ -41,8 +41,10 @@ Do not change the version number. The maintainer sets it for each release, as de
 
 ### Copyright
 
+The details are in [Original work, names and licences](Docs/ORIGINAL-WORK.md). In short:
+
 12. Submit only work you made yourself, or work whose licence allows it here.
-13. Do not copy code, icons, pictures, colours or wording from another product. Do not trace or recolour them either.
+13. Learn from what other programs do, but do not copy how they did it: no code, icons, pictures, colours or wording. Do not trace or recolour them either.
 14. Each new icon, picture or theme gets a row in [ATTRIBUTION.md](ATTRIBUTION.md) in the same pull request.
 15. Each new library or bundled program gets a row in [NOTICE.md](NOTICE.md). Its licence must be compatible with the GPL v2, and its licence text must be shipped with it.
 16. A WinMerge source file that you change for the first time gets this notice in its first line, with the date of the change:
@@ -53,7 +55,7 @@ Do not change the version number. The maintainer sets it for each release, as de
 
 18. No passwords, keys, private addresses, company data or real customer files, including in tests and screenshots.
 
-`Testing/CheckRepoRules.ps1` checks rules 14 and 16 and the links in the documents. GitHub runs it on every pull request, together with the build and all unit tests.
+`Testing/CheckRepoRules.ps1` checks rules 14, 15 and 16 and the links in the documents. GitHub runs it on every pull request, together with the build and all unit tests.
 
 ## Licence of your work
 

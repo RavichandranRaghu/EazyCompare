@@ -4,7 +4,7 @@ Eazy Compare is based on [WinMerge](https://winmerge.org/) 2.16.60.2 and is dist
 
 This file lists the assets added or replaced for Eazy Compare. Assets not listed here come from WinMerge 2.16.60.2.
 
-**Rules for new assets**
+**Rules for new assets** ([all of them](Docs/ORIGINAL-WORK.md))
 
 - Every icon, colour theme and picture is original work, or comes from its original source under a licence that is compatible with the GPL.
 - Nothing is extracted, traced, sampled or recoloured from another product.
