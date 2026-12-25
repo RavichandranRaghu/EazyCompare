@@ -223,14 +223,17 @@ Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) d
 
 ![Progress of an update](Images/update.png)
 
-**Help > Check for Updates...** looks for a newer version on GitHub, and only when you choose it. A line at the right of the menu shows what happens:
+Eazy Compare asks GitHub once a day if there is a newer version. Nothing about you or your files is sent, and nothing is downloaded before you say so. If there is a newer version, a line at the right of the menu says so. **Help > Check for Updates...** looks right now.
 
-1. The newer version is downloaded. The line shows the percentage, and **Cancel** stops it.
+1. Choose **Update**. The newer version is downloaded. The line shows the percentage, and **Cancel** stops it.
 2. Choose **Restart** when it is ready. Eazy Compare asks about unsaved text, closes, installs the update and opens again with the same files.
 
 - A broken connection or a damaged file is tried again up to three times. After that, the line offers **Try Again**. A damaged file is never installed.
 - If you close Eazy Compare during the download, nothing changes. The next check starts again.
 - If the update could not be installed, the line says so after the restart.
+- The × closes the line until the next day. Without it, the line comes back at the next start.
+- To stop the daily check, clear **Look for a newer version of Eazy Compare once a day** in **Tools > Options > General**.
+- You can also download a newer installer yourself and start it. It replaces the installed version and keeps your settings. If Eazy Compare is open, the installer offers to close it; save your changes first.
 - The portable version cannot replace itself. **Open Page** shows the download.
 
 ## Shortcuts

@@ -32,7 +32,9 @@ The first version. This is what is different from WinMerge 2.16.60.2. All change
 - One open comparison shows only its title; tabs appear from the second one, and Home closes when a comparison is started from it
 - Name filter in the folder comparison, scroll bars only where they are needed, and a visible edge around every window
 - Thin, light lines between the areas in both themes
-- **Help > Check for Updates...** downloads a newer version from GitHub, checks it and installs it after a restart, with the progress in a line beside the menu
+- **Help > Check for Updates...** downloads a newer version from GitHub, checks it and installs it after a restart, with the progress in a line beside the menu. Once a day the program looks by itself and offers a newer version; an option stops this
+- An installer can close the open program, except when there is unsaved text; the next start opens the same comparisons
+- Smaller: parts that nothing uses are left out, and Windows keeps the large tables compressed
 - F1 opens the right part of our own user guide
 - Differences are updated while you type
 - Parts of WinMerge that are not used any more are removed: code for Windows XP to 8 and 32-bit ARM, old project files, pictures, menus and texts
