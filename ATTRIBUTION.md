@@ -23,3 +23,4 @@ This file lists the assets added or replaced for Eazy Compare. Assets not listed
 | `Src/res/MergeDoc.ico`, `Src/res/MergeDir.ico`, `Src/res/MergeProject.ico`, `Src/res/rotate2.ico` | Window, project and mouse pointer icons | Eazy Compare contributors | Rendered from `Artwork/icons.js` | GPL-2.0-or-later |
 | `Testing/GoogleTest/PropertySystem/sample.jpg` | Small picture for a unit test | Eazy Compare contributors | Rendered from `Artwork/logo.js` | GPL-2.0-or-later |
 | `Docs/Images/*.png` | Pictures of Eazy Compare with sample files | Eazy Compare contributors | Original work | GPL-2.0-or-later |
+| `Website/share.png` | Picture shown when the website is shared | Eazy Compare contributors | Made from `Website/share.html` | GPL-2.0-or-later |
