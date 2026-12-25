@@ -102,6 +102,54 @@ Type: files; Name: "{app}\*.old"
 Filename: "{app}\EazyCompare.exe"; Description: "{cm:LaunchProgram,Eazy Compare}"; Flags: nowait postinstall skipifsilent
 
 [Code]
+// The version that is installed now, for this user or for all users
+function InstalledVersion: String;
+var
+  Key: String;
+  Major, Minor, Revision, Build: Word;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7B0C2B0E-5D0B-4C52-9E0A-3C6B7F2E51A4}_is1';
+  Result := '';
+  if RegQueryStringValue(HKCU, Key, 'DisplayVersion', Result) or RegQueryStringValue(HKLM, Key, 'DisplayVersion', Result) then
+    Exit;
+  // It is not in the list of programs, but the program can be there
+  if GetVersionComponents(ExpandConstant('{autopf}\Eazy Compare\EazyCompare.exe'), Major, Minor, Revision, Build) then
+    Result := Format('%d.%d.%d', [Major, Minor, Revision]);
+end;
+
+var
+  Repair: Boolean;
+
+// A newer version replaces the old one without a question. The same or an older one asks first.
+// Without windows (/SILENT with /SUPPRESSMSGBOXES) the same version is repaired, and an older one is not installed.
+function InitializeSetup: Boolean;
+var
+  Old: String;
+  OldNumber, NewNumber: Int64;
+  Order: Integer;
+begin
+  Result := True;
+  Old := InstalledVersion;
+  if (Old = '') or not StrToVersion(Old, OldNumber) or not StrToVersion('{#AppVersion}', NewNumber) then
+    Exit;
+  Order := ComparePackedVersion(NewNumber, OldNumber);
+  if Order = 0 then begin
+    Repair := SuppressibleTaskDialogMsgBox('Eazy Compare ' + Old + ' is already installed',
+      'Repair puts back all program files and the entries in Windows. Your settings, sessions and files stay as they are.',
+      mbInformation, MB_OKCANCEL, ['Repair', 'Close'], 0, IDOK) = IDOK;
+    Result := Repair;
+  end else if Order < 0 then
+    Result := SuppressibleTaskDialogMsgBox('A newer version, Eazy Compare ' + Old + ', is already installed',
+      'This installer has the older version {#AppVersion}.',
+      mbInformation, MB_OKCANCEL, ['Install the older version', 'Keep ' + Old], 0, IDCANCEL) = IDOK;
+end;
+
+// A repair uses the same folder and choices as before, so it needs no more questions
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := Repair and ((PageID = wpLicense) or (PageID = wpSelectDir) or (PageID = wpSelectTasks) or (PageID = wpReady));
+end;
+
 // A loaded DLL cannot be replaced or deleted, but it can be moved. The old menu goes to the folder for temporary files.
 procedure MoveAway(Name: String);
 var
