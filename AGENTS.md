@@ -21,6 +21,7 @@ Follow all rules in [CONTRIBUTING.md](CONTRIBUTING.md). They come before your to
 | `Artwork/` | Source drawings of the icons |
 | `ColorSchemes/` | Colour themes |
 | `Installer/EazyCompare/` | Installer and portable ZIP |
+| `Website/` | Website, put online by `.github/workflows/website.yml` |
 | `Testing/GoogleTest/` | Unit tests |
 
 - Build and test commands are in [Docs/BUILDING.md](Docs/BUILDING.md).
