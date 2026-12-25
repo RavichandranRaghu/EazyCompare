@@ -12,9 +12,23 @@ You need Windows 10 or 11 and about 10 GB of free space.
 
 ## 2. Get the source
 
+Use a short folder such as `C:\Source`. Some libraries have long file names.
+
 ```bat
+git config --global core.longpaths true
 git clone --recurse-submodules https://github.com/RavichandranRaghu/EazyCompare
 cd EazyCompare
+```
+
+**Everything with one command:** this gets the helper programs, builds, tests and makes the installer. Without `-Package` you do not need Inno Setup.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Tools\Build.ps1 -Test -Package
+```
+
+Use `-Platform arm64` or `-Platform x86` for the other versions. The rest of this page explains the single steps.
+
+```bat
 DownloadDeps.cmd
 ```
 
@@ -27,13 +41,16 @@ Open **Developer PowerShell for VS 2022** in the source folder and run:
 ```bat
 msbuild EazyCompare.sln /t:Build /p:Configuration=Release /p:Platform=x64 /m
 msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /p:Configuration=Release /p:Platform=x64
+msbuild ShellExtension\EazyCompareContextMenu\EazyCompareContextMenu.vcxproj /p:Configuration=Release /p:Platform=x64 /p:SolutionDir=%CD%\ShellExtension\
 ```
 
-The program is `Build\x64\Release\EazyCompare.exe`. The second command builds the right-click menu for File Explorer, `ShellExtensionx64.dll`; the installer and ZIP contain it as `EazyCompareMenu.dll`.
+In PowerShell, write `$PWD` instead of `%CD%`.
+
+The program is `Build\x64\Release\EazyCompare.exe`. The second command builds the right-click menu for File Explorer, `ShellExtensionx64.dll`; the installer and ZIP contain it as `EazyCompareMenu.dll`. The third builds the menu for the first right-click menu of Windows 11. The installer needs it for x64 and ARM64, but not for x86.
 
 ### Other processors
 
-Use the same two commands with these changes:
+Use the same commands with these changes:
 
 | Version | `EazyCompare.sln` | `ShellExtension.vcxproj` | Build folder | File Explorer menu |
 |---|---|---|---|---|
@@ -117,10 +134,11 @@ The script makes a certificate, signs the package, deletes the private key and a
 ## Make a release (maintainer)
 
 1. Check that the newest build on `main` passed.
-2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Set it in `Version.h`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
+2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Something new needs a [beta](VERSIONS.md#beta-versions) first. Set it in `Version.h`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
 3. Push a tag with the same number, for example `git tag eazy-v1.0.0` and then `git push origin eazy-v1.0.0`. Tags without `eazy-` belong to WinMerge.
+   - For a beta, `Version.h` has `1,1,0,1` in the two lines with commas and `"1.1.0-beta.1"` in the two lines with quotes, and the tag is `eazy-v1.1.0-beta.1`. A finished version has 0 as the fourth number.
 4. GitHub builds and tests it again and makes a **draft** release with three installers, three ZIPs, two source code ZIPs and one `SHA256.txt`. If you change the version of a helper program in `DownloadDeps.cmd`, change it in `Installer/EazyCompare/MakeSource.ps1` too.
-5. Try the installers, edit the notes, then publish the draft on the Releases page.
+5. Try the installers, edit the notes, then publish the draft on the Releases page. A beta must have **Set as a pre-release** checked. GitHub sets it by itself for a beta tag.
 
 ## Website
 

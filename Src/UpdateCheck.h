@@ -10,6 +10,7 @@
 
 #include <array>
 #include <atomic>
+#include <climits>
 #include <functional>
 #include <optional>
 #include <string>
@@ -17,13 +18,15 @@
 
 namespace UpdateCheck
 {
-	using Version = std::array<int, 3>;
+	/** @brief The fourth number is the one of a beta version. A finished version has NoBeta there, so it is newer than its betas. */
+	using Version = std::array<int, 4>;
+	constexpr int NoBeta = INT_MAX;
 
-	/** @brief Read "1.2.3". Nothing else is accepted, because the text becomes part of an address and a file name. */
+	/** @brief Read "1.2.3" or "1.2.3-beta.1". Nothing else is accepted, because the text becomes part of an address and a file name. */
 	std::optional<Version> ParseVersion(const std::string& text);
 	std::string ToString(const Version& version);
-	/** @brief Version of the newest release in the answer of GitHub, from its tag such as eazy-v1.2.3. */
-	std::optional<Version> ParseRelease(const std::string& json);
+	/** @brief The highest version in an answer of GitHub with one or more releases, from tags such as eazy-v1.2.3. */
+	std::optional<Version> ParseRelease(const std::string& json, bool bBeta = false);
 	/** @brief SHA-256 of a file in the text of SHA256.txt, in lower case. Empty if it is not listed. */
 	std::string FindHash(const std::string& sums, const std::string& fileName);
 	std::string GetInstallerName(const Version& version);
@@ -35,8 +38,11 @@ namespace UpdateCheck
 		Status status = Status::Failed;
 		Version version{};
 	};
-	/** @brief Ask GitHub for the newest release. Call it in another thread, it can take some seconds. */
-	Result FindNewest();
+	/**
+	 * @brief Ask GitHub for the newest release. Call it in another thread, it can take some seconds.
+	 * @param [in] bBeta Beta versions are wanted too.
+	 */
+	Result FindNewest(bool bBeta);
 
 	/** @brief Delete the installers that earlier updates left in the temporary folder. One that is ready to start is kept. */
 	void RemoveOldInstallers();

@@ -242,6 +242,7 @@ Eazy Compare asks GitHub once a day if there is a newer version. Nothing about y
 - If the update could not be installed, the line says so after the restart.
 - The × closes the line until the next day. Without it, the line comes back at the next start.
 - To stop the daily check, clear **Look for a newer version of Eazy Compare once a day** in **Tools > Options > General**.
+- To test early, check **Also offer beta versions, for testing** in the same place. A beta can have problems, so keep copies of important files and [tell us](https://github.com/RavichandranRaghu/EazyCompare/issues/new/choose) what you find. You get the finished version when it is out.
 - You can also download a newer installer yourself and start it. It replaces the installed version and keeps your settings. If Eazy Compare is open, the installer offers to close it; save your changes first.
 - **Repair:** start the installer of the version you already have and choose **Repair**. It puts back missing or damaged program files. Your settings and sessions stay.
 - An installer that is older than the installed version says so and asks first.

@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $Root = (Resolve-Path $Root).Path
 $Output = (New-Item -ItemType Directory -Force $Output).FullName
-$numbers = [regex]::Match((Get-Content "$Root/Version.h" -Raw), '(?m)^#define\s+STRPRODUCTVER\s+"([\d.]+)"').Groups[1].Value
+$numbers = [regex]::Match((Get-Content "$Root/Version.h" -Raw), '(?m)^#define\s+STRPRODUCTVER\s+"(\d+\.\d+\.\d+(?:-beta\.\d+)?)"').Groups[1].Value
 if (-not $numbers) { throw 'No version number in Version.h' }
 $name = "EazyCompare-$numbers"
 $work = Join-Path ([IO.Path]::GetTempPath()) "eazy-source-$PID"

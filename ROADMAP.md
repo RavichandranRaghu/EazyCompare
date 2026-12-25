@@ -14,6 +14,7 @@ These are plans, not promises. [Open an issue](https://github.com/RavichandranRa
 
 ## Next
 
+- [x] Beta versions for people who want to test early
 - [ ] Preview before copying or deleting in a folder compare
 - [ ] Search in Options
 - [x] Translations of the new texts into 41 languages, with AI

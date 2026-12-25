@@ -46,6 +46,8 @@ inline const String OPT_REOPEN_TABS {_T("Settings/ReopenTabsAtStartup"s)};
 inline const String OPT_UPDATE_PENDING {_T("Settings/UpdatePending"s)};
 /** Look for a newer version once a day, and the time of the last answer in hours since 1970 */
 inline const String OPT_UPDATE_DAILY {_T("Settings/UpdateDaily"s)};
+/** Offer beta versions too */
+inline const String OPT_UPDATE_BETA {_T("Settings/UpdateBeta"s)};
 inline const String OPT_UPDATE_LAST_CHECK {_T("Settings/UpdateLastCheck"s)};
 inline const String OPT_SHOW_DIFF_LIST {_T("Settings/ShowDifferenceList"s)};
 inline const String OPT_TOOLBAR_LABELS {_T("Settings/ToolbarLabels"s)};

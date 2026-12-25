@@ -150,3 +150,25 @@ async function findDownloads() {
 		`Version ${version}, ${Math.round(file.size / 1048576)} MB, for Windows 10 and 11. No administrator rights needed.`;
 }
 findDownloads().catch(() => {});
+
+// Offer a beta only while it is newer than the newest finished version
+async function findBeta() {
+	const answer = await fetch('https://api.github.com/repos/RavichandranRaghu/EazyCompare/releases?per_page=30');
+	if (!answer.ok) return;
+	const numbers = release => {
+		const parts = /^eazy-v(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/.exec(release.tag_name);
+		return parts && [+parts[1], +parts[2], +parts[3], parts[4] ? +parts[4] : Infinity];
+	};
+	const isNewer = (a, b) => { const i = a.findIndex((part, index) => part !== b[index]); return i >= 0 && a[i] > b[i]; };
+	let newest = null;
+	for (const release of await answer.json()) {
+		const version = numbers(release);
+		if (version && (!newest || isNewer(version, newest.version))) newest = { version, release };
+	}
+	if (!newest || newest.version[3] === Infinity) return;
+	const text = document.getElementById('beta'), link = text.querySelector('a');
+	link.href = newest.release.html_url;
+	link.textContent = `Try version ${newest.release.tag_name.replace(/^eazy-v/, '')}`;
+	text.hidden = false;
+}
+findBeta().catch(() => {});

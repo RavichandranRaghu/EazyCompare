@@ -8,6 +8,14 @@
   #error Start MakePackage.ps1
 #endif
 
+; Windows wants four numbers. The fourth is the number of a beta, for example 1.1.0.2 for 1.1.0-beta.2.
+#define BetaAt Pos("-beta.", AppVersion)
+#if BetaAt > 0
+  #define FileVersion Copy(AppVersion, 1, BetaAt - 1) + "." + Copy(AppVersion, BetaAt + 6)
+#else
+  #define FileVersion AppVersion
+#endif
+
 [Setup]
 ; This ID belongs to Eazy Compare only, so WinMerge can be installed at the same time
 AppId={{7B0C2B0E-5D0B-4C52-9E0A-3C6B7F2E51A4}
@@ -19,7 +27,7 @@ AppPublisherURL=https://github.com/RavichandranRaghu/EazyCompare
 AppSupportURL=https://github.com/RavichandranRaghu/EazyCompare/issues
 AppUpdatesURL=https://github.com/RavichandranRaghu/EazyCompare/releases
 AppComments=Based on WinMerge. Source code: https://github.com/RavichandranRaghu/EazyCompare
-VersionInfoVersion={#AppVersion}
+VersionInfoVersion={#FileVersion}
 VersionInfoDescription=Eazy Compare Setup
 DefaultDirName={autopf}\Eazy Compare
 DefaultGroupName=Eazy Compare
@@ -114,7 +122,23 @@ begin
     Exit;
   // It is not in the list of programs, but the program can be there
   if GetVersionComponents(ExpandConstant('{autopf}\Eazy Compare\EazyCompare.exe'), Major, Minor, Revision, Build) then
+  begin
     Result := Format('%d.%d.%d', [Major, Minor, Revision]);
+    if Build > 0 then
+      Result := Result + Format('-beta.%d', [Build]);
+  end;
+end;
+
+// Four numbers that can be compared. A finished version is newer than its betas.
+function FourNumbers(Version: String): String;
+var
+  Beta: Integer;
+begin
+  Beta := Pos('-beta.', Version);
+  if Beta > 0 then
+    Result := Copy(Version, 1, Beta - 1) + '.' + Copy(Version, Beta + 6, Length(Version))
+  else
+    Result := Version + '.65535';
 end;
 
 var
@@ -130,7 +154,7 @@ var
 begin
   Result := True;
   Old := InstalledVersion;
-  if (Old = '') or not StrToVersion(Old, OldNumber) or not StrToVersion('{#AppVersion}', NewNumber) then
+  if (Old = '') or not StrToVersion(FourNumbers(Old), OldNumber) or not StrToVersion(FourNumbers('{#AppVersion}'), NewNumber) then
     Exit;
   Order := ComparePackedVersion(NewNumber, OldNumber);
   if Order = 0 then begin

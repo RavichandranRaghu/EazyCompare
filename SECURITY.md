@@ -14,7 +14,7 @@ We will answer there, agree on a date to publish the details, and credit you if 
 
 ## Supported versions
 
-Only the newest version gets security fixes.
+Only the newest finished version and the newest [beta](Docs/VERSIONS.md#beta-versions) get security fixes.
 
 ## Problems in WinMerge or a bundled program
 
