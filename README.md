@@ -113,7 +113,7 @@ Eazy Compare can be installed beside WinMerge. It keeps its own settings: on the
 | For users | For contributors |
 |---|---|
 | [User guide](Docs/USER-GUIDE.md) | [How to contribute](CONTRIBUTING.md) |
-| [Changes from WinMerge](Docs/CHANGES.md) | [How to build and test](Docs/BUILDING.md) |
+| [Changes from WinMerge](Docs/CHANGES.md) | [How to build](Docs/BUILDING.md) and [develop](Docs/DEVELOPMENT.md) |
 | [Getting help](SUPPORT.md) | [Roadmap](ROADMAP.md) |
 | [Reporting a security problem](SECURITY.md) | [Code of conduct](CODE_OF_CONDUCT.md) |
 

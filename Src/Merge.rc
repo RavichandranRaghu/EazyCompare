@@ -192,11 +192,11 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "&Align With...", ID_EAZY_ALIGN
         MENUITEM "Is&olate", ID_EAZY_ISOLATE
-        MENUITEM "Repla&cement...", ID_ADD_TO_SUBSTITUTION_FILTERS
         POPUP "Add to &Filters"
         BEGIN
             MENUITEM "Add to &Display Filter",      ID_ADD_TO_DISPLAY_FILTERS
             MENUITEM "Add to &Line Filters",        ID_ADD_TO_LINE_FILTERS
+            MENUITEM "Add to Substitution &Filters", ID_ADD_TO_SUBSTITUTION_FILTERS
         END
         MENUITEM SEPARATOR
         MENUITEM "&Undo",                       ID_EDIT_UNDO
@@ -946,7 +946,7 @@ BEGIN
         MENUITEM "&Align With...", ID_EAZY_ALIGN
         MENUITEM "Clear Ali&gnment", ID_CLEAR_SYNCPOINTS
         MENUITEM "Is&olate", ID_EAZY_ISOLATE
-        MENUITEM "Repla&cement...", ID_ADD_TO_SUBSTITUTION_FILTERS
+        MENUITEM "Add to Substitution &Filters", ID_ADD_TO_SUBSTITUTION_FILTERS
         MENUITEM "Cop&y to Right", ID_EAZY_COPY_SIDE
         MENUITEM "Copy &Line to Right", ID_EAZY_COPY_LINE
         POPUP "&More Copy Commands"

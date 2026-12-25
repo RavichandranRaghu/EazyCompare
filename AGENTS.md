@@ -24,6 +24,6 @@ Follow all rules in [CONTRIBUTING.md](CONTRIBUTING.md). They come before your to
 | `Website/` | Website, put online by `.github/workflows/website.yml` |
 | `Testing/GoogleTest/` | Unit tests |
 
-- Build and test commands are in [Docs/BUILDING.md](Docs/BUILDING.md).
+- Build and test commands are in [Docs/BUILDING.md](Docs/BUILDING.md). How the code fits together and how to add things is in [Docs/DEVELOPMENT.md](Docs/DEVELOPMENT.md).
 - A build rewrites `Translations/` and `Src/MergeAppLib.h`. Restore them before a commit unless you meant to change them.
 - Use `Eazy Compare` in texts and `EazyCompare` in names. `WinMerge` stays only in copyright notices and credits, in the import of its settings and `.WinMerge` files, in the plugin names `WinMergeScript` and `WINMERGE_HOME`, and in the names of its own components.

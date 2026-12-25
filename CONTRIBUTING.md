@@ -13,7 +13,7 @@ If the bug also happens in WinMerge itself, please [report it there](https://git
 1. For anything larger than a small fix, open an issue first so that nobody works on the same thing twice.
 2. Fork the repository and make a branch from `main`.
 3. [Build it and run the tests](Docs/BUILDING.md).
-4. Make the change, and follow the rules below.
+4. Make the change, and follow the rules below. The [development guide](Docs/DEVELOPMENT.md) shows how the program fits together and how to add things.
 5. Open a pull request and fill in its form.
 
 ## Rules

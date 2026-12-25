@@ -3,6 +3,7 @@
 - [User guide](USER-GUIDE.md)
 - [Changes in each version](CHANGES.md)
 - [How to build and test](BUILDING.md)
+- [Development guide](DEVELOPMENT.md)
 - [Version numbers](VERSIONS.md)
 - [How to contribute](../CONTRIBUTING.md)
 - [Original work, names and licences](ORIGINAL-WORK.md)
