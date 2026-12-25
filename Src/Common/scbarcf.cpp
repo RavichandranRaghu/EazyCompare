@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////
 //
 // CSizingControlBarCF          Version 2.44
 // 
@@ -114,12 +114,8 @@ void CSizingControlBarCF::NcPaintGripper(CDC* pDC, const CRect& rcClient)
 
     // draw the caption background
     //CBrush br;
-    const COLORREF clrCptn = m_bActive ?
-        ::GetSysColor(COLOR_GRADIENTACTIVECAPTION) :
-        ::GetSysColor(COLOR_GRADIENTINACTIVECAPTION);
     const COLORREF clrBack = ::GetSysColor(COLOR_3DFACE);
-    const int radius = pointToPixel(2.25);
-    DrawRoundedRect(pDC->m_hDC, rcGrip.left, rcGrip.top, rcGrip.Width(), rcGrip.Height(), radius, clrCptn, clrBack);
+    pDC->FillSolidRect(&rcGrip, clrBack);
 
     // draw the caption text - first select a font
     CFont font;
@@ -128,9 +124,7 @@ void CSizingControlBarCF::NcPaintGripper(CDC* pDC, const CRect& rcClient)
     if (bFont)
     {
         // get the text color
-        COLORREF clrCptnText = m_bActive ?
-            ::GetSysColor(COLOR_CAPTIONTEXT) :
-            ::GetSysColor(COLOR_INACTIVECAPTIONTEXT);
+        const COLORREF clrCptnText = ::GetSysColor(COLOR_GRAYTEXT);
 
         int nOldBkMode = pDC->SetBkMode(TRANSPARENT);
         COLORREF clrOldText = pDC->SetTextColor(clrCptnText);

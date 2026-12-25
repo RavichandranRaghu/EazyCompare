@@ -12,13 +12,16 @@ WinMerge and other product names belong to their owners and are used only to ide
 | Boost, POCO | Boost Software License 1.0 | `Externals/boost`, `Externals/poco` |
 | LibXDiff (Git version) | LGPL-2.1 | `Externals/xdiff` |
 | GNU diffutils | GPL-2.0-or-later | `Src/diffutils` |
+| PCRE2, Expat, double-conversion (parts of POCO) | BSD-3-Clause, MIT, BSD-3-Clause | `Externals/poco/dependencies` |
 | StackWalker | BSD-2-Clause | `Externals/StackWalker` |
 | Tree-sitter | MIT | `Externals/tree-sitter` |
 | Windows Implementation Libraries | MIT | `Externals/wil` |
 
+The packages have the texts of these licences in the folder `Licences`.
+
 ## Shipped beside the program
 
-The licence texts are in the folder of each part.
+The licence texts are in the folder of each part, or in the folder `Licences`.
 
 | Part | Folder | Licence |
 |---|---|---|
@@ -32,7 +35,8 @@ The licence texts are in the folder of each part.
 | [jq](https://github.com/jqlang/jq) | `Commands\jq` | MIT; its parts have their own notices |
 | [MD4C](https://github.com/mity/md4c) | `Commands\md4c` | MIT |
 | [HTML Tidy](https://github.com/htacg/tidy-html5) | `Commands\tidy-html5` | HTML Tidy licence |
-| [GNU patch](https://www.gnu.org/software/patch/) 2.7.6, from [MSYS2](https://packages.msys2.org/base/patch), with the MSYS2 runtime | `Commands\msys2` | GPL-3.0; the runtime has its own terms |
+| [GNU patch](https://www.gnu.org/software/patch/) 2.7.6, from [MSYS2](https://packages.msys2.org/base/patch), with the MSYS2 runtime (`msys-2.0.dll`) and the GCC runtime (`msys-gcc_s-1.dll`) | `Commands\msys2` | GPL-3.0; the MSYS2 runtime is LGPL-3.0-or-later, the GCC runtime GPL-3.0 with its runtime exception |
+| Microsoft OpenMP runtime (`vcomp140.dll`) | `WinIMerge` | Microsoft Visual Studio redistributable file |
 
 ## Not shipped
 

@@ -30,9 +30,15 @@ Get-ChildItem $package -Recurse -Include *.pdb, *.map, *.lib, *.exp | Remove-Ite
 Copy-Item ('LICENSE', 'NOTICE', 'ATTRIBUTION', 'README', 'CONTRIBUTING', 'CODE_OF_CONDUCT', 'SECURITY', 'SUPPORT', 'ROADMAP' | ForEach-Object { "$root\$_.md" }) $package
 # GNU patch is distributed under the GPL v3, which must go with it
 Copy-Item "$root\Externals\patch\src\COPYING" "$package\Commands\msys2\COPYING-patch.txt"
+# Texts of the licences of the parts inside the program and of the GNU programs
+$licences = New-Item -ItemType Directory "$package\Licences"
+Copy-Item "$root\Docs\Licences\*.txt" $licences
+foreach ($part in @{ Boost = "boost\LICENSE_1_0.txt"; POCO = "poco\LICENSE"; "Tree-sitter" = "tree-sitter\LICENSE"; WIL = "wil\LICENSE"; LibXDiff = "xdiff\COPYING"; StackWalker = "StackWalker\LICENSE" }.GetEnumerator()) { Copy-Item "$root\Externals\$($part.Value)" "$licences\$($part.Key).txt" }
 New-Item -ItemType Directory "$package\Docs\Images", "$package\Docs\Users" | Out-Null
-Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILDING.md", "$root\Docs\WinMerge-README.md" "$package\Docs"
+Copy-Item "$root\Docs\USER-GUIDE.md", "$root\Docs\CHANGES.md", "$root\Docs\BUILDING.md", "$root\Docs\VERSIONS.md", "$root\Docs\WinMerge-README.md" "$package\Docs"
 Copy-Item "$root\Docs\Images\*" "$package\Docs\Images"
+New-Item -ItemType Directory "$package\Artwork" | Out-Null
+Copy-Item "$root\Artwork\logo.svg" "$package\Artwork"
 Copy-Item "$root\Docs\Users\Contributors.txt" "$package\Docs\Users"
 # With this file the program keeps its settings in its own folder
 Set-Content "$package\EazyCompare.ini" '[EazyCompare]' -Encoding Ascii

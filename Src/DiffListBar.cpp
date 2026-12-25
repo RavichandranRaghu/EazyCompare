@@ -76,6 +76,18 @@ void CDiffListBar::UpdateColors()
 	m_nDark = EazyIcons::g_bDark ? 1 : 0;
 	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
 	SetWindowTheme(m_list.m_hWnd, m_nDark ? L"DarkMode_Explorer" : L"Explorer", nullptr);
+	// New check boxes for the theme. They lose their marks.
+	m_bFilling = true;
+	std::vector<BOOL> marks;
+	for (int i = 0; i < m_list.GetItemCount(); ++i)
+		marks.push_back(m_list.GetCheck(i));
+	m_list.SetExtendedStyle(m_list.GetExtendedStyle() & ~LVS_EX_CHECKBOXES);
+	m_list.SetExtendedStyle(m_list.GetExtendedStyle() | LVS_EX_CHECKBOXES);
+	if (m_nDark != 0)
+		DarkMode::setDarkListViewCheckboxes(m_list.m_hWnd);
+	for (int i = 0; i < static_cast<int>(marks.size()); ++i)
+		m_list.SetCheck(i, marks[i]);
+	m_bFilling = false;
 	m_list.SetBkColor(GetSysColor(COLOR_WINDOW));
 	m_list.SetTextBkColor(GetSysColor(COLOR_WINDOW));
 	m_list.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));

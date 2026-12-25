@@ -11,6 +11,7 @@
 #include <windows.h>
 #include <winhttp.h>
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <memory>
 #include <sstream>
@@ -108,6 +109,27 @@ std::wstring GetDownloadPath(const Version& version, const std::string& fileName
 {
 	return ucr::toUTF16(ucr::toTString("/" + std::string(Repository) + "/releases/download/" + TagPrefix + ToString(version) + "/" + fileName));
 }
+
+/** @brief SHA-256 of an open file, in lower case. */
+std::string GetHash(HANDLE hFile)
+{
+	const LARGE_INTEGER zero{};
+	std::vector<uint8_t> hash;
+	std::string text;
+	if (SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) && CalculateHashValue(hFile, L"SHA256", hash) >= 0)
+	{
+		for (const uint8_t byte : hash)
+		{
+			char hex[3];
+			sprintf_s(hex, "%02x", byte);
+			text += hex;
+		}
+	}
+	return text;
+}
+
+/** @brief The checked installer stays open for reading, so that no other program can change it before it starts. */
+std::atomic<HANDLE> s_hInstaller = nullptr;
 
 /** @brief Remove what earlier updates left behind. */
 void RemoveOldInstallers(const String& temp)
@@ -235,6 +257,8 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 	tchar_t temp[MAX_PATH + 1]{};
 	if (GetTempPath(MAX_PATH + 1, temp) == 0)
 		return _T("");
+	if (const HANDLE hOld = s_hInstaller.exchange(nullptr))
+		CloseHandle(hOld);
 	RemoveOldInstallers(temp);
 	// A new folder that nobody else can have prepared. The own temporary folder is not used, because it is emptied when the program ends.
 	GUID guid{};
@@ -268,20 +292,9 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 			bStopped = !onProgress(received, total);
 			return bWritten && !bStopped && received <= MaxInstallerSize && total <= MaxInstallerSize;
 		});
-		std::vector<uint8_t> hash;
 		if (status == 200)
 		{
-			std::string actual;
-			if (SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) && CalculateHashValue(hFile, L"SHA256", hash) >= 0)
-			{
-				for (const uint8_t byte : hash)
-				{
-					char hex[3];
-					sprintf_s(hex, "%02x", byte);
-					actual += hex;
-				}
-			}
-			bOk = actual == expected;
+			bOk = GetHash(hFile) == expected;
 			if (!bOk)
 				error = _("The downloaded file was damaged and has been deleted");
 		}
@@ -299,6 +312,16 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 		}
 	}
 	CloseHandle(hFile);
+	if (bOk)
+	{
+		// Windows cannot start a file that is open for writing
+		const HANDLE hInstaller = CreateFile(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+		bOk = hInstaller != INVALID_HANDLE_VALUE && GetHash(hInstaller) == expected;
+		if (bOk)
+			s_hInstaller = hInstaller;
+		else if (hInstaller != INVALID_HANDLE_VALUE)
+			CloseHandle(hInstaller);
+	}
 	if (!bOk)
 	{
 		DeleteFile(path.c_str());

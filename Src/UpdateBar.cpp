@@ -27,7 +27,7 @@
 
 namespace
 {
-constexpr UINT MSG_CHECKED = WM_APP + 1, MSG_DOWNLOADED = WM_APP + 2, MSG_KEPT_OPEN = WM_APP + 43;
+constexpr UINT MSG_CHECKED = WM_APP + 1, MSG_DOWNLOADED = WM_APP + 2, MSG_CLOSE_FOR_UPDATE = WM_APP + 43;
 constexpr UINT_PTR TimerProgress = 1, TimerHide = 2;
 constexpr UINT IDC_BUTTON = 101, IDC_CLOSE = 102;
 
@@ -200,15 +200,16 @@ void CUpdateBar::Restart()
 	}
 	GetOptionsMgr()->SaveOption(OPT_UPDATE_PENDING, ucr::toTString(UpdateCheck::ToString(m_version)));
 	theApp.SetInstallerToStart(m_installer);
-	CWnd* pMain = AfxGetMainWnd();
-	pMain->PostMessage(WM_CLOSE);
-	pMain->PostMessage(MSG_KEPT_OPEN);
+	AfxGetMainWnd()->PostMessage(MSG_CLOSE_FOR_UPDATE);
 }
 
 void CUpdateBar::KeptOpen()
 {
 	theApp.SetInstallerToStart(_T(""));
 	GetOptionsMgr()->SaveOption(OPT_UPDATE_PENDING, String());
+	// Offer it again
+	if (m_pReBar != nullptr)
+		Check(*m_pReBar);
 }
 
 void CUpdateBar::ShowLastUpdate(CReBar& rebar)
@@ -382,7 +383,10 @@ void CUpdateBar::OnPaint()
 	// The same color as the menu, see CMyReBar
 	HIGHCONTRAST hc{ sizeof hc };
 	SystemParametersInfo(SPI_GETHIGHCONTRAST, sizeof hc, &hc, 0);
-	dc.FillSolidRect(&rc, GetSysColor((hc.dwFlags & HCF_HIGHCONTRASTON) != 0 ? COLOR_BTNFACE : COLOR_3DHIGHLIGHT));
+	if (DarkMode::isEnabled())
+		::FillRect(dc.m_hDC, &rc, DarkMode::getDlgBackgroundBrush());
+	else
+		dc.FillSolidRect(&rc, GetSysColor((hc.dwFlags & HCF_HIGHCONTRASTON) != 0 ? COLOR_BTNFACE : COLOR_3DHIGHLIGHT));
 	CFont* pOldFont = dc.SelectObject(&theApp.m_fontGUI);
 	dc.SetBkMode(TRANSPARENT);
 	dc.SetTextColor(m_state == State::Problem ? (EazyIcons::g_bDark ? RGB(255, 138, 138) : RGB(176, 32, 32)) : GetSysColor(COLOR_BTNTEXT));

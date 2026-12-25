@@ -79,6 +79,9 @@ Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\DragDropHandlers\EazyCompare"
 Name: "{autoprograms}\Eazy Compare"; Filename: "{app}\EazyCompare.exe"
 Name: "{autodesktop}\Eazy Compare"; Filename: "{app}\EazyCompare.exe"; Tasks: desktopicon
 
+[UninstallDelete]
+Type: files; Name: "{app}\*.old"
+
 [Run]
 Filename: "{app}\EazyCompare.exe"; Description: "{cm:LaunchProgram,Eazy Compare}"; Flags: nowait postinstall skipifsilent
 
@@ -100,10 +103,32 @@ begin
   MoveAway('EazyCompareContextMenu.dll');
 end;
 
+// During the installation the old menu keeps its folder and gets another name, so that it can come back
+var
+  AppFolder: String;
+
+procedure RenameMenu(Name: String);
+begin
+  MoveAway(Name + '.old');
+  if FileExists(AppFolder + Name) then
+    RenameFile(AppFolder + Name, AppFolder + Name + '.old');
+end;
+
+procedure FinishMenu(Name: String);
+begin
+  if FileExists(AppFolder + Name) then
+    MoveAway(Name + '.old')
+  else if FileExists(AppFolder + Name + '.old') then
+    RenameFile(AppFolder + Name + '.old', AppFolder + Name);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if CurStep = ssInstall then
-    MoveMenuAway;
+  if CurStep = ssInstall then begin
+    AppFolder := ExpandConstant('{app}\');
+    RenameMenu('EazyCompareMenu.dll');
+    RenameMenu('EazyCompareContextMenu.dll');
+  end;
 end;
 
 // Eazy Compare started this installer to update itself. Open it again, also when the installation did not work.
@@ -112,9 +137,18 @@ var
   Path: String;
   Code: Integer;
 begin
+  if AppFolder <> '' then begin
+    FinishMenu('EazyCompareMenu.dll');
+    FinishMenu('EazyCompareContextMenu.dll');
+  end;
   Path := ExpandConstant('{param:EAZYRESTART|}');
-  if (Path <> '') and FileExists(Path) then
-    ExecAsOriginalUser(Path, '', '', SW_SHOWNORMAL, ewNoWait, Code);
+  if (Path <> '') and FileExists(Path) then begin
+    // The program must not get the rights of an administrator. File Explorer starts it without them.
+    if IsAdmin then
+      Exec(ExpandConstant('{win}\explorer.exe'), '"' + Path + '"', '', SW_SHOWNORMAL, ewNoWait, Code)
+    else
+      Exec(Path, '', '', SW_SHOWNORMAL, ewNoWait, Code);
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

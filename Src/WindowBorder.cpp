@@ -11,6 +11,7 @@
 #include "EazyIcons.h"
 #include "cecolor.h"
 #include "DarkModeLib.h"
+#include <commctrl.h>
 #include <dwmapi.h>
 #include <utility>
 
@@ -59,10 +60,49 @@ void Update(HWND hWnd)
 	DwmSetWindowAttribute(hWnd, BorderColor, &color, sizeof color);
 }
 
+/** @brief Paint a separator of a window as one thin line. */
+static LRESULT CALLBACK SeparatorProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR nId, DWORD_PTR)
+{
+	if (message == WM_PAINT)
+	{
+		PAINTSTRUCT ps;
+		const HDC hDC = BeginPaint(hWnd, &ps);
+		RECT rc;
+		GetClientRect(hWnd, &rc);
+		rc.bottom = rc.top + 1;
+		SetBkColor(hDC, GetLineColor());
+		ExtTextOut(hDC, 0, 0, ETO_OPAQUE, &rc, nullptr, 0, nullptr);
+		EndPaint(hWnd, &ps);
+		return 0;
+	}
+	if (message == WM_NCDESTROY)
+		RemoveWindowSubclass(hWnd, SeparatorProc, nId);
+	return DefSubclassProc(hWnd, message, wParam, lParam);
+}
+
+static BOOL CALLBACK ThinSeparator(HWND hWnd, LPARAM)
+{
+	tchar_t name[32]{};
+	GetClassName(hWnd, name, 32);
+	if (_tcsicmp(name, _T("Static")) == 0 && (GetWindowLongPtr(hWnd, GWL_STYLE) & SS_TYPEMASK) == SS_ETCHEDHORZ)
+	{
+		SetWindowSubclass(hWnd, SeparatorProc, 1, 0);
+		InvalidateRect(hWnd, nullptr, TRUE);
+	}
+	return TRUE;
+}
+
 static LRESULT CALLBACK CbtProc(int nCode, WPARAM wParam, LPARAM lParam)
 {
 	if (nCode == HCBT_ACTIVATE)
-		Update(reinterpret_cast<HWND>(wParam));
+	{
+		const HWND hWnd = reinterpret_cast<HWND>(wParam);
+		Update(hWnd);
+		tchar_t name[32]{};
+		GetClassName(hWnd, name, 32);
+		if (_tcscmp(name, _T("#32770")) == 0)
+			EnumChildWindows(hWnd, ThinSeparator, 0);
+	}
 	return CallNextHookEx(s_hHook, nCode, wParam, lParam);
 }
 

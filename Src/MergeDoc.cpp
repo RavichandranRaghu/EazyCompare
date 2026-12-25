@@ -1686,6 +1686,16 @@ void CMergeDoc::AlignLine(int pane, int nLine)
 	GetMainFrame()->SetMessageText(_("The lines are aligned.").c_str());
 }
 
+/** @brief Forget the line that waits to be aligned. @return false if there was none. */
+bool CMergeDoc::CancelAlign()
+{
+	if (m_nAlignPane == -1)
+		return false;
+	m_nAlignPane = -1;
+	GetMainFrame()->SetMessageText(AFX_IDS_IDLEMESSAGE);
+	return true;
+}
+
 /** @brief Show the main facts about the comparison. */
 void CMergeDoc::OnCompareInfo()
 {
@@ -1739,7 +1749,7 @@ void CMergeDoc::OnUpdateStatusLine(CCmdUI* pCmdUI)
 	if (nDiff != -1 && m_diffList.GetDiff(nDiff, di))
 		text = di.op == OP_TRIVIAL ? _("Minor Difference") : _("Important Difference");
 	if (m_nAlignPane != -1)
-		text = _("Align: choose the other line");
+		text = _("Align With...");
 	pCmdUI->SetText(text.c_str());
 }
 
@@ -3868,6 +3878,7 @@ void CMergeDoc::ClearSyncPoints()
 {
 	if (!m_bHasSyncPoints)
 		return;
+	GetMainFrame()->SetMessageText(AFX_IDS_IDLEMESSAGE);
 
 	for (int nBuffer = 0; nBuffer < m_nBuffers; ++nBuffer)
 	{

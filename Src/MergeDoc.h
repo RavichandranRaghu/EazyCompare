@@ -168,6 +168,7 @@ public:
 	void SetLastActivePane(int pane);
 	void SetShownLines(int nDiffContext, bool bInvert);
 	void AlignLine(int pane, int nLine);
+	bool CancelAlign();
 	/** @brief Rules of this comparison, or the default rules. */
 	void LoadDiffOptions(DIFFOPTIONS& options) const;
 	bool HasOwnRules() const { return m_ownRules.has_value(); }

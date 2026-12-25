@@ -2952,7 +2952,8 @@ LRESULT CDirView::OnUpdateUIMessage(WPARAM wParam, LPARAM lParam)
 	{
 		InvalidateRect(nullptr, FALSE);
 	}
-	else if (wParam == CDiffThread::EVENT_COLLECT_COMPLETED)
+	// A report reads the list in another thread, so the list must not be filled again meanwhile
+	else if (wParam == CDiffThread::EVENT_COLLECT_COMPLETED && !pDoc->GetGeneratingReport())
 	{
 		if (m_pSavedTreeState != nullptr)
 		{

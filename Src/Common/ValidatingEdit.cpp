@@ -100,6 +100,14 @@ void CValidatingEdit::Validate()
 
 HBRUSH CValidatingEdit::CtlColor(CDC* pDC, UINT /*nCtlColor*/)
 {
+	// The theme can change while the box is shown
+	if (const COLORREF applied = getDefaultAppliedColor(); applied != m_appliedColor)
+	{
+		m_appliedColor = applied;
+		m_appliedBrush.DeleteObject();
+		m_appliedBrush.CreateSolidBrush(m_appliedColor);
+		SetBackColor(getDefaultErrorColor());
+	}
 	if (m_hasError)
 	{
 		pDC->SetTextColor(GetSysColor(COLOR_WINDOWTEXT));

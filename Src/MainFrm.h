@@ -16,6 +16,7 @@
 #include <optional>
 #include "MyReBar.h"
 #include "UpdateBar.h"
+#include "HomeFrame.h"
 #include "MenuBar.h"
 #include "MDITabBar.h"
 #include "OutputBar.h"
@@ -71,7 +72,7 @@ CMainFrame * GetMainFrame(); // access to the singleton main frame object
 /**
  * @brief Frame class containing save-routines etc
  */
-constexpr UINT MSG_STARTED = WM_APP + 41;
+constexpr UINT MSG_STARTED = WM_APP + 41, MSG_COMPARISON_CLOSED = WM_APP + 44;
 
 class CMainFrame : public CMDIFrameWnd
 {
@@ -349,7 +350,10 @@ protected:
 				if (auto* pMainFrame = GetMainFrame())
 				{
 					CMDIChildWnd* pChild = (CMDIChildWnd*)CWnd::FromHandle(reinterpret_cast<HWND>(wParam));
+					const bool bHome = dynamic_cast<CHomeFrame*>(pChild) != nullptr;
 					pMainFrame->GetWindowsManager().RemoveChildFrame(pChild);
+					if (!bHome)
+						pMainFrame->PostMessage(MSG_COMPARISON_CLOSED);
 				}
 				break;
 			}
@@ -538,7 +542,9 @@ protected:
 	afx_msg void OnCheckUpdates();
 	afx_msg void OnFindElsewhere(UINT nID);
 	afx_msg LRESULT OnStarted(WPARAM wParam, LPARAM lParam);
-	afx_msg LRESULT OnUpdateNotClosed(WPARAM wParam, LPARAM lParam);
+	afx_msg LRESULT OnComparisonClosed(WPARAM wParam, LPARAM lParam);
+	afx_msg BOOL OnToolbarMenuButton(UINT nID);
+	afx_msg LRESULT OnCloseForUpdate(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnUpdateCopySide(CCmdUI* pCmdUI);
 	afx_msg void OnMenubarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDiffWhitespace(UINT nID);

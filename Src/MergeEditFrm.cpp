@@ -355,6 +355,9 @@ void CMergeEditFrame::OnDiffList()
 	GetOptionsMgr()->SaveOption(OPT_SHOW_DIFF_LIST, bShow);
 	ShowControlBar(&m_wndDiffListBar, bShow, FALSE);
 	m_wndDiffListBar.UpdateList();
+	// The text area is smaller now
+	if (CMergeEditView* pView = m_pMergeDoc != nullptr ? m_pMergeDoc->GetActiveMergeView() : nullptr)
+		pView->EnsureVisible(pView->GetCursorPos());
 }
 
 /** @brief Save the differences with their marks and notes. */

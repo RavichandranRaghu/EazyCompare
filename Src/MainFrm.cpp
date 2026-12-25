@@ -312,6 +312,7 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 	{ ID_FILE_OPENCLIPBOARD, EazyIcons::Paste, CMainFrame::MENU_ALL },
 	{ ID_EAZY_SAVE_WORKSPACE, EazyIcons::Workspace, CMainFrame::MENU_ALL },
 	{ ID_EAZY_HOME, EazyIcons::Sessions, CMainFrame::MENU_ALL },
+	{ ID_EAZY_OPEN_WORKSPACE, EazyIcons::Workspace, CMainFrame::MENU_ALL },
 	{ ID_EAZY_FIND, EazyIcons::Find, CMainFrame::MENU_ALL },
 	{ ID_EAZY_REPLACE, EazyIcons::Replace, CMainFrame::MENU_ALL },
 	{ ID_EAZY_ISOLATE, EazyIcons::Isolate, CMainFrame::MENU_ALL },
@@ -325,7 +326,7 @@ const CMainFrame::MENUITEM_ICON CMainFrame::m_MenuIcons[] = {
 
 IMPLEMENT_DYNAMIC(CMainFrame, CMDIFrameWnd)
 
-constexpr UINT MSG_UPDATE_NOT_CLOSED = WM_APP + 43;
+constexpr UINT MSG_CLOSE_FOR_UPDATE = WM_APP + 43;
 
 BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	//{{AFX_MSG_MAP(CMainFrame)
@@ -433,6 +434,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND(ID_EAZY_SHOW_MINOR, OnShowMinor)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_SHOW_MINOR, OnUpdateShowMinor)
 	ON_COMMAND(ID_EAZY_RULES, OnRules)
+	ON_COMMAND_EX(ID_EAZY_SESSIONS, OnToolbarMenuButton)
+	ON_COMMAND_EX(ID_EAZY_FORMAT, OnToolbarMenuButton)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_SESSIONS, OnUpdateAlwaysEnabled)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_FORMAT, OnUpdateFormat)
 	ON_COMMAND(ID_EAZY_COPY_SIDE, OnCopySide)
@@ -441,6 +444,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_LINE, OnUpdateCopyLine)
 	ON_COMMAND(ID_EAZY_NEW_TAB, OnNewTab)
 	ON_COMMAND(ID_EAZY_HOME, OnHome)
+	ON_COMMAND(ID_EAZY_OPEN_WORKSPACE, OnHome)
+	ON_MESSAGE(MSG_COMPARISON_CLOSED, OnComparisonClosed)
 	ON_COMMAND_RANGE(ID_EAZY_VIEW_PROPERTIES, ID_EAZY_VIEW_DOCUMENT, OnContentView)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_EAZY_VIEW_PROPERTIES, ID_EAZY_VIEW_DOCUMENT, OnUpdateContentView)
 	ON_COMMAND(ID_EAZY_COMPARE_REGISTRY, OnCompareRegistry)
@@ -484,7 +489,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND_RANGE(ID_EAZY_FIND_NEXT, ID_EAZY_FIND_NEXT, OnFindElsewhere)
 	ON_COMMAND_RANGE(ID_EAZY_FIND_PREV, ID_EAZY_FIND_PREV, OnFindElsewhere)
 	ON_MESSAGE(MSG_STARTED, OnStarted)
-	ON_MESSAGE(MSG_UPDATE_NOT_CLOSED, OnUpdateNotClosed)
+	ON_MESSAGE(MSG_CLOSE_FOR_UPDATE, OnCloseForUpdate)
 	ON_UPDATE_COMMAND_UI(ID_EAZY_COPY_SIDE, OnUpdateCopySide)
 	ON_COMMAND_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnDiffWhitespace)
 	ON_UPDATE_COMMAND_UI_RANGE(ID_DIFF_OPTIONS_WHITESPACE_COMPARE, ID_DIFF_OPTIONS_WHITESPACE_IGNOREALL, OnUpdateDiffWhitespace)
@@ -3512,9 +3517,7 @@ void CMainFrame::UpdateToolbar()
 			btn.iString = -1;
 
 			// Check if this button should have dropdown style
-			if (cmdID == ID_EAZY_SESSIONS || cmdID == ID_EAZY_FORMAT)
-				btn.fsStyle |= BTNS_WHOLEDROPDOWN;
-			else if (cmdID == ID_EAZY_RULES)
+			if (cmdID == ID_EAZY_SESSIONS || cmdID == ID_EAZY_FORMAT || cmdID == ID_EAZY_RULES)
 				btn.fsStyle |= BTNS_DROPDOWN;
 		}
 	}
@@ -3989,6 +3992,18 @@ void CMainFrame::OnToolbarButtonDropDown(NMHDR* pNMHDR, LRESULT* pResult)
 	*pResult = 0;
 }
 
+/** @brief A button that only has a menu was clicked beside its arrow. */
+BOOL CMainFrame::OnToolbarMenuButton(UINT nID)
+{
+	CRect rc;
+	const int index = m_wndToolBar.CommandToIndex(nID);
+	if (index >= 0)
+		m_wndToolBar.GetItemRect(index, &rc);
+	m_wndToolBar.ClientToScreen(&rc);
+	ShowToolbarMenu(nID, rc);
+	return TRUE;
+}
+
 /**
  * @brief Show the menu of a toolbar button.
  */
@@ -4291,7 +4306,7 @@ void CMainFrame::OnContentView(UINT nID)
 			dwFlags[i] = FFILEOPEN_NOMRU;
 			descriptions[i] = pMergeDoc->GetDescription(i);
 		}
-		PackingInfo infoUnpacker(plugin);
+		PackingInfo infoUnpacker{ String(plugin) };
 		DoFileOrFolderOpen(&files, dwFlags, descriptions, _T(""), nullptr, &infoUnpacker, nullptr, -static_cast<int>(ID_MERGE_COMPARE_TEXT));
 		return;
 	}
@@ -4635,6 +4650,15 @@ void CMainFrame::OnHome()
 	OpenHome();
 }
 
+/** @brief A comparison was closed. Show Home instead of an empty window after the last one. */
+LRESULT CMainFrame::OnComparisonClosed(WPARAM, LPARAM)
+{
+	SetMessageText(AFX_IDS_IDLEMESSAGE);
+	if (IsWindowVisible() && GetWindowsManager().GetChildCount() == 0 && GetOptionsMgr()->GetBool(OPT_SHOW_HOME) && !theApp.GetNonInteractive())
+		OpenHome();
+	return 0;
+}
+
 void CMainFrame::OpenHome()
 {
 	CHomeFrame::Show(this, m_hMenuDefault);
@@ -4965,9 +4989,14 @@ LRESULT CMainFrame::OnStarted(WPARAM, LPARAM)
 	return 0;
 }
 
-LRESULT CMainFrame::OnUpdateNotClosed(WPARAM, LPARAM)
+/** @brief Close the window, so that the installer can start. It asks about unsaved text first. */
+LRESULT CMainFrame::OnCloseForUpdate(WPARAM, LPARAM)
 {
-	m_wndUpdateBar.KeptOpen();
+	// This object is gone when the window was closed
+	const HWND hWnd = m_hWnd;
+	::SendMessage(hWnd, WM_CLOSE, 0, 0);
+	if (::IsWindow(hWnd))
+		m_wndUpdateBar.KeptOpen();
 	return 0;
 }
 
@@ -5203,7 +5232,7 @@ void CMainFrame::OnUpdateMergingMode(CCmdUI* pCmdUI)
  */
 void CMainFrame::OnUpdateMergingStatus(CCmdUI *pCmdUI)
 {
-	String text = theApp.GetMergingMode() ? _T("\u2191\u2193") : _T("Alt");
+	String text = theApp.GetMergingMode() ? _T("\u2191\u2193") : _T("");
 	pCmdUI->SetText(text.c_str());
 	pCmdUI->Enable(true);
 }
@@ -5793,6 +5822,9 @@ void CMainFrame::ReloadTheme()
 		}
 		tchar_t name[32]{};
 		::GetClassName(hWnd, name, 32);
+		// Sliders and check boxes keep pictures of the old theme
+		if (_tcsicmp(name, TRACKBAR_CLASS) == 0 || _tcsicmp(name, WC_BUTTON) == 0)
+			::SendMessage(hWnd, WM_THEMECHANGED, 0, 0);
 		if (_tcsicmp(name, _T("ScrollBar")) == 0 || (::GetWindowLong(hWnd, GWL_STYLE) & (WS_HSCROLL | WS_VSCROLL)) != 0)
 			SetWindowTheme(hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr);
 		return TRUE;

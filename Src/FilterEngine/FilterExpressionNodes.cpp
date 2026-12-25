@@ -1074,8 +1074,16 @@ static auto DateStrField(int index, const FilterEvalContext& ectxt) -> ValueType
 {
 	if (!ectxt.di->diffcode.exists(index))
 		return std::monostate{};
-	Poco::LocalDateTime ldt(ectxt.di->diffFileInfo[index].mtime);
-	return Poco::DateTimeFormatter::format(ldt, "%Y-%m-%d");
+	const Poco::Timestamp& mtime = ectxt.di->diffFileInfo[index].mtime;
+	try
+	{
+		return Poco::DateTimeFormatter::format(Poco::LocalDateTime(mtime), "%Y-%m-%d");
+	}
+	catch (const Poco::Exception&)
+	{
+		// Windows has no summer time rules for dates before 1970
+		return Poco::DateTimeFormatter::format(Poco::LocalDateTime(Poco::Timezone::tzd(), mtime), "%Y-%m-%d");
+	}
 }
 
 static auto CreationTimeField(int index, const FilterEvalContext& ectxt) -> ValueType

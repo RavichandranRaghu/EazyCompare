@@ -2,9 +2,9 @@
 
 Most of these plugins come from WinMerge, and Eazy Compare uses the same plugin system. That is why the class is called `WinMergeScript`: plugins made for WinMerge work here too.
 
-This folders holds the runtime plugins, source code and binaries both.
+This folder holds the runtime plugins, source code and binaries both.
 
-These filters are distributed in the `MergePlugins` subdirectory beside `EazyCompare.exe`.
+These plugins are distributed in the `MergePlugins` subdirectory beside `EazyCompare.exe`.
 
 ## Quick description
 
@@ -30,7 +30,7 @@ In editor view, apply a function to the current selection.
 
 ### `PREDIFF`
 
-Preprocess file before diffing : the plugin is not apply to the text displayed in the editor.
+Preprocess file before diffing : the plugin is not applied to the text displayed in the editor.
 It is applied only to a copy of the left and right texts, and this copy are then scanned to create the difference list.
 As now:
 
@@ -109,7 +109,7 @@ This parameter is mandatory for the function's syntax. But you don't have to set
 |:--------:|:--------------------------------------------------------------------|
 | C++      | `STDMETHODIMP CWinMergeScript::get_PluginDescription(BSTR * pVal)`  |
 | VB       | `Public Property Get PluginDescription() As String`                 |
-| VBScript | `Function get_PluginDescription()                                   |
+| VBScript | `Function get_PluginDescription()`                                  |
 | JScript  | `function get_PluginDescription()`                                  |
 
 #### `PluginFileFilters`
@@ -120,7 +120,7 @@ String formed of fileFilters, separated with `;`
 |:--------:|:--------------------------------------------------------------------|
 | C++      | `STDMETHODIMP CWinMergeScript::get_PluginFileFilters(BSTR * pVal)`  |
 | VB       | `Public Property Get PluginFileFilters() As String`                 |
-| VBScript | `Function get_PluginFileFilters()                                   |
+| VBScript | `Function get_PluginFileFilters()`                                  |
 | JScript  | `function get_PluginFileFilters()`                                  |
 
 #### `PluginIsAutomatic`
