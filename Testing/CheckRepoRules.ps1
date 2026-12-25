@@ -23,11 +23,18 @@ foreach ($file in $sources) {
 	}
 }
 
-# Rule 14: every new or changed picture and theme is listed in ATTRIBUTION.md
+# Rule 14: every new or changed picture, theme, font and sound is listed in ATTRIBUTION.md
 $listed = [regex]::Matches((Get-Content ATTRIBUTION.md -Raw), '`([^`]+)`') | ForEach-Object { $_.Groups[1].Value }
-$assets = @(Get-ChangedFile '*.png', '*.ico', '*.bmp', '*.svg', '*.gif', '*.jpg', '*.cur', 'ColorSchemes/Eazy*.ini')
+$assets = @(Get-ChangedFile '*.png', '*.ico', '*.bmp', '*.svg', '*.gif', '*.jpg', '*.jpeg', '*.webp', '*.cur', '*.ttf', '*.otf', '*.woff', '*.woff2', '*.wav', '*.mp3', '*.mp4', '*.pdf', 'ColorSchemes/Eazy*.ini')
 foreach ($file in $assets) {
 	if (-not ($listed | Where-Object { $file -like $_ })) { $problems.Add("${file}: not listed in ATTRIBUTION.md (rule 14)") }
+}
+
+# Rule 15: every library in Externals is in NOTICE.md
+$notice = (Get-Content NOTICE.md -Raw) -replace '-'
+$libraries = @(git ls-files -- Externals | ForEach-Object { ($_ -split '/')[1] } | Sort-Object -Unique | Where-Object { $_ -notlike '*.txt' })
+foreach ($library in $libraries) {
+	if ($notice -notmatch [regex]::Escape(($library -replace '-'))) { $problems.Add("Externals/${library}: not listed in NOTICE.md (rule 15)") }
 }
 
 # Links from our documents to files in this repository
@@ -44,6 +51,6 @@ foreach ($document in $documents) {
 	}
 }
 
-"Checked $($sources.Count) source files, $($assets.Count) pictures and themes, and $links links in $(@($documents).Count) documents."
+"Checked $($sources.Count) source files, $($assets.Count) pictures and themes, $($libraries.Count) libraries, and $links links in $(@($documents).Count) documents."
 if ($problems.Count) { $problems | ForEach-Object { "PROBLEM  $_" }; exit 1 }
 'No problems found.'

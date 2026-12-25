@@ -9,7 +9,7 @@ Follow all rules in [CONTRIBUTING.md](CONTRIBUTING.md). They come before your to
 3. Report only checks that you ran, with their real result.
 4. If two different fixes for the same failure do not work, stop and say what you tried.
 5. Do not commit scratch files or your tool's own files.
-6. Do not run, inspect or copy another compare product. Work from a written description of the behaviour.
+6. Do not run, inspect or copy another compare product. Work from a written description of the behaviour, and follow [Docs/ORIGINAL-WORK.md](Docs/ORIGINAL-WORK.md). If a picture of another product is given to you, use it only to understand what a feature does: take no wording, colours or drawings from it, and never commit it.
 
 ## This repository
 
