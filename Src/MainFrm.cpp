@@ -335,6 +335,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_WM_INITMENUPOPUP()
 	ON_WM_INITMENU()
 	ON_WM_CLOSE()
+	ON_WM_QUERYENDSESSION()
+	ON_WM_ENDSESSION()
 	ON_WM_CREATE()
 	ON_WM_TIMER()
 	ON_WM_DESTROY()
@@ -2268,6 +2270,41 @@ void CMainFrame::OnClose()
 	}
 
 	__super::OnClose();
+}
+
+/** @brief Windows ends, or an installer asks to close the program. An installer must wait while there is unsaved text. */
+BOOL CMainFrame::OnQueryEndSession()
+{
+	if ((GetCurrentMessage()->lParam & ENDSESSION_CLOSEAPP) == 0)
+		return __super::OnQueryEndSession();
+	// A dialog is open, or something is being compared or copied
+	if (!IsWindowEnabled() || theApp.GetActiveOperations())
+		return FALSE;
+	for (auto pDoc : GetAllMergeDocs())
+		if (pDoc->IsModified() || pDoc->IsMergeResultUnsaved())
+			return FALSE;
+	for (auto pDoc : GetAllHexMergeDocs())
+		if (pDoc->IsModified())
+			return FALSE;
+	for (auto pFrame : GetAllImgMergeFrames())
+		if (pFrame->IsModified())
+			return FALSE;
+	return TRUE;
+}
+
+/** @brief Close the program for an installer. The next start opens the same comparisons. */
+void CMainFrame::OnEndSession(BOOL bEnding)
+{
+	if ((GetCurrentMessage()->lParam & ENDSESSION_CLOSEAPP) == 0)
+	{
+		__super::OnEndSession(bEnding);
+		return;
+	}
+	if (!bEnding)
+		return;
+	// Not a version, so nothing is said about it
+	GetOptionsMgr()->SaveOption(OPT_UPDATE_PENDING, _T("reopen"));
+	PostMessage(WM_CLOSE);
 }
 
 /**
@@ -4976,7 +5013,7 @@ void CMainFrame::OnFindElsewhere(UINT nID)
 		SendMessage(WM_COMMAND, nID == ID_EAZY_FIND ? ID_EDIT_FIND : nID == ID_EAZY_REPLACE ? ID_EDIT_REPLACE : ID_EDIT_REPEAT);
 }
 
-/** @brief Look for a newer version. Only done when the user asks for it. */
+/** @brief Look for a newer version now. */
 void CMainFrame::OnCheckUpdates()
 {
 	m_wndUpdateBar.Check(m_wndReBar);
@@ -4986,6 +5023,7 @@ void CMainFrame::OnCheckUpdates()
 LRESULT CMainFrame::OnStarted(WPARAM, LPARAM)
 {
 	m_wndUpdateBar.ShowLastUpdate(m_wndReBar);
+	m_wndUpdateBar.CheckDaily(m_wndReBar);
 	return 0;
 }
 

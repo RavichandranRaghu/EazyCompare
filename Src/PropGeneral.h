@@ -1,3 +1,4 @@
+/* Modified for Eazy Compare on 2026-12-25. Based on WinMerge (https://winmerge.org/). */
 /**
  * @file  PropGeneral.h
  *
@@ -37,6 +38,7 @@ public:
 	bool  m_bPreserveFiletime;
 	bool  m_bShowSelectFolderOnStartup;
 	bool  m_bCloseWithOK;
+	bool  m_bUpdateDaily;
 	Concurrent::Task<std::vector<std::pair<LANGID, String>>> m_asyncLanguagesLoader;
 	CComboBox	m_ctlLangList;
 	//}}AFX_DATA

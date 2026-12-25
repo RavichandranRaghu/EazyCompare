@@ -1,0 +1,41 @@
+# Installs the finished installer, installs it again as an update does, and removes it. For the current user, then for all users.
+# Part of Eazy Compare, which is based on WinMerge (https://winmerge.org/).
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# It changes the installed programs of this computer. It is made for the build computers of GitHub and needs an administrator.
+param([Parameter(Mandatory)][string]$Setup)
+
+$ErrorActionPreference = 'Stop'
+$id = '{7B0C2B0E-5D0B-4C52-9E0A-3C6B7F2E51A4}_is1'
+$uninstall = 'Software\Microsoft\Windows\CurrentVersion\Uninstall'
+
+function Start-AndWait([string]$path, [string[]]$options) {
+	$process = Start-Process $path -ArgumentList $options -PassThru
+	if (-not $process.WaitForExit(180000)) { throw "Still running after 3 minutes: $path $options" }
+	if ($process.ExitCode -ne 0) { throw "Exit code $($process.ExitCode): $path $options" }
+}
+
+if ((Test-Path "HKCU:\$uninstall\$id") -or (Test-Path "HKLM:\$uninstall\$id")) { throw 'Eazy Compare is already installed here. This test would remove it.' }
+foreach ($mode in @{ Option = '/CURRENTUSER'; Root = 'HKCU:'; Folder = "$env:LOCALAPPDATA\Programs\Eazy Compare" }, @{ Option = '/ALLUSERS'; Root = 'HKLM:'; Folder = "$env:ProgramFiles\Eazy Compare" }) {
+	$folder = $mode.Folder
+	Start-AndWait $Setup '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', $mode.Option
+	if (-not (Test-Path "$folder\EazyCompare.exe")) { throw "Not installed in $folder" }
+	# A program file that is not the right one must be replaced
+	Set-Content "$folder\README.md" 'old'
+	Remove-Item "$folder\EazyCompareMenu.dll"
+	# The program starts an update with these options, without saying for whom it was installed
+	Start-AndWait $Setup '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/EAZYRESTART=`"$folder\EazyCompare.exe`""
+	Start-Sleep 10
+	$programs = @(Get-CimInstance Win32_Process -Filter "Name='EazyCompare.exe'")
+	if ($programs.Count -ne 1 -or $programs[0].ExecutablePath -ne "$folder\EazyCompare.exe") { throw "The update did not open the program again: $($programs.ExecutablePath)" }
+	Stop-Process -Id $programs[0].ProcessId -Force
+	if ((Get-Content "$folder\README.md" -Raw).Trim() -eq 'old' -or -not (Test-Path "$folder\EazyCompareMenu.dll")) { throw 'The update did not replace the files' }
+	$entries = @('HKCU:', 'HKLM:' | Where-Object { Test-Path "$_\$uninstall\$id" })
+	if ($entries.Count -ne 1 -or $entries[0] -ne $mode.Root) { throw "Wrong entries in the list of programs: $entries" }
+	Start-Sleep 2
+	Start-AndWait "$folder\unins000.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+	Start-Sleep 5
+	if (Test-Path "$folder\EazyCompare.exe") { throw "Not removed from $folder" }
+	if (Test-Path "$($mode.Root)\$uninstall\$id") { throw 'It is still in the list of programs' }
+	"$($mode.Option): installed, updated, opened again and removed"
+}

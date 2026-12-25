@@ -88,6 +88,10 @@ jobs:
     - name: Make installer and portable ZIP
       run: .\Installer\EazyCompare\MakePackage.ps1 -Platform ${{ matrix.name }}
 
+    - name: Install, update and remove it
+      if: matrix.name == 'x64'
+      run: .\Testing\TestInstaller.ps1 (Get-Item Build\EazyCompare\*-Setup.exe)
+
     - name: Upload packages
       uses: actions/upload-artifact@v7
       with:

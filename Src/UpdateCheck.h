@@ -38,6 +38,9 @@ namespace UpdateCheck
 	/** @brief Ask GitHub for the newest release. Call it in another thread, it can take some seconds. */
 	Result FindNewest();
 
+	/** @brief Delete the installers that earlier updates left in the temporary folder. One that is ready to start is kept. */
+	void RemoveOldInstallers();
+
 	/**
 	 * @brief Download the installer of a version and check it against the SHA-256 of the release.
 	 * @param [in] onProgress Gets the received and the total bytes. The total is 0 if it is not known.

@@ -8,6 +8,7 @@
  */
 #include "StdAfx.h"
 #include "UpdateBar.h"
+#include <ctime>
 #include <thread>
 #include <TlHelp32.h>
 #include "darkmodelib.h"
@@ -28,8 +29,19 @@
 namespace
 {
 constexpr UINT MSG_CHECKED = WM_APP + 1, MSG_DOWNLOADED = WM_APP + 2, MSG_CLOSE_FOR_UPDATE = WM_APP + 43;
-constexpr UINT_PTR TimerProgress = 1, TimerHide = 2;
+constexpr UINT_PTR TimerProgress = 1, TimerHide = 2, TimerDaily = 3;
 constexpr UINT IDC_BUTTON = 101, IDC_CLOSE = 102;
+
+int GetHoursNow()
+{
+	return static_cast<int>(time(nullptr) / 3600);
+}
+
+/** @brief Only an installed program can be updated by the installer. */
+bool IsInstalled()
+{
+	return paths::DoesPathExist(paths::ConcatPath(env::GetProgPath(), _T("unins000.exe"))) == paths::IS_EXISTING_FILE;
+}
 
 String GetCurrentVersion()
 {
@@ -90,9 +102,35 @@ void CUpdateBar::Check(CReBar& rebar)
 		return;
 	}
 	m_installer.clear();
+	m_bQuiet = false;
 	Show(State::Checking, _("Looking for a newer version..."));
 	StartJob();
 	std::thread([pJob = m_pJob]() {
+		pJob->result = UpdateCheck::FindNewest();
+		::PostMessage(pJob->hWnd, MSG_CHECKED, pJob->id, 0);
+	}).detach();
+}
+
+void CUpdateBar::CheckDaily(CReBar& rebar)
+{
+	m_pReBar = &rebar;
+	CreateLine();
+	// The program starts first
+	SetTimer(TimerDaily, 5000, nullptr);
+}
+
+void CUpdateBar::CheckQuietly()
+{
+	// Not while the line shows something
+	if (m_state != State::Hidden || m_pJob != nullptr || !GetOptionsMgr()->GetBool(OPT_UPDATE_DAILY))
+		return;
+	const int hours = GetHoursNow() - GetOptionsMgr()->GetInt(OPT_UPDATE_LAST_CHECK);
+	if (hours >= 0 && hours < 24)
+		return;
+	m_bQuiet = true;
+	StartJob();
+	std::thread([pJob = m_pJob]() {
+		UpdateCheck::RemoveOldInstallers();
 		pJob->result = UpdateCheck::FindNewest();
 		::PostMessage(pJob->hWnd, MSG_CHECKED, pJob->id, 0);
 	}).detach();
@@ -106,6 +144,20 @@ LRESULT CUpdateBar::OnChecked(WPARAM wParam, LPARAM)
 	m_pJob.reset();
 	const String current = GetCurrentVersion();
 	const auto version = UpdateCheck::ParseVersion(ucr::toUTF8(current));
+	// A newer version is offered at each start, until the user closes the line
+	if (result.status == UpdateCheck::Status::NoRelease || (result.status == UpdateCheck::Status::Found && version && result.version <= *version))
+		GetOptionsMgr()->SaveOption(OPT_UPDATE_LAST_CHECK, GetHoursNow());
+	if (m_bQuiet)
+	{
+		m_bQuiet = false;
+		if (result.status != UpdateCheck::Status::Found || !version || result.version <= *version)
+			return 0;
+		m_version = result.version;
+		// Nothing is downloaded before the user wants it
+		Show(IsInstalled() ? State::Available : State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_version))),
+			IsInstalled() ? _("Update") : _("Open Page"));
+		return 0;
+	}
 	if (result.status == UpdateCheck::Status::NoRelease)
 		Show(State::Message, _("No version has been published yet"), _T(""), 8);
 	else if (result.status == UpdateCheck::Status::Failed || !version)
@@ -115,8 +167,7 @@ LRESULT CUpdateBar::OnChecked(WPARAM wParam, LPARAM)
 	else
 	{
 		m_version = result.version;
-		// Only an installed program can be updated by the installer
-		if (paths::DoesPathExist(paths::ConcatPath(env::GetProgPath(), _T("unins000.exe"))) == paths::IS_EXISTING_FILE)
+		if (IsInstalled())
 			StartDownload();
 		else
 			Show(State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Open Page"));
@@ -166,6 +217,9 @@ void CUpdateBar::OnButton()
 		if (m_pReBar != nullptr)
 			Check(*m_pReBar);
 		break;
+	case State::Available:
+		StartDownload();
+		break;
 	case State::Page:
 		shell::Open(UpdateCheck::GetReleaseURL(m_version).c_str());
 		Hide();
@@ -181,6 +235,8 @@ void CUpdateBar::OnButton()
 
 void CUpdateBar::OnCloseButton()
 {
+	if (m_state == State::Available || m_state == State::Page)
+		GetOptionsMgr()->SaveOption(OPT_UPDATE_LAST_CHECK, GetHoursNow());
 	Hide();
 }
 
@@ -248,18 +304,22 @@ void CUpdateBar::CancelJob()
 		KillTimer(TimerProgress);
 }
 
+void CUpdateBar::CreateLine()
+{
+	if (m_hWnd != nullptr)
+		return;
+	CreateEx(WS_EX_CONTROLPARENT, AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW, ::LoadCursor(nullptr, IDC_ARROW)), _T(""), WS_CHILD | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), m_pReBar, 0);
+	m_button.Create(_T(""), WS_CHILD | WS_TABSTOP | BS_PUSHBUTTON, CRect(0, 0, 0, 0), this, IDC_BUTTON);
+	m_close.Create(L"\u00D7", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, CRect(0, 0, 0, 0), this, IDC_CLOSE);
+	for (CButton* pButton : { &m_button, &m_close })
+		pButton->SetFont(&theApp.m_fontGUI);
+}
+
 void CUpdateBar::Show(State state, const String& text, const String& button /*= _T("")*/, int seconds /*= 0*/)
 {
 	if (state != State::Checking && state != State::Downloading)
 		CancelJob();
-	if (m_hWnd == nullptr)
-	{
-		CreateEx(WS_EX_CONTROLPARENT, AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW, ::LoadCursor(nullptr, IDC_ARROW)), _T(""), WS_CHILD | WS_CLIPCHILDREN, CRect(0, 0, 0, 0), m_pReBar, 0);
-		m_button.Create(_T(""), WS_CHILD | WS_TABSTOP | BS_PUSHBUTTON, CRect(0, 0, 0, 0), this, IDC_BUTTON);
-		m_close.Create(L"\u00D7", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON, CRect(0, 0, 0, 0), this, IDC_CLOSE);
-		for (CButton* pButton : { &m_button, &m_close })
-			pButton->SetFont(&theApp.m_fontGUI);
-	}
+	CreateLine();
 	DarkMode::setWindowCtlColorSubclass(m_hWnd);
 	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
 	m_state = state;
@@ -416,6 +476,13 @@ void CUpdateBar::OnPaint()
 
 void CUpdateBar::OnTimer(UINT_PTR nIDEvent)
 {
+	if (nIDEvent == TimerDaily)
+	{
+		// The program can stay open for days
+		SetTimer(TimerDaily, 60 * 60 * 1000, nullptr);
+		CheckQuietly();
+		return;
+	}
 	if (nIDEvent == TimerProgress)
 		Invalidate();
 	else if (nIDEvent == TimerHide)

@@ -89,6 +89,29 @@ Light, dark and colour-safe themes.
 
 </details>
 
+## Why Eazy Compare, if there is WinMerge?
+
+WinMerge is a mature, reliable program, and Eazy Compare is built on it. Text, folder, table, picture and binary compare, plugins and three-way merge come from there. Eazy Compare adds what you need around them:
+
+| If you want to | Eazy Compare adds |
+|---|---|
+| Review a long list of changes | A difference list with ticks and notes that are still there tomorrow, and a report for others |
+| Bring two folders in line | Folder Sync: see every copy and delete first, then update or mirror |
+| Compare with Git | The last commit, a branch or a tag, without leaving the program |
+| Carry on where you stopped | A Home page with recent comparisons, saved sessions and workspaces |
+| Show a comparison to someone | Passwords and keys can be hidden first |
+| Keep your work safe | Unsaved text comes back after a crash |
+| Find a command quickly | Type a part of its name in the command search |
+| Tell colours apart easily | A colour-safe theme beside the light and dark ones |
+| Stay up to date | The program finds, checks and installs a newer version, then opens your files again |
+
+**Stay with WinMerge if:**
+
+- You want a program with a long history. WinMerge has been developed since 2000; Eazy Compare is new.
+- You want every text in your own language. Our new texts are in English only for now.
+
+You do not have to choose: both can be installed together. This compares version 1.0.0 with WinMerge 2.16.60.2, on which it is based.
+
 ## Download
 
 | | |
