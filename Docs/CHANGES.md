@@ -2,6 +2,11 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.0.2
+
+- The project moved to <https://github.com/storiesopen/EazyCompare>, and the website to <https://storiesopen.github.io/EazyCompare/>. All links in the program have the new addresses.
+- The update check finds the project by its number on GitHub, so it also works if the project gets another name.
+
 ## 1.0.1
 
 - Beta versions for people who want to test early: **Tools > Options > General > Also offer beta versions, for testing**. It is off at first.

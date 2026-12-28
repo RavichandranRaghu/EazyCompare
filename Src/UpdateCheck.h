@@ -27,6 +27,8 @@ namespace UpdateCheck
 	std::string ToString(const Version& version);
 	/** @brief The highest version in an answer of GitHub with one or more releases, from tags such as eazy-v1.2.3. */
 	std::optional<Version> ParseRelease(const std::string& json, bool bBeta = false);
+	/** @brief The current "owner/name" of the project in an answer of GitHub with this release. Empty if it is not there. */
+	std::string ParseRepository(const std::string& json, const Version& version);
 	/** @brief SHA-256 of a file in the text of SHA256.txt, in lower case. Empty if it is not listed. */
 	std::string FindHash(const std::string& sums, const std::string& fileName);
 	std::string GetInstallerName(const Version& version);
