@@ -48,7 +48,7 @@ static std::wstring GetDisplayName(const std::wstring& path, const std::wstring&
 		name.pop_back();
 	const std::wstring full = name;
 	name = PathFindFileName(full.c_str());
-	if (_wcsicmp(name.c_str(), PathFindFileName(clicked.c_str())) == 0 && full.length() > name.length() + 1)
+	if (_wcsicmp(name.c_str(), PathFindFileName(clicked.c_str())) == 0 && _wcsicmp(path.c_str(), clicked.c_str()) != 0 && full.length() > name.length() + 1)
 		name = PathFindFileName(full.substr(0, full.length() - name.length() - 1).c_str()) + (L"\\" + name);
 	if (name.length() > 40)
 		name = name.substr(0, 24) + L"..." + name.substr(name.length() - 13);
@@ -302,10 +302,10 @@ bool EazyCompareContextMenu::UpdateMenuState(const std::vector<std::wstring>& pa
 		m_dwMenuState = MENU_HIDDEN;
 		return false;
 	}
-	// Forget a left side that was deleted or moved, or that is the clicked item itself
-	if (!m_strPreviousPaths[1].empty() && (IsMissing(m_strPreviousPaths[1]) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[1].c_str(), paths[0].c_str()) == 0)))
+	// Forget a left side that was deleted or moved. The clicked item itself stays: a file can be compared with itself.
+	if (!m_strPreviousPaths[1].empty() && IsMissing(m_strPreviousPaths[1]))
 		m_strPreviousPaths[1].clear();
-	if (!m_strPreviousPaths[0].empty() && (IsMissing(m_strPreviousPaths[0]) || (!paths.empty() && _wcsicmp(m_strPreviousPaths[0].c_str(), paths[0].c_str()) == 0)))
+	if (!m_strPreviousPaths[0].empty() && IsMissing(m_strPreviousPaths[0]))
 	{
 		m_strPreviousPaths[0].clear();
 		m_strPreviousPaths[1].clear();

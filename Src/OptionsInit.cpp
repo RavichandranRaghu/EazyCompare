@@ -107,7 +107,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_BREAK_SEPARATORS, _T(".,:;?[](){}<=>`'!\"#$%&^~\\|@+-*/"));
 
 	pOptions->InitOption(OPT_BACKUP_FOLDERCMP, false);
-	pOptions->InitOption(OPT_BACKUP_FILECMP, true);
+	pOptions->InitOption(OPT_BACKUP_FILECMP, false);
 	pOptions->InitOption(OPT_BACKUP_LOCATION, (int)0, 0, 1);
 	pOptions->InitOption(OPT_BACKUP_GLOBALFOLDER, _T(""));
 	pOptions->InitOption(OPT_BACKUP_ADD_BAK, true);

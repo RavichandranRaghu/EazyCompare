@@ -56,7 +56,7 @@ Choose **Use for this comparison only** to leave other comparisons as they are.
 ## Starting from File Explorer
 
 1. Right-click the first file or folder and choose **Select Left File to Compare** or **Select Left Folder to Compare**.
-2. Right-click the second one and choose **Compare with "..."**.
+2. Right-click the second one and choose **Compare with "..."**. It can also be the same file.
 
 - Select two or three items together and choose **Compare** to do it in one step.
 - For three sides, choose **Select Middle for 3-Way Compare** on the second item.

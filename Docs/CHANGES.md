@@ -5,6 +5,8 @@ What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains t
 ## 1.0.1
 
 - Beta versions for people who want to test early: **Tools > Options > General > Also offer beta versions, for testing**. It is off at first.
+- File Explorer right-click menu: a file can be compared with itself.
+- Saving no longer makes a `.bak` copy of the old file. **Undo** (Ctrl+Z) also works after saving, as long as the comparison is open. Turn the copies on in **Tools > Options > Backup Files** if you want them.
 
 Fixed:
 
