@@ -50,3 +50,19 @@ jobs:
           msbuild ShellExtension\ShellExtension\ShellExtension.vcxproj /t:Build /p:Configuration=Release /p:Platform=x64 /m /v:m /nologo
 
       - uses: github/codeql-action/analyze@v4
+
+  # Each scan saves about 800 MB for the next one. Only the newest is used, and the free cache of GitHub is 10 GB.
+  cleanup:
+    name: Delete old scan data
+    needs: analyze
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          gh cache list --key codeql-trap- --sort created_at --order desc --limit 100 --json id --jq '.[1:][].id' |
+            while read -r id; do gh cache delete "$id"; done
