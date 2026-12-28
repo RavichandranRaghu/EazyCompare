@@ -4,8 +4,7 @@ What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains t
 
 ## 1.1.0-beta.3
 
-Not published yet.
-
+- The program icon is a pencil sketch of the two leaves
 - Has the changes of 1.0.3
 
 ## 1.1.0-beta.2
@@ -20,8 +19,6 @@ Not published yet.
 - Only the window that was started without files keeps its tabs. A window opened from File Explorer or Git asks about unsaved text as before.
 
 ## 1.0.3
-
-Not published yet.
 
 - **Help > Check for Updates...** asks before it downloads. It shows the newer version with the buttons **Download** and ×, like the daily check.
 

@@ -13,7 +13,8 @@ This file lists the assets added or replaced for Eazy Compare. Assets not listed
 | Path | What it is | Author | Source | Licence |
 |---|---|---|---|---|
 | `Artwork/logo.js`, `Artwork/logo.svg` | Logo: two leaves that meet | Eazy Compare contributors | Original work | GPL-2.0-or-later |
-| `Src/res/Merge.ico`, `Src/res/LogoImages/*.png` | Application icon | Eazy Compare contributors | Rendered from `Artwork/logo.js` | GPL-2.0-or-later |
+| `Artwork/app-icon.js` | Program icon: the two leaves as a pencil sketch | Eazy Compare contributors | Original work | GPL-2.0-or-later |
+| `Src/res/Merge.ico`, `Src/res/LogoImages/*.png` | Application icon | Eazy Compare contributors | Rendered from `Artwork/app-icon.js` | GPL-2.0-or-later |
 | `ColorSchemes/Eazy *.ini` | Colour themes (light, dark, colour-safe) | Eazy Compare contributors | Original colour choices, in WinMerge's theme file format | GPL-2.0-or-later |
 | `Artwork/icons/*.svg` | Source drawings of all icons except the logo | Eazy Compare contributors | Original work | GPL-2.0-or-later |
 | `Artwork/icons.js`, `Artwork/icon-order.txt` | Script with all icon drawings, and their order | Eazy Compare contributors | Original work | GPL-2.0-or-later |

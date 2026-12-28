@@ -84,14 +84,14 @@ pwsh Testing/CheckRepoRules.ps1
 
 ## Icons
 
-The logo is drawn in `Artwork/logo.js`. `Src/res/Merge.ico` and `Src/res/LogoImages` are rendered from it.
+The logo of the website is drawn in `Artwork/logo.js`. The program icon is the same logo as a pencil sketch, drawn in `Artwork/app-icon.js`.
 
 All other icons are drawn in `Artwork/icons.js`, in one style with light and dark colours. You need [Node.js](https://nodejs.org/) to make the pictures:
 
 | Command | What it makes |
 |---|---|
 | `node Artwork/icons.js` | The SVG files in `Artwork/icons` and the list `Artwork/icon-order.txt` |
-| `node Artwork/render.js` | The same, and the pictures in `Src/res`: `EazyIcons*.png`, `EazyIconsDark*.png`, `mg_icons.png` (the marks beside the lines) and the `.ico` files except `Merge.ico` |
+| `node Artwork/render.js` | The same, and the pictures in `Src/res`: `EazyIcons*.png`, `EazyIconsDark*.png`, `mg_icons.png` (the marks beside the lines) the `.ico` files, and `LogoImages` |
 
 `render.js` draws with the installed Chrome or Edge. If it does not find one, add the path of the browser to the command.
 
