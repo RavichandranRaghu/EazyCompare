@@ -2,6 +2,12 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.0.3
+
+Not published yet.
+
+- **Help > Check for Updates...** asks before it downloads. It shows the newer version with the buttons **Download** and ×, like the daily check.
+
 ## 1.0.2
 
 - The project moved to <https://github.com/storiesopen/EazyCompare>, and the website to <https://storiesopen.github.io/EazyCompare/>. All links in the program have the new addresses.

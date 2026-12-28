@@ -12110,19 +12110,6 @@ msgid "Looking for a newer version..."
 msgstr "Ricerca di una nuova versione..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "È disponibile la versione %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Aggiorna"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Apri pagina"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Non è stata ancora pubblicata alcuna versione"
 
@@ -12134,6 +12121,19 @@ msgstr "Nessuna connessione per cercare una nuova versione"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Hai la versione più recente, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "È disponibile la versione %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Scarica"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Apri pagina"
 
 #: UpdateBar.cpp
 #, c-format

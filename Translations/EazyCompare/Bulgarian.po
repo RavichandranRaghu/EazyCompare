@@ -11921,19 +11921,6 @@ msgid "Looking for a newer version..."
 msgstr "Търсене на по-ново издание..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Налично е издание %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Обновяване"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Отваряне на страницата"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Все още няма публикувано издание"
 
@@ -11945,6 +11932,19 @@ msgstr "Няма връзка за търсене на по-ново издан�
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Имате най-новото издание, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Налично е издание %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Изтегляне"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Отваряне на страницата"
 
 #: UpdateBar.cpp
 #, c-format

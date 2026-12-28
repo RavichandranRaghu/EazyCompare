@@ -12306,19 +12306,6 @@ msgid "Looking for a newer version..."
 msgstr "Hledá se novější verze..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Je dostupná verze %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Aktualizovat"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Otevřít stránku"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Zatím nebyla vydána žádná verze"
 
@@ -12330,6 +12317,19 @@ msgstr "Novější verzi nelze vyhledat, chybí připojení"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Máte nejnovější verzi, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Je dostupná verze %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Stáhnout"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Otevřít stránku"
 
 #: UpdateBar.cpp
 #, c-format

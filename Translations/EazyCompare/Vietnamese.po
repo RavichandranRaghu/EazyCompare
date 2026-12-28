@@ -12062,19 +12062,6 @@ msgid "Looking for a newer version..."
 msgstr "Đang tìm phiên bản mới hơn..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Đã có phiên bản %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Cập nhật"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Mở trang"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Chưa có phiên bản nào được phát hành"
 
@@ -12086,6 +12073,19 @@ msgstr "Không có kết nối để tìm phiên bản mới hơn"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Bạn đang có phiên bản mới nhất, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Đã có phiên bản %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Tải xuống"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Mở trang"
 
 #: UpdateBar.cpp
 #, c-format

@@ -11834,19 +11834,6 @@ msgid "Looking for a newer version..."
 msgstr "מחפש גרסה חדשה יותר..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "גרסה %1 זמינה"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "עדכן"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "פתח דף"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "עדיין לא פורסמה גרסה"
 
@@ -11858,6 +11845,19 @@ msgstr "אין חיבור לחיפוש גרסה חדשה יותר"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "יש לך הגרסה החדשה ביותר, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "גרסה %1 זמינה"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "הורדה"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "פתח דף"
 
 #: UpdateBar.cpp
 #, c-format

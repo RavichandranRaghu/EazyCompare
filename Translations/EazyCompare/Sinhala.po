@@ -12361,19 +12361,6 @@ msgid "Looking for a newer version..."
 msgstr "නව අනුවාදයක් සොයමින්..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "අනුවාදය %1 ලබාගත හැකිය"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "යාවත්කාලීන කරන්න"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "පිටුව විවෘත කරන්න"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "තවම කිසිදු අනුවාදයක් ප්‍රකාශයට පත් කර නැත"
 
@@ -12385,6 +12372,19 @@ msgstr "නව අනුවාදයක් සෙවීමට සම්බන්
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "ඔබ සතුව ඇත්තේ අලුත්ම අනුවාදයයි, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "අනුවාදය %1 ලබාගත හැකිය"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "බාගන්න"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "පිටුව විවෘත කරන්න"
 
 #: UpdateBar.cpp
 #, c-format

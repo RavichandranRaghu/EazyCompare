@@ -11878,19 +11878,6 @@ msgid "Looking for a newer version..."
 msgstr "Hľadá sa novšia verzia..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Je dostupná verzia %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Aktualizovať"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Otvoriť stránku"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Zatiaľ nebola vydaná žiadna verzia"
 
@@ -11902,6 +11889,19 @@ msgstr "Novšia verzia sa nedá vyhľadať, chýba pripojenie"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Máte najnovšiu verziu, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Je dostupná verzia %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Stiahnuť"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Otvoriť stránku"
 
 #: UpdateBar.cpp
 #, c-format

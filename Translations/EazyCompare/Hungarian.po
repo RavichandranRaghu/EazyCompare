@@ -12453,19 +12453,6 @@ msgid "Looking for a newer version..."
 msgstr "Újabb verzió keresése..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Elérhető a(z) %1 verzió"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Frissítés"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Oldal megnyitása"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Még nem jelent meg verzió"
 
@@ -12477,6 +12464,19 @@ msgstr "Nincs kapcsolat az újabb verzió kereséséhez"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "A legújabb verziót használja: %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Elérhető a(z) %1 verzió"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Letöltés"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Oldal megnyitása"
 
 #: UpdateBar.cpp
 #, c-format

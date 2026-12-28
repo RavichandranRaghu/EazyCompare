@@ -12229,19 +12229,6 @@ msgid "Looking for a newer version..."
 msgstr "新しいバージョンを確認しています..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "バージョン %1 が利用可能です"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "更新"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "ページを開く"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "まだバージョンが公開されていません"
 
@@ -12253,6 +12240,19 @@ msgstr "接続がないため、新しいバージョンを確認できません
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "最新バージョン %1 を使用しています"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "バージョン %1 が利用可能です"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "ダウンロード"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "ページを開く"
 
 #: UpdateBar.cpp
 #, c-format

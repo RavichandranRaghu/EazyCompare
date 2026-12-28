@@ -11502,19 +11502,6 @@ msgid "Looking for a newer version..."
 msgstr "Mencari versi yang lebih baru..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Versi %1 tersedia"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Perbarui"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Buka Halaman"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Belum ada versi yang diterbitkan"
 
@@ -11526,6 +11513,19 @@ msgstr "Tidak ada koneksi untuk mencari versi yang lebih baru"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Anda memiliki versi terbaru, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Versi %1 tersedia"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Unduh"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Buka Halaman"
 
 #: UpdateBar.cpp
 #, c-format

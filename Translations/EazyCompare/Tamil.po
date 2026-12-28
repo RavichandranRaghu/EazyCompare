@@ -12092,19 +12092,6 @@ msgid "Looking for a newer version..."
 msgstr "புதிய பதிப்பைத் தேடுகிறது..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "பதிப்பு %1 கிடைக்கிறது"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "புதுப்பி"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "பக்கத்தைத் திற"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "இன்னும் எந்தப் பதிப்பும் வெளியிடப்படவில்லை"
 
@@ -12116,6 +12103,19 @@ msgstr "புதிய பதிப்பைத் தேட இணைப்ப
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "உங்களிடம் மிகப் புதிய பதிப்பு உள்ளது, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "பதிப்பு %1 கிடைக்கிறது"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "பக்கத்தைத் திற"
 
 #: UpdateBar.cpp
 #, c-format

@@ -234,7 +234,7 @@ Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) d
 
 Eazy Compare asks GitHub once a day if there is a newer version. Nothing about you or your files is sent, and nothing is downloaded before you say so. If there is a newer version, a line at the right of the menu says so. **Help > Check for Updates...** looks right now.
 
-1. Choose **Update**. The newer version is downloaded. The line shows the percentage, and **Cancel** stops it.
+1. Choose **Download**. The newer version is downloaded. Before that, nothing is. The line shows the percentage, and **Cancel** stops it.
 2. Choose **Restart** when it is ready. Eazy Compare asks about unsaved text, closes, installs the update and opens again with the same files.
 
 - A broken connection or a damaged file is tried again up to three times. After that, the line offers **Try Again**. A damaged file is never installed.
