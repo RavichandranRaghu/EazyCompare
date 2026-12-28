@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ProjectFile.h
  *
@@ -9,6 +9,36 @@
 #include "UnicodeString.h"
 #include "PathContext.h"
 #include <optional>
+
+/** @brief Where the user was in a comparison. Only in the file of the last tabs. */
+struct ViewPosition
+{
+	int pane = 0;
+	int line = 0; /**< Line of the cursor in the file of this side */
+	int character = 0;
+	int topLine = 0; /**< First visible line in the file of this side */
+	int topFiller = 0; /**< Visible filler lines above topLine */
+};
+
+/** @brief Text of one side that is not in a file. The text itself is in a copy next to the file of the last tabs. */
+struct UnsavedText
+{
+	int pane = 0;
+	bool bModified = true; /**< Must it be saved by the user? */
+	int unicoding = 0;
+	int codepage = 0;
+	bool bBom = false;
+	long long time = 0; /**< Time and size of the file when it was read, to see if another program changed it */
+	long long size = 0;
+	std::string copy; /**< File name of the copy, only ASCII */
+};
+
+/** @brief All unsaved text of a comparison. */
+struct UnsavedTexts
+{
+	int paneCount = 0;
+	std::vector<UnsavedText> texts;
+};
 
 class ProjectFileItem
 {
@@ -97,6 +127,13 @@ public:
 	void SetCompareMethod(int nCompareMethod);
 	void SetHiddenItems(const std::vector<String>& hiddenItems);
 
+	std::optional<ViewPosition> GetPosition() const;
+	void SetPosition(const ViewPosition& position);
+	UnsavedTexts GetUnsaved() const;
+	void SetUnsaved(const UnsavedTexts& unsaved);
+	bool GetActive() const { return m_bActive; }
+	void SetActive(bool bActive) { m_bActive = bActive; }
+
 	void GetPaths(PathContext& files, bool & bSubFolders) const;
 	void SetPaths(const PathContext& files, bool bSubFolders = false);
 
@@ -146,6 +183,9 @@ private:
 	std::optional<bool> m_bFilterCommentsLines; /**< The value of the "Ignore comment differences" setting */
 	std::optional<int> m_nCompareMethod; /**< The value of the "Compare method" setting */
 	std::vector<String> m_vSavedHiddenItems; /**< The list of hidden items saved */
+	std::string m_position; /**< As in the file, see ViewPosition */
+	std::string m_unsaved; /**< As in the file, see UnsavedTexts */
+	bool m_bActive = false; /**< Was this the tab in front? */
 	bool m_bSaveFilter; /**< Save filter? */
 	bool m_bSaveSubfolders; /**< Save subfolders? */
 	bool m_bSaveUnpacker; /**< Save unpacker? */

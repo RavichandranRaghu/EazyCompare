@@ -71,8 +71,21 @@ The **Sessions** button shows a list with new comparisons, saved sessions, works
 - **Session > Save Session...** keeps the paths, rules, filters and converters under a name. Use `\` to put it in a folder, for example `Project\Orders`.
 - **Locked** protects a saved session from being replaced.
 - **Session > Workspaces > Save Workspace...** saves all open tabs together.
-- **Reopen Tabs at Startup** brings back the tabs of the last run.
+- **Reopen Tabs at Startup** brings back the tabs of the last run, see below. It is on at first.
 - On the Home page, right-click a session to pin, lock, rename or delete it.
+
+### Tabs of the last run
+
+The next start opens the same tabs, with the same one in front and at the same line.
+
+- Unsaved, new and pasted text comes back as well, so Eazy Compare does not ask about it when it closes. Your files are changed only when you save. If you close only a tab, it asks as usual.
+- After the restart, one **Undo** (Ctrl+Z) goes back to the text of the file. Earlier undo steps are gone.
+- If another program changed a file in the meantime, Eazy Compare asks if it should be loaded again, and asks before it is overwritten.
+- Tabs whose files are gone are left out, except if they have unsaved text.
+- Images, hex data and unfinished three-way merge results are not kept unsaved. Eazy Compare asks about them. Hex, image and folder tabs open at the top.
+- Only the window that was started without files keeps its tabs. A window opened from File Explorer or Git asks about unsaved text.
+
+The unsaved text is not encrypted. It is in the folder `%APPDATA%\EazyCompare\Unsaved` until Eazy Compare closes the next time after you saved it or closed its tab.
 
 ## Lining up and isolating lines
 
@@ -235,7 +248,7 @@ Many functions work as in WinMerge. Its [manual](https://manual.winmerge.org/) d
 Eazy Compare asks GitHub once a day if there is a newer version. Nothing about you or your files is sent, and nothing is downloaded before you say so. If there is a newer version, a line at the right of the menu says so. **Help > Check for Updates...** looks right now.
 
 1. Choose **Update**. The newer version is downloaded. The line shows the percentage, and **Cancel** stops it.
-2. Choose **Restart** when it is ready. Eazy Compare asks about unsaved text, closes, installs the update and opens again with the same files.
+2. Choose **Restart** when it is ready. Eazy Compare closes, installs the update and opens again with the same tabs and the unsaved text.
 
 - A broken connection or a damaged file is tried again up to three times. After that, the line offers **Try Again**. A damaged file is never installed.
 - If you close Eazy Compare during the download, nothing changes. The next check starts again.

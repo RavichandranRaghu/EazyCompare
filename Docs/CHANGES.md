@@ -2,6 +2,13 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.1.0-beta.1
+
+- The next start opens the tabs of the last run, in the same order, with the same tab in front and at the same line. Turn it off in **Session > Workspaces > Reopen Tabs at Startup**.
+- Unsaved, new and pasted text comes back too, so closing no longer asks about it. It is kept in a separate copy. Your files change only when you save. If a file was changed by another program in the meantime, Eazy Compare asks.
+- Undo steps from before the restart are not kept, but one **Undo** (Ctrl+Z) goes back to the text of the file.
+- Only the window that was started without files keeps its tabs. A window opened from File Explorer or Git asks about unsaved text as before.
+
 ## 1.0.1
 
 - Beta versions for people who want to test early: **Tools > Options > General > Also offer beta versions, for testing**. It is off at first.

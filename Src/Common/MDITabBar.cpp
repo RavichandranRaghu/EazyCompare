@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /**
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  MDITabBar.cpp
  *
  * @brief Implementation of the MDITabBar class
@@ -820,6 +820,13 @@ BOOL CMDITabBar::Create(CMDIFrameWnd* pMainFrame)
 	m_tabCtrl.SetFont(&m_font);
 
 	return TRUE;
+}
+
+/** @brief The window that belongs to a tab. */
+HWND CMDITabBar::GetFrameOfTab(int nIndex) const
+{
+	TCITEM item{ TCIF_PARAM };
+	return m_tabCtrl.GetItem(nIndex, &item) ? reinterpret_cast<HWND>(item.lParam) : nullptr;
 }
 
 /**

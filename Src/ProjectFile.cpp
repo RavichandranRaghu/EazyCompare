@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ // SPDX-License-Identifier: GPL-2.0-or-later
 /** 
  * @file  ProjectFile.cpp
  *
@@ -61,6 +61,9 @@ const char Ignore_line_breaks_element_name[] = "ignore-line-breaks";
 const char Compare_method_element_name[] = "compare-method";
 const char Hidden_list_element_name[] = "hidden-list";
 const char Hidden_items_element_name[] = "hidden-item";
+const char Position_element_name[] = "eazy-position";
+const char Unsaved_element_name[] = "eazy-unsaved";
+const char Active_element_name[] = "eazy-active";
 
 namespace
 {
@@ -248,6 +251,19 @@ public:
 		{
 			currentItem.m_vSavedHiddenItems.push_back(toTString(token));
 		}
+		else if (nodename == Position_element_name)
+		{
+			// The text can come in parts
+			currentItem.m_position += token;
+		}
+		else if (nodename == Unsaved_element_name)
+		{
+			currentItem.m_unsaved += token;
+		}
+		else if (nodename == Active_element_name)
+		{
+			currentItem.m_bActive = atoi(token.c_str()) != 0;
+		}
 	}
 	void ignorableWhitespace(const XMLChar ch[], int start, int length)	{}
 	void processingInstruction(const XMLString& target, const XMLString& data) {}
@@ -307,6 +323,55 @@ String ProjectFileItem::GetLeft(bool * pReadOnly /*= nullptr*/) const
 	if (pReadOnly != nullptr)
 		*pReadOnly = m_bLeftReadOnly;
 	return m_paths.GetLeft();
+}
+
+std::optional<ViewPosition> ProjectFileItem::GetPosition() const
+{
+	ViewPosition p;
+	if (sscanf_s(m_position.c_str(), "%d,%d,%d,%d,%d", &p.pane, &p.line, &p.character, &p.topLine, &p.topFiller) != 5)
+		return std::nullopt;
+	return p;
+}
+
+void ProjectFileItem::SetPosition(const ViewPosition& p)
+{
+	m_position = std::to_string(p.pane) + "," + std::to_string(p.line) + "," + std::to_string(p.character) + "," +
+		std::to_string(p.topLine) + "," + std::to_string(p.topFiller);
+}
+
+/** @brief Number of sides, then the texts: "2;0,1,3,65001,0,123,456,name.txt" */
+UnsavedTexts ProjectFileItem::GetUnsaved() const
+{
+	UnsavedTexts unsaved;
+	const int paneCount = atoi(m_unsaved.c_str());
+	if (paneCount < 2 || paneCount > 3)
+		return unsaved;
+	for (size_t pos = m_unsaved.find(';'); pos != std::string::npos; pos = m_unsaved.find(';', pos + 1))
+	{
+		UnsavedText text;
+		int bModified = 0, bBom = 0, nLength = 0;
+		if (sscanf_s(m_unsaved.c_str() + pos + 1, "%d,%d,%d,%d,%d,%lld,%lld,%n", &text.pane, &bModified, &text.unicoding, &text.codepage, &bBom,
+				&text.time, &text.size, &nLength) != 7 || nLength == 0)
+			continue;
+		text.bModified = bModified != 0;
+		text.bBom = bBom != 0;
+		const size_t start = pos + 1 + nLength;
+		text.copy = m_unsaved.substr(start, m_unsaved.find(';', start) - start);
+		// Only a name, never a path to another folder
+		if (text.pane >= 0 && text.pane < paneCount && !text.copy.empty() && text.copy.find_first_of("\\/:") == std::string::npos)
+			unsaved.texts.push_back(text);
+	}
+	if (!unsaved.texts.empty())
+		unsaved.paneCount = paneCount;
+	return unsaved;
+}
+
+void ProjectFileItem::SetUnsaved(const UnsavedTexts& unsaved)
+{
+	m_unsaved = std::to_string(unsaved.paneCount);
+	for (const auto& text : unsaved.texts)
+		m_unsaved += ";" + std::to_string(text.pane) + "," + (text.bModified ? "1" : "0") + "," + std::to_string(text.unicoding) + "," +
+			std::to_string(text.codepage) + "," + (text.bBom ? "1" : "0") + "," + std::to_string(text.time) + "," + std::to_string(text.size) + "," + text.copy;
 }
 
 /** 
@@ -471,6 +536,12 @@ bool ProjectFile::Save(const String& path) const
 					writeElement(writer, Compare_method_element_name, std::to_string(item.GetCompareMethod()));
 				if (item.m_bSaveHiddenItems && item.m_vSavedHiddenItems.size() > 0) 
 					saveHiddenItems(writer, item.m_vSavedHiddenItems);
+				if (!item.m_position.empty())
+					writeElement(writer, Position_element_name, item.m_position);
+				if (!item.m_unsaved.empty())
+					writeElement(writer, Unsaved_element_name, item.m_unsaved);
+				if (item.m_bActive)
+					writeElement(writer, Active_element_name, "1");
 			}
 			writer.endElement("", "", Paths_element_name);
 		}

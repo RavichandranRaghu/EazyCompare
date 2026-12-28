@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MergeFrameCommon.cpp
  *
  * @brief Implementation file for CMergeFrameCommon
@@ -222,6 +222,9 @@ void CMergeFrameCommon::ShowShellMenu(CWnd* pWnd, const String& path)
 
 void CMergeFrameCommon::ShowIdenticalMessage(const PathContext& paths, bool bIdenticalAll, bool bExactCompareAsync)
 {
+	// The tabs of the last run: nobody asked for a new comparison
+	if (theApp.m_bReopening)
+		return;
 	String s;
 	if (theApp.m_bExitIfNoDiff != MergeCmdLineInfo::ExitQuiet)
 	{

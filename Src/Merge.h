@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -53,6 +53,7 @@ class CMergeApp : public CWinApp
 {
 public:
 	bool m_bNeedIdleTimer;
+	bool m_bReopening = false; /**< Are the tabs of the last run being opened? */
 	CMultiDocTemplate* m_pOpenTemplate;
 	CMultiDocTemplate* m_pDiffTemplate;
 	CMultiDocTemplate* m_pHexMergeTemplate;

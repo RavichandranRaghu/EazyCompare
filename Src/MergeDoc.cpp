@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -21,6 +21,8 @@
 #include "Environment.h"
 #include "MovedLines.h"
 #include "MergeEditView.h"
+#include "Recovery.h"
+#include "SessionStore.h"
 #include "MergeEditFrm.h"
 #include "MergeResultView.h"
 #include "MergeResultTextBuffer.h"
@@ -2340,6 +2342,9 @@ bool CMergeDoc::PromptAndSaveIfNeeded(bool bAllowCancel)
 		}
 	}
 
+	if (m_bUnsavedKept)
+		return true;
+
 	for (int i = 0; i < m_nBuffers; ++i)
 	{
 		bModified[i] = m_ptBuf[i]->IsModified();
@@ -3016,6 +3021,130 @@ void CMergeDoc::MoveOnLoad(int nPane, int nLineIndex, bool bRealLine, int nCharI
 
 	if (m_bResultBuilt)
 		m_pMergeResultView->TakeFocus();
+}
+
+/** @brief Where the user is now, in lines of the file, so that it is still right when the other side changed. */
+ViewPosition CMergeDoc::GetViewPosition()
+{
+	CMergeEditView* pView = GetActiveMergeView();
+	ViewPosition position;
+	position.pane = pView->m_nThisPane;
+	const auto& pBuffer = m_ptBuf[position.pane];
+	const int nLast = pBuffer->GetLineCount() - 1;
+	if (nLast < 0)
+		return position;
+	const CEPoint cursor = pView->GetCursorPos();
+	position.line = pBuffer->ComputeRealLine(std::clamp(static_cast<int>(cursor.y), 0, nLast));
+	position.character = cursor.x;
+	position.topLine = pBuffer->ComputeRealLineAndGhostAdjustment(std::clamp(pView->GetTopLine(), 0, nLast), position.topFiller);
+	return position;
+}
+
+/** @brief Go back to where the user was. The files may have fewer lines now. */
+void CMergeDoc::SetViewPosition(const ViewPosition& position)
+{
+	if (position.pane < 0 || position.pane >= m_nBuffers || position.line < 0 || position.character < 0 || position.topLine < 0)
+		return;
+	const auto& pBuffer = m_ptBuf[position.pane];
+	const int nLast = pBuffer->GetLineCount() - 1;
+	if (nLast < 0)
+		return;
+	// Loading selected the first difference
+	SetCurrentDiff(-1);
+	const int nCursorLine = std::clamp(pBuffer->ComputeApparentLine(position.line), 0, nLast);
+	m_pView[0][position.pane]->GotoLine(nCursorLine, false, position.pane, true, position.character);
+	const int nTopLine = std::clamp(pBuffer->ComputeApparentLine(position.topLine) - position.topFiller, 0, nLast);
+	const int nTopSubLine = m_pView[0][position.pane]->GetSubLineIndex(nTopLine);
+	for (int nPane = 0; nPane < m_nBuffers; nPane++)
+	{
+		m_pView[0][nPane]->ScrollToSubLine(nTopSubLine, true);
+		m_pView[0][nPane]->Invalidate();
+	}
+}
+
+/**
+ * @brief Write copies of all text that is not in a file of the user.
+ * @return false if something could not be kept. Then the user must be asked as usual.
+ */
+bool CMergeDoc::WriteUnsaved(UnsavedTexts& unsaved, const std::function<bool(const String&)>& isTempFile)
+{
+	// Another program waits for the result of this comparison
+	if (!m_strSaveAsPath.empty() || !m_strMergeResultSavePath.empty())
+		return false;
+	unsaved.paneCount = m_nBuffers;
+	const String folder = SessionStore::GetUnsavedFolder();
+	for (int pane = 0; pane < m_nBuffers; ++pane)
+	{
+		CDiffTextBuffer& buffer = *m_ptBuf[pane];
+		const bool bModified = buffer.IsModified();
+		const bool bNoFile = m_filePaths[pane].empty() || isTempFile(m_filePaths[pane]);
+		if (!bModified && (!bNoFile || buffer.ApparentLastRealLine() < 0))
+			continue;
+		UnsavedText text;
+		text.pane = pane;
+		text.bModified = bModified;
+		text.unicoding = buffer.m_encoding.m_unicoding;
+		text.codepage = buffer.m_encoding.m_codepage;
+		text.bBom = buffer.m_encoding.m_bom;
+		text.time = m_pSaveFileInfo[pane]->mtime.epochMicroseconds();
+		text.size = static_cast<long long>(m_pSaveFileInfo[pane]->size);
+		static int s_nCopy = 0;
+		text.copy = std::to_string(GetCurrentProcessId()) + "-" + std::to_string(GetTickCount64()) + "-" + std::to_string(++s_nCopy) + ".txt";
+		paths::CreateIfNeeded(folder);
+		if (!Recovery::WriteText(buffer, paths::ConcatPath(folder, ucr::toTString(text.copy))))
+			return false;
+		unsaved.texts.push_back(text);
+	}
+	return true;
+}
+
+/** @brief Put unsaved text back as a change that can be undone. The files are already open. */
+bool CMergeDoc::RestoreUnsaved(const UnsavedTexts& unsaved)
+{
+	bool bAll = true, bOld = false;
+	for (const auto& item : unsaved.texts)
+	{
+		String text;
+		const String copy = paths::ConcatPath(SessionStore::GetUnsavedFolder(), ucr::toTString(item.copy));
+		if (item.pane >= m_nBuffers || !Recovery::ReadText(copy, text))
+		{
+			// A copy that is there but cannot be read now is kept for the next start
+			bAll = bAll && paths::DoesPathExist(copy) == paths::DOES_NOT_EXIST;
+			continue;
+		}
+		CDiffTextBuffer& buffer = *m_ptBuf[item.pane];
+		CMergeEditView* pView = m_pView[0][item.pane];
+		const bool bReadOnly = buffer.GetReadOnly();
+		buffer.SetReadOnly(false);
+		const int nLast = buffer.GetLineCount() - 1;
+		pView->SetSelection(CEPoint(0, 0), CEPoint(pView->GetLineLength(nLast), nLast), false);
+		pView->ReplaceSelection(text.c_str(), text.length(), 0);
+		buffer.SetReadOnly(bReadOnly);
+		buffer.SetModified(item.bModified);
+		UpdateHeaderPath(item.pane);
+	}
+	FlushAndRescan(true);
+	// Nothing may stay selected: the next key would replace the whole text
+	m_pView[0][0]->GotoLine(0, false, 0);
+	for (const auto& item : unsaved.texts)
+	{
+		if (item.pane >= m_nBuffers || m_filePaths[item.pane].empty())
+			continue;
+		DiffFileInfo now;
+		if (now.Update(m_filePaths[item.pane]) && (now.mtime.epochMicroseconds() != item.time || static_cast<long long>(now.size) != item.size))
+		{
+			// The usual question about a file that another program changed, now and before it is saved
+			for (auto* pInfo : { m_pSaveFileInfo[item.pane].get(), m_pRescanFileInfo[item.pane].get() })
+			{
+				pInfo->mtime = Poco::Timestamp(item.time);
+				pInfo->size = static_cast<Poco::File::FileSize>(item.size);
+			}
+			bOld = true;
+		}
+	}
+	if (bOld)
+		CheckFileChanged();
+	return bAll;
 }
 
 bool CMergeDoc::ChangeFile(int nBuffer, const String& path, const String& description, int nLineIndex)

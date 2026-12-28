@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -11,6 +11,8 @@
 #pragma once
 
 #include "IMDITab.h"
+#include "ProjectFile.h"
+#include <functional>
 #include "IMergeDoc.h"
 #include "FilterEngine/ILineDataProvider.h"
 #include "DiffTextBuffer.h"
@@ -181,6 +183,12 @@ public:
 		const bool bRO[], const String strDesc[]);
 	int LoadFile(const String& sFileName, int nBuffer, bool& readOnly, const FileTextEncoding& encoding);
 	void MoveOnLoad(int nPane = -1, int nLinIndex = -1, bool bRealLine = false, int nCharIndex = -1);
+	ViewPosition GetViewPosition();
+	void SetViewPosition(const ViewPosition& position);
+	bool WriteUnsaved(UnsavedTexts& unsaved, const std::function<bool(const String&)>& isTempFile);
+	bool RestoreUnsaved(const UnsavedTexts& unsaved);
+	/** @brief The unsaved text is kept for the next start, so nothing is asked when the program closes. */
+	void SetUnsavedKept(bool bKept) { m_bUnsavedKept = bKept; }
 	bool ChangeFile(int nBuffer, const String& path, const String& description = _T(""), int nLineIndex = -1);
 	void RescanIfNeeded(float timeOutInSecond);
 	int Rescan(bool& bBinary, IDENTLEVEL& identical, bool bForced = false);
@@ -504,6 +512,7 @@ protected:
 	BUFFERTYPE m_nBufferType[3];
 	bool m_bEditAfterRescan[3]; /**< Left/middle/right doc edited after rescanning */
 	TempFile m_tempFiles[3]; /**< Temp files for compared files */
+	bool m_bUnsavedKept = false;
 	String m_strSaveAsPath; /**< "3rd path" where output saved if given */
 	String m_strMergeResultSavePath; /**< Save path for the merge result pane */
 	int m_nDiffContext;

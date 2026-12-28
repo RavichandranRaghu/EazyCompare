@@ -48,6 +48,16 @@ namespace SessionStore
 	void SetPinned(const String& path, bool bPinned);
 	/** @brief File that keeps the tabs of the last run. */
 	String GetLastTabsPath();
+	/** @brief Folder with the unsaved text of the last tabs. */
+	String GetUnsavedFolder();
+	/** @brief Only one window of the program keeps the tabs. @return true for that window. */
+	bool OwnLastTabs(bool bTry = false);
+	/** @brief Is there unsaved text from the last run? */
+	bool HasUnsavedText();
+	/** @brief Remove copies of unsaved text that the file of the last tabs does not need. */
+	void RemoveUnusedText();
+	/** @brief Forget the last tabs. */
+	void RemoveLastTabs();
 	/** @brief Ask the user for a name. @return false if cancelled. */
 	bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name, bool bCheck = true);
 }

@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /**
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /**
  * @file  OptionsInit.cpp
  *
  * @brief Options initialisation.
@@ -71,7 +71,7 @@ void Init(COptionsMgr *pOptions)
 	pOptions->InitOption(OPT_SHOW_DIFF_LIST, false);
 	pOptions->InitOption(OPT_PINNED_SESSIONS, _T(""));
 	pOptions->InitOption(OPT_SHOW_HOME, true);
-	pOptions->InitOption(OPT_REOPEN_TABS, false);
+	pOptions->InitOption(OPT_REOPEN_TABS, true);
 	pOptions->InitOption(OPT_UPDATE_PENDING, _T(""));
 	pOptions->InitOption(OPT_UPDATE_DAILY, true);
 	pOptions->InitOption(OPT_UPDATE_BETA, false);

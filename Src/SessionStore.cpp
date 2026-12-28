@@ -15,9 +15,12 @@
 #include "ProjectFile.h"
 #include "TrDialogs.h"
 #include "paths.h"
+#include "unicoder.h"
 #include "resource.h"
 #include <Poco/Exception.h>
+#include <algorithm>
 #include <filesystem>
+#include <set>
 #include <shellapi.h>
 
 #ifdef _DEBUG
@@ -256,6 +259,73 @@ void SetPinned(const String& path, bool bPinned)
 String GetLastTabsPath()
 {
 	return paths::ConcatPath(paths::GetParentPath(GetFolder(Kind::Workspace)), _T("LastTabs.eazy"));
+}
+
+String GetUnsavedFolder()
+{
+	return paths::ConcatPath(paths::GetParentPath(GetLastTabsPath()), _T("Unsaved"));
+}
+
+bool OwnLastTabs(bool bTry /*= false*/)
+{
+	// Windows closes it at the end of the program, also after a crash
+	static HANDLE s_hMutex = nullptr;
+	if (s_hMutex == nullptr && bTry)
+	{
+		const HANDLE hMutex = CreateMutex(nullptr, FALSE, strutils::format(_T("Local\\EazyCompareTabs-%zx"), std::hash<String>{}(strutils::makelower(GetLastTabsPath()))).c_str());
+		if (hMutex != nullptr && GetLastError() == ERROR_ALREADY_EXISTS)
+			CloseHandle(hMutex);
+		else
+			s_hMutex = hMutex;
+	}
+	return s_hMutex != nullptr;
+}
+
+/** @brief Names of the copies that the file of the last tabs needs. @return false if the file cannot be read. */
+static bool GetUsedText(std::set<std::string>& used)
+{
+	const String path = GetLastTabsPath();
+	if (paths::DoesPathExist(path) != paths::IS_EXISTING_FILE)
+		return true;
+	try
+	{
+		ProjectFile project;
+		if (!project.Read(path))
+			return false;
+		for (const auto& item : project.Items())
+			for (const auto& text : item.GetUnsaved().texts)
+				used.insert(text.copy);
+		return true;
+	}
+	catch (const Poco::Exception&)
+	{
+		return false;
+	}
+}
+
+bool HasUnsavedText()
+{
+	std::set<std::string> used;
+	GetUsedText(used);
+	return std::any_of(used.begin(), used.end(), [](const std::string& name) {
+		return paths::DoesPathExist(paths::ConcatPath(GetUnsavedFolder(), ucr::toTString(name))) == paths::IS_EXISTING_FILE; });
+}
+
+void RemoveUnusedText()
+{
+	std::set<std::string> used;
+	if (!GetUsedText(used))
+		return;
+	std::error_code ec;
+	for (const auto& file : std::filesystem::directory_iterator(GetUnsavedFolder(), ec))
+		if (used.count(ucr::toUTF8(file.path().filename().wstring())) == 0)
+			DeleteFile(file.path().c_str());
+}
+
+void RemoveLastTabs()
+{
+	DeleteFile(GetLastTabsPath().c_str());
+	RemoveUnusedText();
 }
 
 bool AskName(CWnd* pParent, const String& title, const String& prompt, String& name, bool bCheck /*= true*/)

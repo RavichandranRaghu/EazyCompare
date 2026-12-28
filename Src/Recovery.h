@@ -12,6 +12,7 @@
 #include <vector>
 
 class CMergeDoc;
+class CDiffTextBuffer;
 
 namespace Recovery
 {
@@ -20,6 +21,9 @@ namespace Recovery
 		String original; /**< File that was edited */
 		String copy;     /**< Copy with the unsaved text */
 	};
+	/** @brief Write the text of one side as UTF-8. An old file is replaced only after everything was written. */
+	bool WriteText(CDiffTextBuffer& buffer, const String& path);
+	bool ReadText(const String& path, String& text);
 	/** @brief Write copies of all unsaved text and remove copies that are not needed. */
 	void SaveCopies(const std::vector<CMergeDoc*>& docs);
 	/** @brief Remove the copies of this program after a normal end. */

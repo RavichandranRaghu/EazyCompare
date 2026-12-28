@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -1162,8 +1162,17 @@ bool CMergeApp::ParseArgsAndDoOpen(MergeCmdLineInfo& cmdInfo, CMainFrame* pMainF
 			{
 				bool showFiles = m_pOptions->GetBool(OPT_SHOW_SELECT_FILES_AT_STARTUP);
 				const String lastTabs = SessionStore::GetLastTabsPath();
-				if ((m_pOptions->GetBool(OPT_REOPEN_TABS) || !m_pOptions->GetString(OPT_UPDATE_PENDING).empty()) && !m_bNonInteractive && paths::DoesPathExist(lastTabs) == paths::IS_EXISTING_FILE)
+				// Unsaved text comes back also when the option was turned off in the meantime
+				const bool bReopen = !m_bNonInteractive && SessionStore::OwnLastTabs(true) && paths::DoesPathExist(lastTabs) == paths::IS_EXISTING_FILE &&
+					(m_pOptions->GetBool(OPT_REOPEN_TABS) || !m_pOptions->GetString(OPT_UPDATE_PENDING).empty() || SessionStore::HasUnsavedText());
+				if (bReopen)
+				{
+					m_bReopening = true;
 					LoadAndOpenProjectFile(lastTabs);
+					m_bReopening = false;
+				}
+				if (bReopen && pMainFrame->MDIGetActive() != nullptr)
+					;
 				else if (showFiles)
 					pMainFrame->DoFileOrFolderOpen();
 				else if (m_pOptions->GetBool(OPT_SHOW_HOME) && !m_bNonInteractive)
@@ -1566,6 +1575,7 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 
 	const bool bSession = SessionStore::IsStored(sProject) || sProject == SessionStore::GetLastTabsPath();
 	bool rtn = true;
+	HWND hActiveFrame = nullptr;
 	for (auto& projItem : project.Items())
 	{
 		std::unique_ptr<PrediffingInfo> pInfoPrediffer;
@@ -1573,6 +1583,16 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 		PathContext tFiles;
 		bool bDummy = false;
 		projItem.GetPaths(tFiles, bDummy);
+		const bool bUnsaved = m_bReopening && !projItem.GetUnsaved().texts.empty();
+		if (m_bReopening && !bUnsaved)
+		{
+			// Files that are gone since the last run are not worth a message
+			bool bMissing = false;
+			for (int i = 0; i < tFiles.GetSize(); ++i)
+				bMissing = bMissing || (!paths::IsURL(tFiles[i]) && !paths::IsNullDeviceName(tFiles[i]) && paths::DoesPathExist(tFiles[i]) == paths::DOES_NOT_EXIST);
+			if (bMissing)
+				continue;
+		}
 		for (int i = 0; i < tFiles.GetSize(); ++i)
 		{
 			tFiles[i] = env::ExpandEnvironmentVariables(tFiles[i]);
@@ -1629,7 +1649,7 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 			dwFlags[0] |= FFILEOPEN_READONLY;
 		if (projItem.HasLeftDesc())
 			strDesc[0] = projItem.GetLeftDesc();
-		if (tFiles.GetSize() == 2)
+		if (bUnsaved ? projItem.GetUnsaved().paneCount == 2 : tFiles.GetSize() == 2)
 		{
 			if (bRightReadOnly)
 				dwFlags[1] |= FFILEOPEN_READONLY;
@@ -1682,11 +1702,13 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 		else
 			pOpenFolderParams = std::make_unique<CMainFrame::OpenFolderParams>(bRecursive);
 
-		rtn &= GetMainFrame()->DoFileOrFolderOpen(&tFiles, dwFlags, strDesc, sReportFile,
-			nullptr, pInfoUnpacker.get(), pInfoPrediffer.get(), nID,
-			nID == ID_MERGE_COMPARE_TABLE ?
-				static_cast<CMainFrame::OpenParams*>(pOpenTableFileParams.get()) :
-				static_cast<CMainFrame::OpenParams*>(pOpenFolderParams.get()));
+		CMainFrame::OpenParams* pParams = nID == ID_MERGE_COMPARE_TABLE ? static_cast<CMainFrame::OpenParams*>(pOpenTableFileParams.get()) : pOpenFolderParams.get();
+		const bool bOpened = bUnsaved ? GetMainFrame()->OpenUnsaved(nID, projItem, dwFlags, strDesc, pInfoUnpacker.get(), pInfoPrediffer.get(), pParams) :
+			GetMainFrame()->DoFileOrFolderOpen(&tFiles, dwFlags, strDesc, sReportFile,
+			nullptr, pInfoUnpacker.get(), pInfoPrediffer.get(), nID, pParams);
+		if (bUnsaved && !bOpened)
+			GetMainFrame()->m_notOpened.push_back(projItem);
+		rtn &= bOpened;
 
 		if (bSession)
 		{
@@ -1704,9 +1726,17 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 					pTextDoc->SetOwnRules(sessionRules);
 					Options::DiffOptions::Save(GetOptionsMgr(), defaultRules);
 				}
+				if (projItem.GetPosition() && bOpened)
+					pTextDoc->SetViewPosition(*projItem.GetPosition());
 			}
+			if (projItem.GetActive() && bOpened && pFrame != nullptr && pFrame != GetMainFrame())
+				hActiveFrame = pFrame->m_hWnd;
 		}
 	}
+
+	// The tab that was in front
+	if (IsWindow(hActiveFrame))
+		GetMainFrame()->MDIActivate(CWnd::FromHandle(hActiveFrame));
 
 	if (!bSession)
 		AddToRecentProjectsMRU(sProject.c_str());

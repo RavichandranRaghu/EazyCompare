@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -19,6 +19,7 @@
 #include "HomeFrame.h"
 #include "MenuBar.h"
 #include "MDITabBar.h"
+#include "ProjectFile.h"
 #include "OutputBar.h"
 #include "BasicFlatStatusBar.h"
 #include "PathContext.h"
@@ -237,6 +238,10 @@ public:
 	void ShowFilters(bool bRules);
 	/** @brief Save the open comparisons in a project file. */
 	bool SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing = nullptr);
+	bool OpenUnsaved(UINT nID, ProjectFileItem& item, const fileopenflags_t dwFlags[], const String strDesc[],
+		const PackingInfo* infoUnpacker, const PrediffingInfo* infoPrediffer, const OpenParams* pOpenParams);
+	/** @brief Tabs with unsaved text that could not be opened. They stay in the file of the last tabs. */
+	std::vector<ProjectFileItem> m_notOpened;
 	void SelectFilter();
 	void StartFlashing();
 	bool AskCloseConfirmation();
@@ -430,6 +435,7 @@ protected:
 	HMENU m_hMenuMergeView = nullptr;
 	HMENU m_hMenuMergeViewResult2Way = nullptr;
 	HMENU m_hMenuMergeViewResult3Way = nullptr;
+	bool m_bForgetTabs = false; /**< Remove the file of the last tabs when the window is gone? */
 	std::vector<TempFilePtr> m_tempFiles; /**< List of possibly needed temp files. */
 	std::vector<std::shared_ptr<TempFolder>> m_tempFolders; /**< Temp folders for "New Folder" comparisons. */
 	DropHandler *m_pDropHandler;

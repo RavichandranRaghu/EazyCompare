@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -737,6 +737,8 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 void CMainFrame::OnDestroy(void)
 {
 	Recovery::RemoveOwnCopies();
+	if (m_bForgetTabs)
+		SessionStore::RemoveLastTabs();
 	SavePosition();
 	if (m_pDropHandler != nullptr)
 		RevokeDragDrop(m_hWnd);
@@ -2239,12 +2241,25 @@ void CMainFrame::OnClose()
 	}
 
 	// After an update the program opens again with the same tabs
-	if (GetOptionsMgr()->GetBool(OPT_REOPEN_TABS) || !GetOptionsMgr()->GetString(OPT_UPDATE_PENDING).empty())
+	// Without an update, only the window that was started without files keeps its tabs
+	const bool bKeepTabs = !GetOptionsMgr()->GetString(OPT_UPDATE_PENDING).empty() ||
+		(GetOptionsMgr()->GetBool(OPT_REOPEN_TABS) && SessionStore::OwnLastTabs());
+	m_bForgetTabs = SessionStore::OwnLastTabs() && !bKeepTabs && m_notOpened.empty();
+	if (bKeepTabs)
 	{
-		const String lastTabs = SessionStore::GetLastTabsPath();
-		if (!SaveTabs(lastTabs, false))
-			DeleteFile(lastTabs.c_str());
+		bool bNothing = false;
+		if (SaveTabs(SessionStore::GetLastTabsPath(), false, &bNothing))
+			SessionStore::RemoveUnusedText();
+		else if (bNothing)
+			SessionStore::RemoveLastTabs();
 	}
+	// If the program stays open, unsaved text must be asked about again
+	const HWND hWnd = m_hWnd;
+	auto stayOpen = [this]() {
+		m_bForgetTabs = false;
+		for (auto pDoc : GetAllMergeDocs())
+			pDoc->SetUnsavedKept(false);
+	};
 
 	// save main window position
 	WINDOWPLACEMENT wp = { sizeof(WINDOWPLACEMENT) };
@@ -2261,15 +2276,23 @@ void CMainFrame::OnClose()
 	for (auto pFrame: GetAllImgMergeFrames())
 	{
 		if (!pFrame->CloseNow())
+		{
+			stayOpen();
 			return;
+		}
 	}
 	for (auto pFrame: GetAllWebPageDiffFrames())
 	{
 		if (!pFrame->CloseNow())
+		{
+			stayOpen();
 			return;
+		}
 	}
 
 	__super::OnClose();
+	if (::IsWindow(hWnd))
+		stayOpen();
 }
 
 /** @brief Windows ends, or an installer asks to close the program. An installer must wait while there is unsaved text. */
@@ -4644,6 +4667,44 @@ void CMainFrame::OnTeamImport()
 	ApplyDiffOptions(true);
 }
 
+/** @brief Open a comparison again whose text was not saved. */
+bool CMainFrame::OpenUnsaved(UINT nID, ProjectFileItem& item, const fileopenflags_t dwFlags[], const String strDesc[],
+	const PackingInfo* infoUnpacker, const PrediffingInfo* infoPrediffer, const OpenParams* pOpenParams)
+{
+	const UnsavedTexts unsaved = item.GetUnsaved();
+	const int nFiles = unsaved.paneCount;
+	const String files[3] = { item.GetLeft(), nFiles == 3 ? item.GetMiddle() : item.GetRight(), item.GetRight() };
+	FileLocation fileloc[3];
+	String descriptions[3];
+	for (int i = 0; i < nFiles; ++i)
+	{
+		descriptions[i] = strDesc[i];
+		const auto it = std::find_if(unsaved.texts.begin(), unsaved.texts.end(), [i](const UnsavedText& text) { return text.pane == i; });
+		// A file that is gone, or a temporary one of the last run, becomes text without a file
+		if (paths::DoesPathExist(files[i]) == paths::IS_EXISTING_FILE)
+		{
+			fileloc[i].setPath(files[i]);
+			continue;
+		}
+		if (descriptions[i].empty())
+			descriptions[i] = files[i];
+		if (it != unsaved.texts.end())
+		{
+			fileloc[i].encoding.m_unicoding = static_cast<ucr::UNICODESET>(it->unicoding);
+			fileloc[i].encoding.m_codepage = it->codepage;
+			fileloc[i].encoding.m_bom = it->bBom;
+		}
+		else
+		{
+			fileloc[i].encoding.SetCodepage(ucr::getDefaultCodepage());
+		}
+	}
+	if (!ShowMergeDoc(nID == ID_MERGE_COMPARE_TABLE ? nID : ID_MERGE_COMPARE_TEXT, nullptr, nFiles, fileloc, dwFlags, descriptions, _T(""), infoUnpacker, infoPrediffer, pOpenParams))
+		return false;
+	auto* pDoc = dynamic_cast<CMergeDoc*>(GetActiveFrame()->GetActiveDocument());
+	return pDoc != nullptr && pDoc->RestoreUnsaved(unsaved);
+}
+
 void CMainFrame::OfferRecovery()
 {
 	const auto entries = Recovery::FindLost();
@@ -4702,7 +4763,7 @@ void CMainFrame::OpenHome()
 }
 
 /** @brief Describe an open comparison as an item of a project file. */
-static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item)
+static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item, bool bUnsaved = false)
 {
 	PathContext files;
 	String descriptions[3];
@@ -4718,7 +4779,7 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item)
 	{
 		for (int i = 0; i < pMergeDoc->GetFileCount(); ++i)
 		{
-			if (pMergeDoc->GetPath(i).empty())
+			if (pMergeDoc->GetPath(i).empty() && !bUnsaved)
 				return false; // text that was never saved
 			files.SetPath(i, pMergeDoc->GetPath(i), false);
 			descriptions[i] = pMergeDoc->GetDescription(i);
@@ -4787,6 +4848,7 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item)
 bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing /*= nullptr*/)
 {
 	ProjectFile project;
+	std::vector<CMergeDoc*> kept;
 	if (bOnlyActive)
 	{
 		ProjectFileItem item;
@@ -4795,12 +4857,63 @@ bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing 
 	}
 	else
 	{
+		// In the order of the tabs. A window without a tab comes last.
 		const auto& frames = GetWindowsManager().GetChildArray();
-		for (INT_PTR i = frames.GetSize() - 1; i >= 0; --i)
+		std::vector<CMDIChildWnd*> ordered;
+		for (int i = 0; i < m_wndTabBar.GetItemCount(); ++i)
+			for (INT_PTR j = 0; j < frames.GetSize(); ++j)
+				if (frames[j]->m_hWnd == m_wndTabBar.GetFrameOfTab(i))
+					ordered.push_back(frames[j]);
+		for (INT_PTR j = 0; j < frames.GetSize(); ++j)
+			if (std::find(ordered.begin(), ordered.end(), frames[j]) == ordered.end())
+				ordered.push_back(frames[j]);
+		// A saved workspace opens at the first difference, the last tabs where the user was
+		const bool bPosition = path == SessionStore::GetLastTabsPath();
+		ProjectFileItem* pNewest = nullptr;
+		INT_PTR nNewest = frames.GetSize();
+		for (CMDIChildWnd* pFrame : ordered)
 		{
 			ProjectFileItem item;
-			if (MakeProjectItem(frames[i], item))
+			auto* pTextDoc = dynamic_cast<CMergeDoc*>(pFrame->GetActiveDocument());
+			UnsavedTexts unsaved;
+			bool bUnsaved = false;
+			if (pTextDoc != nullptr && bPosition)
+			{
+				const bool bKept = pTextDoc->WriteUnsaved(unsaved, [this](const String& file) {
+					return std::any_of(m_tempFiles.begin(), m_tempFiles.end(), [&](const auto& pTempFile) { return strutils::compare_nocase(pTempFile->GetPath(), file) == 0; }); });
+				bUnsaved = bKept && !unsaved.texts.empty();
+				if (bUnsaved)
+					kept.push_back(pTextDoc);
+			}
+			if (!MakeProjectItem(pFrame, item, bUnsaved))
+				continue;
+			if (bUnsaved)
+				item.SetUnsaved(unsaved);
+			if (pTextDoc != nullptr && bPosition)
+				item.SetPosition(pTextDoc->GetViewPosition());
+			project.Items().push_back(item);
+			// The window used last is the first one in the list
+			for (INT_PTR j = 0; j < nNewest; ++j)
+			{
+				if (frames[j] == pFrame)
+				{
+					nNewest = j;
+					pNewest = &project.Items().back();
+				}
+			}
+		}
+		if (pNewest != nullptr)
+			pNewest->SetActive(true);
+		if (bPosition)
+		{
+			for (const auto& item : m_notOpened)
 				project.Items().push_back(item);
+			// This window did not open the last tabs. Their unsaved text must stay.
+			ProjectFile old;
+			if (!SessionStore::OwnLastTabs() && SessionStore::HasUnsavedText() && old.Read(path))
+				for (const auto& item : old.Items())
+					if (!item.GetUnsaved().texts.empty())
+						project.Items().push_back(item);
 		}
 	}
 	if (pbNothing != nullptr)
@@ -4808,7 +4921,11 @@ bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing 
 	if (project.Items().empty())
 		return false;
 	paths::CreateIfNeeded(paths::GetParentPath(path));
-	return CMergeApp::SaveProjectFile(path, project);
+	if (!CMergeApp::SaveProjectFile(path, project))
+		return false;
+	for (auto* pDoc : kept)
+		pDoc->SetUnsavedKept(true);
+	return true;
 }
 
 /** @brief Ask before a session is replaced. */

@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-24. Based on WinMerge (https://winmerge.org/). */ /** 
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  MDITabBar.h
  *
  * @brief Declaration file for MDITabBar
@@ -116,6 +116,7 @@ public:
 	bool GetAutoMaxWidth() const { return m_tabCtrl.GetAutoMaxWidth(); }
 	void SetAutoMaxWidth(bool bAutoMaxWidth) { m_tabCtrl.SetAutoMaxWidth(bAutoMaxWidth); }
 	int GetItemCount() const { return m_tabCtrl.GetItemCount(); }
+	HWND GetFrameOfTab(int nIndex) const;
 	int GetItemIndexFromPoint(CPoint point, bool bRelatively) const;
 	bool ForwardMouseEventToTabCtrlIfNeeded(CPoint& point, UINT message);
 

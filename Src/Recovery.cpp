@@ -38,6 +38,55 @@ static void RemoveCopy(const String& copy)
 	DeleteFile((copy + _T(".new")).c_str());
 }
 
+bool WriteText(CDiffTextBuffer& buffer, const String& path)
+{
+	const String newPath = path + _T(".new");
+	{
+		HANDLE hFile = CreateFile(newPath.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+		if (hFile == INVALID_HANDLE_VALUE)
+			return false;
+		bool bOk = true;
+		std::string block;
+		auto write = [&]() {
+			DWORD nWritten = 0;
+			bOk = bOk && WriteFile(hFile, block.data(), static_cast<DWORD>(block.size()), &nWritten, nullptr) && nWritten == block.size();
+			block.clear();
+		};
+		for (int nLine = 0; bOk && nLine < buffer.GetLineCount(); ++nLine)
+		{
+			if ((buffer.GetLineFlags(nLine) & LF_GHOST) != 0 || buffer.GetFullLineLength(nLine) == 0)
+				continue;
+			block += ucr::toUTF8(String(buffer.GetLineChars(nLine), buffer.GetFullLineLength(nLine)));
+			if (block.size() > 1024 * 1024)
+				write();
+		}
+		write();
+		// A full disk is sometimes only seen here
+		bOk = FlushFileBuffers(hFile) && bOk;
+		CloseHandle(hFile);
+		if (bOk && MoveFileEx(newPath.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING))
+			return true;
+	}
+	DeleteFile(newPath.c_str());
+	return false;
+}
+
+bool ReadText(const String& path, String& text)
+{
+	const HANDLE hFile = CreateFile(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (hFile == INVALID_HANDLE_VALUE)
+		return false;
+	LARGE_INTEGER size{};
+	bool bOk = GetFileSizeEx(hFile, &size) && size.QuadPart < INT_MAX;
+	std::string utf8(bOk ? static_cast<size_t>(size.QuadPart) : 0, '\0');
+	DWORD nRead = 0;
+	bOk = bOk && (utf8.empty() || (ReadFile(hFile, utf8.data(), static_cast<DWORD>(utf8.size()), &nRead, nullptr) && nRead == utf8.size()));
+	CloseHandle(hFile);
+	if (bOk)
+		text = ucr::toTString(utf8);
+	return bOk;
+}
+
 void SaveCopies(const std::vector<CMergeDoc*>& docs)
 {
 	std::set<String> used;
@@ -54,20 +103,11 @@ void SaveCopies(const std::vector<CMergeDoc*>& docs)
 			if (it != s_saved.end() && it->second == pBuf->m_dwCurrentRevisionNumber)
 				continue;
 			paths::CreateIfNeeded(GetFolder());
-			// The last good copy is replaced only after the new one was written
-			const String newCopy = copy + _T(".new");
-			UniStdioFile file, pathFile;
-			bool bOk = file.OpenCreateUtf8(newCopy) && pathFile.OpenCreateUtf8(copy + _T(".path"));
-			for (int nLine = 0; bOk && nLine < pBuf->GetLineCount(); ++nLine)
-				if ((pBuf->GetLineFlags(nLine) & LF_GHOST) == 0 && pBuf->GetFullLineLength(nLine) > 0)
-					bOk = file.WriteString(String(pBuf->GetLineChars(nLine), pBuf->GetFullLineLength(nLine)));
-			bOk = bOk && pathFile.WriteString(pDoc->m_filePaths[pane]);
-			file.Close();
+			UniStdioFile pathFile;
+			const bool bOk = pathFile.OpenCreateUtf8(copy + _T(".path")) && pathFile.WriteString(pDoc->m_filePaths[pane]);
 			pathFile.Close();
-			if (bOk && MoveFileEx(newCopy.c_str(), copy.c_str(), MOVEFILE_REPLACE_EXISTING))
+			if (bOk && WriteText(*pBuf, copy))
 				s_saved[copy] = pBuf->m_dwCurrentRevisionNumber;
-			else
-				DeleteFile(newCopy.c_str());
 		}
 	}
 	for (auto it = s_saved.begin(); it != s_saved.end(); )
