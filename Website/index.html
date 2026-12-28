@@ -49,6 +49,7 @@
       <a class="plain" href="#install">Other PCs and the ZIP</a>
     </div>
     <p class="small" id="version">Windows 10 and 11. No administrator rights needed.</p>
+    <p class="beta-top" data-beta hidden><a href="#beta">Test version <span data-beta-version></span> early</a></p>
 
     <figure class="themes" id="themes">
       <img src="images/text-compare.png" width="1402" height="850" alt="Two versions of a Java file side by side. Changed lines are pink, changed letters are red, and arrows beside them copy a change to the other side.">
@@ -148,7 +149,14 @@
     </table>
     </div>
 
-    <p id="beta" hidden>Want to test early? <a href="https://github.com/storiesopen/EazyCompare/releases">Try the beta</a>. It can have problems, so keep copies of important files.</p>
+    <div class="beta" id="beta" data-beta hidden>
+      <h3>Test the next version</h3>
+      <p>Version <span data-beta-version></span> has new features that are still being tested. It can have problems, so keep copies of important files.</p>
+      <div class="actions">
+        <a class="button second" id="beta-download" href="https://github.com/storiesopen/EazyCompare/releases">Download the beta</a>
+        <a class="plain" id="beta-page" href="https://github.com/storiesopen/EazyCompare/releases">What is new, other PCs and the ZIP</a>
+      </div>
+    </div>
 
     <h3>If Windows shows a warning</h3>
     <p>Eazy Compare is new and not digitally signed yet, so Windows may say <b>Windows protected your PC</b>. If you downloaded it from this page, choose <b>More info</b> and then <b>Run anyway</b>. To be sure the file is the right one, <a href="https://github.com/storiesopen/EazyCompare/blob/main/SECURITY.md#checking-a-download">compare its checksum</a> first.</p>

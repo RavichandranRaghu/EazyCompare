@@ -43,6 +43,11 @@ nav a:hover { color: var(--teal); text-decoration: underline; }
 .button { background: var(--teal); color: var(--on-teal); font-weight: 600; text-decoration: none; padding: .85rem 1.7rem; border-radius: 1.6rem .5rem 1.6rem 1.6rem; }
 .button:hover { background: var(--teal-hover); color: var(--on-teal); }
 #version { margin-top: 1rem; }
+.beta-top { margin-top: .5rem; font-weight: 600; }
+.button.second { background: none; color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.button.second:hover { background: var(--leaf); color: var(--teal-hover); }
+.beta { scroll-margin-top: 2rem; }
+.beta .actions { margin-top: 1.3rem; }
 
 .themes { --at: 51%; position: relative; margin: clamp(2.5rem, 5vw, 3.75rem) 0 0; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); background: #efefef; }
 .themes img { width: 100%; user-select: none; }

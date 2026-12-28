@@ -128,6 +128,14 @@ document.getElementById('demo-again').addEventListener('click', startDemo);
 startDemo();
 document.getElementById('try').hidden = false;
 
+// The installer that fits this PC. Without an answer it is the one for most PCs.
+async function findInstaller(release) {
+	const data = await navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null);
+	const end = (data?.architecture === 'arm' ? 'arm64' : 'x64') + '-Setup.exe';
+	return release.assets.find(asset => asset.name.endsWith(end));
+}
+const isWindows = /Windows/.test(navigator.userAgent);
+
 // Point the links at the files of the newest version. Without an answer they still open the page of the newest version.
 async function findDownloads() {
 	const answer = await fetch('https://api.github.com/repos/storiesopen/EazyCompare/releases/latest');
@@ -138,11 +146,7 @@ async function findDownloads() {
 		const file = find(link.dataset.file);
 		if (file) link.href = file.browser_download_url;
 	}
-	let kind = 'x64';
-	const data = await navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null);
-	if (data?.architecture === 'arm') kind = 'arm64';
-	const file = find(kind + '-Setup.exe');
-	const isWindows = /Windows/.test(navigator.userAgent);
+	const file = await findInstaller(release);
 	if (!file) return;
 	if (isWindows) document.getElementById('download').href = file.browser_download_url;
 	const version = release.tag_name.replace(/^eazy-v/, '');
@@ -166,9 +170,10 @@ async function findBeta() {
 		if (version && (!newest || isNewer(version, newest.version))) newest = { version, release };
 	}
 	if (!newest || newest.version[3] === Infinity) return;
-	const text = document.getElementById('beta'), link = text.querySelector('a');
-	link.href = newest.release.html_url;
-	link.textContent = `Try version ${newest.release.tag_name.replace(/^eazy-v/, '')}`;
-	text.hidden = false;
+	const file = await findInstaller(newest.release);
+	document.getElementById('beta-page').href = newest.release.html_url;
+	document.getElementById('beta-download').href = isWindows && file ? file.browser_download_url : newest.release.html_url;
+	for (const text of document.querySelectorAll('[data-beta-version]')) text.textContent = newest.release.tag_name.replace(/^eazy-v/, '');
+	for (const part of document.querySelectorAll('[data-beta]')) part.hidden = false;
 }
 findBeta().catch(() => {});
