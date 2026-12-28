@@ -2,7 +2,7 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
-## Next version
+## 1.0.1
 
 - Beta versions for people who want to test early: **Tools > Options > General > Also offer beta versions, for testing**. It is off at first.
 
