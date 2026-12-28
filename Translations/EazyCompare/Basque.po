@@ -12361,19 +12361,6 @@ msgid "Looking for a newer version..."
 msgstr "Bertsio berriago bat bilatzen..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "%1 bertsioa eskuragarri dago"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Eguneratu"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Ireki Orrialdea"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Ez da oraindik bertsiorik argitaratu"
 
@@ -12385,6 +12372,19 @@ msgstr "Ez dago elkarketarik bertsio berriago bat bilatzeko"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Bertsio berriena duzu, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "%1 bertsioa eskuragarri dago"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Deskargatu"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Ireki Orrialdea"
 
 #: UpdateBar.cpp
 #, c-format

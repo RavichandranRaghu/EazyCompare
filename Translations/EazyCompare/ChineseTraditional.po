@@ -12261,19 +12261,6 @@ msgid "Looking for a newer version..."
 msgstr "正在檢查新版本..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "版本 %1 可供使用"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "更新"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "開啟網頁"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "尚未發行任何版本"
 
@@ -12285,6 +12272,19 @@ msgstr "沒有網路連線，無法檢查新版本"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "您使用的是最新版本 %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "版本 %1 可供使用"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "下載"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "開啟網頁"
 
 #: UpdateBar.cpp
 #, c-format

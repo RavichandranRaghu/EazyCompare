@@ -11503,19 +11503,6 @@ msgid "Looking for a newer version..."
 msgstr "Поиск новой версии..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Доступна версия %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Обновить"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Открыть страницу"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Ни одной версии ещё не опубликовано"
 
@@ -11527,6 +11514,19 @@ msgstr "Нет подключения для поиска новой верси�
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "У вас самая новая версия, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Доступна версия %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Скачать"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Открыть страницу"
 
 #: UpdateBar.cpp
 #, c-format

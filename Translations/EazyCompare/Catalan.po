@@ -12618,19 +12618,6 @@ msgid "Looking for a newer version..."
 msgstr "S'està cercant una versió més nova..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "La versió %1 està disponible"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Actualitza"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Obre la pàgina"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Encara no s'ha publicat cap versió"
 
@@ -12642,6 +12629,19 @@ msgstr "No hi ha connexió per cercar una versió més nova"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Teniu la versió més nova, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "La versió %1 està disponible"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Baixa"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Obre la pàgina"
 
 #: UpdateBar.cpp
 #, c-format

@@ -12223,19 +12223,6 @@ msgid "Looking for a newer version..."
 msgstr "Yeni sürüm aranıyor..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "%1 sürümü kullanılabilir"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Güncelle"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Sayfayı aç"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Henüz bir sürüm yayınlanmadı"
 
@@ -12247,6 +12234,19 @@ msgstr "Yeni sürüm aramak için bağlantı yok"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "En yeni sürümü kullanıyorsunuz, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "%1 sürümü kullanılabilir"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "İndir"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Sayfayı aç"
 
 #: UpdateBar.cpp
 #, c-format

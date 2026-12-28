@@ -12400,19 +12400,6 @@ msgid "Looking for a newer version..."
 msgstr "در حال جستجوي نسخه جديدتر..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "نسخه %1 در دسترس است"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "بروزرساني"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "باز کردن صفحه"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "هنوز هيچ نسخه اي منتشر نشده است"
 
@@ -12424,6 +12411,19 @@ msgstr "اتصالي براي جستجوي نسخه جديدتر وجود ندا
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "شما جديدترين نسخه را داريد، %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "نسخه %1 در دسترس است"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "دانلود"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "باز کردن صفحه"
 
 #: UpdateBar.cpp
 #, c-format

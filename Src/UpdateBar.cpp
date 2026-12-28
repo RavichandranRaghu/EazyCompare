@@ -153,10 +153,7 @@ LRESULT CUpdateBar::OnChecked(WPARAM wParam, LPARAM)
 		m_bQuiet = false;
 		if (result.status != UpdateCheck::Status::Found || !version || result.version <= *version)
 			return 0;
-		m_version = result.version;
-		// Nothing is downloaded before the user wants it
-		Show(IsInstalled() ? State::Available : State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_version))),
-			IsInstalled() ? _("Update") : _("Open Page"));
+		Offer(result.version);
 		return 0;
 	}
 	if (result.status == UpdateCheck::Status::NoRelease)
@@ -166,14 +163,16 @@ LRESULT CUpdateBar::OnChecked(WPARAM wParam, LPARAM)
 	else if (result.version <= *version)
 		Show(State::Message, strutils::format_string1(_("You have the newest version, %1"), current), _T(""), 8);
 	else
-	{
-		m_version = result.version;
-		if (IsInstalled())
-			StartDownload();
-		else
-			Show(State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Open Page"));
-	}
+		Offer(result.version);
 	return 0;
+}
+
+/** @brief Tell the user about a newer version. Nothing is downloaded before the user wants it. */
+void CUpdateBar::Offer(const UpdateCheck::Version& version)
+{
+	m_version = version;
+	Show(IsInstalled() ? State::Available : State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_version))),
+		IsInstalled() ? _("Download") : _("Open Page"));
 }
 
 void CUpdateBar::StartDownload()

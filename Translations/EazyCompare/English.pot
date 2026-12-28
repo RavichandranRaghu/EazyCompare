@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare\n"
 "Report-Msgid-Bugs-To: https://github.com/storiesopen/EazyCompare/issues\n"
-"POT-Creation-Date: 2026-12-28 09:11+0000\n"
+"POT-Creation-Date: 2026-12-28 18:31+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: English\n"
@@ -11494,19 +11494,6 @@ msgid "Looking for a newer version..."
 msgstr ""
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr ""
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr ""
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr ""
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr ""
 
@@ -11517,6 +11504,19 @@ msgstr ""
 #: UpdateBar.cpp
 #, c-format
 msgid "You have the newest version, %1"
+msgstr ""
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr ""
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr ""
+
+#: UpdateBar.cpp
+msgid "Open Page"
 msgstr ""
 
 #: UpdateBar.cpp

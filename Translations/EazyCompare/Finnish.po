@@ -11911,19 +11911,6 @@ msgid "Looking for a newer version..."
 msgstr "Etsitään uudempaa versiota..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Versio %1 on saatavilla"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Päivitä"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Avaa sivu"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Yhtään versiota ei ole vielä julkaistu"
 
@@ -11935,6 +11922,19 @@ msgstr "Ei yhteyttä uudemman version etsimiseen"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Sinulla on uusin versio, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Versio %1 on saatavilla"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Lataa"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Avaa sivu"
 
 #: UpdateBar.cpp
 #, c-format

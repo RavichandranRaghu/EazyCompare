@@ -12343,19 +12343,6 @@ msgid "Looking for a newer version..."
 msgstr "Αναζήτηση για νεότερη έκδοση..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Η έκδοση %1 είναι διαθέσιμη"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Ενημέρωση"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Άνοιγμα Σελίδας"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Δεν έχει δημοσιευτεί ακόμα καμία έκδοση"
 
@@ -12367,6 +12354,19 @@ msgstr "Δεν υπάρχει σύνδεση για αναζήτηση νεότ�
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Έχετε τη νεότερη έκδοση, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Η έκδοση %1 είναι διαθέσιμη"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Λήψη"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Άνοιγμα Σελίδας"
 
 #: UpdateBar.cpp
 #, c-format

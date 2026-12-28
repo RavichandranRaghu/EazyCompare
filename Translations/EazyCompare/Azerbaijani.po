@@ -11498,19 +11498,6 @@ msgid "Looking for a newer version..."
 msgstr "Yeni versiya axtarılır..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "%1 versiyası mövcuddur"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Yenilə"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Səhifəni aç"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Hələ heç bir versiya dərc edilməyib"
 
@@ -11522,6 +11509,19 @@ msgstr "Yeni versiyanı axtarmaq üçün bağlantı yoxdur"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Ən yeni versiyadan istifadə edirsiniz, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "%1 versiyası mövcuddur"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Endir"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Səhifəni aç"
 
 #: UpdateBar.cpp
 #, c-format

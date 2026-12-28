@@ -11982,19 +11982,6 @@ msgid "Looking for a newer version..."
 msgstr "Se caută o versiune mai nouă..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Este disponibilă versiunea %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Actualizează"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Deschide pagina"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Nu s-a publicat încă nicio versiune"
 
@@ -12006,6 +11993,19 @@ msgstr "Nu există conexiune pentru a căuta o versiune mai nouă"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Aveți cea mai nouă versiune, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Este disponibilă versiunea %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Descarcă"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Deschide pagina"
 
 #: UpdateBar.cpp
 #, c-format

@@ -11501,19 +11501,6 @@ msgid "Looking for a newer version..."
 msgstr "Ieškoma naujesnės versijos..."
 
 #: UpdateBar.cpp
-#, c-format
-msgid "Version %1 is available"
-msgstr "Yra versija %1"
-
-#: UpdateBar.cpp
-msgid "Update"
-msgstr "Naujinti"
-
-#: UpdateBar.cpp
-msgid "Open Page"
-msgstr "Atverti puslapį"
-
-#: UpdateBar.cpp
 msgid "No version has been published yet"
 msgstr "Dar nepaskelbta jokia versija"
 
@@ -11525,6 +11512,19 @@ msgstr "Nėra ryšio naujesnei versijai ieškoti"
 #, c-format
 msgid "You have the newest version, %1"
 msgstr "Turite naujausią versiją, %1"
+
+#: UpdateBar.cpp
+#, c-format
+msgid "Version %1 is available"
+msgstr "Yra versija %1"
+
+#: UpdateBar.cpp
+msgid "Download"
+msgstr "Atsisiųsti"
+
+#: UpdateBar.cpp
+msgid "Open Page"
+msgstr "Atverti puslapį"
 
 #: UpdateBar.cpp
 #, c-format

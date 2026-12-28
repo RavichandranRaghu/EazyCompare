@@ -16,7 +16,7 @@
 class CUpdateBar : public CWnd
 {
 public:
-	/** @brief Look for a newer version and download it. Only done when the user asks for it. */
+	/** @brief Look for a newer version now. The line offers it, and the user decides about the download. */
 	void Check(CReBar& rebar);
 	/** @brief Look for a newer version once a day while the program is open. It only shows a line if there is one. */
 	void CheckDaily(CReBar& rebar);
@@ -44,6 +44,7 @@ protected:
 	void Show(State state, const String& text, const String& button = _T(""), int seconds = 0);
 	void CreateLine();
 	void CheckQuietly();
+	void Offer(const UpdateCheck::Version& version);
 	void StartDownload();
 	void Restart();
 	void Layout();
