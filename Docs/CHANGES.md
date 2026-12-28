@@ -4,8 +4,6 @@ What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains t
 
 ## 1.0.3
 
-Not published yet.
-
 - **Help > Check for Updates...** asks before it downloads. It shows the newer version with the buttons **Download** and ×, like the daily check.
 
 ## 1.0.2
