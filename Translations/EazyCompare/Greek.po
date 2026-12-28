@@ -11916,10 +11916,6 @@ msgstr "Γραμμές μόνο σε μία πλευρά: %1"
 msgid "Lines"
 msgstr "Γραμμές"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Πληροφορίες Σύγκρισης"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Ίδια"

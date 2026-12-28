@@ -11963,10 +11963,6 @@ msgstr "Linjer på kun én side (%1)"
 msgid "Lines"
 msgstr "Linjer"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Sammenligningsinfo"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Ens"

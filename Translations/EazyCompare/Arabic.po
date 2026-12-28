@@ -11349,10 +11349,6 @@ msgstr "الأسطر الموجودة في الجانب %1 فقط"
 msgid "Lines"
 msgstr "الأسطر"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "معلومات المقارنة"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "متطابق"

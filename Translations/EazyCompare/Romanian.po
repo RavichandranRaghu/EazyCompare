@@ -11555,10 +11555,6 @@ msgstr "Rânduri aflate doar în partea %1"
 msgid "Lines"
 msgstr "Rânduri"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Informații despre comparare"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Identice"

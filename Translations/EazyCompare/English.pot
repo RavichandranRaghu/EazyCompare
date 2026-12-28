@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare\n"
 "Report-Msgid-Bugs-To: https://github.com/storiesopen/EazyCompare/issues\n"
-"POT-Creation-Date: 2026-12-25 12:57+0000\n"
+"POT-Creation-Date: 2026-12-28 09:11+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: English\n"
@@ -11065,10 +11065,6 @@ msgstr ""
 
 #: MergeDoc.cpp
 msgid "Lines"
-msgstr ""
-
-#: MergeDoc.cpp
-msgid "Compare Info"
 msgstr ""
 
 #: MergeDoc.cpp ToolbarButtons.cpp

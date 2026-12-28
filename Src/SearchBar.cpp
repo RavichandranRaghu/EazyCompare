@@ -8,6 +8,7 @@
  */
 #include "StdAfx.h"
 #include "SearchBar.h"
+#include "DarkModeLib.h"
 #include "EazyIcons.h"
 #include "FindTextHelper.h"
 #include "ccrystaltextmarkers.h"
@@ -31,6 +32,12 @@ constexpr size_t MAX_MATCHES = 100000;
 constexpr int MAX_HISTORY = 15;
 const tchar_t MarkerKey[] = _T("EDITOR_MARKER");
 const tchar_t Section[] = _T("Search");
+
+/** @brief Background of the bar. The dark labels always have the color of dark windows. */
+COLORREF GetBarColor()
+{
+	return DarkMode::isEnabled() ? DarkMode::getDlgBackgroundColor() : GetSysColor(COLOR_3DFACE);
+}
 }
 
 BEGIN_MESSAGE_MAP(CSearchBar, CControlBar)
@@ -102,6 +109,9 @@ BOOL CSearchBar::Create(CWnd* pParentWnd, CMergeDoc* pDoc, UINT nID)
 	m_tips.AddTool(&m_prev, _("Previous match (Shift+F3)").c_str());
 	m_tips.AddTool(&m_next, _("Next match (F3)").c_str());
 	m_tips.AddTool(&m_close, _("Close (Esc)").c_str());
+	// Dark controls from the start, not only after the theme was changed
+	DarkMode::setWindowCtlColorSubclass(m_hWnd);
+	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
 	return TRUE;
 }
 
@@ -150,17 +160,17 @@ void CSearchBar::Layout()
 	const int xText = Scale(8) + label;
 	const int widthText = std::clamp(static_cast<int>(rc.Width()) / 4, Scale(140), Scale(360));
 	int x = xText;
-	m_labelFind.MoveWindow(Scale(8), top, label, height);
-	m_text.MoveWindow(x, top, widthText, Scale(300));
+	WindowBorder::MoveControl(m_labelFind, Scale(8), top, label, height);
+	WindowBorder::MoveControl(m_text, x, top, widthText, Scale(300));
 	x += widthText + gap;
 	for (CButton* pButton : { &m_prev, &m_next })
 	{
-		pButton->MoveWindow(x, top, Scale(26), height);
+		WindowBorder::MoveControl(*pButton, x, top, Scale(26), height);
 		x += Scale(26) + Scale(2);
 	}
 	x += gap;
 	const int widthCount = Scale(140);
-	m_count.MoveWindow(x, top, widthCount, height);
+	WindowBorder::MoveControl(m_count, x, top, widthCount, height);
 	x += widthCount + gap;
 	const int right = rc.right - (m_bWrapOptions ? Scale(4) : Scale(34));
 	const int topOptions = m_bWrapOptions ? top + Scale(28) : top;
@@ -170,21 +180,21 @@ void CSearchBar::Layout()
 	{
 		const int width = textWidth(*pButton) + Scale(24);
 		pButton->ShowWindow(x + width <= right ? SW_SHOW : SW_HIDE);
-		pButton->MoveWindow(x, topOptions, width, height);
+		WindowBorder::MoveControl(*pButton, x, topOptions, width, height);
 		x += width + gap;
 	}
 	const int widthScope = Scale(130);
 	m_scope.ShowWindow(x + widthScope <= right ? SW_SHOW : SW_HIDE);
-	m_scope.MoveWindow(x, topOptions, widthScope, Scale(200));
-	m_close.MoveWindow(rc.right - Scale(30), top, Scale(24), height);
+	WindowBorder::MoveControl(m_scope, x, topOptions, widthScope, Scale(200));
+	WindowBorder::MoveControl(m_close, rc.right - Scale(30), top, Scale(24), height);
 	const int top2 = topOptions + Scale(28), show = m_bReplace ? SW_SHOW : SW_HIDE;
-	m_labelReplace.MoveWindow(Scale(8), top2, label, height);
-	m_replace.MoveWindow(xText, top2, widthText, height);
+	WindowBorder::MoveControl(m_labelReplace, Scale(8), top2, label, height);
+	WindowBorder::MoveControl(m_replace, xText, top2, widthText, height);
 	x = xText + widthText + gap;
 	for (CButton* pButton : { &m_replaceOne, &m_replaceAll })
 	{
 		const int width = textWidth(*pButton) + Scale(22);
-		pButton->MoveWindow(x, top2, width, height);
+		WindowBorder::MoveControl(*pButton, x, top2, width, height);
 		x += width + gap;
 	}
 	for (CWnd* pWnd : std::initializer_list<CWnd*>{ &m_labelReplace, &m_replace, &m_replaceOne, &m_replaceAll })
@@ -198,8 +208,12 @@ void CSearchBar::OnSize(UINT nType, int cx, int cy)
 	Layout();
 }
 
-BOOL CSearchBar::OnEraseBkgnd(CDC*)
+BOOL CSearchBar::OnEraseBkgnd(CDC* pDC)
 {
+	// Also used by the dark buttons and check boxes, which draw this background below themselves
+	CRect rc;
+	GetClientRect(&rc);
+	pDC->FillSolidRect(&rc, GetBarColor());
 	return TRUE;
 }
 
@@ -208,7 +222,7 @@ void CSearchBar::OnPaint()
 	CPaintDC dc(this);
 	CRect rc;
 	GetClientRect(&rc);
-	dc.FillSolidRect(&rc, GetSysColor(COLOR_3DFACE));
+	dc.FillSolidRect(&rc, GetBarColor());
 	dc.FillSolidRect(0, rc.bottom - 1, rc.right, 1, WindowBorder::GetLineColor());
 }
 

@@ -11933,10 +11933,6 @@ msgstr "Retci samo na jednoj strani (%1)"
 msgid "Lines"
 msgstr "Retci"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Informacije o usporedbi"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Isto"

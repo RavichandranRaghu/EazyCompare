@@ -11796,10 +11796,6 @@ msgstr "Yalnızca bir taraftaki satırlar: %1"
 msgid "Lines"
 msgstr "Satırlar"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Karşılaştırma bilgileri"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Aynı"

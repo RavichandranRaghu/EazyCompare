@@ -51,7 +51,7 @@ protected:
 	void CancelJob();
 
 	afx_msg void OnPaint();
-	afx_msg BOOL OnEraseBkgnd(CDC*) { return TRUE; }
+	afx_msg BOOL OnEraseBkgnd(CDC* pDC);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnTimer(UINT_PTR nIDEvent);
 	afx_msg void OnButton();

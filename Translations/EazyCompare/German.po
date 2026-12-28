@@ -12489,10 +12489,6 @@ msgstr "Zeilen nur auf einer Seite (%1)"
 msgid "Lines"
 msgstr "Zeilen"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Vergleichsinformationen"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Gleich"

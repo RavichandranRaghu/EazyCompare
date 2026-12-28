@@ -1736,7 +1736,7 @@ void CMergeDoc::OnCompareInfo()
 			_("Lines").c_str(), m_ptBuf[pane]->ComputeRealLine(m_ptBuf[pane]->GetLineCount() - 1) + 1,
 			info.format.c_str(), info.encoding.c_str(), info.eol.c_str());
 	}
-	::MessageBox(GetMainFrame()->GetSafeHwnd(), text.c_str(), _("Compare Info").c_str(), MB_OK | MB_ICONINFORMATION);
+	AfxMessageBox(text.c_str(), MB_OK | MB_ICONINFORMATION); // follows the theme, MessageBox does not
 }
 
 /** @brief Tell whether the current line is different, minor or the same. */

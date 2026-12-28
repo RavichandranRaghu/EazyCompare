@@ -12480,10 +12480,6 @@ msgstr "%1에만 있는 줄"
 msgid "Lines"
 msgstr "줄"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "비교 정보"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "동일"

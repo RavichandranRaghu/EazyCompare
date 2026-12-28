@@ -11597,10 +11597,6 @@ msgstr "Rader på endast en sida (%1)"
 msgid "Lines"
 msgstr "Rader"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Jämförelseinfo"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Lika"

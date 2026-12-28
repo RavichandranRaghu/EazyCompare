@@ -11494,10 +11494,6 @@ msgstr "Редове само от едната страна (%1)"
 msgid "Lines"
 msgstr "Редове"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Информация за сравняването"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Еднакви"

@@ -11802,10 +11802,6 @@ msgstr "%1のみの行"
 msgid "Lines"
 msgstr "行"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "比較情報"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "同一"

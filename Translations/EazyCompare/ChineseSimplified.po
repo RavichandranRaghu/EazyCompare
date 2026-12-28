@@ -11799,10 +11799,6 @@ msgstr "仅在%1的行"
 msgid "Lines"
 msgstr "行"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "比较信息"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "相同"

@@ -11075,10 +11075,6 @@ msgstr "Baris yang hanya ada di sisi %1"
 msgid "Lines"
 msgstr "Baris"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Info Perbandingan"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Sama"

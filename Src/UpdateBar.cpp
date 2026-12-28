@@ -21,6 +21,7 @@
 #include "Shell.h"
 #include "unicoder.h"
 #include "VersionInfo.h"
+#include "WindowBorder.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -413,7 +414,7 @@ void CUpdateBar::OnSize(UINT, int cx, int cy)
 	int right = cx - Scale(4);
 	if (m_state != State::Downloading)
 	{
-		m_close.MoveWindow(right - Scale(20), y, Scale(20), height);
+		WindowBorder::MoveControl(m_close, right - Scale(20), y, Scale(20), height);
 		right -= Scale(20) + Scale(4);
 	}
 	CString label;
@@ -424,9 +425,24 @@ void CUpdateBar::OnSize(UINT, int cx, int cy)
 		CFont* pOldFont = dc.SelectObject(&theApp.m_fontGUI);
 		const int width = dc.GetTextExtent(label).cx + Scale(20);
 		dc.SelectObject(pOldFont);
-		m_button.MoveWindow(right - width, y, width, height);
+		WindowBorder::MoveControl(m_button, right - width, y, width, height);
 	}
 	Invalidate();
+}
+
+/** @brief Also used by the dark buttons, which draw this background below themselves. */
+BOOL CUpdateBar::OnEraseBkgnd(CDC* pDC)
+{
+	CRect rc;
+	GetClientRect(&rc);
+	// The same color as the menu, see CMyReBar
+	HIGHCONTRAST hc{ sizeof hc };
+	SystemParametersInfo(SPI_GETHIGHCONTRAST, sizeof hc, &hc, 0);
+	if (DarkMode::isEnabled())
+		::FillRect(pDC->m_hDC, &rc, DarkMode::getDlgBackgroundBrush());
+	else
+		pDC->FillSolidRect(&rc, GetSysColor((hc.dwFlags & HCF_HIGHCONTRASTON) != 0 ? COLOR_BTNFACE : COLOR_3DHIGHLIGHT));
+	return TRUE;
 }
 
 void CUpdateBar::OnPaint()
@@ -440,13 +456,7 @@ void CUpdateBar::OnPaint()
 	CBitmap bitmap;
 	bitmap.CreateCompatibleBitmap(&dcPaint, rc.Width(), rc.Height());
 	CBitmap* pOldBitmap = dc.SelectObject(&bitmap);
-	// The same color as the menu, see CMyReBar
-	HIGHCONTRAST hc{ sizeof hc };
-	SystemParametersInfo(SPI_GETHIGHCONTRAST, sizeof hc, &hc, 0);
-	if (DarkMode::isEnabled())
-		::FillRect(dc.m_hDC, &rc, DarkMode::getDlgBackgroundBrush());
-	else
-		dc.FillSolidRect(&rc, GetSysColor((hc.dwFlags & HCF_HIGHCONTRASTON) != 0 ? COLOR_BTNFACE : COLOR_3DHIGHLIGHT));
+	OnEraseBkgnd(&dc);
 	CFont* pOldFont = dc.SelectObject(&theApp.m_fontGUI);
 	dc.SetBkMode(TRANSPARENT);
 	dc.SetTextColor(m_state == State::Problem ? (EazyIcons::g_bDark ? RGB(255, 138, 138) : RGB(176, 32, 32)) : GetSysColor(COLOR_BTNTEXT));

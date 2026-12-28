@@ -22,4 +22,13 @@ COLORREF GetLineColor();
 /** @brief Use soft borders for buttons and fields in the dark theme. Call after the dark colors were set. */
 void SoftenDarkEdges();
 
+/**
+ * @brief Move a control inside its window. Use this instead of MoveWindow when several controls move together.
+ * MoveWindow copies the old pixels along, also those of a neighbor that is already in the way.
+ */
+inline void MoveControl(CWnd& wnd, int x, int y, int width, int height)
+{
+	wnd.SetWindowPos(nullptr, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOCOPYBITS);
+}
+
 }

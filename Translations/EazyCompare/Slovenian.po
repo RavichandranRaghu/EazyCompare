@@ -11504,10 +11504,6 @@ msgstr "Vrstice samo na strani: %1"
 msgid "Lines"
 msgstr "Vrstice"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Podatki o primerjavi"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Enako"

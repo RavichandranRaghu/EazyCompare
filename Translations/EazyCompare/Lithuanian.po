@@ -11074,10 +11074,6 @@ msgstr "Eilutės tik šioje pusėje: %1"
 msgid "Lines"
 msgstr "Eilutės"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Lyginimo informacija"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Vienodi"

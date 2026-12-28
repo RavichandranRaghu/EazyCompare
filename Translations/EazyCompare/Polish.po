@@ -11075,10 +11075,6 @@ msgstr "Wiersze tylko po stronie: %1"
 msgid "Lines"
 msgstr "Wiersze"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Informacje o porównaniu"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Takie same"

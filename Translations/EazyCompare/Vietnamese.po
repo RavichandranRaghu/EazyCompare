@@ -11635,10 +11635,6 @@ msgstr "Dòng chỉ có ở bên %1"
 msgid "Lines"
 msgstr "Dòng"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Thông tin so sánh"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Giống"

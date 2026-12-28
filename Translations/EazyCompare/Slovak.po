@@ -11451,10 +11451,6 @@ msgstr "Riadky len na strane: %1"
 msgid "Lines"
 msgstr "Riadky"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Informácie o porovnaní"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Zhodné"

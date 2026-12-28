@@ -11934,10 +11934,6 @@ msgstr "Alde honetan bakarrik dauden lerroak: %1"
 msgid "Lines"
 msgstr "Lerroak"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Alderaketaren Argibideak"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Berdinak"

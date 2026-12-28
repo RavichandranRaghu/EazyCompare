@@ -11670,10 +11670,6 @@ msgstr "Linhas apenas no lado %1"
 msgid "Lines"
 msgstr "Linhas"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Informações da comparação"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Iguais"

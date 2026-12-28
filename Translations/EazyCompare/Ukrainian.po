@@ -11608,10 +11608,6 @@ msgstr "Рядки лише на одній стороні (%1)"
 msgid "Lines"
 msgstr "Рядки"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Відомості про порівняння"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Однакові"

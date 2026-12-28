@@ -226,8 +226,9 @@ void CMergeStatusBar::Resize(int widths[])
 			SBPS_CLICKABLE, paneWidth);
 		SetPaneInfo(PANE_PANE0_ENCODING + pane * nColumnsPerPane, ID_STATUS_PANE0FILE_ENCODING + pane,
 			SBPS_CLICKABLE, encodingWidth);
+		// Keep the text hidden while the file is writable
 		SetPaneInfo(PANE_PANE0_RO + pane * nColumnsPerPane, ID_STATUS_PANE0FILE_RO + pane,
-			SBPS_CLICKABLE, roWidth);
+			SBPS_CLICKABLE | (GetPaneStyle(PANE_PANE0_RO + pane * nColumnsPerPane) & SBPS_DISABLED), roWidth);
 		SetPaneInfo(PANE_PANE0_EOL + pane * nColumnsPerPane, ID_STATUS_PANE0FILE_EOL + pane,
 			SBPS_CLICKABLE, eolWidth);
 	}

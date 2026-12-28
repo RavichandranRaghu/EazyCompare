@@ -11766,10 +11766,6 @@ msgstr "Linee solu da u latu %1"
 msgid "Lines"
 msgstr "Linee"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Infurmazioni di paragone"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Uguali"

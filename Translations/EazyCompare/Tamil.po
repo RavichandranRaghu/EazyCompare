@@ -11665,10 +11665,6 @@ msgstr "%1 பக்கத்தில் மட்டும் உள்ள வ
 msgid "Lines"
 msgstr "வரிகள்"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "ஒப்பீட்டுத் தகவல்"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "ஒத்தவை"

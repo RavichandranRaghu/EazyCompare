@@ -11973,10 +11973,6 @@ msgstr "خطوط موجود فقط در طرف %1"
 msgid "Lines"
 msgstr "خطوط"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "اطلاعات مقايسه"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "يکسان"

@@ -11484,10 +11484,6 @@ msgstr "Rivit vain puolella: %1"
 msgid "Lines"
 msgstr "Rivit"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Vertailun tiedot"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Samat"

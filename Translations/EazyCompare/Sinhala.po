@@ -11934,10 +11934,6 @@ msgstr "%1 පැත්තේ පමණක් ඇති පේළි"
 msgid "Lines"
 msgstr "පේළි"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "සැසඳීමේ තොරතුරු"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "සමාන"

@@ -187,8 +187,10 @@ void CHomeFrame::UpdateColors()
 	m_list.SetImageList(&smallIcons, LVSIL_SMALL);
 	m_smallIcons.DeleteImageList();
 	m_smallIcons.Attach(smallIcons.Detach());
+	DarkMode::setWindowCtlColorSubclass(m_hWnd); // search field
 	DarkMode::setChildCtrlsSubclassAndThemeEx(m_hWnd, true, true);
-	SetWindowTheme(m_list.m_hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr);
+	// This dark theme has light group titles, DarkMode_Explorer has dark blue ones
+	SetWindowTheme(m_list.m_hWnd, EazyIcons::g_bDark ? L"DarkMode_ItemsView" : L"Explorer", nullptr);
 	SetWindowTheme(m_hWnd, EazyIcons::g_bDark ? L"DarkMode_Explorer" : L"Explorer", nullptr); // scroll bar
 	m_list.SetBkColor(GetSysColor(COLOR_WINDOW));
 	m_list.SetTextBkColor(GetSysColor(COLOR_WINDOW));
@@ -323,11 +325,11 @@ void CHomeFrame::Layout()
 	m_yScroll = GetScrollPos(SB_VERT);
 	const int top = Scale(48) - m_yScroll;
 	for (int i = 0; i < static_cast<int>(std::size(m_tiles)); ++i)
-		m_tiles[i].MoveWindow(margin + (i % columns) * (tileWidth + gap), top + (i / columns) * (tileHeight + gap), tileWidth, tileHeight);
+		WindowBorder::MoveControl(m_tiles[i], margin + (i % columns) * (tileWidth + gap), top + (i / columns) * (tileHeight + gap), tileWidth, tileHeight);
 	const int filterWidth = (std::min)(Scale(260), width / 2);
-	m_filter.MoveWindow(margin + width - filterWidth, m_yListTitle - m_yScroll, filterWidth, Scale(24));
+	WindowBorder::MoveControl(m_filter, margin + width - filterWidth, m_yListTitle - m_yScroll, filterWidth, Scale(24));
 	const int yList = m_yListTitle + Scale(34) - m_yScroll;
-	m_list.MoveWindow(margin, yList, width, (std::max)(static_cast<int>(rc.bottom) - yList - Scale(16), minListHeight));
+	WindowBorder::MoveControl(m_list, margin, yList, width, (std::max)(static_cast<int>(rc.bottom) - yList - Scale(16), minListHeight));
 	m_list.SetColumnWidth(0, (std::max)(width / 4, Scale(160)));
 	m_list.SetColumnWidth(2, Scale(140));
 	m_list.SetColumnWidth(1, (std::max)(width - m_list.GetColumnWidth(0) - Scale(140) - GetSystemMetrics(SM_CXVSCROLL) - Scale(4), Scale(120)));

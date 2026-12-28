@@ -6,6 +6,13 @@ What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains t
 
 - Beta versions for people who want to test early: **Tools > Options > General > Also offer beta versions, for testing**. It is off at first.
 
+Fixed:
+
+- Home page: pieces of the first row stayed on top of the second one after scrolling
+- Dark theme: the compared text showed through the search options, the search bar was partly white after a start in dark, the search field on the Home page was white, and "Recent" was hard to read
+- Dark theme: the numbers about a comparison were shown in a white window
+- "RO" (read-only) was shown for a moment after resizing, although the file can be changed
+
 ## 1.0.0
 
 The first version. This is what is different from WinMerge 2.16.60.2. All changes were made from 2026-12-23, and the commit history shows every changed file.

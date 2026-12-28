@@ -11071,10 +11071,6 @@ msgstr "Yalnız bir tərəfdəki sətirlər: %1"
 msgid "Lines"
 msgstr "Sətirlər"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Müqayisə məlumatı"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Eyni"

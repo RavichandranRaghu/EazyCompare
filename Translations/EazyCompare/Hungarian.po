@@ -12026,10 +12026,6 @@ msgstr "Csak ezen az oldalon lévő sorok: %1"
 msgid "Lines"
 msgstr "Sorok"
 
-#: MergeDoc.cpp
-msgid "Compare Info"
-msgstr "Összehasonlítási információk"
-
 #: MergeDoc.cpp ToolbarButtons.cpp
 msgid "Same"
 msgstr "Azonos"
