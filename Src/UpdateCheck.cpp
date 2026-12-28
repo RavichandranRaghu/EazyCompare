@@ -37,6 +37,9 @@ namespace UpdateCheck
 namespace
 {
 const char TagPrefix[] = "eazy-v";
+// The number of the project on GitHub. Unlike its name, it never changes.
+const char RepositoryPath[] = "/repositories/1508761797";
+// Only for opening a page in the browser
 const char Repository[] = "storiesopen/EazyCompare";
 constexpr unsigned long long MaxInstallerSize = 500ULL * 1024 * 1024;
 
@@ -105,9 +108,9 @@ DWORD GetText(const std::wstring& host, const std::wstring& path, std::string& t
 	});
 }
 
-std::wstring GetDownloadPath(const Version& version, const std::string& fileName)
+std::wstring GetDownloadPath(const std::string& repository, const Version& version, const std::string& fileName)
 {
-	return ucr::toUTF16(ucr::toTString("/" + std::string(Repository) + "/releases/download/" + TagPrefix + ToString(version) + "/" + fileName));
+	return ucr::toUTF16(ucr::toTString("/" + repository + "/releases/download/" + TagPrefix + ToString(version) + "/" + fileName));
 }
 
 /** @brief SHA-256 of an open file, in lower case. */
@@ -214,6 +217,29 @@ std::optional<Version> ParseRelease(const std::string& json, bool bBeta /*= fals
 	return newest;
 }
 
+std::string ParseRepository(const std::string& json, const Version& version)
+{
+	const std::string key = "\"html_url\"", start = "\"https://github.com/", end = std::string("/releases/tag/") + TagPrefix + ToString(version) + "\"";
+	for (size_t pos = json.find(key); pos != std::string::npos; pos = json.find(key, pos))
+	{
+		pos += key.length();
+		while (pos < json.length() && (isspace(static_cast<unsigned char>(json[pos])) || json[pos] == ':'))
+			++pos;
+		if (json.compare(pos, start.length(), start) != 0)
+			continue;
+		pos += start.length();
+		// The owner and the name of the project, with the characters that GitHub allows
+		const size_t last = json.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_./", pos);
+		if (last == std::string::npos || last + 1 < pos + end.length() || json.compare(last + 1 - end.length(), end.length(), end) != 0)
+			continue;
+		const std::string repository = json.substr(pos, last + 1 - end.length() - pos);
+		const size_t slash = repository.find('/');
+		if (slash != std::string::npos && slash > 0 && slash + 1 < repository.length() && repository.find('/', slash + 1) == std::string::npos && repository.find("..") == std::string::npos)
+			return repository;
+	}
+	return "";
+}
+
 std::string FindHash(const std::string& sums, const std::string& fileName)
 {
 	std::istringstream stream(sums);
@@ -245,7 +271,7 @@ String GetReleaseURL(const Version& version)
 Result FindNewest(bool bBeta)
 {
 	std::string json;
-	const DWORD status = GetText(L"api.github.com", ucr::toUTF16(ucr::toTString("/repos/" + std::string(Repository) + (bBeta ? "/releases?per_page=30" : "/releases/latest"))), json);
+	const DWORD status = GetText(L"api.github.com", ucr::toUTF16(ucr::toTString(std::string(RepositoryPath) + (bBeta ? "/releases?per_page=30" : "/releases/latest"))), json);
 	Result result;
 	if (status == 404)
 	{
@@ -266,8 +292,11 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 {
 	error = _("The update could not be downloaded");
 	const std::string name = GetInstallerName(version);
-	std::string sums;
-	if (GetText(L"github.com", GetDownloadPath(version, "SHA256.txt"), sums) != 200)
+	std::string json, sums;
+	if (GetText(L"api.github.com", ucr::toUTF16(ucr::toTString(std::string(RepositoryPath) + "/releases/tags/" + TagPrefix + ToString(version))), json) != 200)
+		return _T("");
+	const std::string repository = ParseRepository(json, version);
+	if (repository.empty() || GetText(L"github.com", GetDownloadPath(repository, version, "SHA256.txt"), sums) != 200)
 		return _T("");
 	const std::string expected = FindHash(sums, name);
 	if (expected.empty())
@@ -306,7 +335,7 @@ String Download(const Version& version, const std::function<bool(unsigned long l
 		if (!SetFilePointerEx(hFile, zero, nullptr, FILE_BEGIN) || !SetEndOfFile(hFile))
 			break;
 		unsigned long long received = 0;
-		const DWORD status = Get(L"github.com", GetDownloadPath(version, name), [&](const char* data, DWORD size, unsigned long long total) {
+		const DWORD status = Get(L"github.com", GetDownloadPath(repository, version, name), [&](const char* data, DWORD size, unsigned long long total) {
 			DWORD written = 0;
 			bWritten = WriteFile(hFile, data, size, &written, nullptr) && written == size;
 			received += size;

@@ -2,12 +2,21 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.1.0-beta.2
+
+- Has the changes of 1.0.2
+
 ## 1.1.0-beta.1
 
 - The next start opens the tabs of the last run, in the same order, with the same tab in front and at the same line. Turn it off in **Session > Workspaces > Reopen Tabs at Startup**.
 - Unsaved, new and pasted text comes back too, so closing no longer asks about it. It is kept in a separate copy. Your files change only when you save. If a file was changed by another program in the meantime, Eazy Compare asks.
 - Undo steps from before the restart are not kept, but one **Undo** (Ctrl+Z) goes back to the text of the file.
 - Only the window that was started without files keeps its tabs. A window opened from File Explorer or Git asks about unsaved text as before.
+
+## 1.0.2
+
+- The project moved to <https://github.com/storiesopen/EazyCompare>, and the website to <https://storiesopen.github.io/EazyCompare/>. All links in the program have the new addresses.
+- The update check finds the project by its number on GitHub, so it also works if the project gets another name.
 
 ## 1.0.1
 

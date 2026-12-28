@@ -49,6 +49,21 @@ TEST(UpdateCheckRules, Release)
 		EXPECT_FALSE(ParseRelease(json).has_value()) << json;
 }
 
+TEST(UpdateCheckRules, Repository)
+{
+	const Version version{ 1, 0, 2, NoBeta };
+	EXPECT_EQ("storiesopen/EazyCompare", ParseRepository(R"({"url":"https://api.github.com/x","html_url":"https://github.com/storiesopen/EazyCompare/releases/tag/eazy-v1.0.2","author":{"html_url":"https://github.com/apps/github-actions"}})", version));
+	EXPECT_EQ("new-owner/New.Name_2", ParseRepository("{\n \"author\": {\"html_url\": \"https://github.com/somebody\"},\n \"html_url\" : \"https://github.com/new-owner/New.Name_2/releases/tag/eazy-v1.0.2\"\n}", version));
+	EXPECT_EQ("a/b", ParseRepository(R"({"html_url":"https://github.com/a/b/releases/tag/eazy-v1.1.0-beta.2"})", { 1, 1, 0, 2 }));
+	// Another version, another server, text of the notes, or something that is not "owner/name"
+	for (const char* json : { "", "{}", R"({"html_url":"https://github.com/a/b/releases/tag/eazy-v1.0.1"})", R"({"html_url":"https://github.com/a/b/releases/tag/eazy-v1.0.21"})",
+		R"({"html_url":"https://github.com.example.org/a/b/releases/tag/eazy-v1.0.2"})", R"({"html_url":"http://github.com/a/b/releases/tag/eazy-v1.0.2"})",
+		R"({"body":"\"html_url\":\"https://github.com/a/b/releases/tag/eazy-v1.0.2\""})", R"({"html_url":"https://github.com/a/releases/tag/eazy-v1.0.2"})",
+		R"({"html_url":"https://github.com//b/releases/tag/eazy-v1.0.2"})", R"({"html_url":"https://github.com/a/b/c/releases/tag/eazy-v1.0.2"})",
+		R"({"html_url":"https://github.com/a/../releases/tag/eazy-v1.0.2"})", R"({"html_url":"https://github.com/a/b?x=/releases/tag/eazy-v1.0.2"})", R"({"html_url":"https://github.com/a/b/releases/tag/eazy-v1.0.2)" })
+		EXPECT_EQ("", ParseRepository(json, version)) << json;
+}
+
 TEST(UpdateCheckRules, Checksums)
 {
 	const std::string a(64, 'a'), B(64, 'B');
