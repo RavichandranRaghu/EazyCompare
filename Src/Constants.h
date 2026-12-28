@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ /** 
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file Constants.h
  *
  * @brief Eazy Compare constants, URLs, paths etc.

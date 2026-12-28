@@ -1,4 +1,4 @@
-/* Modified for Eazy Compare on 2026-12-23. Based on WinMerge (https://winmerge.org/). */ //WinMerge resource script (for English only).
+/* Modified for Eazy Compare on 2026-12-28. Based on WinMerge (https://winmerge.org/). */ //WinMerge resource script (for English only).
 
 #include "resource.h"
 #include "afxres.h"
