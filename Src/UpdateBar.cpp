@@ -49,6 +49,11 @@ String GetCurrentVersion()
 	return strutils::trim_ws(CVersionInfo().GetProductVersion());
 }
 
+bool WantsBeta()
+{
+	return UpdateCheck::WantsBeta(ucr::toUTF8(GetCurrentVersion()), GetOptionsMgr()->GetBool(OPT_UPDATE_BETA));
+}
+
 int Scale(int n)
 {
 	return MulDiv(n, GetSystemMetrics(SM_CXSMICON), 16);
@@ -106,7 +111,7 @@ void CUpdateBar::Check(CReBar& rebar)
 	m_bQuiet = false;
 	Show(State::Checking, _("Looking for a newer version..."));
 	StartJob();
-	std::thread([pJob = m_pJob, bBeta = GetOptionsMgr()->GetBool(OPT_UPDATE_BETA)]() {
+	std::thread([pJob = m_pJob, bBeta = WantsBeta()]() {
 		pJob->result = UpdateCheck::FindNewest(bBeta);
 		::PostMessage(pJob->hWnd, MSG_CHECKED, pJob->id, 0);
 	}).detach();
@@ -130,7 +135,7 @@ void CUpdateBar::CheckQuietly()
 		return;
 	m_bQuiet = true;
 	StartJob();
-	std::thread([pJob = m_pJob, bBeta = GetOptionsMgr()->GetBool(OPT_UPDATE_BETA)]() {
+	std::thread([pJob = m_pJob, bBeta = WantsBeta()]() {
 		UpdateCheck::RemoveOldInstallers();
 		pJob->result = UpdateCheck::FindNewest(bBeta);
 		::PostMessage(pJob->hWnd, MSG_CHECKED, pJob->id, 0);

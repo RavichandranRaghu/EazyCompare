@@ -2,6 +2,10 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.1.0-beta.5
+
+- A beta version always finds the next beta, also when **Also offer beta versions, for testing** is off. Before, it said that it is the newest version.
+
 ## 1.1.0-beta.4
 
 Better:

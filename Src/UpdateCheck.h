@@ -25,6 +25,8 @@ namespace UpdateCheck
 	/** @brief Read "1.2.3" or "1.2.3-beta.1". Nothing else is accepted, because the text becomes part of an address and a file name. */
 	std::optional<Version> ParseVersion(const std::string& text);
 	std::string ToString(const Version& version);
+	/** @brief Are betas looked for? A beta always finds the next one. Otherwise it would call itself the newest version. */
+	bool WantsBeta(const std::string& current, bool bOption);
 	/** @brief The highest version in an answer of GitHub with one or more releases, from tags such as eazy-v1.2.3. */
 	std::optional<Version> ParseRelease(const std::string& json, bool bBeta = false);
 	/** @brief The current "owner/name" of the project in an answer of GitHub with this release. Empty if it is not there. */

@@ -49,6 +49,19 @@ TEST(UpdateCheckRules, Release)
 		EXPECT_FALSE(ParseRelease(json).has_value()) << json;
 }
 
+TEST(UpdateCheckRules, BetaFindsTheNextBeta)
+{
+	EXPECT_TRUE(WantsBeta("1.1.0-beta.3", false));
+	EXPECT_TRUE(WantsBeta("1.1.0-beta.3", true));
+	EXPECT_FALSE(WantsBeta("1.0.3", false));
+	EXPECT_TRUE(WantsBeta("1.0.3", true));
+	EXPECT_FALSE(WantsBeta("", false));
+	// The finished version is newer than the beta, so a beta gets it too
+	const std::string releases = R"([{"tag_name":"eazy-v1.1.0-beta.4"},{"tag_name":"eazy-v1.0.3"}])";
+	EXPECT_EQ("1.1.0-beta.4", ToString(ParseRelease(releases, WantsBeta("1.1.0-beta.3", false)).value()));
+	EXPECT_EQ("1.0.3", ToString(ParseRelease(releases, WantsBeta("1.0.2", false)).value()));
+}
+
 TEST(UpdateCheckRules, Repository)
 {
 	const Version version{ 1, 0, 2, NoBeta };

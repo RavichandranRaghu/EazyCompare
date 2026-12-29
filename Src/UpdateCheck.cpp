@@ -194,6 +194,12 @@ std::string ToString(const Version& version)
 		(version[3] == NoBeta ? "" : "-beta." + std::to_string(version[3]));
 }
 
+bool WantsBeta(const std::string& current, bool bOption)
+{
+	const auto version = ParseVersion(current);
+	return bOption || (version && (*version)[3] != NoBeta);
+}
+
 std::optional<Version> ParseRelease(const std::string& json, bool bBeta /*= false*/)
 {
 	const std::string key = "\"tag_name\"", start = std::string("\"") + TagPrefix;

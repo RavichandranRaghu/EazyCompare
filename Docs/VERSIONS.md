@@ -26,7 +26,7 @@ A beta is a version for people who want to test early. Its number is the one of 
 2. New things are finished before the first beta. Between betas there are only fixes.
 3. When a beta has no known serious problem, the same state becomes **1.1.0**. It is newer than all its betas. Serious means lost work, a crash, a wrong comparison, or an update that does not work.
 4. A beta is a **pre-release** on GitHub. The website, the update check and "Latest" stay at the newest finished version.
-5. People get betas only if they choose **Also offer beta versions, for testing** in **Tools > Options > General**. When the finished version is out, they get that one.
+5. People get betas only if they choose **Also offer beta versions, for testing** in **Tools > Options > General**. A beta that somebody installed always finds the next beta, also without this option. When the finished version is out, they get that one.
 
 There are no alpha versions, release candidates or nightly builds. 1.0.0 came out before this rule and had no beta.
 
