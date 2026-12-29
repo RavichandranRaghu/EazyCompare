@@ -7,6 +7,7 @@
 
 #include <vector>
 #include <memory>
+#include "OverviewStrip.h"
 
 class CMergeDoc;
 class CMergeEditView;
@@ -83,6 +84,7 @@ protected:
 	bool GotoLocation(const CPoint& point, bool bRealLine = true, bool bMoveAnchor = true);
 	int GetLineFromYPos(int nYCoord, int bar, bool bRealLine = true);
 	int IsInsideBar(const CRect& rc, const POINT& pt);
+	OverviewStrip::Rows GetVisibleRows(int nTopLine, int nBottomLine);
 	void DrawVisibleAreaRect(CDC* pDC, int nTopLine = -1, int nBottomLine = -1);
 	void DrawConnectLines(CDC* pDC);
 	void DrawCursorMarker(CDC* pDC);

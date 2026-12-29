@@ -1411,6 +1411,7 @@
     <ClInclude Include="StateIcons.h" />
     <ClInclude Include="WindowBorder.h" />
     <ClInclude Include="UpdateCheck.h" />
+    <ClInclude Include="OverviewStrip.h" />
     <ClInclude Include="UpdateBar.h" />
     <ClInclude Include="NavigateButtons.h" />
     <ClInclude Include="GitFile.h" />

@@ -2,6 +2,10 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.1.0-beta.6
+
+- The box on the left strip has exactly the lines on the screen. In long files it was too high, so differences that were not on the screen looked as if they were.
+
 ## 1.1.0-beta.5
 
 - A beta version always finds the next beta, also when **Also offer beta versions, for testing** is off. Before, it said that it is the newest version.

@@ -18,6 +18,7 @@
 #include "OptionsMgr.h"
 #include "MergeEditView.h"
 #include "MergeDoc.h"
+#include "OverviewStrip.h"
 #include "MergeEditFrm.h"
 #include "BCMenu.h"
 #include "OptionsDef.h"
@@ -35,8 +36,6 @@ using std::vector;
 
 /** @brief Size of empty frame above and below bars (in pixels at 100% scaling). */
 static const int Y_OFFSET = 10;
-/** @brief Minimum height of the visible area indicator (in pixels at 100% scaling) */
-static const int INDICATOR_MIN_HEIGHT = 16;
 
 /** 
  * @brief Bars in location pane
@@ -843,46 +842,36 @@ void CLocationView::DrawVisibleAreaRect(CDC *pClientDC, int nTopLine, int nBotto
 	const int lpx = pClientDC->GetDeviceCaps(LOGPIXELSX);
 	auto pointToPixel = [lpx](int point) { return MulDiv(point, lpx, 72); };
 
-	CRect rc;
-	GetClientRect(rc);
-	int nbLines = INT_MAX;
-	pDoc->ForEachActiveGroupView([&](auto& pView) {
-		nbLines = min(nbLines, pView->GetSubLineCount());
-	});
-
-	int nTopCoord = static_cast<int>(m_nTopOffset +
-			(static_cast<double>(nTopLine * m_lineInPix)));
-	int nBottomCoord = static_cast<int>(m_nTopOffset +
-			(static_cast<double>(nBottomLine * m_lineInPix)));
-	
-	double xbarBottom = min(nbLines / m_pixInLines + m_nTopOffset, rc.Height() - m_nTopOffset);
-	int barBottom = (int)xbarBottom;
-	// Make sure bottom coord is in bar range
-	nBottomCoord = min(nBottomCoord, barBottom);
-
-	// Ensure visible area is at least minimum height
-	const int nMinHeight = MulDiv(INDICATOR_MIN_HEIGHT, lpx, 96);
-	if (nBottomCoord - nTopCoord < nMinHeight)
-	{
-		// If we have a high number of lines, it may be better
-		// to keep the topline, otherwise the cursor can 
-		// jump up and down unexpected
-		nBottomCoord = nTopCoord + nMinHeight;
-		if (nBottomCoord > rc.Height())
-		{
-			nBottomCoord = rc.Height();
-			nTopCoord = (std::max)(nBottomCoord - nMinHeight, 0);
-		}
-	}
+	// Exactly the lines on the screen. A higher box would have differences that are not on the screen.
+	const OverviewStrip::Rows rows = GetVisibleRows(nTopLine, nBottomLine);
 
 	// Store current values for later use (to check if area changes)
-	m_visibleTop = nTopCoord;
-	m_visibleBottom = nBottomCoord;
+	m_visibleTop = rows.top;
+	m_visibleBottom = rows.bottom;
 
+	// The color makes a low box easy to see, and the marks stay visible through it
 	CRect rcVisibleArea(m_bar[0].left - pointToPixel(3), m_visibleTop, m_bar[pDoc->m_nBuffers - 1].right + pointToPixel(3), m_visibleBottom);
+	{
+		const COLORREF clr = GetSysColor(COLOR_HIGHLIGHT);
+		Gdiplus::Graphics graphics(pClientDC->GetSafeHdc());
+		Gdiplus::SolidBrush brush(Gdiplus::Color(56, GetRValue(clr), GetGValue(clr), GetBValue(clr)));
+		graphics.FillRectangle(&brush, rcVisibleArea.left, rcVisibleArea.top, rcVisibleArea.Width(), rcVisibleArea.Height());
+	}
+	rcVisibleArea.InflateRect(1, 1); // the frame is around the marks, not on them
 	const COLORREF clrFrame = CEColor::GetIntermediateColor(GetSysColor(COLOR_BTNTEXT), GetSysColor(COLOR_3DFACE), 0.35f);
 	pClientDC->Draw3dRect(&rcVisibleArea, clrFrame, clrFrame);
 	DrawCursorMarker(pClientDC);
+}
+
+/** @brief Rows of the strip for the lines on the screen. */
+OverviewStrip::Rows CLocationView::GetVisibleRows(int nTopLine, int nBottomLine)
+{
+	int nLineCount = INT_MAX;
+	GetDocument()->ForEachActiveGroupView([&](auto& pView) {
+		nLineCount = min(nLineCount, pView->GetSubLineCount());
+	});
+	const int nMarkHeight = (std::max)(CClientDC(this).GetDeviceCaps(LOGPIXELSY) / 96, 1); // as in DrawRect
+	return OverviewStrip::GetVisibleRows(nTopLine, nBottomLine, nLineCount, m_lineInPix, m_nTopOffset, nMarkHeight);
 }
 
 /** @brief Move the marker when the cursor is on another line. */
@@ -913,11 +902,8 @@ void CLocationView::UpdateVisiblePos(int nTopLine, int nBottomLine)
 		if (std::all_of(m_nSubLineCount, m_nSubLineCount + pDoc->m_nBuffers,
 			[&](int nSubLineCount) { return nSubLineCount == pDoc->GetView(nGroup, pane++)->GetSubLineCount(); }))
 		{
-			int nTopCoord = static_cast<int>(m_nTopOffset +
-					(static_cast<double>(nTopLine * m_lineInPix)));
-			int nBottomCoord = static_cast<int>(m_nTopOffset +
-					(static_cast<double>(nBottomLine * m_lineInPix)));
-			if (m_visibleTop != nTopCoord || m_visibleBottom != nBottomCoord)
+			const OverviewStrip::Rows rows = GetVisibleRows(nTopLine, nBottomLine);
+			if (m_visibleTop != rows.top || m_visibleBottom != rows.bottom)
 			{
 				// Visible area was changed
 				if (m_pSavedBackgroundBitmap != nullptr)
