@@ -294,6 +294,11 @@ Result FindNewest(bool bBeta)
 	return result;
 }
 
+Version ChooseVersion(const Version& offered, const Result& newest)
+{
+	return newest.status == Status::Found && newest.version > offered ? newest.version : offered;
+}
+
 String Download(const Version& version, const std::function<bool(unsigned long long, unsigned long long)>& onProgress, String& error)
 {
 	error = _("The update could not be downloaded");

@@ -2,6 +2,10 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.1.0-beta.7
+
+- **Download** in the update line gets the newest version. When a newer version had replaced the offered one on GitHub, it said "The update could not be downloaded".
+
 ## 1.1.0-beta.6
 
 - The box on the left strip has exactly the lines on the screen. In long files it was too high, so differences that were not on the screen looked as if they were.

@@ -185,9 +185,10 @@ void CUpdateBar::StartDownload()
 	StartJob();
 	Show(State::Downloading, strutils::format_string1(_("Downloading version %1"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Cancel"));
 	SetTimer(TimerProgress, 200, nullptr);
-	std::thread([pJob = m_pJob, version = m_version]() {
+	std::thread([pJob = m_pJob, version = m_version, bBeta = WantsBeta()]() {
 		const bool bCom = SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED));
-		pJob->path = UpdateCheck::Download(version, [&](unsigned long long received, unsigned long long total) {
+		pJob->version = UpdateCheck::ChooseVersion(version, UpdateCheck::FindNewest(bBeta));
+		pJob->path = UpdateCheck::Download(pJob->version, [&](unsigned long long received, unsigned long long total) {
 			pJob->total = total;
 			pJob->received = received;
 			return !pJob->canceled;
@@ -206,6 +207,7 @@ LRESULT CUpdateBar::OnDownloaded(WPARAM wParam, LPARAM)
 	m_pJob.reset();
 	KillTimer(TimerProgress);
 	m_installer = pJob->path;
+	m_version = pJob->version;
 	if (!m_installer.empty())
 		Show(State::Ready, strutils::format_string1(_("Version %1 is ready to install"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Restart"));
 	else

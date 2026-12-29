@@ -33,6 +33,7 @@ protected:
 	struct Job
 	{
 		HWND hWnd = nullptr;
+		UpdateCheck::Version version{}; /**< Version that was downloaded */
 		unsigned id = 0;
 		std::atomic<bool> canceled = false;
 		std::atomic<unsigned long long> received = 0, total = 0;

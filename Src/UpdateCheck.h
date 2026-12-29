@@ -47,6 +47,8 @@ namespace UpdateCheck
 	 * @param [in] bBeta Beta versions are wanted too.
 	 */
 	Result FindNewest(bool bBeta);
+	/** @brief The version to download. The offered one can be hours old, and a newer one can have replaced it on GitHub. */
+	Version ChooseVersion(const Version& offered, const Result& newest);
 
 	/** @brief Delete the installers that earlier updates left in the temporary folder. One that is ready to start is kept. */
 	void RemoveOldInstallers();

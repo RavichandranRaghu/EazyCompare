@@ -62,6 +62,18 @@ TEST(UpdateCheckRules, BetaFindsTheNextBeta)
 	EXPECT_EQ("1.0.3", ToString(ParseRelease(releases, WantsBeta("1.0.2", false)).value()));
 }
 
+TEST(UpdateCheckRules, DownloadsTheNewestVersion)
+{
+	const Version offered{ 1, 1, 0, 5 }, newer{ 1, 1, 0, 6 }, finished{ 1, 1, 0, NoBeta }, older{ 1, 0, 3, NoBeta };
+	EXPECT_EQ(newer, ChooseVersion(offered, { Status::Found, newer }));
+	EXPECT_EQ(finished, ChooseVersion(offered, { Status::Found, finished }));
+	EXPECT_EQ(offered, ChooseVersion(offered, { Status::Found, offered }));
+	// Never an older one, and without an answer the offered one
+	EXPECT_EQ(offered, ChooseVersion(offered, { Status::Found, older }));
+	EXPECT_EQ(offered, ChooseVersion(offered, { Status::Failed, {} }));
+	EXPECT_EQ(offered, ChooseVersion(offered, { Status::NoRelease, {} }));
+}
+
 TEST(UpdateCheckRules, Repository)
 {
 	const Version version{ 1, 0, 2, NoBeta };
