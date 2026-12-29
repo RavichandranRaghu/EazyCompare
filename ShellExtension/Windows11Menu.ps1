@@ -37,8 +37,8 @@ if (-not $tools) { throw 'Install the Windows 10 or 11 SDK first.' }
 $work = Join-Path $env:TEMP "EazyCompareMenu-$PID"
 New-Item -ItemType Directory "$work\package\LogoImages" | Out-Null
 try {
-	$version = [version](Get-Item "$Program\EazyCompare.exe").VersionInfo.ProductVersion.Trim()
-	(Get-Content "$PSScriptRoot\EazyComparePkg\AppxManifest.xml.in" -Raw).Replace('${Publisher}', $subject).Replace('${Version}', $version.ToString(3)) | Set-Content "$work\package\AppxManifest.xml" -Encoding UTF8
+	$version = [version](Get-Item "$Program\EazyCompare.exe").VersionInfo.FileVersionRaw
+	(Get-Content "$PSScriptRoot\EazyComparePkg\AppxManifest.xml.in" -Raw).Replace('${Publisher}', $subject).Replace('${Version}.0', "$version") | Set-Content "$work\package\AppxManifest.xml" -Encoding UTF8
 	Copy-Item "$PSScriptRoot\..\Src\res\LogoImages\EazyCompareLogo.png" "$work\package\LogoImages"
 	& "$tools\makeappx.exe" pack /o /nv /d "$work\package" /p "$work\menu.msix" | Out-Null
 	if ($LASTEXITCODE -ne 0) { throw 'The package could not be made.' }

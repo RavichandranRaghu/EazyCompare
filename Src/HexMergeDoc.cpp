@@ -520,7 +520,7 @@ void CHexMergeDoc::MoveOnLoad(int nPane, int)
 
 bool CHexMergeDoc::ChangeFile(int nBuffer, const String& path, const String& description, int nLineIndex)
 {
-	if (!PromptAndSaveIfNeeded(true))
+	if (!CMergeFrameCommon::CheckReadable(path) || !PromptAndSaveIfNeeded(true))
 		return false;
 	m_nBufferType[nBuffer] = BUFFERTYPE::NORMAL;
 	m_strDesc[nBuffer].clear();

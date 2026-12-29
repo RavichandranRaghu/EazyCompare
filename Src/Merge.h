@@ -81,7 +81,6 @@ public:
 	void SetLastCompareResult(int nResult) { m_nLastCompareResult = nResult; }
 	/** @brief Installer of a newer version that starts when the program has ended. Empty for none. */
 	void SetInstallerToStart(const String& path) { m_sInstaller = path; }
-	int GetLastCompareResult() const { return m_nLastCompareResult; }
 	bool GetNonInteractive() const { return m_bNonInteractive; }
 
 	COptionsMgr * GetMergeOptionsMgr() { return static_cast<COptionsMgr *> (m_pOptions.get()); }
@@ -96,7 +95,6 @@ public:
 	bool GetMergingMode() const;
 	void SetMergingMode(bool bMergingMode);
 	void SetGroupName(const String& groupName) { m_sGroupName = groupName; }
-	const String& GetGroupName() const { return m_sGroupName; }
 	HANDLE CreateMutexHandle() const;
 	const tchar_t* GetWindowClassName() const;
 	static void SetupTempPath();

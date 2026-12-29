@@ -1104,7 +1104,13 @@ bool CMergeDoc::DoSave(const tchar_t* szPath, bool &bSaveSuccess, int nBuffer)
 	fileChanged = IsFileChangedOnDisk(szPath, fileInfo, true, nBuffer);
 	if (fileChanged == FileChange::Changed)
 	{
-		String msg = strutils::format_string1(_("Another application updated\n%1\nsince Eazy Compare loaded it.\n\nOverwrite?"), szPath);
+		// The same file can be open on both sides
+		bool bOtherSide = false;
+		for (int pane = 0; pane < m_nBuffers; ++pane)
+			bOtherSide = bOtherSide || (pane != nBuffer && strutils::compare_nocase(m_filePaths[pane], szPath) == 0 &&
+				m_pSaveFileInfo[pane]->mtime == fileInfo.mtime && m_pSaveFileInfo[pane]->size == fileInfo.size);
+		String msg = strutils::format_string1(bOtherSide ? _("%1\nwas just saved from the other side.\n\nReplace it with the text of this side?") :
+			_("Another application updated\n%1\nsince Eazy Compare loaded it.\n\nOverwrite?"), szPath);
 		if (ShowMessageBox(msg, MB_ICONWARNING | MB_YESNO) == IDNO)
 		{
 			bSaveSuccess = true;
@@ -1181,6 +1187,10 @@ bool CMergeDoc::DoSave(const tchar_t* szPath, bool &bSaveSuccess, int nBuffer)
 		m_pSaveFileInfo[nBuffer]->Update(strSavePath);
 		m_filePaths[nBuffer] = std::move(strSavePath);
 		m_pRescanFileInfo[nBuffer]->Update(m_filePaths[nBuffer]);
+		// The same file on another side was not changed by another program
+		for (int pane = 0; pane < m_nBuffers; ++pane)
+			if (pane != nBuffer && strutils::compare_nocase(m_filePaths[pane], m_filePaths[nBuffer]) == 0)
+				m_pRescanFileInfo[pane]->Update(m_filePaths[pane]);
 		UpdateHeaderPath(nBuffer);
 		bSaveSuccess = true;
 		result = true;
@@ -1245,6 +1255,10 @@ bool CMergeDoc::DoSaveAs(const tchar_t* szPath, bool &bSaveSuccess, int nBuffer)
 		m_pSaveFileInfo[nBuffer]->Update(strSavePath);
 		m_filePaths[nBuffer] = std::move(strSavePath);
 		m_pRescanFileInfo[nBuffer]->Update(m_filePaths[nBuffer]);
+		// The same file on another side was not changed by another program
+		for (int pane = 0; pane < m_nBuffers; ++pane)
+			if (pane != nBuffer && strutils::compare_nocase(m_filePaths[pane], m_filePaths[nBuffer]) == 0)
+				m_pRescanFileInfo[pane]->Update(m_filePaths[pane]);
 		UpdateHeaderPath(nBuffer);
 		bSaveSuccess = true;
 		result = true;
@@ -1683,9 +1697,13 @@ void CMergeDoc::AlignLine(int pane, int nLine)
 		m_pView[0][m_nAlignPane]->GoToChar(m_ptBuf[m_nAlignPane]->ComputeApparentLine(m_nAlignLine), 0);
 		m_pView[0][pane]->GoToChar(nLine, 0);
 	}
+	// A third side keeps the line that is in the same row now
+	for (int nOther = 0; nOther < m_nBuffers; ++nOther)
+		if (nOther != pane && nOther != m_nAlignPane)
+			m_pView[0][nOther]->GoToChar((std::min)(nLine, m_ptBuf[nOther]->GetLineCount() - 1), 0);
 	m_nAlignPane = -1;
-	AddSyncPoint();
-	GetMainFrame()->SetMessageText(_("The lines are aligned.").c_str());
+	if (AddSyncPoint())
+		GetMainFrame()->SetMessageText(_("The lines are aligned.").c_str());
 }
 
 /** @brief Forget the line that waits to be aligned. @return false if there was none. */
@@ -3102,6 +3120,8 @@ bool CMergeDoc::WriteUnsaved(UnsavedTexts& unsaved, const std::function<bool(con
 bool CMergeDoc::RestoreUnsaved(const UnsavedTexts& unsaved)
 {
 	bool bAll = true, bOld = false;
+	// Hidden lines would stay when the whole text is replaced. The comparison below hides them again.
+	ForEachView([](auto& pView) { pView->SetEnableHideLines(false); });
 	for (const auto& item : unsaved.texts)
 	{
 		String text;
@@ -3149,7 +3169,7 @@ bool CMergeDoc::RestoreUnsaved(const UnsavedTexts& unsaved)
 
 bool CMergeDoc::ChangeFile(int nBuffer, const String& path, const String& description, int nLineIndex)
 {
-	if (!PromptAndSaveIfNeeded(true))
+	if (!CMergeFrameCommon::CheckReadable(path) || !PromptAndSaveIfNeeded(true))
 		return false;
 
 	FileLocation fileloc[3];
@@ -3446,6 +3466,12 @@ void CMergeDoc::SwapFiles(int nFromIndex, int nToIndex)
 				}
 			}
 		}
+
+		if (m_nLastActivePane == nFromIndex)
+			m_nLastActivePane = nToIndex;
+		else if (m_nLastActivePane == nToIndex)
+			m_nLastActivePane = nFromIndex;
+		m_nAlignPane = -1;
 
 		for (size_t i = 0; i < undoTgt.size(); ++i)
 		{
@@ -3945,8 +3971,9 @@ bool CMergeDoc::GenerateReport(ReportContext& reportContext) const
 
 /**
  * @brief Add synchronization point
+ * @return false if the lines cannot be used. The user was told already.
  */
-void CMergeDoc::AddSyncPoint()
+bool CMergeDoc::AddSyncPoint()
 {
 	int nLine[3]{};
 	for (int nBuffer = 0; nBuffer < m_nBuffers; ++nBuffer)
@@ -3960,7 +3987,7 @@ void CMergeDoc::AddSyncPoint()
 		if (nLine[nBuffer] >= m_ptBuf[nBuffer]->GetLineCount())
 		{
 			I18n::MessageBox(IDS_SYNCPOINT_LASTBLOCK, MB_ICONSTOP);
-			return;
+			return false;
 		}
 
 	for (int nBuffer = 0; nBuffer < m_nBuffers; ++nBuffer)
@@ -3975,6 +4002,7 @@ void CMergeDoc::AddSyncPoint()
 	ForEachView([](auto& pView) { pView->SetSelectionMargin(true); });
 
 	FlushAndRescan(true);
+	return true;
 }
 
 /**

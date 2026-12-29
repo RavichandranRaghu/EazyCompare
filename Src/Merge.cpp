@@ -37,6 +37,7 @@
 #include "DirFrame.h"
 #include "MergeDoc.h"
 #include "DirDoc.h"
+#include <filesystem>
 #include "OutputDoc.h"
 #include "DirView.h"
 #include "OutputView.h"
@@ -698,7 +699,12 @@ int CMergeApp::ExitInstance()
 	if (!m_sInstaller.empty())
 	{
 		// It installs without questions. In the end it opens the program again, also when it did not work.
-		const String params = _T("/SILENT /SUPPRESSMSGBOXES /NORESTART /EAZYRESTART=\"") + paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe")) + _T("\"");
+		// Keep the File Explorer menu as it is now. It can be switched in the options after the installation.
+		HKEY hMenuKey = nullptr;
+		const bool bMenu = RegOpenKeyEx(HKEY_CLASSES_ROOT, _T("CLSID\\{8C36846B-208A-406E-8BCE-F2C939884AB9}"), 0, KEY_READ, &hMenuKey) == ERROR_SUCCESS;
+		if (bMenu)
+			RegCloseKey(hMenuKey);
+		const String params = String(_T("/SILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=")) + (bMenu ? _T("explorermenu") : _T("!explorermenu")) + _T(" /EAZYRESTART=\"") + paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe")) + _T("\"");
 		// If all users have the program, Windows asks for an administrator. Ask here, so that No opens the program again.
 		const String program = paths::ConcatPath(env::GetProgPath(), _T("EazyCompare.exe"));
 		const HANDLE hTest = CreateFile(paths::ConcatPath(env::GetProgPath(), _T("update.tmp")).c_str(), GENERIC_WRITE | DELETE, 0, nullptr, CREATE_NEW, FILE_FLAG_DELETE_ON_CLOSE, nullptr);
@@ -1513,7 +1519,8 @@ bool CMergeApp::LoadProjectFile(const String& sProject, ProjectFile &project)
 	try
 	{
 		project.Read(sProject);
-		if (!ConfirmOpeningProjectWithPluginArguments(project))
+		// The program wrote the last tabs itself
+		if (sProject != SessionStore::GetLastTabsPath() && !ConfirmOpeningProjectWithPluginArguments(project))
 			return false;
 	}
 	catch (Poco::Exception& e)
@@ -1571,7 +1578,12 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 {
 	ProjectFile project;
 	if (!LoadProjectFile(sProject, project))
+	{
+		if (m_bReopening)
+			if (const String folder = SessionStore::PutLastTabsAside(); !folder.empty())
+				AfxMessageBox(strutils::format_string1(_("The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"), folder).c_str(), MB_ICONWARNING);
 		return false;
+	}
 
 	const bool bSession = SessionStore::IsStored(sProject) || sProject == SessionStore::GetLastTabsPath();
 	bool rtn = true;
@@ -1587,9 +1599,18 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 		if (m_bReopening && !bUnsaved)
 		{
 			// Files that are gone since the last run are not worth a message
-			bool bMissing = false;
+			bool bMissing = false, bNoDrive = false;
 			for (int i = 0; i < tFiles.GetSize(); ++i)
-				bMissing = bMissing || (!paths::IsURL(tFiles[i]) && !paths::IsNullDeviceName(tFiles[i]) && paths::DoesPathExist(tFiles[i]) == paths::DOES_NOT_EXIST);
+			{
+				if (paths::IsURL(tFiles[i]) || paths::IsNullDeviceName(tFiles[i]) || paths::DoesPathExist(tFiles[i]) != paths::DOES_NOT_EXIST)
+					continue;
+				bMissing = true;
+				// A network or USB drive can come back. Then the tab opens at the next start.
+				const String root = std::filesystem::path(tFiles[i]).root_path().wstring();
+				bNoDrive = bNoDrive || (!root.empty() && paths::DoesPathExist(root) == paths::DOES_NOT_EXIST);
+			}
+			if (bNoDrive)
+				GetMainFrame()->m_notOpened.push_back(projItem);
 			if (bMissing)
 				continue;
 		}
@@ -1668,6 +1689,11 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 				strDesc[2] = projItem.GetRightDesc();
 		}
 
+		// The rules of a session are not for the comparisons after it
+		std::vector<std::pair<String, varprop::VariantValue>> oldRules;
+		for (const auto& option : { OPT_CMP_INCLUDE_SUBDIRS, OPT_CMP_IGNORE_WHITESPACE, OPT_CMP_IGNORE_BLANKLINES, OPT_CMP_IGNORE_CASE, OPT_CMP_IGNORE_EOL, OPT_CMP_IGNORE_NUMBERS,
+			OPT_CMP_IGNORE_CODEPAGE, OPT_CMP_FILTER_COMMENTLINES, OPT_CMP_IGNORE_MISSING_TRAILING_EOL, OPT_CMP_IGNORE_LINE_BREAKS, OPT_CMP_METHOD })
+			oldRules.emplace_back(option, GetOptionsMgr()->Get(option));
 		GetOptionsMgr()->Set(OPT_CMP_INCLUDE_SUBDIRS, bRecursive);
 		DIFFOPTIONS defaultRules{};
 		Options::DiffOptions::Load(GetOptionsMgr(), defaultRules);
@@ -1692,7 +1718,8 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 				GetOptionsMgr()->Set(OPT_CMP_IGNORE_MISSING_TRAILING_EOL, projItem.GetIgnoreMissingTrailingEol());
 			if (projItem.HasIgnoreLineBreaks())
 				GetOptionsMgr()->Set(OPT_CMP_IGNORE_LINE_BREAKS, projItem.GetIgnoreLineBreaks());
-			if (projItem.HasCompareMethod())
+			// Older versions wrote a wrong method for comparisons that are not folders
+			if (projItem.HasCompareMethod() && nID == 0)
 				GetOptionsMgr()->Set(OPT_CMP_METHOD, projItem.GetCompareMethod());
 		}
 
@@ -1702,6 +1729,7 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 		else
 			pOpenFolderParams = std::make_unique<CMainFrame::OpenFolderParams>(bRecursive);
 
+		CFrameWnd* pOldFrame = GetMainFrame()->GetActiveFrame();
 		CMainFrame::OpenParams* pParams = nID == ID_MERGE_COMPARE_TABLE ? static_cast<CMainFrame::OpenParams*>(pOpenTableFileParams.get()) : pOpenFolderParams.get();
 		const bool bOpened = bUnsaved ? GetMainFrame()->OpenUnsaved(nID, projItem, dwFlags, strDesc, pInfoUnpacker.get(), pInfoPrediffer.get(), pParams) :
 			GetMainFrame()->DoFileOrFolderOpen(&tFiles, dwFlags, strDesc, sReportFile,
@@ -1712,7 +1740,10 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 
 		if (bSession)
 		{
+			// Without a new tab nothing was opened, and the tab in front is another comparison
 			CFrameWnd* pFrame = GetMainFrame()->GetActiveFrame();
+			if (pFrame == pOldFrame)
+				pFrame = nullptr;
 			if (project.Items().size() == 1 && !SessionStore::GetName(SessionStore::Kind::Session, sProject).empty())
 				if (auto* pMergeFrame = dynamic_cast<CMergeFrameCommon*>(pFrame))
 					pMergeFrame->SetSessionPath(sProject);
@@ -1722,13 +1753,14 @@ bool CMergeApp::LoadAndOpenProjectFile(const String& sProject, const String& sRe
 				DIFFOPTIONS sessionRules{};
 				Options::DiffOptions::Load(GetOptionsMgr(), sessionRules);
 				if (!(sessionRules == defaultRules))
-				{
 					pTextDoc->SetOwnRules(sessionRules);
-					Options::DiffOptions::Save(GetOptionsMgr(), defaultRules);
-				}
 				if (projItem.GetPosition() && bOpened)
 					pTextDoc->SetViewPosition(*projItem.GetPosition());
 			}
+			// A folder reads the rules again at every refresh, so there they stay on
+			if (pFrame == nullptr || dynamic_cast<CDirDoc*>(pFrame->GetActiveDocument()) == nullptr)
+				for (const auto& [option, value] : oldRules)
+					GetOptionsMgr()->Set(option, value);
 			if (projItem.GetActive() && bOpened && pFrame != nullptr && pFrame != GetMainFrame())
 				hActiveFrame = pFrame->m_hWnd;
 		}

@@ -237,7 +237,13 @@ public:
 	/** @brief Show the filters, or the compare rules with the text filters. */
 	void ShowFilters(bool bRules);
 	/** @brief Save the open comparisons in a project file. */
-	bool SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing = nullptr);
+	bool SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing = nullptr, int* pnSkipped = nullptr);
+	/** @brief Write the tabs and the unsaved text for the next start. */
+	void KeepTabs();
+	/** @brief The program stays open, so unsaved text must be asked about again. */
+	void StayOpen();
+	/** @brief Compare text that the program made. It cannot be edited, because changes would not reach a file. */
+	void ShowMadeText(int nBuffers, const String text[], const String strDesc[], const String& strFileExt);
 	bool OpenUnsaved(UINT nID, ProjectFileItem& item, const fileopenflags_t dwFlags[], const String strDesc[],
 		const PackingInfo* infoUnpacker, const PrediffingInfo* infoPrediffer, const OpenParams* pOpenParams);
 	/** @brief Tabs with unsaved text that could not be opened. They stay in the file of the last tabs. */
@@ -252,11 +258,9 @@ public:
 	DropHandler *GetDropHandler() const { return m_pDropHandler; }
 	CWindowsManager& GetWindowsManager() { return m_wndManager; }
 	IMergeDoc* GetActiveIMergeDoc();
-	DirWatcher* GetDirWatcher() { return m_pDirWatcher.get(); }
 	void WatchDocuments(IMergeDoc* pMergeDoc);
 	void UnwatchDocuments(IMergeDoc* pMergeDoc);
 	CMenuBar* GetMenuBar() { return &m_wndMenuBar; }
-	CToolBar* GetToolbar() { return &m_wndToolBar; }
 	void ShowToolbarMenu(UINT nID, const CRect& rcButton);
 	/** @brief Use the shortcut set chosen in the options. */
 	void ApplyShortcutSet();

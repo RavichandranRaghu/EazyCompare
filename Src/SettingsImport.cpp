@@ -97,6 +97,8 @@ bool ImportWinMergeSettingsOnce()
 		// The left side that was chosen in the Explorer menu of WinMerge
 		RegDeleteValue(hKeyTo, _T("FirstSelection"));
 		RegDeleteValue(hKeyTo, _T("SecondSelection"));
+		// The menu of WinMerge can be off or have fewer entries
+		RegDeleteValue(hKeyTo, _T("ContextMenuEnabled"));
 		RegCloseKey(hKeyTo);
 	}
 	RegCloseKey(hKeyFrom);

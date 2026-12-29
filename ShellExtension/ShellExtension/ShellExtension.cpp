@@ -58,7 +58,8 @@ STDAPI DllCanUnloadNow(void)
 _Use_decl_annotations_
 STDAPI DllGetClassObject(_In_ REFCLSID rclsid, _In_ REFIID riid, _Outptr_ LPVOID* ppv)
 {
-	return _AtlModule.DllGetClassObject(rclsid, riid, ppv);
+	// There is only one class. The installer gives each version its own ID, because File Explorer keeps a loaded menu until the user signs out.
+	return _AtlModule.DllGetClassObject(CLSID_EazyCompareShell, riid, ppv);
 }
 
 // DllRegisterServer - Adds entries to the system registry.

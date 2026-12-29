@@ -11855,6 +11855,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "قواعد مقايسه شما و قالب هاي متن موجود در اين پرونده جايگزين مي شوند. ادامه مي دهيد؟"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "هيچ تنظيم گروهي در اين پرونده نيست. چيزي تغيير نکرد."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "تنظيمهاي گروه بارگذاري شد."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "بدون عنوان"
 
@@ -11920,6 +11928,11 @@ msgid "Workspace saved: %1"
 msgstr "فضاي کار ذخيره شد: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "زبانه هايي که در فضاي کار نيستند: %1\nآنها پرونده ذخيره شده ندارند. ابتدا متن آنها را ذخيره کنيد، سپس فضاي کار را دوباره ذخيره کنيد."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "نمي توان فهرست ميانبرها را نوشت."
 
@@ -11938,6 +11951,16 @@ msgstr "چشم پوشي"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "دوباره امتحان کنيد"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "آخرين زبانه ها باز نمي شوند. متن ذخيره نشده آنها هنوز در اين پوشه است:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nهم اکنون از طرف ديگر ذخيره شد.\n\nبا متن اين طرف جايگزين شود؟"
 
 #: MergeDoc.cpp
 #, c-format

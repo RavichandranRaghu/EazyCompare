@@ -509,6 +509,10 @@ void DirCmpReport::GenerateXmlHtmlContent(bool xml)
 				GetRValue(backcolor), GetGValue(backcolor), GetBValue(backcolor));
 			WriteString(BeginEl(rowEl, attr));
 		}
+		// The first text gets the link. The name on the left is empty if the item is only on the right.
+		int linkCol = 0;
+		while (linkCol < m_nColumns - 1 && m_pList->GetItemText(currRow, linkCol).empty())
+			++linkCol;
 		for (int currCol = 0; currCol < m_nColumns; currCol++)
 		{
 			String colEl = _T("td");
@@ -519,12 +523,12 @@ void DirCmpReport::GenerateXmlHtmlContent(bool xml)
 			}
 			else
 			{
-				if (currCol == 0)
+				if (currCol == linkCol)
 					WriteString(BeginEl(colEl, strutils::format(_T("class=\"icon%d indent%d\""), m_pList->GetIconIndex(currRow), m_pList->GetIndent(currRow))));
 				else
 					WriteString(BeginEl(colEl));
 			}
-			if (currCol == 0 && !sLinkPath.empty())
+			if (currCol == linkCol && !sLinkPath.empty())
 			{
 				WriteString(_T("<a href=\""));
 				WriteString(sRelDestDir);

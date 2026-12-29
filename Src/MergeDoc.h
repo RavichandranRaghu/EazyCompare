@@ -295,7 +295,7 @@ public:
 	}
 	CMergeEditFrame * GetParentFrame();
 
-	void AddSyncPoint();
+	bool AddSyncPoint();
 	bool DeleteSyncPoint(int pane, int nLine, bool bRescan = true);
 	void ClearSyncPoints();
 	bool HasSyncPoints();
@@ -359,7 +359,6 @@ public:
 	void SetMergeResultView(CMergeResultView* pView) { m_pMergeResultView = pView; }
 	CMergeResultTextBuffer* GetMergeResultBuffer() const { return m_ptResultBuf.get(); }
 	bool IsMergeResultPaneVisible() const;
-	int GetMergeBasePane() const { return m_nMergeBasePane; }
 	bool StartMergeSession(int nBasePane, bool bAutoMerge, bool bWithMessage);
 	bool EndMergeSession();
 	bool GetMergeResultBuildState() const { return m_bResultBuilt; }
@@ -411,7 +410,6 @@ private:
 	String GetResultBufferLinesText(int nStartLine, int nLines) const;
 	String BuildExpandedResultText() const;
 	bool AdjustResultSegmentsAfterLineDeletion(int nRemovedBegin, int nCount);
-	void EnsureNoLinesPlaceholder(int nSegment);
 	std::unique_ptr<CMergeResultTextBuffer> m_ptResultBuf; /**< Merge result buffer (not part of the diff) */
 	CMergeResultView* m_pMergeResultView; /**< Merge result view, or nullptr */
 	std::vector<MergeResultSegment> m_resultSegments; /**< Segments covering the result buffer */

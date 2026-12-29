@@ -11816,6 +11816,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Zure alderaketa arauak eta agiri honetako idazki heuskarriak ordeztu egingo dira. Jarraitu?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Ez dago taldearen ezarpenik agiri honetan. Ez da ezer aldatu."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Taldearen ezarpenak gertatu dira."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Izenburugabea"
 
@@ -11881,6 +11889,11 @@ msgid "Workspace saved: %1"
 msgstr "Laneko gunea gordeta: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Laneko gunean ez dauden fitxak: %1\nEz dute gordetako agiririk. Gorde lehenik haien idazkia, eta gero gorde berriro laneko gunea."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Ezin da laster-teklen zerrenda idatzi."
 
@@ -11899,6 +11912,16 @@ msgstr "Ezikusi"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Saiatu Berriro"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Azken fitxak ezin dira ireki. Gorde gabeko idazkia agiritegi honetan dago oraindik:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\noraintxe gorde da beste aldetik.\n\nOrdeztu alde honetako idazkiarekin?"
 
 #: MergeDoc.cpp
 #, c-format

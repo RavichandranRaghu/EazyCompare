@@ -77,8 +77,9 @@ public:
 	void MoveColumn(int psrc, int pdest);
 	void ResetColumnOrdering();
 	void SetColumnOrdering(const int colorder[]);
-	String ResetColumnWidths(int defcolwidth);
-	void LoadColumnOrders(const String& colOrders);
+	/** @brief Numbers need less room than names and dates. */
+	int GetDefaultWidth(int col, int defcolwidth) const { return m_cols[col].alignment == DirColInfo::ALIGN_RIGHT ? defcolwidth * 2 / 3 : defcolwidth; }
+	bool LoadColumnOrders(const String& colOrders);
 	String SaveColumnOrders();
 	const std::vector<String>& GetAdditionalPropertyNames() const { return m_additionalPropertyNames; }
 	void SetAdditionalPropertyNames(const std::vector<String>& propertyNames);
@@ -94,7 +95,7 @@ public:
 			int phy = ColLogToPhys(i);
 			if (phy >= 0)
 			{
-				int w = defcolwidth;
+				int w = GetDefaultWidth(i, defcolwidth);
 				ss >> w;
 				setcolwidth(phy, (std::max)(w, 10));
 			}

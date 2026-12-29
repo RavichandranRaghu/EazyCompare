@@ -11547,6 +11547,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "உங்கள் ஒப்பீட்டு விதிகளும் இந்தக் கோப்பில் உள்ள உரை வடிவமைப்புகளும் மாற்றப்படும். தொடரவா?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "இந்தக் கோப்பில் குழு அமைப்புகள் இல்லை. எதுவும் மாற்றப்படவில்லை."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "குழு அமைப்புகள் ஏற்றப்பட்டன."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "தலைப்பிடப்படாதது"
 
@@ -11612,6 +11620,11 @@ msgid "Workspace saved: %1"
 msgstr "பணியிடம் சேமிக்கப்பட்டது: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "பணியிடத்தில் இல்லாத தாவல்கள்: %1\nஅவற்றுக்குச் சேமித்த கோப்புகள் இல்லை. முதலில் அவற்றின் உரையைச் சேமித்து, பிறகு பணியிடத்தை மீண்டும் சேமிக்கவும்."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "குறுக்குவழிகளின் பட்டியலை எழுத முடியவில்லை."
 
@@ -11630,6 +11643,16 @@ msgstr "புறக்கணி"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "மறுபடி முயற்சி செய்"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "கடைசித் தாவல்களைத் திறக்க முடியவில்லை. அவற்றின் சேமிக்காத உரை இன்னும் இந்தக் கோப்புறையில் உள்ளது:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nமறுபக்கத்திலிருந்து இப்போதுதான் சேமிக்கப்பட்டது.\n\nஇந்தப் பக்கத்தின் உரையால் அதை மாற்றவா?"
 
 #: MergeDoc.cpp
 #, c-format

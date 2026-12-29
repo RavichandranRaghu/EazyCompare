@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-29. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997  Dean P. Grimm
 //    SPDX-License-Identifier: GPL-2.0-or-later
@@ -47,6 +47,7 @@ public:
 	void HideProgressBar();
 	void ShowFilterBar();
 	void HideFilterBar();
+	void CloseFilterBar();
 	DirCompProgressBar* GetCompProgressBar() { return m_pCmpProgressBar.get(); }
 	CDirFilterBar* GetFilterBar() { return m_pFilterBar.get(); }
 

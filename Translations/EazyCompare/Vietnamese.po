@@ -11517,6 +11517,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Các quy tắc so sánh của bạn và những định dạng văn bản có trong tệp này sẽ bị thay thế. Tiếp tục?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Không có thiết đặt nhóm trong tệp này. Không có gì thay đổi."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Đã nạp thiết đặt nhóm."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Chưa đặt tên"
 
@@ -11582,6 +11590,11 @@ msgid "Workspace saved: %1"
 msgstr "Đã lưu không gian làm việc: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Các thẻ không có trong không gian làm việc: %1\nChúng chưa có tệp đã lưu. Hãy lưu văn bản của chúng trước, rồi lưu lại không gian làm việc."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Không thể ghi danh sách phím tắt."
 
@@ -11600,6 +11613,16 @@ msgstr "Bỏ qua"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Thử lại"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Không thể mở các thẻ lần trước. Văn bản chưa lưu của chúng vẫn còn trong thư mục này:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nvừa được lưu từ bên kia.\n\nThay thế bằng văn bản của bên này?"
 
 #: MergeDoc.cpp
 #, c-format

@@ -1665,7 +1665,6 @@
     <None Include="res\Merge.rc2" />
     <None Include="res\MergeDir.ico" />
     <None Include="res\MergeDoc.ico" />
-    <None Include="res\MergeProject.ico" />
     <None Include="res\mg_cur.cur" />
   </ItemGroup>
   <ItemGroup>

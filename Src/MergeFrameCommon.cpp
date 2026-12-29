@@ -9,6 +9,7 @@
 #include "OptionsDef.h"
 #include "OptionsMgr.h"
 #include "paths.h"
+#include "TFile.h"
 #include "Merge.h"
 #include "DiffContext.h"
 #include "DiffWrapper.h"
@@ -218,6 +219,22 @@ void CMergeFrameCommon::ShowShellMenu(CWnd* pWnd, const String& path)
 	pContextMenu->ReleaseShellContextMenu();
 
 	pFrame->m_bAutoMenuEnable = bAutoMenuEnableOld;
+}
+
+/** @brief Can this file be opened? If not, say why. Loading closes the old comparison, so ask before it. */
+bool CMergeFrameCommon::CheckReadable(const String& path)
+{
+	if (path.empty() || paths::IsURLorCLSID(path) || paths::IsNullDeviceName(path))
+		return true;
+	HANDLE hFile = CreateFile(TFile(path).wpath().c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, 0, nullptr);
+	if (hFile != INVALID_HANDLE_VALUE)
+	{
+		CloseHandle(hFile);
+		return true;
+	}
+	const String error = GetSysError();
+	AfxMessageBox(strutils::format_string2(_("Cannot open file\n%1\n\n%2"), path, error).c_str(), MB_ICONSTOP);
+	return false;
 }
 
 void CMergeFrameCommon::ShowIdenticalMessage(const PathContext& paths, bool bIdenticalAll, bool bExactCompareAsync)

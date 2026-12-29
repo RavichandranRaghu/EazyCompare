@@ -1,4 +1,4 @@
-/////////////////////////////////////////////////////////////////////////////
+/* Modified for Eazy Compare on 2026-12-29. Based on WinMerge (https://winmerge.org/). */ /////////////////////////////////////////////////////////////////////////////
 //    WinMerge:  an interactive diff/merge utility
 //    Copyright (C) 1997-2000  Thingamahoochie Software
 //    Author: Dean Grimm
@@ -92,7 +92,9 @@ bool CMergeDoc::DoFileEncodingDialog(int pane)
 		}
 		fileloc[pane].setPath(m_filePaths[pane]);
 	}
-	OpenDocs(m_nBuffers, fileloc, bRO, m_strDesc);
+	// If a file is gone, the comparison is closed
+	if (!OpenDocs(m_nBuffers, fileloc, bRO, m_strDesc))
+		return false;
 	
 	if (dlg.GetSaveCodepage() != dlg.GetLoadCodepage() ||
 		std::any_of(m_ptBuf, m_ptBuf + m_nBuffers, [&dlg](const auto& buf) { return buf->getHasBom() != dlg.GetSaveCodepageBOM(); }))

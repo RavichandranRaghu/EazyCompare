@@ -58,6 +58,8 @@ BOOL CDirFilterBar::Create(CWnd* pParentWnd)
 	UpdateData(FALSE);
 
 	m_ctlFilter.LoadState(_T("Files\\DisplayExt"));
+	// The last names stay in the list, but they are not used for this comparison
+	m_ctlFilter.SetCurSel(-1);
 
 	COMBOBOXINFO cbi{ sizeof(COMBOBOXINFO) };
 	GetComboBoxInfo(m_ctlFilter.m_hWnd, &cbi);

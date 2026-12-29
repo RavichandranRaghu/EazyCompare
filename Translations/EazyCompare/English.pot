@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Eazy Compare\n"
 "Report-Msgid-Bugs-To: https://github.com/storiesopen/EazyCompare/issues\n"
-"POT-Creation-Date: 2026-12-28 18:31+0000\n"
+"POT-Creation-Date: 2026-12-29 10:01+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: English\n"
@@ -10949,6 +10949,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr ""
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr ""
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr ""
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr ""
 
@@ -11014,6 +11022,11 @@ msgid "Workspace saved: %1"
 msgstr ""
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr ""
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr ""
 
@@ -11031,6 +11044,16 @@ msgstr ""
 
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
+msgstr ""
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr ""
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
 msgstr ""
 
 #: MergeDoc.cpp

@@ -15,7 +15,7 @@ const marks = [l('M2.8 8H13M9.2 4.2 13 8 9.2 11.8', A, 2), o(8, 8, 6.6, R) + l('
 const jobs = [];
 for (const dark of [false, true]) for (const size of [16, 20, 24, 32, 48]) jobs.push({ file: `EazyIcons${dark ? 'Dark' : ''}${size}.png`, size, svgs: names.map(n => svg(n, dark, size)) });
 jobs.push({ file: 'mg_icons.png', size: 48, svgs: marks.map(m => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="48" height="48">${m}</svg>`) });
-const icons = { MergeDoc: 'type-text', MergeDir: 'type-folder', MergeProject: 'workspace', rotate2: 'reload' };
+const icons = { MergeDoc: 'type-text', MergeDir: 'type-folder', rotate2: 'reload' };
 for (const [file, name] of Object.entries(icons)) for (const size of [16, 20, 24, 32, 48, 256]) jobs.push({ file, size, ico: true, svgs: [svg(name, false, size)] });
 // The program icon has small sizes without compression, for programs that cannot read PNG in an icon
 for (const size of [16, 20, 24, 32, 40, 48, 64, 80, 96, 128, 256]) jobs.push({ file: 'Merge', size, ico: true, raw: size <= 48, svgs: [appIcon(size)] });

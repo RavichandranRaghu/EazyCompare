@@ -11289,6 +11289,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "כללי ההשוואה שלך ופורמטי הטקסט שבקובץ זה יוחלפו. להמשיך?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "אין הגדרות צוות בקובץ זה. דבר לא השתנה."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "הגדרות הצוות נטענו."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "ללא שם"
 
@@ -11354,6 +11362,11 @@ msgid "Workspace saved: %1"
 msgstr "סביבת העבודה נשמרה: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "כרטיסיות שאינן בסביבת העבודה: %1\nאין להן קבצים שמורים. שמור תחילה את הטקסט שלהן, ולאחר מכן שמור שוב את סביבת העבודה."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "לא ניתן לכתוב את רשימת הקיצורים."
 
@@ -11372,6 +11385,16 @@ msgstr "התעלם"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "נסה שוב"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "לא ניתן לפתוח את הכרטיסיות האחרונות. הטקסט שלא נשמר עדיין נמצא בתיקייה זו:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nנשמר זה עתה מהצד השני.\n\nלהחליף אותו בטקסט של צד זה?"
 
 #: MergeDoc.cpp
 #, c-format

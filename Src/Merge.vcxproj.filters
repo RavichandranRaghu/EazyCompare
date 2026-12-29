@@ -1762,9 +1762,6 @@
     <None Include="res\MergeDoc.ico">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="res\MergeProject.ico">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="res\mg_cur.cur">
       <Filter>Resource Files</Filter>
     </None>

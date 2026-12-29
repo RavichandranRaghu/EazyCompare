@@ -12,7 +12,6 @@
 // remains consistent on all systems.
 
 IDR_MAINFRAME           ICON                    "res\\Merge.ico"
-IDR_MERGEPROJECT        ICON                    "res\\MergeProject.ico"
 IDR_MERGEDOCTYPE        ICON                    "res\\MergeDoc.ico"
 IDR_DIRDOCTYPE          ICON                    "res\\MergeDir.ico"
 IDI_ROTATE2             ICON                    "res\\rotate2.ico"

@@ -10959,6 +10959,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Suas regras de comparação e os formatos de texto contidos neste arquivo serão substituídos. Continuar?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Não há configurações da equipe neste arquivo. Nada foi alterado."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "As configurações da equipe foram carregadas."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Sem título"
 
@@ -11024,6 +11032,11 @@ msgid "Workspace saved: %1"
 msgstr "Área de trabalho salva: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Abas que não estão na área de trabalho: %1\nElas não têm arquivos salvos. Salve primeiro o texto delas e depois salve a área de trabalho novamente."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Não é possível gravar a lista de atalhos."
 
@@ -11042,6 +11055,16 @@ msgstr "Ignorar"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Tentar Novamente"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "As últimas abas não podem ser abertas. O texto não salvo delas ainda está nesta pasta:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nacabou de ser salvo pelo outro lado.\n\nSubstituí-lo pelo texto deste lado?"
 
 #: MergeDoc.cpp
 #, c-format

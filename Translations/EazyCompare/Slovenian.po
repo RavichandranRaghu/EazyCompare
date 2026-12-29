@@ -11386,6 +11386,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Vaša pravila primerjave in formati besedila iz te datoteke bodo zamenjani. Želite nadaljevati?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "V tej datoteki ni nastavitev ekipe. Nič ni bilo spremenjeno."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Nastavitve ekipe so naložene."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Neimenovano"
 
@@ -11451,6 +11459,11 @@ msgid "Workspace saved: %1"
 msgstr "Delovni prostor je shranjen: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Zavihki, ki niso v delovnem prostoru: %1\nNimajo shranjenih datotek. Najprej shranite njihovo besedilo, nato znova shranite delovni prostor."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Seznama bližnjic ni mogoče zapisati."
 
@@ -11469,6 +11482,16 @@ msgstr "Prezri"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Poskusi znova"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Zadnjih zavihkov ni mogoče odpreti. Njihovo neshranjeno besedilo je še vedno v tej mapi:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nje bilo pravkar shranjeno z druge strani.\n\nŽelite zamenjati z besedilom te strani?"
 
 #: MergeDoc.cpp
 #, c-format

@@ -403,4 +403,23 @@ namespace
 		EXPECT_TRUE(paths::IsURL(_T("https://server/")));
 	}
 
+	TEST_F(PathTest, CleanTypedPath)
+	{
+		tchar_t windows[MAX_PATH]{};
+		GetWindowsDirectory(windows, MAX_PATH);
+		const String folder = windows, file = folder + _T("\\win.ini");
+		// "Copy as path" of File Explorer adds quotes
+		EXPECT_EQ(file, paths::CleanTypedPath(_T("\"") + file + _T("\""), _T("")));
+		EXPECT_EQ(file, paths::CleanTypedPath(_T("  ") + file + _T(" \r\n"), _T("")));
+		EXPECT_EQ(file, paths::CleanTypedPath(_T(" \" ") + file + _T(" \" "), _T("")));
+		EXPECT_EQ(file, paths::CleanTypedPath(_T("%SystemRoot%\\win.ini"), _T("")));
+		// A short name belongs to the folder of the open file, if it is there
+		EXPECT_EQ(file, paths::CleanTypedPath(_T("win.ini"), folder));
+		EXPECT_EQ(file, paths::CleanTypedPath(_T("system32\\..\\win.ini"), folder));
+		EXPECT_EQ(file, paths::CleanTypedPath(file, _T("C:\\other")));
+		EXPECT_EQ(_T(""), paths::CleanTypedPath(_T(""), folder));
+		EXPECT_EQ(_T(""), paths::CleanTypedPath(_T(" \"\" "), folder));
+		EXPECT_EQ(_T("https://server/a"), paths::CleanTypedPath(_T(" https://server/a "), folder));
+	}
+
 }  // namespace

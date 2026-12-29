@@ -301,7 +301,7 @@ void CImgMergeFrame::MoveOnLoad(int nPane, int)
 
 bool CImgMergeFrame::ChangeFile(int nBuffer, const String& path, const String& description)
 {
-	if (!PromptAndSaveIfNeeded(true))
+	if (!CMergeFrameCommon::CheckReadable(path) || !PromptAndSaveIfNeeded(true))
 		return false;
 
 	for (int pane = 0; pane < m_pImgMergeWindow->GetPaneCount(); ++pane)

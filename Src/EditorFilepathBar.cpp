@@ -327,9 +327,7 @@ void CEditorFilePathBar::DrawPane(CDC& dc, int pane)
 
 bool CEditorFilePathBar::IsModified(int pane) const
 {
-	CString text;
-	m_Edit[pane].GetWindowText(text);
-	return !text.IsEmpty() && text[0] == '*';
+	return m_Edit[pane].IsMarkedModified();
 }
 
 bool CEditorFilePathBar::IsHitEnabled(int pane, int hit) const
@@ -559,7 +557,7 @@ void CEditorFilePathBar::OnSetFocusEdit(UINT id)
 	if (pane < 0 || pane >= m_nPanes)
 		return;
 	InvalidateRect(nullptr, false);
-	if (m_setFocusCallbackfunc)
+	if (m_setFocusCallbackfunc && !m_Edit[pane].IsEditing())
 		m_setFocusCallbackfunc(pane);
 }
 
@@ -731,9 +729,7 @@ void CEditorFilePathBar::OnRecentItemSelected(int pane, const String& path)
 
 		if (pathExists == paths::DOES_NOT_EXIST)
 		{
-			// Show error message in caption
-			String errorMsg = strutils::format_string1(m_fileSelectedCallbackfunc ? _("File not found: %1") : _("Folder not found: %1"), path);
-			SetCaption(pane, errorMsg);
+			m_Edit[pane].ShowError(strutils::format_string1(m_fileSelectedCallbackfunc ? _("File not found: %1") : _("Folder not found: %1"), path));
 			return;
 		}
 		 isFolder = paths::EndsWithSlash(path);
@@ -807,18 +803,11 @@ void CEditorFilePathBar::OnClipboardItemSelected(int pane, int itemIndex)
 	}
 	else if (m_folderSelectedCallbackfunc)
 	{
-		String path = strutils::trim_ws(clipItem.previewText);
-		if (!path.empty() && path[0] == '"')
-		{
-			// Remove surrounding quotes if present
-			path = path.substr(1, path.length() - 2);
-		}
+		const String path = paths::CleanTypedPath(clipItem.previewText, _T(""));
 		paths::PATH_EXISTENCE pathExists2 = paths::DoesPathExist(path);
 		if (pathExists2 == paths::DOES_NOT_EXIST || pathExists2 == paths::IS_EXISTING_FILE)
 		{
-			// Show error message in caption
-			String errorMsg = strutils::format_string1(_("Folder not found: %1"), path);
-			SetCaption(pane, errorMsg);
+			m_Edit[pane].ShowError(strutils::format_string1(_("Folder not found: %1"), path));
 			return;
 		}
 		m_folderSelectedCallbackfunc(pane, path);

@@ -2,6 +2,39 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.1.0-beta.4
+
+Better:
+
+- Folder comparison: each side has its own name column. A file or folder that is only on the right is now shown on the right, with an empty place on the left. If you chose your own columns before, they stay. **Reset** in the column window gives the new ones.
+- The path above the text can be changed after one click. It also takes a path in quotes, a path with spaces around it, and the name of a file in the same folder. If the path is wrong, it stays, so you can correct it.
+- After an update, the new File Explorer menu works at once. Before, Windows kept the old menu until you signed out.
+
+Fixed, so that no text or file is lost:
+
+- A wrong path in quotes, or a file that another program locks, no longer closes the comparison
+- Trim Spaces, Tabs to Spaces and Spaces to Tabs doubled the text of lines that were hidden with **Diffs**, **Same** or **Context**
+- Unsaved text that came back at the start had the hidden lines twice
+- Trim Spaces removed empty cells at the end of the rows of a tab-separated table. The clean-up commands are now off in tables.
+- Replace after Swap could change the wrong text
+- Text opened with Isolate or Compare with Clipboard is read-only now, because changes did not reach your file
+- Folder Sync leaves files alone that the name box or the buttons above the list hide. An action for a folder is also for everything in it.
+- The tabs and the unsaved text are also kept when Windows shuts down or restarts
+- If the last tabs cannot be read, their unsaved text is put aside and not deleted
+- A tab on a network or USB drive that is not connected comes back when the drive is there
+
+Also fixed:
+
+- The rules of a saved session stayed on for the comparisons after it, and a text session changed the compare method of folders
+- A session with ZIP files opens the ZIP files again. Text without a saved file cannot be saved as a session, and Save Workspace says which tabs are missing.
+- A session whose file could not be opened gave its name to another tab
+- Align With moved the third file of a three-way comparison to a wrong line
+- Changing the encoding of a file that was deleted could crash the program
+- The name box above a folder comparison showed the last names without using them. Closing it shows all files again.
+- With the same file on both sides, saving no longer says that another program changed it
+- Load Team Settings says if it worked
+- An update keeps your choice about the File Explorer menu, and settings copied from WinMerge no longer hide **Select Left File to Compare**
+
 ## 1.1.0-beta.3
 
 - The program icon is a pencil sketch of the two leaves

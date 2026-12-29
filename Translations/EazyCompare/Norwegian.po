@@ -11288,6 +11288,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Sammenligningsreglene dine og tekstformatene i denne filen blir erstattet. Vil du fortsette?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Det er ingen teaminnstillinger i denne filen. Ingenting ble endret."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Teaminnstillingene ble hentet."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Uten tittel"
 
@@ -11353,6 +11361,11 @@ msgid "Workspace saved: %1"
 msgstr "Arbeidsområde lagret: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Faner som ikke er i arbeidsområdet: %1\nDe har ingen lagrede filer. Lagre teksten deres først, og lagre deretter arbeidsområdet på nytt."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Listen over snarveier kan ikke skrives."
 
@@ -11371,6 +11384,16 @@ msgstr "Ignorer"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Forsøk på nytt"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "De siste fanene kan ikke åpnes. Den ulagrede teksten deres er fortsatt i denne mappen:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nble nettopp lagret fra den andre siden.\n\nVil du erstatte den med teksten fra denne siden?"
 
 #: MergeDoc.cpp
 #, c-format

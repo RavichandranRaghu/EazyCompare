@@ -79,10 +79,7 @@ Plugins/**/dlldata.c
 Plugins/**/*_i.c
 Plugins/**/*_i.h
 Plugins/**/*_p.c
-Plugins/src_VCPP/DisplayBinaryFiles/DisplayBinaryFiles.h
 Plugins/src_VCPP/DisplayXMLFiles/DisplayXMLFiles.h
-Plugins/src_VCPP/HideFirstLetter/HideFirstLetter.h
-Plugins/src_VCPP/EditBinaryFiles/EditBinaryFiles.h
 Plugins/src_VCPP/IgnoreColumns/IgnoreColumns.h
 Plugins/src_VCPP/IgnoreCommentsC/IgnoreCommentsC.h
 Plugins/src_VCPP/IgnoreFieldsComma/IgnoreFieldsComma.h

@@ -473,8 +473,8 @@ void CDirView::OnInitialUpdate()
 	LoadIcons();
 
 	// Restore column orders as they had them last time they ran
-	m_pColItems->LoadColumnOrders(
-		GetOptionsMgr()->GetString(pDoc->m_nDirs < 3 ? OPT_DIRVIEW_COLUMN_ORDERS : OPT_DIRVIEW3_COLUMN_ORDERS));
+	if (!m_pColItems->LoadColumnOrders(GetOptionsMgr()->GetString(pDoc->m_nDirs < 3 ? OPT_DIRVIEW_COLUMN_ORDERS : OPT_DIRVIEW3_COLUMN_ORDERS)))
+		GetOptionsMgr()->SaveOption(pDoc->m_nDirs < 3 ? OPT_DIRVIEW_COLUMN_WIDTHS : OPT_DIRVIEW3_COLUMN_WIDTHS, String());
 
 	// Display column headers (in appropriate order)
 	ReloadColumns();
@@ -3744,7 +3744,7 @@ void CDirView::OnCopyAllDisplayedColumns()
 			break;
 		for (int col = 0; col < ncols; col++)
 		{
-			text += m_pList->GetItemText(row, col);
+			text += m_pIList->GetItemText(row, col);
 			if (col < ncols - 1)
 				text += _T("\t");
 		}
@@ -3955,12 +3955,8 @@ afx_msg void CDirView::OnBeginLabelEdit(NMHDR* pNMHDR, LRESULT* pResult)
 		const NMLVDISPINFO *pdi = (NMLVDISPINFO*)pNMHDR;
 		ASSERT(pdi != nullptr);
 
-		// Locate the edit box on the right column in case the user changed the
-		// column order.
-		const int nColPos = m_pColItems->ColLogToPhys(0);
-
-		// Get text from the "File Name" column.
-		CString sText = m_pList->GetItemText(pdi->item.iItem, nColPos);
+		// The name can be in a column that is not shown
+		CString sText = m_pColItems->ColGetTextToDisplay(&GetDiffContext(), 0, GetDiffItem(pdi->item.iItem)).c_str();
 		ASSERT(!sText.IsEmpty());
 
 		// Keep only left file name (separated by '|'). This form occurs
@@ -4899,34 +4895,53 @@ LRESULT CDirView::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
  */
 void CDirView::OnCustomDraw(NMHDR* pNMHDR, LRESULT* pResult) 
 {
-	if (!m_bUseColors) {
-		return;
-	}
-
-	LPNMLISTVIEW pNM = (LPNMLISTVIEW)pNMHDR;
+	LPNMLVCUSTOMDRAW lpC = (LPNMLVCUSTOMDRAW)pNMHDR;
 	*pResult = CDRF_DODEFAULT;
+	const int nRow = static_cast<int>(lpC->nmcd.dwItemSpec);
 
-	if (pNM->hdr.code == NM_CUSTOMDRAW)
+	switch (lpC->nmcd.dwDrawStage)
 	{
-		LPNMLVCUSTOMDRAW lpC = (LPNMLVCUSTOMDRAW)pNMHDR;
-
-		if (lpC->nmcd.dwDrawStage == CDDS_PREPAINT)
-		{
-			*pResult =  CDRF_NOTIFYITEMDRAW;
-			return;
-		}
-
-		if (lpC->nmcd.dwDrawStage == CDDS_ITEMPREPAINT)
-		{
-			*pResult = CDRF_NOTIFYITEMDRAW;
-			return;
-		}
-
-		if (lpC->nmcd.dwDrawStage == (CDDS_ITEMPREPAINT | CDDS_SUBITEM ))
-		{
-			GetColors (static_cast<int>(lpC->nmcd.dwItemSpec), lpC->iSubItem, lpC->clrTextBk, lpC->clrText);
-		}
+	case CDDS_PREPAINT:
+	case CDDS_ITEMPREPAINT:
+		*pResult = CDRF_NOTIFYITEMDRAW;
+		break;
+	case CDDS_ITEMPREPAINT | CDDS_SUBITEM:
+		if (m_bUseColors)
+			GetColors(nRow, lpC->iSubItem, lpC->clrTextBk, lpC->clrText);
+		if (IsNameWithPicture(lpC->iSubItem))
+			*pResult = CDRF_NOTIFYPOSTPAINT;
+		break;
+	case CDDS_ITEMPOSTPAINT | CDDS_SUBITEM:
+	{
+		// The picture of a name on the middle or right side
+		if (nRow < 0 || nRow >= static_cast<int>(m_listViewItems.size()) || !IsNameWithPicture(lpC->iSubItem))
+			break;
+		DIFFITEM* key = reinterpret_cast<DIFFITEM*>(m_listViewItems[nRow].lParam);
+		CRect rc;
+		int cx = 0, cy = 0;
+		if (IsDiffItemSpecial(key) || !key->diffcode.exists(m_pColItems->GetDirColInfo(m_pColItems->ColPhysToLog(lpC->iSubItem))->opt) ||
+			!m_pList->GetSubItemRect(nRow, lpC->iSubItem, LVIR_LABEL, rc) || !ImageList_GetIconSize(m_imageList, &cx, &cy))
+			break;
+		CDC* pDC = CDC::FromHandle(lpC->nmcd.hdc);
+		const int nSaved = pDC->SaveDC();
+		pDC->IntersectClipRect(rc);
+		m_imageList.Draw(pDC, GetColImage(*key), CPoint(rc.left + (std::max)(cx / 4, 1) + m_listViewItems[nRow].iIndent * cx, rc.top + (rc.Height() - cy) / 2), ILD_TRANSPARENT);
+		pDC->RestoreDC(nSaved);
+		break;
 	}
+	}
+}
+
+bool CDirView::IsNameWithPicture(int nPhysCol) const
+{
+	return nPhysCol > 0 && m_pColItems->IsColSideName(m_pColItems->ColPhysToLog(nPhysCol));
+}
+
+int CDirView::GetPictureWidth() const
+{
+	int cx = 0, cy = 0;
+	ImageList_GetIconSize(m_imageList, &cx, &cy);
+	return cx;
 }
 
 /**
@@ -5047,6 +5062,14 @@ void CDirView::OnViewDisplayFilterBarApply()
 		pFilterBar->SetFilterApplied(true);
 	Redisplay();
 	SetFocus();
+}
+
+void CDirView::ClearDisplayFilter()
+{
+	if (m_dirfilter.displayFilterHelper.IsEmpty())
+		return;
+	m_dirfilter.displayFilterHelper.SetMaskOrExpression(_T(""));
+	Redisplay();
 }
 
 void CDirView::OnViewDisplayFilterBar()
@@ -5202,6 +5225,7 @@ void CDirView::ReflectGetdispinfo(NMLVDISPINFO *pParam)
 		return;
 	DIFFITEM *key = reinterpret_cast<DIFFITEM*>(m_listViewItems[nIdx].lParam);
 	int i = m_pColItems->ColPhysToLog(pParam->item.iSubItem);
+	const bool bFirst = pParam->item.iSubItem == 0;
 	if (IsDiffItemSpecial(key))
 	{
 		pParam->item.iImage = m_listViewItems[nIdx].iImage;
@@ -5218,11 +5242,26 @@ void CDirView::ReflectGetdispinfo(NMLVDISPINFO *pParam)
 	if (pParam->item.mask & LVIF_TEXT)
 	{
 		String s = m_pColItems->ColGetTextToDisplay(&ctxt, i, di);
+		// Room for the picture, see OnCustomDraw. Only the first column gets it from Windows.
+		if (!s.empty() && !IListCtrlImpl::s_bPlainText && IsNameWithPicture(pParam->item.iSubItem))
+		{
+			static HFONT s_hFont = nullptr;
+			static int s_nSpace = 1;
+			if (const HFONT hFont = reinterpret_cast<HFONT>(m_pList->SendMessage(WM_GETFONT)); hFont != s_hFont || s_nSpace == 1)
+			{
+				s_hFont = hFont;
+				s_nSpace = (std::max)(1, (m_pList->GetStringWidth(String(20, ' ').c_str()) - m_pList->GetStringWidth(String(10, ' ').c_str())) / 10);
+			}
+			const int cx = GetPictureWidth();
+			s.insert(0, (cx * (m_listViewItems[nIdx].iIndent + 1) + cx / 4 + s_nSpace - 1) / s_nSpace, ' ');
+		}
 		pParam->item.pszText = AllocDispinfoText(s);
 	}
 	if (pParam->item.mask & LVIF_IMAGE)
 	{
-		pParam->item.iImage = GetColImage(di);
+		// A name has its picture on the side where the file or folder is
+		const bool bHere = m_pColItems->IsColSideName(i) ? di.diffcode.exists(m_pColItems->GetDirColInfo(i)->opt) || IListCtrlImpl::s_bPlainText : bFirst;
+		pParam->item.iImage = bHere ? GetColImage(di) : I_IMAGENONE;
 		if ((pParam->item.mask & LVIF_STATE) == 0)
 		{
 			// for WinXP
@@ -5303,8 +5342,7 @@ void CDirView::OnEditColumns()
 
 	const String keyname = GetDocument()->m_nDirs < 3 ? OPT_DIRVIEW_COLUMN_WIDTHS : OPT_DIRVIEW3_COLUMN_WIDTHS;
 	GetOptionsMgr()->SaveOption(keyname,
-		(bReset ? m_pColItems->ResetColumnWidths(GetDefColumnWidth()) :
-		                m_pColItems->SaveColumnWidths(std::bind(&CListCtrl::GetColumnWidth, m_pList, _1))));
+		(bReset ? String() : m_pColItems->SaveColumnWidths(std::bind(&CListCtrl::GetColumnWidth, m_pList, _1))));
 
 	// Reset our data to reflect the new data from the dialog
 	m_pColItems->ClearColumnOrders();

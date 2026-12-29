@@ -56,6 +56,8 @@ namespace SessionStore
 	bool HasUnsavedText();
 	/** @brief Remove copies of unsaved text that the file of the last tabs does not need. */
 	void RemoveUnusedText();
+	/** @brief The last tabs cannot be read. Move them and their unsaved text away, so that nothing overwrites them. @return new folder of the unsaved text, empty if there was none. */
+	String PutLastTabsAside();
 	/** @brief Forget the last tabs. */
 	void RemoveLastTabs();
 	/** @brief Ask the user for a name. @return false if cancelled. */

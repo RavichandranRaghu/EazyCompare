@@ -13,6 +13,8 @@
 
 #include "stdafx.h"
 #include "DirFrame.h"
+#include "DirDoc.h"
+#include "DirView.h"
 #include "OptionsDef.h"
 #include "OptionsMgr.h"
 
@@ -226,12 +228,20 @@ void CDirFrame::HideProgressBar()
 	m_pCmpProgressBar.reset();
 }
 
+/** @brief Close the box with the names. Without it nobody sees that names are hidden, so all are shown again. */
+void CDirFrame::CloseFilterBar()
+{
+	HideFilterBar();
+	if (auto* pDoc = dynamic_cast<CDirDoc*>(GetActiveDocument()); pDoc != nullptr && pDoc->GetMainView() != nullptr)
+		pDoc->GetMainView()->ClearDisplayFilter();
+}
+
 void CDirFrame::OnViewDisplayFilterBar()
 {
 	if (!m_pFilterBar)
 		ShowFilterBar();
 	else
-		HideFilterBar();
+		CloseFilterBar();
 	GetOptionsMgr()->SaveOption(OPT_DIRVIEW_FILTER_BAR, m_pFilterBar != nullptr);
 }
 
@@ -243,7 +253,7 @@ void CDirFrame::OnUpdateDisplayViewFilterBar(CCmdUI* pCmdUI)
 
 void CDirFrame::OnDisplayFilterBarClose()
 {
-	HideFilterBar();
+	CloseFilterBar();
 	GetOptionsMgr()->SaveOption(OPT_DIRVIEW_FILTER_BAR, false);
 	GetActiveView()->SetFocus();
 }

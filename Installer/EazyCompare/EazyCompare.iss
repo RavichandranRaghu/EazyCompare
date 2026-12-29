@@ -16,6 +16,11 @@
   #define FileVersion AppVersion
 #endif
 
+; File Explorer keeps a loaded menu until the user signs out. With its own file name and ID, the menu of a new version works at once.
+#define MenuFile "EazyCompareMenu-" + AppVersion + ".dll"
+#define MenuPrefix "{8C36846B-208A-406E-8BCE-"
+#define MenuId MenuPrefix + Uppercase(Copy(GetMD5OfString(AppVersion), 1, 12)) + "}"
+
 [Setup]
 ; This ID belongs to Eazy Compare only, so WinMerge can be installed at the same time
 AppId={{7B0C2B0E-5D0B-4C52-9E0A-3C6B7F2E51A4}
@@ -63,7 +68,8 @@ Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: explorermenu; Description: "Add Eazy Compare to the right-click menu of files and folders"
 
 [Files]
-Source: "{#PackageDir}\*"; DestDir: "{app}"; Excludes: "EazyCompare.ini,\TreeSitterGrammars,\Languages"; Flags: recursesubdirs ignoreversion
+Source: "{#PackageDir}\*"; DestDir: "{app}"; Excludes: "EazyCompare.ini,\EazyCompareMenu.dll,\TreeSitterGrammars,\Languages"; Flags: recursesubdirs ignoreversion
+Source: "{#PackageDir}\EazyCompareMenu.dll"; DestDir: "{app}"; DestName: "{#MenuFile}"; Flags: ignoreversion
 ; Large tables and texts. Windows keeps them compressed on the disk, which saves more than half of their space.
 Source: "{#PackageDir}\TreeSitterGrammars\*"; DestDir: "{app}\TreeSitterGrammars"; Flags: recursesubdirs ignoreversion setntfscompression
 Source: "{#PackageDir}\Languages\*"; DestDir: "{app}\Languages"; Flags: recursesubdirs ignoreversion setntfscompression
@@ -82,22 +88,27 @@ Type: files; Name: "{app}\TreeSitterGrammars\flow-*.scm"
 Type: filesandordirs; Name: "{app}\Docs\Images"
 
 [Registry]
+; The program looks for the first ID, and File Explorer uses the second one
 Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: deletekey; Tasks: not explorermenu
 Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; ValueType: string; ValueData: "Eazy Compare menu"; Flags: uninsdeletekey; Tasks: explorermenu
-Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}\InprocServer32"; ValueType: string; ValueData: "{app}\EazyCompareMenu.dll"; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}\InprocServer32"; ValueType: string; ValueData: "{app}\{#MenuFile}"; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\CLSID\{{8C36846B-208A-406E-8BCE-F2C939884AB9}\InprocServer32"; ValueType: string; ValueName: "ThreadingModel"; ValueData: "Apartment"; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{#MenuId}"; Flags: deletekey; Tasks: not explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{#MenuId}"; ValueType: string; ValueData: "Eazy Compare menu"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{#MenuId}\InprocServer32"; ValueType: string; ValueData: "{app}\{#MenuFile}"; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\CLSID\{{#MenuId}\InprocServer32"; ValueType: string; ValueName: "ThreadingModel"; ValueData: "Apartment"; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
-Root: HKA; Subkey: "Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{#MenuId}"; Flags: uninsdeletekey; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
-Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{#MenuId}"; Flags: uninsdeletekey; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\Directory\Background\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
-Root: HKA; Subkey: "Software\Classes\Directory\Background\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\Background\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{#MenuId}"; Flags: uninsdeletekey; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\ContextMenuHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
-Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\ContextMenuHandlers\EazyCompare"; ValueType: string; ValueData: "{{#MenuId}"; Flags: uninsdeletekey; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\DragDropHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
-Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\DragDropHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Directory\ShellEx\DragDropHandlers\EazyCompare"; ValueType: string; ValueData: "{{#MenuId}"; Flags: uninsdeletekey; Tasks: explorermenu
 Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\DragDropHandlers\EazyCompare"; Flags: deletekey; Tasks: not explorermenu
-Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\DragDropHandlers\EazyCompare"; ValueType: string; ValueData: "{{8C36846B-208A-406E-8BCE-F2C939884AB9}"; Flags: uninsdeletekey; Tasks: explorermenu
+Root: HKA; Subkey: "Software\Classes\Drive\ShellEx\DragDropHandlers\EazyCompare"; ValueType: string; ValueData: "{{#MenuId}"; Flags: uninsdeletekey; Tasks: explorermenu
 
 [Icons]
 Name: "{autoprograms}\Eazy Compare"; Filename: "{app}\EazyCompare.exe"
@@ -187,13 +198,14 @@ end;
 
 procedure MoveMenuAway;
 begin
-  MoveAway('EazyCompareMenu.dll');
+  MoveAway('{#MenuFile}');
   MoveAway('EazyCompareContextMenu.dll');
 end;
 
 // During the installation the old menu keeps its folder and gets another name, so that it can come back
 var
   AppFolder: String;
+  OldMenuId: String;
 
 procedure RenameMenu(Name: String);
 begin
@@ -210,11 +222,33 @@ begin
     RenameFile(AppFolder + Name + '.old', AppFolder + Name);
 end;
 
+// The menu of an older version has another name and ID
+procedure RemoveOldMenu;
+var
+  Found: TFindRec;
+begin
+  if (Pos('{#MenuPrefix}', OldMenuId) = 1) and (OldMenuId <> '{#MenuId}') and (OldMenuId <> '{#MenuPrefix}F2C939884AB9}') then
+    RegDeleteKeyIncludingSubkeys(HKA, 'Software\Classes\CLSID\' + OldMenuId);
+  if FindFirst(AppFolder + 'EazyCompareMenu*.dll', Found) then
+  try
+    repeat
+      if CompareText(Found.Name, '{#MenuFile}') <> 0 then
+        MoveAway(Found.Name);
+    until not FindNext(Found);
+  finally
+    FindClose(Found);
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
+  if CurStep = ssPostInstall then
+    RemoveOldMenu;
   if CurStep = ssInstall then begin
     AppFolder := ExpandConstant('{app}\');
-    RenameMenu('EazyCompareMenu.dll');
+    if not RegQueryStringValue(HKA, 'Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare', '', OldMenuId) then
+      OldMenuId := '';
+    RenameMenu('{#MenuFile}');
     RenameMenu('EazyCompareContextMenu.dll');
   end;
 end;
@@ -226,7 +260,7 @@ var
   Code: Integer;
 begin
   if AppFolder <> '' then begin
-    FinishMenu('EazyCompareMenu.dll');
+    FinishMenu('{#MenuFile}');
     FinishMenu('EazyCompareContextMenu.dll');
   end;
   Path := ExpandConstant('{param:EAZYRESTART|}');

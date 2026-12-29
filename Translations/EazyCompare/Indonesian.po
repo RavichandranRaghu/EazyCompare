@@ -10957,6 +10957,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Aturan perbandingan Anda dan format teks dalam file ini akan diganti. Lanjutkan?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Tidak ada pengaturan tim dalam file ini. Tidak ada yang diubah."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Pengaturan tim telah dimuat."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Tanpa Judul"
 
@@ -11022,6 +11030,11 @@ msgid "Workspace saved: %1"
 msgstr "Ruang kerja disimpan: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Tab yang tidak ada di ruang kerja: %1\nTab tersebut tidak memiliki file tersimpan. Simpan teksnya terlebih dahulu, lalu simpan ruang kerja lagi."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Daftar pintasan tidak dapat ditulis."
 
@@ -11040,6 +11053,16 @@ msgstr "Abaikan"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Coba Lagi"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Tab terakhir tidak dapat dibuka. Teks yang belum disimpan masih ada di folder ini:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nbaru saja disimpan dari sisi lain.\n\nGanti dengan teks dari sisi ini?"
 
 #: MergeDoc.cpp
 #, c-format

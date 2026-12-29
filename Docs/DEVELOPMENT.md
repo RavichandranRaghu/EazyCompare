@@ -141,7 +141,7 @@ While you work on one thing, run only its tests:
 
 To add a test, look at `Testing/GoogleTest/DerivedText/DerivedText_test.cpp`. Test what the code does for its user, with the odd cases: empty files, a missing last line ending, very long lines and other alphabets.
 
-Windows and colours have no automatic tests. `pwsh Testing/CheckDrawing.ps1` finds old pixels that stay behind after scrolling and resizing, and makes enlarged pictures for you to look at. [CLAUDE.md](../CLAUDE.md) lists the common mistakes. Also try the light, dark and colour-safe themes yourself, start the program in dark, and use the keyboard only.
+Windows and colours have no automatic tests. `pwsh Testing/CheckDrawing.ps1` finds old pixels that stay behind after scrolling and resizing, and makes enlarged pictures for you to look at. [CLAUDE.md](../CLAUDE.md) lists the common mistakes. `pwsh Testing/CheckUse.ps1` uses the program like a person: it changes paths, saves, and reads the folder list. Also try the light, dark and colour-safe themes yourself, start the program in dark, and use the keyboard only.
 
 ## Before you open a pull request
 

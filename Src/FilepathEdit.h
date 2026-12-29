@@ -42,7 +42,7 @@ public :
 	bool SubClassEdit(UINT nID, CWnd* pParent);
 	void RefreshDisplayText();
 	const String& GetUpdatedTipText(CDC * pDC, int maxWidth);
-	const String& GetSelectedPath() const { return m_sFilepath; };
+	const String& GetSelectedPath() const { return m_sSelectedPath; };
 	String GetPath() const;
 	void SetPath(const String& rString);
 
@@ -56,13 +56,19 @@ public :
 	void EnableFolderSelection(bool enabled) { m_bEnabledFolderSelection = enabled; }
 	bool IsFileSelectionEnabled() const { return m_bEnabledFileSelection; }
 	bool IsFolderSelectionEnabled() const { return m_bEnabledFolderSelection; }
+	bool IsEditing() const { return m_bInEditing; }
+	/** @brief Is the text on this side changed and not saved? */
+	bool IsMarkedModified() const { return !m_sOriginalText.empty() && m_sOriginalText[0] == '*'; }
+	void ShowError(const String& message);
 
 protected:
 	virtual BOOL PreTranslateMessage(MSG *pMsg);
+	virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnContextMenu(CWnd*, CPoint point);
 	afx_msg void OnNcPaint();
 	afx_msg void OnKillFocus(CWnd* pNewWnd);
-	afx_msg void OnLButtonDblClk(UINT nFlags, CPoint point);
+	afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
+	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
 	afx_msg void OnEditCopy();
 	afx_msg void OnEditPaste();
 	afx_msg void OnEditCut();
@@ -78,16 +84,21 @@ protected:
 private:
 	void CustomCopy(size_t iBegin, size_t iEnd = String::npos);
 	void RecreateEdit();
+	void StartEditing(bool bPath);
+	void StopEditing();
+	void AcceptPath();
 
 	String m_sToolTipString; /**< buffer for return data from GetUpdatedTipText */
 	String m_sOriginalText; /**< Full path that was given to control */
-	String m_sFilepath; /**< Selected file path */
+	String m_sFilepath; /**< Path of the file or folder that is open */
+	String m_sSelectedPath; /**< Path the user asked for. It is not open yet, and opening it can fail. */
 	bool m_bActive; /**< Is the control active-looking? */
 	COLORREF m_crText; /**< Control's text color. */
 	COLORREF m_crBackGnd; /**< Control's background color. */
 	CBrush m_brBackGnd; /**< Background brush for the control. */
 	bool m_bInEditing;
 	bool m_bPathEditing;
+	bool m_bClicked = false; /**< The mouse button went down here */
 	bool m_bEnabledFileSelection;
 	bool m_bEnabledFolderSelection;
 };

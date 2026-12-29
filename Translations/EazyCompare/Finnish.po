@@ -11366,6 +11366,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Vertailusääntösi ja tässä tiedostossa olevat tekstimuodot korvataan. Jatketaanko?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Tässä tiedostossa ei ole tiimin asetuksia. Mitään ei muutettu."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Tiimin asetukset ladattiin."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Nimetön"
 
@@ -11431,6 +11439,11 @@ msgid "Workspace saved: %1"
 msgstr "Työtila tallennettu: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Välilehdet, jotka eivät ole työtilassa: %1\nNiillä ei ole tallennettuja tiedostoja. Tallenna ensin niiden teksti ja tallenna sitten työtila uudelleen."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Pikanäppäinluetteloa ei voi kirjoittaa."
 
@@ -11449,6 +11462,16 @@ msgstr "Ohita"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Yritä uudelleen"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Viimeisiä välilehtiä ei voi avata. Niiden tallentamaton teksti on yhä tässä kansiossa:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\ntallennettiin juuri toiselta puolelta.\n\nKorvataanko se tämän puolen tekstillä?"
 
 #: MergeDoc.cpp
 #, c-format

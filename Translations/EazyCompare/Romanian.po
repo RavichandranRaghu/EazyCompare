@@ -11437,6 +11437,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Regulile dumneavoastră de comparare și formatele de text din acest fișier vor fi înlocuite. Continuați?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Nu există setări ale echipei în acest fișier. Nu s-a modificat nimic."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Setările echipei au fost încărcate."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Nedenumit"
 
@@ -11502,6 +11510,11 @@ msgid "Workspace saved: %1"
 msgstr "Spațiu de lucru salvat: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "File care nu sunt în spațiul de lucru: %1\nNu au fișiere salvate. Salvați mai întâi textul lor, apoi salvați din nou spațiul de lucru."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Lista comenzilor rapide nu poate fi scrisă."
 
@@ -11520,6 +11533,16 @@ msgstr "Ignoră"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Încearcă din nou"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Ultimele file nu pot fi deschise. Textul lor nesalvat este încă în acest dosar:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\ntocmai a fost salvat din cealaltă parte.\n\nÎl înlocuiți cu textul din această parte?"
 
 #: MergeDoc.cpp
 #, c-format

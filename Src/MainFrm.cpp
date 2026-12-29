@@ -2221,6 +2221,30 @@ void CMainFrame::ActivateFrame(int nCmdShow)
 		__super::ActivateFrame(nCmdShow);
 }
 
+void CMainFrame::KeepTabs()
+{
+	// After an update the program opens again with the same tabs
+	// Without an update, only the window that was started without files keeps its tabs
+	const bool bKeepTabs = !GetOptionsMgr()->GetString(OPT_UPDATE_PENDING).empty() ||
+		(GetOptionsMgr()->GetBool(OPT_REOPEN_TABS) && SessionStore::OwnLastTabs());
+	m_bForgetTabs = SessionStore::OwnLastTabs() && !bKeepTabs && m_notOpened.empty();
+	if (bKeepTabs)
+	{
+		bool bNothing = false;
+		if (SaveTabs(SessionStore::GetLastTabsPath(), false, &bNothing))
+			SessionStore::RemoveUnusedText();
+		else if (bNothing)
+			SessionStore::RemoveLastTabs();
+	}
+}
+
+void CMainFrame::StayOpen()
+{
+	m_bForgetTabs = false;
+	for (auto pDoc : GetAllMergeDocs())
+		pDoc->SetUnsavedKept(false);
+}
+
 /**
  * @brief Called when mainframe is about to be closed.
  * This function is called when mainframe is to be closed (not for
@@ -2240,26 +2264,8 @@ void CMainFrame::OnClose()
 			return;
 	}
 
-	// After an update the program opens again with the same tabs
-	// Without an update, only the window that was started without files keeps its tabs
-	const bool bKeepTabs = !GetOptionsMgr()->GetString(OPT_UPDATE_PENDING).empty() ||
-		(GetOptionsMgr()->GetBool(OPT_REOPEN_TABS) && SessionStore::OwnLastTabs());
-	m_bForgetTabs = SessionStore::OwnLastTabs() && !bKeepTabs && m_notOpened.empty();
-	if (bKeepTabs)
-	{
-		bool bNothing = false;
-		if (SaveTabs(SessionStore::GetLastTabsPath(), false, &bNothing))
-			SessionStore::RemoveUnusedText();
-		else if (bNothing)
-			SessionStore::RemoveLastTabs();
-	}
-	// If the program stays open, unsaved text must be asked about again
+	KeepTabs();
 	const HWND hWnd = m_hWnd;
-	auto stayOpen = [this]() {
-		m_bForgetTabs = false;
-		for (auto pDoc : GetAllMergeDocs())
-			pDoc->SetUnsavedKept(false);
-	};
 
 	// save main window position
 	WINDOWPLACEMENT wp = { sizeof(WINDOWPLACEMENT) };
@@ -2277,7 +2283,7 @@ void CMainFrame::OnClose()
 	{
 		if (!pFrame->CloseNow())
 		{
-			stayOpen();
+			StayOpen();
 			return;
 		}
 	}
@@ -2285,21 +2291,28 @@ void CMainFrame::OnClose()
 	{
 		if (!pFrame->CloseNow())
 		{
-			stayOpen();
+			StayOpen();
 			return;
 		}
 	}
 
 	__super::OnClose();
 	if (::IsWindow(hWnd))
-		stayOpen();
+		StayOpen();
 }
 
 /** @brief Windows ends, or an installer asks to close the program. An installer must wait while there is unsaved text. */
 BOOL CMainFrame::OnQueryEndSession()
 {
 	if ((GetCurrentMessage()->lParam & ENDSESSION_CLOSEAPP) == 0)
-		return __super::OnQueryEndSession();
+	{
+		// The same as closing the window, so that nothing is asked about text that is kept
+		KeepTabs();
+		const BOOL bCanEnd = __super::OnQueryEndSession();
+		if (!bCanEnd)
+			StayOpen();
+		return bCanEnd;
+	}
 	// A dialog is open, or something is being compared or copied
 	if (!IsWindowEnabled() || theApp.GetActiveOperations())
 		return FALSE;
@@ -2320,6 +2333,17 @@ void CMainFrame::OnEndSession(BOOL bEnding)
 {
 	if ((GetCurrentMessage()->lParam & ENDSESSION_CLOSEAPP) == 0)
 	{
+		if (bEnding)
+		{
+			// The window is not destroyed in this case
+			Recovery::RemoveOwnCopies();
+			if (m_bForgetTabs)
+				SessionStore::RemoveLastTabs();
+		}
+		else
+		{
+			StayOpen();
+		}
 		__super::OnEndSession(bEnding);
 		return;
 	}
@@ -4410,9 +4434,14 @@ void CMainFrame::OnContentView(UINT nID)
 		const String name = path.empty() ? pMergeDoc->GetDescription(i) : paths::FindFileName(path);
 		descriptions[i] = name + _T(" (") + kind + _T(")");
 	}
-	ShowTextMergeDoc(nullptr, nFiles, texts, descriptions, ext);
-	// This text was made by the program, so changes to it would be lost
-	if (auto* pNewDoc = dynamic_cast<CMergeDoc*>(GetActiveIMergeDoc()); pNewDoc != nullptr && pNewDoc != pTextDoc)
+	ShowMadeText(nFiles, texts, descriptions, ext);
+}
+
+void CMainFrame::ShowMadeText(int nBuffers, const String text[], const String strDesc[], const String& strFileExt)
+{
+	const auto* pOldDoc = GetActiveIMergeDoc();
+	ShowTextMergeDoc(nullptr, nBuffers, text, strDesc, strFileExt);
+	if (auto* pNewDoc = dynamic_cast<CMergeDoc*>(GetActiveIMergeDoc()); pNewDoc != nullptr && pNewDoc != pOldDoc)
 		for (int i = 0; i < pNewDoc->m_nBuffers; ++i)
 			pNewDoc->m_ptBuf[i]->SetReadOnly(true);
 }
@@ -4652,19 +4681,27 @@ void CMainFrame::OnTeamImport()
 		return;
 	if (AfxMessageBox(_("Your compare rules and the text formats in this file will be replaced. Continue?").c_str(), MB_ICONQUESTION | MB_YESNO) != IDYES)
 		return;
+	int nCount = 0;
 	for (const String* option : TeamOptions)
 	{
 		tchar_t buffer[32]{};
 		GetPrivateProfileString(_T("Rules"), paths::FindFileName(*option).c_str(), _T(""), buffer, static_cast<DWORD>(std::size(buffer)), path.c_str());
 		if (buffer[0] == 0)
 			continue;
+		++nCount;
 		if (GetOptionsMgr()->Get(*option).GetType() == varprop::VT_BOOL)
 			GetOptionsMgr()->SaveOption(*option, _ttoi(buffer) != 0);
 		else
 			GetOptionsMgr()->SaveOption(*option, std::clamp(_ttoi(buffer), 0, 64));
 	}
-	TextFormats::Import(path);
+	nCount += TextFormats::Import(path);
+	if (nCount == 0)
+	{
+		AfxMessageBox(_("There are no team settings in this file. Nothing was changed.").c_str(), MB_ICONEXCLAMATION);
+		return;
+	}
 	ApplyDiffOptions(true);
+	AfxMessageBox(_("The team settings were loaded.").c_str(), MB_ICONINFORMATION);
 }
 
 /** @brief Open a comparison again whose text was not saved. */
@@ -4762,6 +4799,13 @@ void CMainFrame::OpenHome()
 	CHomeFrame::Show(this, m_hMenuDefault);
 }
 
+/** @brief Is this a file that the program made and removes again? */
+static bool IsTemporary(const String& path)
+{
+	const String folder = env::GetTemporaryPath();
+	return !folder.empty() && strutils::compare_nocase(path.substr(0, folder.length()), folder) == 0;
+}
+
 /** @brief Describe an open comparison as an item of a project file. */
 static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item, bool bUnsaved = false)
 {
@@ -4779,8 +4823,9 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item, bool bUnsa
 	{
 		for (int i = 0; i < pMergeDoc->GetFileCount(); ++i)
 		{
-			if (pMergeDoc->GetPath(i).empty() && !bUnsaved)
-				return false; // text that was never saved
+			// Text that was never saved, or a temporary file that is gone after the program is closed
+			if (!bUnsaved && (pMergeDoc->GetPath(i).empty() || IsTemporary(pMergeDoc->GetPath(i))))
+				return false;
 			files.SetPath(i, pMergeDoc->GetPath(i), false);
 			descriptions[i] = pMergeDoc->GetDescription(i);
 			readOnly[i] = pMergeDoc->GetReadOnly(i);
@@ -4806,7 +4851,21 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item, bool bUnsa
 		const CDiffContext& ctxt = pDirDoc->GetDiffContext();
 		for (int i = 0; i < ctxt.GetCompareDirs(); ++i)
 		{
-			files.SetPath(i, paths::AddTrailingSlash(ctxt.GetNormalizedPath(i)), false);
+			String path = ctxt.GetNormalizedPath(i);
+			if (pDirDoc->IsArchiveFolders())
+			{
+				// The archive itself. The folder with its files is removed when the program is closed.
+				pDirDoc->ApplyDisplayRoot(i, path);
+				while (paths::EndsWithSlash(path))
+					path.pop_back();
+				if (paths::DoesPathExist(path) != paths::IS_EXISTING_FILE)
+					return false;
+				files.SetPath(i, path, false);
+			}
+			else
+			{
+				files.SetPath(i, paths::AddTrailingSlash(path), false);
+			}
 			descriptions[i] = pDirDoc->GetDescription(i);
 			readOnly[i] = pDirDoc->GetReadOnly(i);
 		}
@@ -4818,6 +4877,8 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item, bool bUnsa
 	const int nFiles = files.GetSize();
 	if (nFiles < 2)
 		return false;
+	// The method is only for folders
+	item.SetSaveCompareMethod(pMergeDoc == nullptr);
 	item.SetPaths(files, bRecurse);
 	item.SetLeft(files[0], &readOnly[0]);
 	item.SetRight(files[nFiles - 1], &readOnly[nFiles - 1]);
@@ -4845,7 +4906,8 @@ static bool MakeProjectItem(CFrameWnd* pFrame, ProjectFileItem& item, bool bUnsa
 	return true;
 }
 
-bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing /*= nullptr*/)
+/** @brief Write open comparisons to a file. @param [out] pnSkipped Comparisons that cannot be opened later. */
+bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing /*= nullptr*/, int* pnSkipped /*= nullptr*/)
 {
 	ProjectFile project;
 	std::vector<CMergeDoc*> kept;
@@ -4886,7 +4948,12 @@ bool CMainFrame::SaveTabs(const String& path, bool bOnlyActive, bool* pbNothing 
 					kept.push_back(pTextDoc);
 			}
 			if (!MakeProjectItem(pFrame, item, bUnsaved))
+			{
+				const FRAMETYPE type = GetFrameType(pFrame);
+				if (pnSkipped != nullptr && type != FRAME_NONE && type != FRAME_OTHER)
+					++*pnSkipped;
 				continue;
+			}
 			if (bUnsaved)
 				item.SetUnsaved(unsaved);
 			if (pTextDoc != nullptr && bPosition)
@@ -4990,13 +5057,16 @@ void CMainFrame::OnSaveWorkspace()
 	if (!CanWriteSession(path, name))
 		return;
 	bool bNothing = false;
-	if (!SaveTabs(path, false, &bNothing))
+	int nSkipped = 0;
+	if (!SaveTabs(path, false, &bNothing, &nSkipped))
 	{
 		if (bNothing)
 			AfxMessageBox(_("There are no open comparisons to save.").c_str(), MB_ICONINFORMATION);
 		return;
 	}
 	SetMessageText(strutils::format_string1(_("Workspace saved: %1"), name).c_str());
+	if (nSkipped > 0)
+		AfxMessageBox(strutils::format_string1(_("Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."), strutils::to_str(nSkipped)).c_str(), MB_ICONINFORMATION);
 	CHomeFrame::RefreshAll();
 }
 

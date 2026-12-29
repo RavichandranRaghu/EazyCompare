@@ -20,6 +20,8 @@ You can also start it with two paths: `EazyCompare.exe "C:\old\file.txt" "C:\new
 
 ![Home](Images/home.png)
 
+To compare with another file, click the path above the text, type or paste the new path and press **Enter**. **Esc** goes back. The name alone is enough for a file in the same folder. Both sides can show the same file.
+
 ## Reading the result
 
 ![Text compare](Images/text-compare.png)
@@ -81,7 +83,7 @@ The next start opens the same tabs, with the same one in front and at the same l
 - Unsaved, new and pasted text comes back as well, so Eazy Compare does not ask about it when it closes. Your files are changed only when you save. If you close only a tab, it asks as usual.
 - After the restart, one **Undo** (Ctrl+Z) goes back to the text of the file. Earlier undo steps are gone.
 - If another program changed a file in the meantime, Eazy Compare asks if it should be loaded again, and asks before it is overwritten.
-- Tabs whose files are gone are left out, except if they have unsaved text.
+- Tabs whose files are gone are left out, except if they have unsaved text. If the drive is not connected, the tab comes back when it is.
 - Images, hex data and unfinished three-way merge results are not kept unsaved. Eazy Compare asks about them. Hex, image and folder tabs open at the top.
 - Only the window that was started without files keeps its tabs. A window opened from File Explorer or Git asks about unsaved text.
 
@@ -143,13 +145,14 @@ The unsaved text is not encrypted. It is in the folder `%APPDATA%\EazyCompare\Un
 
 ![Folder compare](Images/folder-compare.png)
 
+- Each side has its own name column. If a file or folder is only on one side, the other side is empty in that row.
 - **Diffs**, **Same**, **Left Only** and **Right Only** choose which files are listed.
 - **Session > Release Summary...** makes a web page with the added, removed and changed files of two versions.
 - **Session > Compare Report...** makes a full report. To get a PDF, open it in a browser and print to PDF.
 
 ## Filter a folder comparison
 
-Type names in the box above the list, for example `*.java;*.xml`, and choose **Apply**. Only those files are shown. Close the box if you do not need it; **Ctrl+Shift+L** brings it back.
+Type names in the box above the list, for example `*.java;*.xml`, and choose **Apply**. Only those files are shown. If you close the box, all files are shown again. **Ctrl+Shift+L** brings it back.
 
 ## Folder Sync
 
@@ -164,14 +167,14 @@ Folder Sync makes two folders alike. Choose **Folder Sync** on the Home page, or
 | Mirror to Right, Mirror to Left | Makes one side the same as the other. Files that are only there are deleted, and newer files are replaced too. |
 
 1. Choose what to do. The list shows every file with its action and the reason.
-2. Right-click files to change their action, or to leave them alone.
+2. Right-click files to change their action, or to leave them alone. For a folder, this is also for everything in it.
 3. Choose **Synchronize...** and confirm the numbers.
 
 To keep your files safe:
 
 - Nothing is changed before you confirm.
 - Replaced and deleted files go to the Recycle Bin. A file that cannot go there, for example on some network drives, is left alone. Remove the check mark to replace and delete such files for good.
-- Files that were changed after the comparison, hidden or filtered files, and links are not touched.
+- Files that were changed after the comparison, files that are hidden or filtered, or that the buttons and the box above the list do not show, and links are not touched.
 - If a file cannot be copied, nothing is deleted.
 - Files that your compare rules call the same are left alone.
 

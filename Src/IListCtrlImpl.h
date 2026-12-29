@@ -1,3 +1,4 @@
+/* Modified for Eazy Compare on 2026-12-29. Based on WinMerge (https://winmerge.org/). */
 #pragma once
 
 #include "IListCtrl.h"
@@ -43,11 +44,16 @@ public:
 		return lvc.pszText;
 	}
 
+	/** @brief The text is asked for a report or the clipboard, without the room for a picture. */
+	inline static bool s_bPlainText = false;
+
 	String GetItemText(int row, int col) const override
 	{
 		tchar_t text[512]; // Assuming max col header will never be > 512
 		text[0] = '\0';
+		s_bPlainText = true;
 		ListView_GetItemText(m_hwndListCtrl, row, col, text, sizeof(text)/sizeof(text[0]));
+		s_bPlainText = false;
 		return text;
 	}
 
@@ -126,7 +132,9 @@ public:
 		LVITEM item = {0};
 		item.mask = LVIF_IMAGE;
 		item.iItem = row;
+		s_bPlainText = true;
 		ListView_GetItem(m_hwndListCtrl, &item);
+		s_bPlainText = false;
 		return item.iImage;
 	}
 

@@ -1196,7 +1196,12 @@ static int ColSideFileNameSort(const CDiffContext *pCtxt, const void *p, const v
 		return -1;
 	if (!ldi.diffcode.isDirectory() && rdi.diffcode.isDirectory())
 		return 1;
-	return strutils::compare_logical(ColSideFileNameGet(pCtxt, p, pane), ColSideFileNameGet(pCtxt, q, pane));
+	// An item that is missing on this side stays where its name belongs
+	const auto getName = [&](const void* item) {
+		const String name = ColSideFileNameGet(pCtxt, item, pane);
+		return name.empty() ? ColFileNameGet<String>(pCtxt, item, 0) : name;
+	};
+	return strutils::compare_logical(getName(p), getName(q));
 }
 
 static int ColSidePathSort(const CDiffContext *pCtxt, const void *p, const void *q, int pane)
@@ -1516,16 +1521,16 @@ static int ColPropertyMoveSort(const CDiffContext *pCtxt, const void *p, const v
  */
 static DirColInfo f_cols[] =
 {
-	{ _T("Name"), nullptr, COLHDR_FILENAME, COLDESC_FILENAME, &ColFileNameGet<String>, &ColFileNameSort, 0, 0, true, DirColInfo::ALIGN_LEFT },
+	{ _T("Name"), nullptr, COLHDR_FILENAME, COLDESC_FILENAME, &ColFileNameGet<String>, &ColFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT },
 	{ _T("Path"), "DirView|ColumnHeader", COLHDR_DIR, COLDESC_DIR, &ColPathGet, &ColPathSort, 0, -1, true, DirColInfo::ALIGN_LEFT },
 	{ _T("Status"), nullptr, COLHDR_RESULT, COLDESC_RESULT, &ColStatusGet, &ColStatusSort, 0, -1, true, DirColInfo::ALIGN_LEFT },
 	{ _T("Lmtime"), nullptr, COLHDR_LTIMEM, COLDESC_LTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].mtime), 2, false, DirColInfo::ALIGN_LEFT, 0 },
-	{ _T("Rmtime"), nullptr, COLHDR_RTIMEM, COLDESC_RTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].mtime), 5, false, DirColInfo::ALIGN_LEFT, 1 },
+	{ _T("Rmtime"), nullptr, COLHDR_RTIMEM, COLDESC_RTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].mtime), 6, false, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Lctime"), nullptr, COLHDR_LTIMEC, COLDESC_LTIMEC, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].ctime), -1, false, DirColInfo::ALIGN_LEFT, 0 },
 	{ _T("Rctime"), nullptr, COLHDR_RTIMEC, COLDESC_RTIMEC, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].ctime), -1, false, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Ext"), nullptr, COLHDR_EXTENSION, COLDESC_EXTENSION, &ColExtGet, &ColExtSort, 0, -1, true, DirColInfo::ALIGN_LEFT },
 	{ _T("Lsize"), nullptr, COLHDR_LSIZE, COLDESC_LSIZE, &ColSizeGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].size), 1, false, DirColInfo::ALIGN_RIGHT, 0 },
-	{ _T("Rsize"), nullptr, COLHDR_RSIZE, COLDESC_RSIZE, &ColSizeGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].size), 4, false, DirColInfo::ALIGN_RIGHT, 1 },
+	{ _T("Rsize"), nullptr, COLHDR_RSIZE, COLDESC_RSIZE, &ColSizeGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].size), 5, false, DirColInfo::ALIGN_RIGHT, 1 },
 	{ _T("LsizeShort"), nullptr, COLHDR_LSIZE_SHORT, COLDESC_LSIZE_SHORT, &ColSizeShortGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].size), -1, false, DirColInfo::ALIGN_RIGHT, 0 },
 	{ _T("RsizeShort"), nullptr, COLHDR_RSIZE_SHORT, COLDESC_RSIZE_SHORT, &ColSizeShortGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].size), -1, false, DirColInfo::ALIGN_RIGHT, 1 },
 	{ _T("Newer"), nullptr, COLHDR_NEWER, COLDESC_NEWER, &ColNewerGet, &ColNewerSort, 0, -1, true, DirColInfo::ALIGN_LEFT },
@@ -1543,8 +1548,8 @@ static DirColInfo f_cols[] =
 	{ _T("Reoltype"), nullptr, COLHDR_REOL_TYPE, COLDESC_REOL_TYPE, &ColEOLTypeGet, 0, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Unpacker"), nullptr, COLHDR_UNPACKER, COLDESC_UNPACKER, &ColPluginPipelineGet, 0, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Prediffer"), nullptr, COLHDR_PREDIFFER, COLDESC_PREDIFFER, &ColPluginPipelineGet, 0, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
-	{ _T("Lname"), nullptr, COLHDR_LFILENAME, COLDESC_LFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
-	{ _T("Rname"), nullptr, COLHDR_RFILENAME, COLDESC_RFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
+	{ _T("Lname"), nullptr, COLHDR_LFILENAME, COLDESC_LFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, 0, true, DirColInfo::ALIGN_LEFT, 0 },
+	{ _T("Rname"), nullptr, COLHDR_RFILENAME, COLDESC_RFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, 4, true, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Lpath"), nullptr, COLHDR_LDIR, COLDESC_LDIR, &ColSidePathGet, &ColSidePathSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
 	{ _T("Rpath"), nullptr, COLHDR_RDIR, COLDESC_RDIR, &ColSidePathGet, &ColSidePathSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Lext"), nullptr, COLHDR_LEXTENSION, COLDESC_LEXTENSION, &ColSideExtensionGet, &ColSideExtensionSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
@@ -1561,16 +1566,16 @@ static DirColInfo f_cols[] =
 };
 static DirColInfo f_cols3[] =
 {
-	{ _T("Name"), nullptr, COLHDR_FILENAME, COLDESC_FILENAME, &ColFileNameGet<String>, &ColFileNameSort, 0, 0, true, DirColInfo::ALIGN_LEFT },
-	{ _T("Path"), "DirView|ColumnHeader", COLHDR_DIR, COLDESC_DIR, &ColPathGet, &ColPathSort, 0, 1, true, DirColInfo::ALIGN_LEFT },
-	{ _T("Status"), nullptr, COLHDR_RESULT, COLDESC_RESULT, &ColStatusGet, &ColStatusSort, 0, 2, true, DirColInfo::ALIGN_LEFT },
-	{ _T("Lmtime"), nullptr, COLHDR_LTIMEM, COLDESC_LTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].mtime), 3, false, DirColInfo::ALIGN_LEFT, 0 },
-	{ _T("Mmtime"), nullptr, COLHDR_MTIMEM, COLDESC_MTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].mtime), 4, false, DirColInfo::ALIGN_LEFT, 1 },
-	{ _T("Rmtime"), nullptr, COLHDR_RTIMEM, COLDESC_RTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[2].mtime), 5, false, DirColInfo::ALIGN_LEFT, 2 },
+	{ _T("Name"), nullptr, COLHDR_FILENAME, COLDESC_FILENAME, &ColFileNameGet<String>, &ColFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT },
+	{ _T("Path"), "DirView|ColumnHeader", COLHDR_DIR, COLDESC_DIR, &ColPathGet, &ColPathSort, 0, 7, true, DirColInfo::ALIGN_LEFT },
+	{ _T("Status"), nullptr, COLHDR_RESULT, COLDESC_RESULT, &ColStatusGet, &ColStatusSort, 0, 3, true, DirColInfo::ALIGN_LEFT },
+	{ _T("Lmtime"), nullptr, COLHDR_LTIMEM, COLDESC_LTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].mtime), 4, false, DirColInfo::ALIGN_LEFT, 0 },
+	{ _T("Mmtime"), nullptr, COLHDR_MTIMEM, COLDESC_MTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].mtime), 5, false, DirColInfo::ALIGN_LEFT, 1 },
+	{ _T("Rmtime"), nullptr, COLHDR_RTIMEM, COLDESC_RTIMEM, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[2].mtime), 6, false, DirColInfo::ALIGN_LEFT, 2 },
 	{ _T("Lctime"), nullptr, COLHDR_LTIMEC, COLDESC_LTIMEC, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].ctime), -1, false, DirColInfo::ALIGN_LEFT, 0 },
 	{ _T("Mctime"), nullptr, COLHDR_MTIMEC, COLDESC_MTIMEC, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].ctime), -1, false, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Rctime"), nullptr, COLHDR_RTIMEC, COLDESC_RTIMEC, &ColTimeGet, &ColTimeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[2].ctime), -1, false, DirColInfo::ALIGN_LEFT, 2 },
-	{ _T("Ext"), nullptr, COLHDR_EXTENSION, COLDESC_EXTENSION, &ColExtGet, &ColExtSort, 0, 6, true, DirColInfo::ALIGN_LEFT },
+	{ _T("Ext"), nullptr, COLHDR_EXTENSION, COLDESC_EXTENSION, &ColExtGet, &ColExtSort, 0, 8, true, DirColInfo::ALIGN_LEFT },
 	{ _T("Lsize"), nullptr, COLHDR_LSIZE, COLDESC_LSIZE, &ColSizeGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[0].size), -1, false, DirColInfo::ALIGN_RIGHT, 0 },
 	{ _T("Msize"), nullptr, COLHDR_MSIZE, COLDESC_MSIZE, &ColSizeGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[1].size), -1, false, DirColInfo::ALIGN_RIGHT, 1 },
 	{ _T("Rsize"), nullptr, COLHDR_RSIZE, COLDESC_RSIZE, &ColSizeGet, &ColSizeSort, FIELD_OFFSET(DIFFITEM, diffFileInfo[2].size), -1, false, DirColInfo::ALIGN_RIGHT, 2 },
@@ -1596,9 +1601,9 @@ static DirColInfo f_cols3[] =
 	{ _T("Reoltype"), nullptr, COLHDR_REOL_TYPE, COLDESC_REOL_TYPE, &ColEOLTypeGet, 0, 0, -1, true, DirColInfo::ALIGN_LEFT, 2 },
 	{ _T("Unpacker"), nullptr, COLHDR_UNPACKER, COLDESC_UNPACKER, &ColPluginPipelineGet, 0, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Prediffer"), nullptr, COLHDR_PREDIFFER, COLDESC_PREDIFFER, &ColPluginPipelineGet, 0, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
-	{ _T("Lname"), nullptr, COLHDR_LFILENAME, COLDESC_LFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
-	{ _T("Mname"), nullptr, COLHDR_MFILENAME, COLDESC_MFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
-	{ _T("Rname"), nullptr, COLHDR_RFILENAME, COLDESC_RFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 2 },
+	{ _T("Lname"), nullptr, COLHDR_LFILENAME, COLDESC_LFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, 0, true, DirColInfo::ALIGN_LEFT, 0 },
+	{ _T("Mname"), nullptr, COLHDR_MFILENAME, COLDESC_MFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, 1, true, DirColInfo::ALIGN_LEFT, 1 },
+	{ _T("Rname"), nullptr, COLHDR_RFILENAME, COLDESC_RFILENAME, &ColSideFileNameGet, &ColSideFileNameSort, 0, 2, true, DirColInfo::ALIGN_LEFT, 2 },
 	{ _T("Lpath"), nullptr, COLHDR_LDIR, COLDESC_LDIR, &ColSidePathGet, &ColSidePathSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 0 },
 	{ _T("Mpath"), nullptr, COLHDR_MDIR, COLDESC_MDIR, &ColSidePathGet, &ColSidePathSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 1 },
 	{ _T("Rpath"), nullptr, COLHDR_RDIR, COLDESC_RDIR, &ColSidePathGet, &ColSidePathSort, 0, -1, true, DirColInfo::ALIGN_LEFT, 2 },
@@ -2182,25 +2187,22 @@ void DirViewColItems::MoveColumn(int psrc, int pdest)
 	}
 }
 
-/**
- * @brief Resets column widths to defaults.
- */
-String DirViewColItems::ResetColumnWidths(int defcolwidth)
-{
-	String result;
-	for (int i = 0; i < m_numcols; i++)
-	{
-		if (!result.empty()) result += ' ';
-		result += strutils::to_str(defcolwidth);
-	}
-	return result;
-}
+/** Marks columns that were saved by a version with a name column for each side. Older versions skip it as an unknown column. */
+static const tchar_t SideNamesMark[] = _T("SideNames");
 
 /**
  * @brief Load column orders from registry
+ * @return false if the default columns are used, so that saved widths do not belong to them.
  */
-void DirViewColItems::LoadColumnOrders(const String& colOrders)
+bool DirViewColItems::LoadColumnOrders(const String& colOrders)
 {
+	// The default columns before each side had its own name. Other choices of the user stay.
+	const String oldDefault = m_nDirs < 3 ? _T("| Name Lsize Lmtime StatusAbbr Rsize Rmtime") : _T("| Name Path Status Lmtime Mmtime Rmtime Ext");
+	if (colOrders.empty() || (colOrders.length() >= oldDefault.length() && colOrders.compare(colOrders.length() - oldDefault.length(), String::npos, oldDefault) == 0))
+	{
+		ResetColumnOrdering();
+		return false;
+	}
 	ClearColumnOrders();
 	m_dispcols = 0;
 	const size_t namedOrdersPos = colOrders.find(_T('|'));
@@ -2230,7 +2232,7 @@ void DirViewColItems::LoadColumnOrders(const String& colOrders)
 		}
 		if (!valid || m_dispcols <= 1)
 			ResetColumnOrdering();
-		return;
+		return true;
 	}
 	std::basic_istringstream<tchar_t> ss(colOrders);
 
@@ -2268,6 +2270,7 @@ void DirViewColItems::LoadColumnOrders(const String& colOrders)
 	// Must have at least one column
 	if (m_dispcols<=1)
 		ResetColumnOrdering();
+	return true;
 }
 
 /// store current column orders into registry
@@ -2282,5 +2285,7 @@ String DirViewColItems::SaveColumnOrders()
 		result += _T(" ");
 		result += m_cols[m_invcolorder[i]].regName;
 	}
+	result += _T(" ");
+	result += SideNamesMark;
 	return result;
 }

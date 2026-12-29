@@ -22,3 +22,13 @@ Common mistakes:
 | Cut text, or controls on top of each other | Fixed sizes. Try a narrow window, 100% to 200% scaling and a long language such as German. |
 
 A picture made with `PrintWindow` asks for a fresh drawing and hides the first two mistakes. Copy the pixels that the window has now, and only from inside the window, never the whole screen.
+
+## Releases on GitHub
+
+The Releases page shows only two versions: the newest finished one and the newest beta. When a finished version is newer than every beta, it is the only one.
+
+After a new version:
+
+1. Publish it, and check that its downloads work: download the files and compare them with `SHA256.txt`.
+2. Only then delete the older releases and their `eazy-v*` tags. Deleting cannot be undone, so name them first. The maintainer agreed to this rule on 2026-12-29.
+3. Never delete the newest finished version for a beta, and never delete tags without `eazy-`.

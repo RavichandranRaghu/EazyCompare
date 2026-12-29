@@ -47,7 +47,6 @@ class ProjectFileItem
 public:
 	ProjectFileItem();
 	bool HasLeft() const;
-	bool HasMiddle() const;
 	bool HasRight() const;
 	bool HasLeftDesc() const;
 	bool HasMiddleDesc() const;
@@ -230,14 +229,6 @@ private:
 inline bool ProjectFileItem::HasLeft() const
 {
 	return m_bHasLeft;
-}
-
-/** 
- * @brief Returns if middle path is defined.
- */
-inline bool ProjectFileItem::HasMiddle() const
-{
-	return m_bHasMiddle;
 }
 
 /** 

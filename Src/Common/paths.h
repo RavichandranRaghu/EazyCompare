@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-29. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  paths.h
  *
  * @brief Declaration file for path routines
@@ -36,6 +36,7 @@ String FindExtension(const String& path);
 String RemoveExtension(const String& path);
 void normalize(String & sPath);
 String GetLongPath(const String& szPath, bool bExpandEnvs = true);
+String CleanTypedPath(const String& text, const String& baseFolder);
 bool CreateIfNeeded(const String& szPath);
 PATH_EXISTENCE GetPairComparability(const PathContext & paths, bool (*IsArchiveFile)(const String&) = nullptr);
 bool IsDirectory(const String& path);

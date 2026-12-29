@@ -420,9 +420,6 @@ DeleteText2 (CCrystalTextView * pSource, int nStartLine, int nStartChar,
 	return true;
 }
 
-#if 0
-#endif
-
 /**
  * @brief Remove all the ghost lines from the buffer.
  */

@@ -413,7 +413,8 @@ static uint64_t GetRevision(CMergeDoc* pDoc)
 {
 	uint64_t nRevision = pDoc->GetView(0, 0)->GetLoadCount();
 	for (int pane = 0; pane < pDoc->m_nBuffers; ++pane)
-		nRevision = nRevision * 1000003 + pDoc->m_ptBuf[pane]->m_dwCurrentRevisionNumber * 31 + pDoc->m_ptBuf[pane]->GetLineCount();
+		// The buffer itself counts too, because the sides can be swapped
+		nRevision = ((nRevision * 1000003 + reinterpret_cast<uintptr_t>(pDoc->m_ptBuf[pane].get())) * 1000003 + pDoc->m_ptBuf[pane]->m_dwCurrentRevisionNumber) * 1000003 + pDoc->m_ptBuf[pane]->GetLineCount();
 	return nRevision;
 }
 

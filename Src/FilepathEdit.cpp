@@ -29,7 +29,8 @@ BEGIN_MESSAGE_MAP(CFilepathEdit, CEdit)
 	ON_WM_CTLCOLOR_REFLECT()
 	ON_WM_NCPAINT()
 	ON_WM_KILLFOCUS()
-	ON_WM_LBUTTONDBLCLK()
+	ON_WM_LBUTTONDOWN()
+	ON_WM_LBUTTONUP()
 	ON_WM_SYSCOLORCHANGE()
 	ON_COMMAND(ID_EDIT_COPY, OnEditCopy)
 	ON_COMMAND(ID_EDIT_PASTE, OnEditPaste)
@@ -163,6 +164,9 @@ void CFilepathEdit::SetPath(const String& sString)
  */
 void CFilepathEdit::RefreshDisplayText()
 {
+	if (m_bInEditing)
+		return; // keep what the user types
+
 	String line = m_sOriginalText;
 
 	// we want to keep the first and the last path component, and in between,
@@ -277,7 +281,7 @@ void CFilepathEdit::OnContextMenu(CWnd* pWnd, CPoint point)
 			pPopup->EnableMenuItem(ID_EDITOR_OPEN_CLIPBOARD, MF_GRAYED);
 			pPopup->EnableMenuItem(ID_EDITOR_EDIT_PATH, MF_GRAYED);
 		}
-		if (!m_sOriginalText.empty() && m_sOriginalText[0] != '*')
+		if (!IsMarkedModified())
 			pPopup->EnableMenuItem(ID_EDITOR_SAVE_FILE, MF_GRAYED);
 
 		// Allow parent to customize the context menu
@@ -318,33 +322,107 @@ void CFilepathEdit::OnKillFocus(CWnd* pNewWnd)
 	__super::OnKillFocus(pNewWnd);
 	if (m_bInEditing)
 	{
-		m_bInEditing = false;
-		SetTextColor(::GetSysColor(COLOR_WINDOWTEXT));
-		SetBackColor(MakeBackColor(m_bActive, false));
-		RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
-		SetReadOnly(true);
-		SetWindowText(m_sOriginalText.c_str());
+		StopEditing();
+		RefreshDisplayText();
 	}
 }
 
-/** @brief Double-click starts editing the path. */
-void CFilepathEdit::OnLButtonDblClk(UINT nFlags, CPoint point)
+void CFilepathEdit::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	if (!m_bInEditing && (m_bEnabledFileSelection || m_bEnabledFolderSelection))
+	m_bClicked = !m_bInEditing;
+	__super::OnLButtonDown(nFlags, point);
+}
+
+/** @brief A click starts editing the path, as in the address bar of a browser. Dragging still selects a part of it. */
+void CFilepathEdit::OnLButtonUp(UINT nFlags, CPoint point)
+{
+	__super::OnLButtonUp(nFlags, point);
+	int nStartChar, nEndChar;
+	GetSel(nStartChar, nEndChar);
+	if (m_bClicked && nStartChar == nEndChar && (m_bEnabledFileSelection || m_bEnabledFolderSelection))
 		PostMessage(WM_COMMAND, ID_EDITOR_EDIT_PATH);
-	else
-		__super::OnLButtonDblClk(nFlags, point);
+	m_bClicked = false;
+}
+
+void CFilepathEdit::StartEditing(bool bPath)
+{
+	if (m_bInEditing)
+	{
+		SetSel(0, -1);
+		return;
+	}
+	if (!m_bActive)
+		SetFocus(); // Make this side the active one first. That moves the focus to the text below.
+	m_bInEditing = true;
+	m_bPathEditing = bPath;
+	SetReadOnly(false);
+	SetActive(m_bActive);
+	RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
+	if (bPath)
+		SHAutoComplete(m_hWnd, SHACF_FILESYSTEM | SHACF_FILESYS_ONLY | (m_bEnabledFolderSelection ? SHACF_FILESYS_DIRS : 0));
+	SetWindowText((bPath ? m_sFilepath : IsMarkedModified() ? m_sOriginalText.substr(2) : m_sOriginalText).c_str());
+	SetSel(0, -1);
+	SetFocus();
+}
+
+/** @brief Stop editing. The text in the box stays as it is. */
+void CFilepathEdit::StopEditing()
+{
+	m_bInEditing = false;
+	SetActive(m_bActive);
+	RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
+	SetReadOnly();
+}
+
+/** @brief Say what is wrong with a path, next to the box. */
+void CFilepathEdit::ShowError(const String& message)
+{
+	ShowBalloonTip(nullptr, message.c_str(), TTI_ERROR);
+}
+
+/** @brief Open the typed path. If that is not possible, the text stays and the user can correct it. */
+void CFilepathEdit::AcceptPath()
+{
+	CString text;
+	GetWindowText(text);
+	const String path = paths::CleanTypedPath(static_cast<const tchar_t*>(text), paths::GetParentPath(m_sFilepath));
+	const bool bOpen = !path.empty() && path != m_sFilepath;
+	if (bOpen && !paths::IsURLorCLSID(path) && !paths::IsNullDeviceName(path))
+	{
+		const auto existence = paths::DoesPathExist(path);
+		const bool bFile = m_bEnabledFileSelection;
+		if (existence != (bFile ? paths::IS_EXISTING_FILE : paths::IS_EXISTING_DIR))
+		{
+			SetSel(0, -1);
+			ShowError(strutils::format_string1(bFile ? _("File not found: %1") : _("Folder not found: %1"), path));
+			return;
+		}
+	}
+	RecreateEdit(); // to disable AutoComplete
+	StopEditing();
+	RefreshDisplayText();
+	GetParentFrame()->SetFocus();
+	if (bOpen)
+	{
+		m_sSelectedPath = path;
+		GetParent()->PostMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_USER_FILE_SELECTED), (LPARAM)m_hWnd);
+	}
 }
 
 void CFilepathEdit::OnEditCopy()
 {
 	int nStartChar, nEndChar;
 	GetSel(nStartChar, nEndChar);
-	if (nStartChar == nEndChar)
+	if (nStartChar != nEndChar)
+		Copy();
+	else if (m_bInEditing)
+	{
 		SetSel(0, -1);
-	Copy();
-	if (nStartChar == nEndChar)
+		Copy();
 		SetSel(nStartChar, nEndChar);
+	}
+	else
+		CustomCopy(IsMarkedModified() ? 2 : 0); // the box can show a shortened path
 }
 
 void CFilepathEdit::OnEditPaste()
@@ -403,50 +481,18 @@ void CFilepathEdit::OnContextMenuSelected(UINT nID)
 		break;
 	case ID_EDITOR_COPY_PATH:
 		// pass the heading "*" for modified files
-		if (m_sOriginalText.at(0) == '*')
-			iBegin = 2;
-		else
-			iBegin = 0;
+		iBegin = IsMarkedModified() ? 2 : 0;
 		break;
 	case ID_DIR_ITEM_RENAME:
 	case ID_EDITOR_EDIT_CAPTION:
 	case ID_EDITOR_EDIT_PATH:
-	{
-		m_bInEditing = true;
-		SetReadOnly(false);
-		SetTextColor(::GetSysColor(COLOR_WINDOWTEXT));
-		SetBackColor(::GetSysColor(COLOR_WINDOW));
-		RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
-		String text;
-		if (nID == ID_EDITOR_EDIT_CAPTION || nID == ID_DIR_ITEM_RENAME)
-		{
-			m_bPathEditing = false;
-			text = (!m_sOriginalText.empty() && m_sOriginalText.at(0) == '*') ? m_sOriginalText.substr(2) : m_sOriginalText;
-		}
-		else
-		{
-			m_bPathEditing = true;
-			text = m_sFilepath;
-			SHAutoComplete(m_hWnd, SHACF_FILESYSTEM | SHACF_FILESYS_ONLY | (m_bEnabledFolderSelection ? SHACF_FILESYS_DIRS : 0));
-		}
-		SetWindowText(text.c_str());
-		SetSel(0, -1);
-		SetFocus();
+		StartEditing(nID == ID_EDITOR_EDIT_PATH);
 		return;
-	}
 	case ID_EDITOR_SELECT_FILE:
 	{
-		CString text;
-		GetWindowText(text);
-		if (!text.IsEmpty() && text[0] == '*')
-			text = text.Right(text.GetLength() - 2);
-		String dir = paths::GetParentPath(static_cast<const tchar_t*>(text));
-		bool selected = false;
-		if (m_bEnabledFileSelection)
-			selected = SelectFile(m_hWnd, m_sFilepath, true, dir.c_str());
-		else
-			selected = SelectFolder(m_sFilepath, dir.c_str(), _T(""), GetSafeHwnd());
-		if (selected)
+		const String dir = paths::GetParentPath(m_sFilepath);
+		m_sSelectedPath = m_sFilepath;
+		if (m_bEnabledFileSelection ? SelectFile(m_hWnd, m_sSelectedPath, true, dir.c_str()) : SelectFolder(m_sSelectedPath, dir.c_str(), _T(""), GetSafeHwnd()))
 			GetParent()->PostMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_USER_FILE_SELECTED), (LPARAM)m_hWnd);
 		return;
 	}
@@ -464,79 +510,40 @@ BOOL CFilepathEdit::PreTranslateMessage(MSG *pMsg)
 		if (::TranslateAccelerator (m_hWnd, static_cast<CFrameWnd *>(AfxGetMainWnd())->GetDefaultAccelerator(), pMsg))
 			return TRUE;
 	}
-	if (pMsg->message == WM_KEYDOWN)
+	if (m_bInEditing && pMsg->message == WM_KEYDOWN)
 	{
 		if (pMsg->wParam == VK_RETURN)
 		{
-			RecreateEdit(); // to disable AutoComplete
-			m_bInEditing = false;
-			SetTextColor(::GetSysColor(COLOR_WINDOWTEXT));
-			SetBackColor(MakeBackColor(m_bActive, false));
-			RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
-			SetReadOnly();
-			CString text;
-			GetWindowText(text);
 			if (m_bPathEditing)
 			{
-				m_bPathEditing = false;
-				String orgtext = m_sFilepath;
-				String windowText = m_sOriginalText;
-				if (!(text == orgtext.c_str() || text.IsEmpty()))
-				{
-					String path = text;
-					bool existing = true;
-					if (!paths::IsURLorCLSID(path))
-					{
-						existing = paths::DoesPathExist(path);
-						if (existing)
-						{
-							if (m_bEnabledFileSelection && paths::IsDirectory(path))
-							{
-								existing = false;
-								windowText = strutils::format_string1(_("File not found: %1"), path);
-							}
-							if (m_bEnabledFolderSelection && !paths::IsDirectory(path))
-							{
-								existing = false;
-								windowText = strutils::format_string1(_("Folder not found: %1"), path);
-							}
-						}
-						else
-							windowText = GetSysError();
-					}
-					if (existing)
-					{
-						m_sFilepath = path;
-						GetParent()->PostMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_USER_FILE_SELECTED), (LPARAM)m_hWnd);
-					}
-				}
-				SetWindowText(windowText.c_str());
+				AcceptPath();
+				return TRUE;
 			}
+			StopEditing();
+			CString text;
+			GetWindowText(text);
+			if (m_sOriginalText.substr(IsMarkedModified() ? 2 : 0) == static_cast<const tchar_t*>(text))
+				RefreshDisplayText();
 			else
-			{
-				String orgtext = m_sOriginalText;
-				if (!orgtext.empty() && orgtext[0] == '*')
-					orgtext = orgtext.substr(2);
-				if (text == orgtext.c_str())
-					SetWindowText(m_sOriginalText.c_str());
-				else
-					GetParent()->PostMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_USER_CAPTION_CHANGED), (LPARAM)m_hWnd);
-			}
-			::SetFocus(nullptr);
+				GetParent()->PostMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_USER_CAPTION_CHANGED), (LPARAM)m_hWnd);
+			GetParentFrame()->SetFocus();
 			return TRUE;
 		}
 		if (pMsg->wParam == VK_ESCAPE)
 		{
-			m_bInEditing = false;
-			SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
-			SetBackColor(MakeBackColor(m_bActive, false));
-			RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
-			SetReadOnly();
-			SetWindowText(m_sOriginalText.c_str());
-			::SetFocus(nullptr);
+			GetParentFrame()->SetFocus(); // ends the editing, see OnKillFocus
+			return TRUE;
 		}
 	}
 	return CEdit::PreTranslateMessage(pMsg);
+}
+
+/** @brief Shortcuts that this box does not know, such as Next Difference, go on to the window. Not while a path is typed. */
+BOOL CFilepathEdit::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+	if (CEdit::OnCommand(wParam, lParam))
+		return TRUE;
+	return !m_bInEditing && HIWORD(wParam) == 1 && lParam == 0 && AfxGetMainWnd()->SendMessage(WM_COMMAND, wParam, lParam) != 0;
 }
 
 /**
@@ -554,12 +561,7 @@ void CFilepathEdit::SetActive(bool bActive)
 	if (m_hWnd == nullptr)
 		return;
 
-	CRect rcWnd;
-	GetWindowRect(&rcWnd);
-
-	SetTextColor(::GetSysColor(
-	    m_bInEditing ? COLOR_WINDOWTEXT :
-	    bActive      ? COLOR_WINDOWTEXT : COLOR_WINDOWTEXT));
+	SetTextColor(::GetSysColor(COLOR_WINDOWTEXT));
 	SetBackColor(MakeBackColor(bActive, m_bInEditing));
 	if (bOldActive != bActive)
 		RedrawWindow(nullptr, nullptr, RDW_FRAME | RDW_INVALIDATE);
@@ -646,12 +648,14 @@ void CFilepathEdit::RecreateEdit()
 	parent->ScreenToClient(&rc);
 	CString text;
 	GetWindowText(text);
+	const DWORD margins = GetMargins();
 
 	DestroyWindow();
 
 	CreateEx(exStyle, _T("EDIT"), text, style, rc, parent, id);
 	if (font)
 		SetFont(font);
+	SetMargins(LOWORD(margins), HIWORD(margins));
 	if (hadFocus)
 		SetFocus();
 }

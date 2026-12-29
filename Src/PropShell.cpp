@@ -67,7 +67,13 @@ static bool RegisterShellExtension(bool unregister, bool peruser)
 	SHELLEXECUTEINFO sei = { sizeof(sei) };
 	if (!peruser)
 		sei.lpVerb = _T("runas");
-	args = options + _T(" \"") + paths::ConcatPath(progpath, _T("EazyCompareMenu.dll")) + _T("\"");
+	// The installer adds the version to the name
+	WIN32_FIND_DATA found{};
+	HANDLE hFind = FindFirstFile(paths::ConcatPath(progpath, _T("EazyCompareMenu*.dll")).c_str(), &found);
+	if (hFind == INVALID_HANDLE_VALUE)
+		return false;
+	FindClose(hFind);
+	args = options + _T(" \"") + paths::ConcatPath(progpath, found.cFileName) + _T("\"");
 	sei.lpFile = regsvr32.c_str();
 	sei.lpParameters = args.c_str();
 	return !!ShellExecuteEx(&sei);

@@ -12362,6 +12362,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "현재 비교 규칙과 이 파일에 있는 텍스트 형식이 바뀝니다. 계속하시겠습니까?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "이 파일에는 팀 설정이 없습니다. 아무것도 변경되지 않았습니다."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "팀 설정을 불러왔습니다."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "제목 없음"
 
@@ -12427,6 +12435,11 @@ msgid "Workspace saved: %1"
 msgstr "작업 영역 저장됨: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "작업 영역에 없는 탭: %1\n저장된 파일이 없습니다. 먼저 텍스트를 저장한 다음 작업 영역을 다시 저장하세요."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "바로 가기 키 목록을 쓸 수 없습니다."
 
@@ -12445,6 +12458,16 @@ msgstr "무시"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "다시 시도"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "마지막 탭을 열 수 없습니다. 저장하지 않은 텍스트는 아직 이 폴더에 있습니다:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\n방금 반대쪽에서 저장되었습니다.\n\n이쪽 텍스트로 바꾸시겠습니까?"
 
 #: MergeDoc.cpp
 #, c-format

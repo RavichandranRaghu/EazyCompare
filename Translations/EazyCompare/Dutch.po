@@ -11492,6 +11492,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Uw vergelijkingsregels en de tekstindelingen in dit bestand worden vervangen. Doorgaan?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Er staan geen teaminstellingen in dit bestand. Er is niets gewijzigd."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "De teaminstellingen zijn geladen."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Naamloos"
 
@@ -11557,6 +11565,11 @@ msgid "Workspace saved: %1"
 msgstr "Werkruimte opgeslagen: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Tabbladen die niet in de werkruimte staan: %1\nZe hebben geen opgeslagen bestanden. Sla eerst hun tekst op en sla daarna de werkruimte opnieuw op."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "De lijst met sneltoetsen kan niet worden geschreven."
 
@@ -11575,6 +11588,16 @@ msgstr "Negeren"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Opnieuw proberen"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "De laatste tabbladen kunnen niet worden geopend. Hun niet-opgeslagen tekst staat nog in deze map:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nis zojuist vanaf de andere kant opgeslagen.\n\nVervangen door de tekst van deze kant?"
 
 #: MergeDoc.cpp
 #, c-format

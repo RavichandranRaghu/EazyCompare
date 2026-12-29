@@ -11376,6 +11376,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Вашите правила за сравняване и форматите на текста, които са в този файл, ще бъдат заменени. Продължаване?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "В този файл няма настройки на екипа. Нищо не беше променено."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Настройките на екипа бяха заредени."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Неозаглавен"
 
@@ -11441,6 +11449,11 @@ msgid "Workspace saved: %1"
 msgstr "Работното пространство е запазено: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Раздели, които не са в работното пространство: %1\nТе нямат запазени файлове. Първо запазете текста им, след това запазете отново работното пространство."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Списъкът с клавишни комбинации не може да бъде записан."
 
@@ -11459,6 +11472,16 @@ msgstr "Пренебрегване"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Нов опит"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Последните раздели не могат да бъдат отворени. Незапазеният им текст все още е в тази папка:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nтоку-що беше запазен от другата страна.\n\nДа се замени ли с текста от тази страна?"
 
 #: MergeDoc.cpp
 #, c-format

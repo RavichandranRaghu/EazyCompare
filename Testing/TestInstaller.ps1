@@ -22,7 +22,9 @@ foreach ($mode in @{ Option = '/CURRENTUSER'; Root = 'HKCU:'; Folder = "$env:LOC
 	if (-not (Test-Path "$folder\EazyCompare.exe")) { throw "Not installed in $folder" }
 	# A program file that is not the right one must be replaced
 	Set-Content "$folder\README.md" 'old'
-	Remove-Item "$folder\EazyCompareMenu.dll", "$folder\EazyCompare.exe"
+	Remove-Item "$folder\EazyCompareMenu-*.dll", "$folder\EazyCompare.exe"
+	# The menu of an older version, which had another name
+	Set-Content "$folder\EazyCompareMenu.dll" 'old'
 	# A setting of the user must stay
 	New-Item 'HKCU:\Software\EazyCompare\InstallerTest' -Force | Set-ItemProperty -Name Kept -Value 1
 	# The program starts an update with these options, without saying for whom it was installed
@@ -31,7 +33,12 @@ foreach ($mode in @{ Option = '/CURRENTUSER'; Root = 'HKCU:'; Folder = "$env:LOC
 	$programs = @(Get-CimInstance Win32_Process -Filter "Name='EazyCompare.exe'")
 	if ($programs.Count -ne 1 -or $programs[0].ExecutablePath -ne "$folder\EazyCompare.exe") { throw "The update did not open the program again: $($programs.ExecutablePath)" }
 	Stop-Process -Id $programs[0].ProcessId -Force
-	if ((Get-Content "$folder\README.md" -Raw).Trim() -eq 'old' -or -not (Test-Path "$folder\EazyCompareMenu.dll")) { throw 'The update did not replace the files' }
+	if ((Get-Content "$folder\README.md" -Raw).Trim() -eq 'old' -or (Test-Path "$folder\EazyCompareMenu.dll")) { throw 'The update did not replace the files' }
+	# File Explorer must be able to load the menu with the ID that is registered
+	$menuId = (Get-Item -LiteralPath "$($mode.Root)\Software\Classes\*\ShellEx\ContextMenuHandlers\EazyCompare").GetValue('')
+	$menu = (Get-ItemProperty "$($mode.Root)\Software\Classes\CLSID\$menuId\InprocServer32").'(default)'
+	if (-not (Test-Path $menu) -or @(Get-Item "$folder\EazyCompareMenu*.dll").Count -ne 1) { throw "Wrong menu file: $menu" }
+	[void][Activator]::CreateInstance([Type]::GetTypeFromCLSID($menuId, $true))
 	if ((Get-ItemProperty 'HKCU:\Software\EazyCompare\InstallerTest' -ErrorAction Ignore).Kept -ne 1) { throw 'The settings of the user are gone' }
 	Remove-Item 'HKCU:\Software\EazyCompare\InstallerTest'
 	# A newer version is installed: an older installer without windows must not replace it

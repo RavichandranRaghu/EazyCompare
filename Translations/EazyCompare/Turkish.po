@@ -11678,6 +11678,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Karşılaştırma kurallarınız ve bu dosyadaki metin biçimleri değiştirilecek. Devam edilsin mi?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Bu dosyada ekip ayarı yok. Hiçbir şey değiştirilmedi."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Ekip ayarları yüklendi."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Adsız"
 
@@ -11743,6 +11751,11 @@ msgid "Workspace saved: %1"
 msgstr "Çalışma alanı kaydedildi: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Çalışma alanında olmayan sekmeler: %1\nKaydedilmiş dosyaları yok. Önce metinlerini kaydedin, sonra çalışma alanını yeniden kaydedin."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Kısayol listesi yazılamadı."
 
@@ -11761,6 +11774,16 @@ msgstr "Yok say"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Yeniden dene"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Son sekmeler açılamıyor. Kaydedilmemiş metinleri hâlâ bu klasörde:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\naz önce diğer taraftan kaydedildi.\n\nBu tarafın metniyle değiştirilsin mi?"
 
 #: MergeDoc.cpp
 #, c-format

@@ -11648,6 +11648,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "E vostre regule di paragone è i furmati di testu di stu schedariu seranu rimpiazzati. Cuntinuà ?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Ùn ci hè micca parametri di squadra in stu schedariu. Nunda hè statu cambiatu."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "I parametri di squadra sò stati caricati."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Senza titulu"
 
@@ -11713,6 +11721,11 @@ msgid "Workspace saved: %1"
 msgstr "Spaziu di travagliu arregistratu : %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Unghjette chì ùn sò micca in u spaziu di travagliu : %1\nÙn anu micca schedarii arregistrati. Arregistrate prima u so testu, eppò arregistrate torna u spaziu di travagliu."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Ùn si pò micca scrive a lista di l’accurtatoghji."
 
@@ -11731,6 +11744,16 @@ msgstr "Ignurà"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Pruvà torna"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Ùn si pò micca apre l'ultime unghjette. U so testu micca arregistratu hè sempre in stu cartulare :\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nhè statu appena arregistratu da l'altru latu.\n\nRimpiazzà lu cù u testu di stu latu ?"
 
 #: MergeDoc.cpp
 #, c-format

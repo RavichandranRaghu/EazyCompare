@@ -1,4 +1,4 @@
-/** 
+/* Modified for Eazy Compare on 2026-12-29. Based on WinMerge (https://winmerge.org/). */ /** 
  * @file  paths.cpp
  *
  * @brief Path handling routines
@@ -7,6 +7,7 @@
 #include "pch.h"
 #include "paths.h"
 #include <windows.h>
+#include <algorithm>
 #include <cassert>
 #pragma warning (push)			// prevent "warning C4091: 'typedef ': ignored on left of 'tagGPFIDL_FLAGS' when no variable is declared"
 #pragma warning (disable:4091)	// VC bug when using XP enabled toolsets.
@@ -295,6 +296,27 @@ String GetLongPath(const String& szPath, bool bExpandEnvs)
 		FindClose(h);
 	}
 	return sLong;
+}
+
+/**
+ * @brief Full path of a text that somebody typed or pasted.
+ * Removes spaces around it and the quotes that "Copy as path" of File Explorer adds, and replaces %variables%.
+ * @param [in] baseFolder Folder that a short name such as "b.txt" belongs to, if it is there.
+ */
+String CleanTypedPath(const String& text, const String& baseFolder)
+{
+	String path = strutils::trim_ws(text);
+	path.erase(std::remove(path.begin(), path.end(), '"'), path.end());
+	path = strutils::trim_ws(path);
+	if (path.empty() || IsURLorCLSID(path) || IsNullDeviceName(path))
+		return path;
+	if (!baseFolder.empty() && path.find('%') == String::npos && PathIsRelative(path.c_str()))
+	{
+		const String inFolder = ConcatPath(baseFolder, path);
+		if (DoesPathExist(inFolder) != DOES_NOT_EXIST)
+			path = inFolder;
+	}
+	return GetLongPath(path);
 }
 
 /**

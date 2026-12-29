@@ -12073,6 +12073,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Se substituiran les vostres regles de comparació i els formats de text que hi ha en aquest fitxer. Voleu continuar?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "No hi ha cap configuració de l'equip en aquest fitxer. No s'ha canviat res."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "S'ha carregat la configuració de l'equip."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Sense títol"
 
@@ -12138,6 +12146,11 @@ msgid "Workspace saved: %1"
 msgstr "Espai de treball desat: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Pestanyes que no són a l'espai de treball: %1\nNo tenen fitxers desats. Deseu-ne primer el text i després torneu a desar l'espai de treball."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "No es pot escriure la llista de dreceres."
 
@@ -12156,6 +12169,16 @@ msgstr "Ignora"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Torna-ho a provar"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "No es poden obrir les últimes pestanyes. El text no desat encara és en aquesta carpeta:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\ns'acaba de desar des de l'altre costat.\n\nVoleu reemplaçar-lo pel text d'aquest costat?"
 
 #: MergeDoc.cpp
 #, c-format

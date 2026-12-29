@@ -10956,6 +10956,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Jūsų lyginimo taisyklės ir šiame faile esantys teksto formatai bus pakeisti. Tęsti?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Šiame faile nėra darbo grupės nuostatų. Niekas nepakeista."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Darbo grupės nuostatos įkeltos."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Be pavadinimo"
 
@@ -11021,6 +11029,11 @@ msgid "Workspace saved: %1"
 msgstr "Darbo sritis išsaugota: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Kortelės, kurių nėra darbo srityje: %1\nJos neturi išsaugotų failų. Pirmiausia išsaugokite jų tekstą, tada vėl išsaugokite darbo sritį."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Nepavyksta įrašyti sparčiųjų klavišų sąrašo."
 
@@ -11039,6 +11052,16 @@ msgstr "Ignoruoti"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Bandyti dar kartą"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Nepavyksta atverti paskutinių kortelių. Jų neišsaugotas tekstas vis dar yra šiame aplanke:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nką tik išsaugotas iš kitos pusės.\n\nPakeisti jį šios pusės tekstu?"
 
 #: MergeDoc.cpp
 #, c-format

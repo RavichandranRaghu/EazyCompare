@@ -11798,6 +11798,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Οι κανόνες σύγκρισής σας και οι μορφές κειμένου αυτού του αρχείου θα αντικατασταθούν. Συνέχεια;"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "Δεν υπάρχουν ρυθμίσεις ομάδας σε αυτό το αρχείο. Δεν άλλαξε τίποτα."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Οι ρυθμίσεις ομάδας φορτώθηκαν."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
@@ -11863,6 +11871,11 @@ msgid "Workspace saved: %1"
 msgstr "Ο χώρος εργασίας αποθηκεύτηκε: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Καρτέλες που δεν είναι στον χώρο εργασίας: %1\nΔεν έχουν αποθηκευμένα αρχεία. Αποθηκεύστε πρώτα το κείμενό τους και μετά αποθηκεύστε ξανά τον χώρο εργασίας."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Η εγγραφή της λίστας συντομεύσεων δεν είναι δυνατή."
 
@@ -11881,6 +11894,16 @@ msgstr "Παράβλεψη"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Δοκιμή ξανά"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Δεν είναι δυνατό το άνοιγμα των τελευταίων καρτελών. Το μη αποθηκευμένο κείμενό τους βρίσκεται ακόμα σε αυτόν τον φάκελο:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nμόλις αποθηκεύτηκε από την άλλη πλευρά.\n\nΝα αντικατασταθεί με το κείμενο αυτής της πλευράς;"
 
 #: MergeDoc.cpp
 #, c-format

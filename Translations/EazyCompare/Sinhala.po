@@ -11816,6 +11816,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "ඔබේ සැසඳීමේ නීති සහ මෙම ගොනුවේ ඇති පෙළ ආකෘති ප්‍රතිස්ථාපනය වේ. ඉදිරියට යන්නද?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "මෙම ගොනුවේ කණ්ඩායම් සැකසුම් නොමැත. කිසිවක් වෙනස් කර නැත."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "කණ්ඩායම් සැකසුම් පූරණය කරන ලදී."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "නමක් නැති"
 
@@ -11881,6 +11889,11 @@ msgid "Workspace saved: %1"
 msgstr "වැඩබිම සුරැකිණි: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "වැඩබිමේ නොමැති ටැබ: %1\nඒවාට සුරකින ලද ගොනු නොමැත. පළමුව ඒවායේ පෙළ සුරකින්න, ඉන්පසු වැඩබිම නැවත සුරකින්න."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "කෙටිමං ලැයිස්තුව ලිවිය නොහැකිය."
 
@@ -11899,6 +11912,16 @@ msgstr "නොසලකා හරින්න"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "නැවත උත්සාහ කරන්න"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "අවසාන ටැබ විවෘත කළ නොහැක. ඒවායේ නොසුරැකි පෙළ තවමත් මෙම ෆෝල්ඩරයේ ඇත:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nඅනෙක් පැත්තෙන් දැන් සුරකින ලදී.\n\nඑය මෙම පැත්තේ පෙළෙන් ප්‍රතිස්ථාපනය කරන්නද?"
 
 #: MergeDoc.cpp
 #, c-format

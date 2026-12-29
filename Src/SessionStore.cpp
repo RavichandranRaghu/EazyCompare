@@ -322,6 +322,17 @@ void RemoveUnusedText()
 			DeleteFile(file.path().c_str());
 }
 
+String PutLastTabsAside()
+{
+	const String ending = COleDateTime::GetCurrentTime().Format(_T(" %Y-%m-%d %H%M%S")).GetString();
+	const String path = GetLastTabsPath(), folder = GetUnsavedFolder();
+	MoveFile(path.c_str(), (path + ending).c_str());
+	std::error_code ec;
+	if (!std::filesystem::exists(folder, ec) || std::filesystem::is_empty(folder, ec))
+		return _T("");
+	return MoveFile(folder.c_str(), (folder + ending).c_str()) ? folder + ending : folder;
+}
+
 void RemoveLastTabs()
 {
 	DeleteFile(GetLastTabsPath().c_str());

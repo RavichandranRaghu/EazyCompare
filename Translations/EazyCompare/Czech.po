@@ -11761,6 +11761,14 @@ msgid "Your compare rules and the text formats in this file will be replaced. Co
 msgstr "Vaše pravidla porovnání a formáty textu obsažené v tomto souboru budou nahrazeny. Pokračovat?"
 
 #: MainFrm.cpp
+msgid "There are no team settings in this file. Nothing was changed."
+msgstr "V tomto souboru nejsou žádná nastavení týmu. Nic nebylo změněno."
+
+#: MainFrm.cpp
+msgid "The team settings were loaded."
+msgstr "Nastavení týmu bylo načteno."
+
+#: MainFrm.cpp
 msgid "Untitled"
 msgstr "Bez názvu"
 
@@ -11826,6 +11834,11 @@ msgid "Workspace saved: %1"
 msgstr "Pracovní prostor uložen: %1"
 
 #: MainFrm.cpp
+#, c-format
+msgid "Tabs that are not in the workspace: %1\nThey have no saved files. Save their text first, then save the workspace again."
+msgstr "Karty, které nejsou v pracovním prostoru: %1\nNemají uložené soubory. Nejprve uložte jejich text a poté znovu uložte pracovní prostor."
+
+#: MainFrm.cpp
 msgid "The list of shortcuts cannot be written."
 msgstr "Seznam zkratek nelze zapsat."
 
@@ -11844,6 +11857,16 @@ msgstr "Ignorovat"
 #: Merge.cpp PropMessageBoxes.cpp UpdateBar.cpp
 msgid "Try Again"
 msgstr "Zkusit znovu"
+
+#: Merge.cpp
+#, c-format
+msgid "The last tabs cannot be opened. Their unsaved text is still in this folder:\n%1"
+msgstr "Poslední karty nelze otevřít. Jejich neuložený text je stále v této složce:\n%1"
+
+#: MergeDoc.cpp
+#, c-format
+msgid "%1\nwas just saved from the other side.\n\nReplace it with the text of this side?"
+msgstr "%1\nbyl právě uložen z druhé strany.\n\nNahradit jej textem z této strany?"
 
 #: MergeDoc.cpp
 #, c-format
