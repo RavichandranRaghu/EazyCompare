@@ -5,6 +5,7 @@
 - [How to build and test](BUILDING.md)
 - [Development guide](DEVELOPMENT.md)
 - [Version numbers](VERSIONS.md)
+- [Release rules](RELEASES.md)
 - [How to contribute](../CONTRIBUTING.md)
 - [Original work, names and licences](ORIGINAL-WORK.md)
 - [Notes for developers](Developers/README.md)

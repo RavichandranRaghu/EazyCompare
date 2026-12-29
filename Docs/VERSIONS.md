@@ -34,4 +34,4 @@ There are no alpha versions, release candidates or nightly builds. 1.0.0 came ou
 
 **Help > About** shows the version of Eazy Compare and the version of WinMerge that it is based on.
 
-[BUILDING.md](BUILDING.md#make-a-release-maintainer) describes how to make a release.
+[RELEASES.md](RELEASES.md) has the rules for a release, and [BUILDING.md](BUILDING.md#make-a-release-maintainer) the commands.

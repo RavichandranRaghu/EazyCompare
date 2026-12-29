@@ -136,12 +136,14 @@ The script makes a certificate, signs the package, deletes the private key and a
 
 ## Make a release (maintainer)
 
+Follow the [release rules](RELEASES.md). These are the steps:
+
 1. Check that the newest build on `main` passed.
 2. Choose the number as described in [VERSIONS.md](VERSIONS.md). Something new needs a [beta](VERSIONS.md#beta-versions) first. Set it in `Version.h`, and list the changes in [CHANGES.md](CHANGES.md). Push this and wait for the build.
 3. Push a tag with the same number, for example `git tag eazy-v1.0.0` and then `git push origin eazy-v1.0.0`. Tags without `eazy-` belong to WinMerge.
    - For a beta, `Version.h` has `1,1,0,1` in the two lines with commas and `"1.1.0-beta.1"` in the two lines with quotes, and the tag is `eazy-v1.1.0-beta.1`. A finished version has 0 as the fourth number.
 4. GitHub builds and tests it again and makes a **draft** release with three installers, three ZIPs, two source code ZIPs and one `SHA256.txt`. If you change the version of a helper program in `DownloadDeps.cmd`, change it in `Installer/EazyCompare/MakeSource.ps1` too.
-5. Try the installers, edit the notes, then publish the draft on the Releases page. A beta must have **Set as a pre-release** checked. GitHub sets it by itself for a beta tag.
+5. [Test the files of the draft](RELEASES.md#3-test-the-files-that-people-will-get), edit the notes, then publish the draft on the Releases page. A beta must have **Set as a pre-release** checked. GitHub sets it by itself for a beta tag.
 
 ## Website
 
