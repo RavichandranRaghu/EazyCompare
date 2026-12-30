@@ -71,6 +71,13 @@ Also fixed:
 
 - **Download** in the update line gets the newest version, and asks GitHub one question less. It said "The update could not be downloaded" when a newer beta had replaced the offered one, or when many people behind one internet address looked for updates.
 
+Fixed, so that no text or file is lost:
+
+- Trim Spaces, Tabs to Spaces and Spaces to Tabs doubled the text of lines that were hidden with **Diffs**, **Same** or **Context**
+- Trim Spaces removed empty cells at the end of the rows of a tab-separated table. The clean-up commands are now off in tables.
+- Replace after Swap could change the wrong text
+- Folder Sync leaves files alone that the name box or the buttons above the list hide. An action for a folder is also for everything in it.
+
 ## 1.0.3
 
 - **Help > Check for Updates...** asks before it downloads. It shows the newer version with the buttons **Download** and ×, like the daily check.
