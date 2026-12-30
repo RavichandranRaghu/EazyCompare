@@ -3318,6 +3318,12 @@ void CMergeDoc::SwapFiles(int nFromIndex, int nToIndex)
 			}
 		}
 
+		if (m_nLastActivePane == nFromIndex)
+			m_nLastActivePane = nToIndex;
+		else if (m_nLastActivePane == nToIndex)
+			m_nLastActivePane = nFromIndex;
+		m_nAlignPane = -1;
+
 		for (size_t i = 0; i < undoTgt.size(); ++i)
 		{
 			if (undoTgt[i] == nFromIndex)

@@ -231,6 +231,10 @@ protected:
 	CFont m_font; /**< User-selected font */
 	bool m_bTreeMode; /**< `true` if tree mode is on*/
 	DirViewFilterSettings m_dirfilter;
+public:
+	/** @brief Do the buttons and the box above the list show this item? */
+	bool IsShown(const DIFFITEM& di) const { return IsShowable(GetDiffContext(), di, m_dirfilter); }
+private:
 	clock_t m_elapsed; /**< Elapsed time of the compare */
 	bool m_bUserCancelEdit; /**< `true` if the user cancels rename */
 	String m_lastCopyFolder; /**< Last Copy To -target folder. */

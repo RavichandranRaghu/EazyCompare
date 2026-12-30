@@ -12,6 +12,7 @@
 #include "DiffContext.h"
 #include "DiffItem.h"
 #include "DirDoc.h"
+#include "DirView.h"
 #include "EazyIcons.h"
 #include "Environment.h"
 #include "paths.h"
@@ -136,7 +137,8 @@ void CFolderSyncDlg::ReadPlan(const CDirDoc& doc)
 			entry.bBlocked = true;
 			entry.reason = Reason::Link;
 		}
-		else if ((di.customFlags & ViewCustomFlags::HIDDEN) != 0)
+		// Also what the buttons and the box above the list do not show. A folder is checked by its files.
+		else if ((di.customFlags & ViewCustomFlags::HIDDEN) != 0 || (!bFolder && !entry.bSame && doc.GetMainView() != nullptr && !doc.GetMainView()->IsShown(di)))
 		{
 			entry.bBlocked = true;
 			entry.reason = Reason::Hidden;
@@ -378,6 +380,15 @@ void CFolderSyncDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 	std::vector<Entry*> selected;
 	for (POSITION pos = pList->GetFirstSelectedItemPosition(); pos != nullptr; )
 		selected.push_back(&m_entries[m_shown[pList->GetNextSelectedItem(pos)]]);
+	// An action for a folder is also for everything in it
+	for (Entry& entry : m_entries)
+	{
+		if (std::find(selected.begin(), selected.end(), &entry) != selected.end())
+			continue;
+		if (std::any_of(selected.begin(), selected.begin() + pList->GetSelectedCount(), [&](const Entry* pFolder) {
+				return (pFolder->left.bFolder || pFolder->right.bFolder) && FolderSync::IsInside(entry.path, pFolder->path); }))
+			selected.push_back(&entry);
+	}
 	if (point == CPoint(-1, -1))
 	{
 		CRect rc;
@@ -446,7 +457,7 @@ void CFolderSyncDlg::OnSync()
 	m_work = m_entries;
 	if (m_worker.joinable())
 		m_worker.join();
-	m_worker = std::thread([this, hWnd = m_hWnd, options = Options{ bRecycle }]() {
+	m_worker = std::thread([this, hWnd = m_hWnd, options = FolderSync::Options{ bRecycle }]() {
 		const HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
 		Run(m_left, m_right, m_work, options, m_bCancel, [&](size_t i) {
 			auto* pDone = new Progress{ i, m_work[i].result, m_work[i].error };

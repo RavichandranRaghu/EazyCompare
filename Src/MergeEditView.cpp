@@ -1076,7 +1076,8 @@ void CMergeEditView::OnLButtonDown(UINT nFlags, CPoint point)
 template <typename Function>
 void CMergeEditView::ConvertLines(Function func)
 {
-	if (!QueryEditable() || m_pTextBuffer == nullptr)
+	// Tabs and spaces at the end are cells of a table
+	if (!QueryEditable() || m_pTextBuffer == nullptr || m_pTextBuffer->GetTableEditing())
 		return;
 	CWaitCursor wait;
 	bool bChanged = false;
@@ -1092,7 +1093,8 @@ void CMergeEditView::ConvertLines(Function func)
 		if (newText == text)
 			continue;
 		int nEndLine, nEndChar;
-		m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nLength, CE_ACTION_REPLACE);
+		// Also in lines that are hidden now. Otherwise their old text would stay behind the new one.
+		m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nLength, CE_ACTION_REPLACE, true, false);
 		if (!newText.empty())
 			m_pTextBuffer->InsertText(this, nLine, 0, newText.c_str(), newText.length(), nEndLine, nEndChar, CE_ACTION_REPLACE);
 		bChanged = true;
@@ -1113,7 +1115,7 @@ void CMergeEditView::Indent(bool bMore)
 	auto [ptStart, ptEnd] = GetSelection();
 	const CEPoint ptCursor = GetCursorPos();
 	const int nLastLine = ptEnd.y > ptStart.y && ptEnd.x == 0 ? ptEnd.y - 1 : ptEnd.y;
-	if (!QueryEditable() || m_pTextBuffer == nullptr)
+	if (!QueryEditable() || m_pTextBuffer == nullptr || m_pTextBuffer->GetTableEditing())
 		return;
 	const int nTabSize = (std::max)(GetTabSize(), 1);
 	const String indent = m_pTextBuffer->GetInsertTabs() ? String(_T("\t")) : String(nTabSize, ' ');
@@ -1143,7 +1145,7 @@ void CMergeEditView::Indent(bool bMore)
 				++nRemove;
 		if (nRemove > 0)
 		{
-			m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nRemove, CE_ACTION_INDENT);
+			m_pTextBuffer->DeleteText(this, nLine, 0, nLine, nRemove, CE_ACTION_INDENT, true, false);
 			bChanged = true;
 			if (nLine == ptCursor.y)
 				nCursorMove = -nRemove;
@@ -1436,7 +1438,7 @@ void CMergeEditView::OnUpdateEazyCommand(CCmdUI* pCmdUI)
 	case ID_EAZY_TABS_TO_SPACES:
 	case ID_EAZY_SPACES_TO_TABS:
 	case ID_EAZY_TRIM_SPACES:
-		pCmdUI->Enable(QueryEditable());
+		pCmdUI->Enable(QueryEditable() && !m_pTextBuffer->GetTableEditing());
 		break;
 	case ID_EAZY_ISOLATE:
 		pCmdUI->Enable(IsSelection() || LineToDiff(GetCursorPos().y) != -1);
