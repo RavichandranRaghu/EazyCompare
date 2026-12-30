@@ -13,6 +13,19 @@ Eazy Compare has its own numbers, such as **1.4.2**. They are not WinMerge's num
 - Each version has a tag with the same number, such as `eazy-v1.0.0`, and a list of changes in [CHANGES.md](CHANGES.md).
 - Taking in a newer WinMerge raises the middle number, or the first one if something old stops working.
 
+## What always keeps working
+
+Until the first number goes up:
+
+- **Settings:** a setting keeps its name and its meaning. A new version reads the settings of every older one.
+- **Files:** project files, filters and folder comparisons that were saved with an older version open in the new one.
+- **Command line:** every option stays.
+- **Updates:** an installed version finds and installs the newest one. For this, tags, file names, `SHA256.txt` and the number of the project on GitHub stay as they are.
+
+If something must change, the new version also understands the old form. `Testing/CheckRepoRules.ps1` compares the names of settings and options with the last finished version, and the installer test updates from it.
+
+A bug in the update itself is fixed in the newest finished version too, not only in the beta. Otherwise people cannot get the version with the fix.
+
 ## Beta versions
 
 A beta is a version for people who want to test early. Its number is the one of the coming version with a counter, such as **1.1.0-beta.1**.

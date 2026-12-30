@@ -29,6 +29,6 @@ The Releases page shows only two versions: the newest finished one and the newes
 
 After a new version:
 
-1. Publish it, and check that its downloads work: download the files and compare them with `SHA256.txt`.
+1. Publish it, and check that its downloads work: download the files and compare them with `SHA256.txt`. Wait until **Update test** has passed: `gh run list --workflow update-test.yml`.
 2. Only then delete the older releases and their `eazy-v*` tags. Deleting cannot be undone, so name them first. The maintainer agreed to this rule on 2026-12-29.
 3. Never delete the newest finished version for a beta, and never delete tags without `eazy-`.

@@ -1,0 +1,50 @@
+# After publishing: every older version that is still online updates itself to the newest one, as a user would do it.
+# An older version is deleted only after this passed. See Docs/RELEASES.md.
+name: Update test
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Find the versions
+    runs-on: ubuntu-latest
+    outputs:
+      updates: ${{ steps.find.outputs.updates }}
+    steps:
+    - id: find
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        # sort -V puts "~" before the end of a line, so that 1.1.0-beta.1 comes before 1.1.0
+        gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft | not) | .tag_name' |
+          sed -n 's/^eazy-v//p' | sed 's/-/~/' | sort -V | sed 's/~/-/' > versions
+        # With betas, everything goes to the newest version. Without them, a finished version goes to the newest finished one.
+        jq -Rn '[inputs] | . as $all | map(select(contains("-") | not)) as $finished |
+          [$all[:-1][] | {from: ., to: $all[-1], beta: 1}] + [$finished[:-1][] | {from: ., to: $finished[-1], beta: 0}]' -c versions > updates
+        cat versions updates
+        echo "updates=$(cat updates)" >> "$GITHUB_OUTPUT"
+
+  update:
+    name: From ${{ matrix.from }} to ${{ matrix.to }}${{ matrix.beta == 1 && ', with betas' || '' }}
+    needs: versions
+    if: needs.versions.outputs.updates != '[]'
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.versions.outputs.updates) }}
+    steps:
+    - uses: actions/checkout@v7
+    - name: Click Download and Restart
+      shell: pwsh
+      env:
+        FROM: ${{ matrix.from }}
+        TO: ${{ matrix.to }}
+        BETA: ${{ matrix.beta }}
+      run: ./Testing/TestUpdate.ps1 -From $env:FROM -To $env:TO -Beta $env:BETA

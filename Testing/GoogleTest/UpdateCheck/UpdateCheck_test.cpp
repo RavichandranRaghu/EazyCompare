@@ -64,14 +64,17 @@ TEST(UpdateCheckRules, BetaFindsTheNextBeta)
 
 TEST(UpdateCheckRules, DownloadsTheNewestVersion)
 {
-	const Version offered{ 1, 1, 0, 5 }, newer{ 1, 1, 0, 6 }, finished{ 1, 1, 0, NoBeta }, older{ 1, 0, 3, NoBeta };
-	EXPECT_EQ(newer, ChooseVersion(offered, { Status::Found, newer }));
-	EXPECT_EQ(finished, ChooseVersion(offered, { Status::Found, finished }));
-	EXPECT_EQ(offered, ChooseVersion(offered, { Status::Found, offered }));
-	// Never an older one, and without an answer the offered one
-	EXPECT_EQ(offered, ChooseVersion(offered, { Status::Found, older }));
-	EXPECT_EQ(offered, ChooseVersion(offered, { Status::Failed, {} }));
-	EXPECT_EQ(offered, ChooseVersion(offered, { Status::NoRelease, {} }));
+	const Result offered{ Status::Found, { 1, 1, 0, 5 }, "a/old" }, newer{ Status::Found, { 1, 1, 0, 6 }, "a/new" };
+	const Result finished{ Status::Found, { 1, 1, 0, NoBeta }, "a/new" }, older{ Status::Found, { 1, 0, 3, NoBeta }, "a/new" };
+	EXPECT_EQ(newer.version, ChooseRelease(offered, newer).version);
+	EXPECT_EQ("a/new", ChooseRelease(offered, newer).repository);
+	EXPECT_EQ(finished.version, ChooseRelease(offered, finished).version);
+	// Never an older one
+	EXPECT_EQ(offered.version, ChooseRelease(offered, older).version);
+	// GitHub does not answer more than 60 questions an hour: then everything comes from the first answer
+	EXPECT_EQ(offered.version, ChooseRelease(offered, {}).version);
+	EXPECT_EQ("a/old", ChooseRelease(offered, {}).repository);
+	EXPECT_EQ(offered.version, ChooseRelease(offered, { Status::NoRelease }).version);
 }
 
 TEST(UpdateCheckRules, Repository)

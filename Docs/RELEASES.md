@@ -46,8 +46,8 @@ A smaller known problem may go out if the release notes name it. A missing trans
 ## 6. After publishing
 
 1. Download the public files and compare them with `SHA256.txt`.
-2. Check that the version before finds the new one, and that the website and "Latest" show the right version.
-3. Then remove the older versions. Only the newest finished version and the newest beta stay.
+2. Wait until **Update test** on GitHub has passed. It installs every older version that is online, and clicks **Download** and **Restart** in it. Check that the website and "Latest" show the right version.
+3. Only then remove the older versions. Only the newest finished version and the newest beta stay.
 4. If a version turns out to be bad, say so in its release notes at once and bring out a fixed one with a new number.
 
 ## 7. Urgent fixes

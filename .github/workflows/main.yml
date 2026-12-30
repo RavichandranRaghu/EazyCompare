@@ -90,7 +90,22 @@ jobs:
 
     - name: Install, update and remove it
       if: matrix.name == 'x64'
-      run: .\Testing\TestInstaller.ps1 (Get-Item Build\EazyCompare\*-Setup.exe)
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        $setup = Get-Item Build\EazyCompare\*-Setup.exe
+        # The newest finished version must be able to update to this one. An installer never replaces a newer version.
+        $tag = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" --jq .tag_name
+        if ($LASTEXITCODE -ne 0) { throw 'The newest finished version was not found' }
+        $latest = [semver]($tag -replace '^eazy-v')
+        $older = @{}
+        if ($latest -lt [semver]$setup.VersionInfo.ProductVersion.Trim()) {
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern '*-x64-Setup.exe' --dir older
+          if ($LASTEXITCODE -ne 0) { throw "$tag could not be downloaded" }
+          $older.Older = (Get-Item older\*-Setup.exe).FullName
+        }
+        .\Testing\TestInstaller.ps1 $setup @older
 
     - name: Upload packages
       uses: actions/upload-artifact@v7

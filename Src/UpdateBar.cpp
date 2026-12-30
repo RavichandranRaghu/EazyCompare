@@ -104,7 +104,7 @@ void CUpdateBar::Check(CReBar& rebar)
 		return;
 	if (!m_installer.empty() && paths::DoesPathExist(m_installer) == paths::IS_EXISTING_FILE)
 	{
-		Show(State::Ready, strutils::format_string1(_("Version %1 is ready to install"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Restart"));
+		Show(State::Ready, strutils::format_string1(_("Version %1 is ready to install"), ucr::toTString(UpdateCheck::ToString(m_release.version))), _("Restart"));
 		return;
 	}
 	m_installer.clear();
@@ -158,7 +158,7 @@ LRESULT CUpdateBar::OnChecked(WPARAM wParam, LPARAM)
 		m_bQuiet = false;
 		if (result.status != UpdateCheck::Status::Found || !version || result.version <= *version)
 			return 0;
-		Offer(result.version);
+		Offer(result);
 		return 0;
 	}
 	if (result.status == UpdateCheck::Status::NoRelease)
@@ -168,27 +168,27 @@ LRESULT CUpdateBar::OnChecked(WPARAM wParam, LPARAM)
 	else if (result.version <= *version)
 		Show(State::Message, strutils::format_string1(_("You have the newest version, %1"), current), _T(""), 8);
 	else
-		Offer(result.version);
+		Offer(result);
 	return 0;
 }
 
 /** @brief Tell the user about a newer version. Nothing is downloaded before the user wants it. */
-void CUpdateBar::Offer(const UpdateCheck::Version& version)
+void CUpdateBar::Offer(const UpdateCheck::Result& release)
 {
-	m_version = version;
-	Show(IsInstalled() ? State::Available : State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_version))),
+	m_release = release;
+	Show(IsInstalled() ? State::Available : State::Page, strutils::format_string1(_("Version %1 is available"), ucr::toTString(UpdateCheck::ToString(m_release.version))),
 		IsInstalled() ? _("Download") : _("Open Page"));
 }
 
 void CUpdateBar::StartDownload()
 {
 	StartJob();
-	Show(State::Downloading, strutils::format_string1(_("Downloading version %1"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Cancel"));
+	Show(State::Downloading, strutils::format_string1(_("Downloading version %1"), ucr::toTString(UpdateCheck::ToString(m_release.version))), _("Cancel"));
 	SetTimer(TimerProgress, 200, nullptr);
-	std::thread([pJob = m_pJob, version = m_version, bBeta = WantsBeta()]() {
+	std::thread([pJob = m_pJob, offered = m_release, bBeta = WantsBeta()]() {
 		const bool bCom = SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED));
-		pJob->version = UpdateCheck::ChooseVersion(version, UpdateCheck::FindNewest(bBeta));
-		pJob->path = UpdateCheck::Download(pJob->version, [&](unsigned long long received, unsigned long long total) {
+		pJob->result = UpdateCheck::ChooseRelease(offered, UpdateCheck::FindNewest(bBeta));
+		pJob->path = UpdateCheck::Download(pJob->result, [&](unsigned long long received, unsigned long long total) {
 			pJob->total = total;
 			pJob->received = received;
 			return !pJob->canceled;
@@ -207,9 +207,9 @@ LRESULT CUpdateBar::OnDownloaded(WPARAM wParam, LPARAM)
 	m_pJob.reset();
 	KillTimer(TimerProgress);
 	m_installer = pJob->path;
-	m_version = pJob->version;
+	m_release = pJob->result;
 	if (!m_installer.empty())
-		Show(State::Ready, strutils::format_string1(_("Version %1 is ready to install"), ucr::toTString(UpdateCheck::ToString(m_version))), _("Restart"));
+		Show(State::Ready, strutils::format_string1(_("Version %1 is ready to install"), ucr::toTString(UpdateCheck::ToString(m_release.version))), _("Restart"));
 	else
 		Show(State::Problem, pJob->error, _("Try Again"));
 	return 0;
@@ -228,7 +228,7 @@ void CUpdateBar::OnButton()
 		StartDownload();
 		break;
 	case State::Page:
-		shell::Open(UpdateCheck::GetReleaseURL(m_version).c_str());
+		shell::Open(UpdateCheck::GetReleaseURL(m_release.version).c_str());
 		Hide();
 		break;
 	case State::Downloading:
@@ -261,7 +261,7 @@ void CUpdateBar::Restart()
 		Show(State::Problem, _("The downloaded file is gone"), _("Try Again"));
 		return;
 	}
-	GetOptionsMgr()->SaveOption(OPT_UPDATE_PENDING, ucr::toTString(UpdateCheck::ToString(m_version)));
+	GetOptionsMgr()->SaveOption(OPT_UPDATE_PENDING, ucr::toTString(UpdateCheck::ToString(m_release.version)));
 	theApp.SetInstallerToStart(m_installer);
 	AfxGetMainWnd()->PostMessage(MSG_CLOSE_FOR_UPDATE);
 }
