@@ -194,6 +194,12 @@ std::string ToString(const Version& version)
 		(version[3] == NoBeta ? "" : "-beta." + std::to_string(version[3]));
 }
 
+bool WantsBeta(const std::string& current, bool bOption)
+{
+	const auto version = ParseVersion(current);
+	return bOption || (version && (*version)[3] != NoBeta);
+}
+
 std::optional<Version> ParseRelease(const std::string& json, bool bBeta /*= false*/)
 {
 	const std::string key = "\"tag_name\"", start = std::string("\"") + TagPrefix;
@@ -283,19 +289,24 @@ Result FindNewest(bool bBeta)
 		{
 			result.status = Status::Found;
 			result.version = *version;
+			result.repository = ParseRepository(json, *version);
 		}
 	}
 	return result;
 }
 
-String Download(const Version& version, const std::function<bool(unsigned long long, unsigned long long)>& onProgress, String& error)
+Result ChooseRelease(const Result& offered, const Result& newest)
+{
+	return newest.status == Status::Found && newest.version >= offered.version ? newest : offered;
+}
+
+String Download(const Result& release, const std::function<bool(unsigned long long, unsigned long long)>& onProgress, String& error)
 {
 	error = _("The update could not be downloaded");
+	const Version& version = release.version;
+	const std::string& repository = release.repository;
 	const std::string name = GetInstallerName(version);
-	std::string json, sums;
-	if (GetText(L"api.github.com", ucr::toUTF16(ucr::toTString(std::string(RepositoryPath) + "/releases/tags/" + TagPrefix + ToString(version))), json) != 200)
-		return _T("");
-	const std::string repository = ParseRepository(json, version);
+	std::string sums;
 	if (repository.empty() || GetText(L"github.com", GetDownloadPath(repository, version, "SHA256.txt"), sums) != 200)
 		return _T("");
 	const std::string expected = FindHash(sums, name);

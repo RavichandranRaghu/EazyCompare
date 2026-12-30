@@ -36,7 +36,7 @@ protected:
 		unsigned id = 0;
 		std::atomic<bool> canceled = false;
 		std::atomic<unsigned long long> received = 0, total = 0;
-		UpdateCheck::Result result;
+		UpdateCheck::Result result; /**< What was found or downloaded */
 		String path, error;
 	};
 	using JobPtr = std::shared_ptr<Job>;
@@ -44,7 +44,7 @@ protected:
 	void Show(State state, const String& text, const String& button = _T(""), int seconds = 0);
 	void CreateLine();
 	void CheckQuietly();
-	void Offer(const UpdateCheck::Version& version);
+	void Offer(const UpdateCheck::Result& release);
 	void StartDownload();
 	void Restart();
 	void Layout();
@@ -70,6 +70,6 @@ private:
 	JobPtr m_pJob;
 	unsigned m_nLastJob = 0;
 	bool m_bQuiet = false; /**< The current check was not started by the user */
-	UpdateCheck::Version m_version{}; /**< Version that is offered or downloaded */
-	String m_installer; /**< Checked installer of m_version */
+	UpdateCheck::Result m_release; /**< Release that is offered or downloaded */
+	String m_installer; /**< Checked installer of m_release */
 };

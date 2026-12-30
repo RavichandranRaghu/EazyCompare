@@ -1,9 +1,10 @@
 # Installs the finished installer, installs it again as an update does, and removes it. For the current user, then for all users.
+# With -Older, it first updates the program of that older installer.
 # Part of Eazy Compare, which is based on WinMerge (https://winmerge.org/).
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 # It changes the installed programs of this computer. It is made for the build computers of GitHub and needs an administrator.
-param([Parameter(Mandatory)][string]$Setup)
+param([Parameter(Mandatory)][string]$Setup, [string]$Older)
 
 $ErrorActionPreference = 'Stop'
 $id = '{7B0C2B0E-5D0B-4C52-9E0A-3C6B7F2E51A4}_is1'
@@ -16,6 +17,32 @@ function Start-AndWait([string]$path, [string[]]$options) {
 }
 
 if ((Test-Path "HKCU:\$uninstall\$id") -or (Test-Path "HKLM:\$uninstall\$id")) { throw 'Eazy Compare is already installed here. This test would remove it.' }
+if ($Older) {
+	$folder = "$env:LOCALAPPDATA\Programs\Eazy Compare"
+	Start-AndWait $Older '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER'
+	$before = (Get-Item "$folder\EazyCompare.exe").VersionInfo.ProductVersion.Trim()
+	# Settings that the older program wrote must mean the same for the new one
+	New-Item 'HKCU:\Software\EazyCompare\Settings' -Force | Out-Null
+	Set-ItemProperty 'HKCU:\Software\EazyCompare\Settings' UpdateDaily 0 -Type DWord
+	Set-ItemProperty 'HKCU:\Software\EazyCompare\Settings' UpdatePending ((Get-Item $Setup).VersionInfo.ProductVersion.Trim())
+	Start-AndWait $Setup '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/EAZYRESTART=`"$folder\EazyCompare.exe`""
+	Start-Sleep 10
+	$after = (Get-Item "$folder\EazyCompare.exe").VersionInfo.ProductVersion.Trim()
+	if ($after -ne (Get-Item $Setup).VersionInfo.ProductVersion.Trim()) { throw "$before was not updated, the version is $after" }
+	$program = @(Get-Process EazyCompare -ErrorAction Ignore)
+	if ($program.Count -ne 1) { throw "The update from $before did not open the program again" }
+	$program | Stop-Process -Force
+	$values = Get-ItemProperty 'HKCU:\Software\EazyCompare\Settings'
+	if ($values.UpdateDaily -ne 0) { throw 'A setting of the older version is gone' }
+	if ($values.UpdatePending) { throw 'The new version did not notice that it was updated' }
+	if (@(Get-Item "$folder\EazyCompareMenu*.dll").Count -ne 1) { throw 'The menu file of the older version is still there' }
+	Start-Sleep 2
+	Start-AndWait "$folder\unins000.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+	Start-Sleep 5
+	if (Test-Path "$folder\EazyCompare.exe") { throw "Not removed from $folder" }
+	Remove-Item 'HKCU:\Software\EazyCompare\Settings' -Recurse
+	"$before was updated to $after"
+}
 foreach ($mode in @{ Option = '/CURRENTUSER'; Root = 'HKCU:'; Folder = "$env:LOCALAPPDATA\Programs\Eazy Compare" }, @{ Option = '/ALLUSERS'; Root = 'HKLM:'; Folder = "$env:ProgramFiles\Eazy Compare" }) {
 	$folder = $mode.Folder
 	Start-AndWait $Setup '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', $mode.Option

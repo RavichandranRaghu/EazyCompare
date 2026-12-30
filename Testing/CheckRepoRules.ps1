@@ -37,6 +37,21 @@ foreach ($library in $libraries) {
 	if ($notice -notmatch [regex]::Escape(($library -replace '-'))) { $problems.Add("Externals/${library}: not listed in NOTICE.md (rule 15)") }
 }
 
+# Docs/VERSIONS.md: settings and command-line options of the last finished version stay until the first number goes up
+$version = [semver][regex]::Match((Get-Content Version.h -Raw), 'STRPRODUCTVER\s+"([^"]+)"').Groups[1].Value
+$finished = git tag -l 'eazy-v*' | ForEach-Object { [semver]($_ -replace '^eazy-v') } | Where-Object { -not $_.PreReleaseLabel -and $_.Major -eq $version.Major -and $_ -le $version } | Sort-Object | Select-Object -Last 1
+if ($finished) {
+	foreach ($part in @{ File = 'Src/OptionsDef.h'; Name = '_T\("([^"]+)"' }, @{ File = 'Src/MergeCmdLineInfo.cpp'; Name = 'param == _T\("([^"]*)"' }) {
+		$old = (git show "eazy-v${finished}:$($part.File)") -join "`n"
+		if ($LASTEXITCODE -ne 0) { throw "$($part.File) of $finished could not be read" }
+		$now = [regex]::Matches((Get-Content $part.File -Raw), $part.Name) | ForEach-Object { $_.Groups[1].Value }
+		foreach ($name in [regex]::Matches($old, $part.Name) | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique) {
+			if ($name -cnotin $now) { $problems.Add("$($part.File): '$name' of version $finished is gone (Docs/VERSIONS.md)") }
+		}
+	}
+	"Compared settings and command-line options with version $finished."
+}
+
 # Links from our documents to files in this repository
 $links = 0
 $documents = @(git ls-files -- ':(glob)*.md' ':(glob)Docs/*.md') | Where-Object { $_ -notin 'Docs/WinMerge-README.md', 'LICENSE.md' }

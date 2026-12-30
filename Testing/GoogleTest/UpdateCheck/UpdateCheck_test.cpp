@@ -49,6 +49,34 @@ TEST(UpdateCheckRules, Release)
 		EXPECT_FALSE(ParseRelease(json).has_value()) << json;
 }
 
+TEST(UpdateCheckRules, BetaFindsTheNextBeta)
+{
+	EXPECT_TRUE(WantsBeta("1.1.0-beta.3", false));
+	EXPECT_TRUE(WantsBeta("1.1.0-beta.3", true));
+	EXPECT_FALSE(WantsBeta("1.0.3", false));
+	EXPECT_TRUE(WantsBeta("1.0.3", true));
+	EXPECT_FALSE(WantsBeta("", false));
+	// The finished version is newer than the beta, so a beta gets it too
+	const std::string releases = R"([{"tag_name":"eazy-v1.1.0-beta.4"},{"tag_name":"eazy-v1.0.3"}])";
+	EXPECT_EQ("1.1.0-beta.4", ToString(ParseRelease(releases, WantsBeta("1.1.0-beta.3", false)).value()));
+	EXPECT_EQ("1.0.3", ToString(ParseRelease(releases, WantsBeta("1.0.2", false)).value()));
+}
+
+TEST(UpdateCheckRules, DownloadsTheNewestVersion)
+{
+	const Result offered{ Status::Found, { 1, 1, 0, 5 }, "a/old" }, newer{ Status::Found, { 1, 1, 0, 6 }, "a/new" };
+	const Result finished{ Status::Found, { 1, 1, 0, NoBeta }, "a/new" }, older{ Status::Found, { 1, 0, 3, NoBeta }, "a/new" };
+	EXPECT_EQ(newer.version, ChooseRelease(offered, newer).version);
+	EXPECT_EQ("a/new", ChooseRelease(offered, newer).repository);
+	EXPECT_EQ(finished.version, ChooseRelease(offered, finished).version);
+	// Never an older one
+	EXPECT_EQ(offered.version, ChooseRelease(offered, older).version);
+	// GitHub does not answer more than 60 questions an hour: then everything comes from the first answer
+	EXPECT_EQ(offered.version, ChooseRelease(offered, {}).version);
+	EXPECT_EQ("a/old", ChooseRelease(offered, {}).repository);
+	EXPECT_EQ(offered.version, ChooseRelease(offered, { Status::NoRelease }).version);
+}
+
 TEST(UpdateCheckRules, Repository)
 {
 	const Version version{ 1, 0, 2, NoBeta };

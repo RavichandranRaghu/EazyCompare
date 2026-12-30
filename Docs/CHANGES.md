@@ -2,6 +2,10 @@
 
 What is new in each version, newest first. [VERSIONS.md](VERSIONS.md) explains the numbers.
 
+## 1.0.4
+
+- **Download** in the update line gets the newest version, and asks GitHub one question less. It said "The update could not be downloaded" when a newer beta had replaced the offered one, or when many people behind one internet address looked for updates.
+
 ## 1.0.3
 
 - **Help > Check for Updates...** asks before it downloads. It shows the newer version with the buttons **Download** and ×, like the daily check.
